@@ -1,0 +1,172 @@
+/* audio: the sound of the place. Recorded one-shots and loops (see CREDITS.md) and a few voices made live (a low hum,
+   an unearthly pad, the chime of a sign learned, a far owl).
+   Every source in the world has a position: it is heard from where it is, turns as I turn, fades and dulls with
+   distance. Indoors the outside world is muffled and the room answers with a small reverb.
+     world bus : positioned sources under the sky  -> a lowpass that closes indoors -> master
+     near bus  : my own hands and feet, and sources inside a room               -> master, and a send to the reverb
+   Starts on the first touch, plays through a phone's silent switch, wakes again on the next touch if the phone put it
+   to sleep, and remembers the mute button. */
+import { $, clamp } from '../core/base.js';
+
+const SND = { ctx: null, buf: {}, pending: {}, master: null, on: true, loops: {}, want: new Set(), hrtf: true, room: 0 };
+try { SND.on = localStorage.getItem('homestead.world3d.mute') != '1'; } catch (e) {}
+$('mute').classList.toggle('off', !SND.on);
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+/* ---- loading: a region lists what it plays at once; the rest is fetched when its place is entered */
+export function sounds(names) { names.forEach(n => { if (SND.want.has(n)) return; SND.want.add(n); if (SND.ctx) fetchOne(n); }); }
+export const preload = sounds;
+function fetchOne(n) {
+  if (SND.buf[n] || SND.pending[n]) return; SND.pending[n] = 1;
+  fetch('snd/' + n + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(a => new Promise((ok, no) => SND.ctx.decodeAudioData(a, ok, no)))
+    .then(b => { SND.buf[n] = b; for (const id in SND.loops) if (SND.loops[id].n == n && !SND.loops[id].src) startLoop(id); }).catch(() => {});
+}
+
+/* ---- waking: phones play through the ringer switch, and only from inside a real tap */
+function silentWav() {
+  const n = 800, b = new ArrayBuffer(44 + n), v = new DataView(b), w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+  return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+}
+export function soundWake() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  if (!SND.tag) { try { SND.tag = new Audio(silentWav()); SND.tag.loop = true; SND.tag.setAttribute('playsinline', ''); } catch (e) {} }
+  try { const p = SND.tag && SND.tag.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+  const c = SND.ctx; if (!c) return;
+  if (c.state !== 'running') { try { const r = c.resume(); if (r && r.then) r.then(relevel).catch(() => {}); } catch (e) {} }
+  try { const s = c.createBufferSource(); s.buffer = c.createBuffer(1, 1, 22050); s.connect(c.destination); s.start(0); } catch (e) {}
+}
+/* after a wake, every loop is started if it never got to, and set back to its level */
+function relevel() { for (const id in SND.loops) { if (!SND.loops[id].src) startLoop(id); else loopVol(id, SND.loops[id].v, 1); } }
+['pointerdown', 'touchend', 'click', 'keydown'].forEach(ev => addEventListener(ev, () => { if (SND.ctx && (SND.ctx.state !== 'running' || !SND.woke)) { SND.woke = true; soundWake(); } }, { capture: true, passive: true }));
+document.addEventListener('visibilitychange', () => {
+  if (!SND.ctx) return;
+  if (document.hidden) { SND.ctx.suspend().catch(() => {}); try { if (SND.tag) SND.tag.pause(); } catch (e) {} }
+  else { SND.woke = false; SND.ctx.resume().then(relevel).catch(() => {}); try { const p = SND.tag && SND.tag.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }   /* if the phone refuses here, the next touch wakes it */
+});
+export const audioState = () => SND.ctx ? SND.ctx.state : 'none';
+
+/* ---- the graph */
+function impulse(c, secs, decay) {      /* a small room, made from fading noise */
+  const n = Math.floor(c.sampleRate * secs), b = c.createBuffer(2, n, c.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const d = b.getChannelData(ch); let lp = 0; for (let i = 0; i < n; i++) { const x = (Math.random() * 2 - 1) * Math.pow(1 - i / n, decay); lp += (x - lp) * 0.35; d[i] = lp; } }
+  return b;
+}
+export function soundStart(opt = {}) {
+  if (SND.ctx) return soundWake();
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    const c = SND.ctx = new AC(); SND.hrtf = opt.hrtf !== false;
+    SND.master = c.createGain(); SND.master.gain.value = SND.on ? 0.9 : 0;
+    const comp = c.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 3; SND.master.connect(comp); comp.connect(c.destination);
+    SND.world = c.createGain(); SND.muffle = c.createBiquadFilter(); SND.muffle.type = 'lowpass'; SND.muffle.frequency.value = 18000; SND.world.connect(SND.muffle); SND.muffle.connect(SND.master);
+    SND.near = c.createGain(); SND.near.connect(SND.master);
+    SND.verb = c.createConvolver(); SND.verb.buffer = impulse(c, 1.1, 2.6); SND.wet = c.createGain(); SND.wet.gain.value = 0.05; SND.near.connect(SND.wet); SND.wet.connect(SND.verb); SND.verb.connect(SND.master);
+    SND.airWet = c.createGain(); SND.airWet.gain.value = 0.05; SND.world.connect(SND.airWet); SND.airWet.connect(SND.verb);
+    soundWake(); setRoom(SND.room, 0.01);
+    SND.want.forEach(fetchOne);
+  } catch (e) { SND.ctx = null; }
+}
+/* 0 under the sky, 1 in a room: the outside is muffled and the room answers */
+export function setRoom(k, sec = 1.2) {
+  SND.room = k; const c = SND.ctx; if (!c) return; const t = c.currentTime;
+  try { SND.muffle.frequency.setTargetAtTime(k ? 520 : 18000, t, sec / 3); SND.world.gain.setTargetAtTime(k ? 0.55 : 1, t, sec / 3); SND.wet.gain.setTargetAtTime(k ? 0.32 : 0.05, t, sec / 3); } catch (e) {}
+}
+/* where my ears are, and which way they face. Call every frame. */
+const ear = [0, 0, 0];
+export function listen(x, y, z, fx, fy, fz) {
+  ear[0] = x; ear[1] = y; ear[2] = z; const c = SND.ctx; if (!c) return; const L = c.listener;
+  try {
+    if (L.positionX) { L.positionX.value = x; L.positionY.value = y; L.positionZ.value = z; L.forwardX.value = fx; L.forwardY.value = fy; L.forwardZ.value = fz; L.upX.value = 0; L.upY.value = 1; L.upZ.value = 0; }
+    else { L.setPosition(x, y, z); L.setOrientation(fx, fy, fz, 0, 1, 0); }
+  } catch (e) {}
+  /* far things lose their brightness */
+  for (const id in SND.loops) { const l = SND.loops[id]; if (!l.tone || !l.pos) continue; const d = Math.hypot(l.pos[0] - x, l.pos[1] - y, l.pos[2] - z), f = clamp(11000 / (1 + d * d / (l.ref * l.ref * 14)), 700, 11000); if (Math.abs(f - l.f) > l.f * 0.08) { l.f = f; try { l.tone.frequency.setTargetAtTime(f, c.currentTime, 0.2); } catch (e) {} } }
+}
+function panner(pos, ref = 3, hrtf) {
+  const c = SND.ctx, p = c.createPanner(); p.panningModel = hrtf && SND.hrtf ? 'HRTF' : 'equalpower'; p.distanceModel = 'inverse'; p.refDistance = ref; p.rolloffFactor = 1.15; p.maxDistance = 400;
+  place(p, pos); return p;
+}
+function place(p, pos) { try { if (p.positionX) { p.positionX.value = pos[0]; p.positionY.value = pos[1]; p.positionZ.value = pos[2]; } else p.setPosition(pos[0], pos[1], pos[2]); } catch (e) {} }
+
+/* ---- one-shots. Each is played a little differently every time, so nothing repeats like a machine. */
+function shot(n, v, rate, delay, pos, o) {
+  const c = SND.ctx; if (!c) return; const b = SND.buf[n]; if (!b) { if (!SND.want.has(n)) sounds([n]); return; }
+  try {
+    const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; s.playbackRate.value = rate * rnd(0.965, 1.035); g.gain.value = v * rnd(0.88, 1.1); s.connect(g);
+    const bus = o && o.near ? SND.near : SND.world;
+    if (pos) { const p = panner(pos, (o && o.ref) || 3, false); g.connect(p); if (pos[1] !== undefined && o && o.dull) { const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.dull; p.connect(f); f.connect(bus); } else p.connect(bus); }
+    else g.connect(SND.near);
+    s.start(c.currentTime + delay);
+  } catch (e) {}
+}
+/* in my hands or under my feet */
+export function sfx(n, v = 0.3, rate = 1, delay = 0) { shot(n, v, rate, delay, null); }
+/* somewhere in the world: pos [x,y,z]; o: ref (how near it is at full strength), near (inside a room), dull (a lowpass, Hz) */
+export function sfxAt(n, pos, v = 0.3, rate = 1, delay = 0, o) { shot(n, v, rate, delay, pos, o); }
+
+/* ---- loops. A loop with a position is an emitter; call again to change its level or move it. */
+function startLoop(id) {
+  const c = SND.ctx, L = SND.loops[id]; if (!c || !L || L.src) return; const b = SND.buf[L.n]; if (!b) { sounds([L.n]); return; }
+  try {
+    L.src = c.createBufferSource(); L.src.buffer = b; L.src.loop = true; L.src.playbackRate.value = L.rate || 1; L.gain = c.createGain(); L.gain.gain.value = 0; L.src.connect(L.gain);
+    const bus = L.near ? SND.near : SND.world;
+    if (L.pos) { L.pan = panner(L.pos, L.ref, true); L.tone = c.createBiquadFilter(); L.tone.type = 'lowpass'; L.tone.frequency.value = L.f = 11000; L.gain.connect(L.tone); L.tone.connect(L.pan); L.pan.connect(bus); }
+    else L.gain.connect(bus);
+    L.src.start(0, Math.random() * b.duration); loopVol(id, L.v, L.sec || 2.5);
+  } catch (e) {}
+}
+function loopVol(id, v, sec) { const L = SND.loops[id]; if (L && L.gain) try { L.gain.gain.setTargetAtTime(v, SND.ctx.currentTime, sec / 3); } catch (e) {} }
+/* a bed with no place: all round me */
+export function loop(n, v, sec = 2) { emit(n, n, null, v, sec); }
+/* a source with a place. id names it; n is the file. o: ref, rate, near */
+export function emit(id, n, pos, v, sec = 2, o = {}) {
+  let L = SND.loops[id];
+  if (!L) { if (v <= 0) return; L = SND.loops[id] = { n, v, sec, pos: pos ? pos.slice() : null, ref: o.ref || 3, rate: o.rate, near: o.near }; startLoop(id); return; }
+  if (pos && L.pos && (pos[0] != L.pos[0] || pos[1] != L.pos[1] || pos[2] != L.pos[2])) { L.pos = pos.slice(); if (L.pan) place(L.pan, pos); }
+  if (Math.abs(v - L.v) > 0.004 || (v == 0 && L.v != 0)) { L.v = v; if (L.gain) loopVol(id, v, sec); else startLoop(id); }
+}
+
+/* ---- voices made live */
+/* a low hum by a cairn: two quiet sines, heard from where the cairn is */
+export function humTo(v, pos) {
+  const c = SND.ctx; if (!c) return;
+  try {
+    if (!SND.hum) { if (v <= 0) return; const g = c.createGain(); g.gain.value = 0; SND.humPan = panner(pos || [0, 0, 0], 2.5, true); g.connect(SND.humPan); SND.humPan.connect(SND.world); [98, 147.2].forEach((f, i) => { const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f; const og = c.createGain(); og.gain.value = i ? 0.5 : 1; o.connect(og); og.connect(g); o.start(); }); SND.hum = g; SND.humV = -1; }
+    if (pos) place(SND.humPan, pos);
+    if (Math.abs(v - SND.humV) > 0.003) { SND.humV = v; SND.hum.gain.setTargetAtTime(v, c.currentTime, 0.5); }
+  } catch (e) {}
+}
+/* the pad: a few very low, slowly beating tones behind a closed filter. It is silent until something asks, swells, and goes. */
+function padMake() {
+  const c = SND.ctx, g = SND.pad = c.createGain(); g.gain.value = 0; const f = SND.padF = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 320; f.Q.value = 0.7; f.connect(g); g.connect(SND.master); g.connect(SND.wet);
+  [[73.42, 'sine', 1], [110.3, 'sine', 0.7], [146.5, 'triangle', 0.32], [220.9, 'sine', 0.2], [329.2, 'sine', 0.09]].forEach(([hz, type, a], i) => {
+    const o = c.createOscillator(); o.type = type; o.frequency.value = hz; const og = c.createGain(); og.gain.value = a; o.connect(og); og.connect(f); o.start();
+    const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = 0.05 + i * 0.031; lg.gain.value = a * 0.45; l.connect(lg); lg.connect(og.gain); l.start();      /* each tone breathes at its own pace */
+  });
+}
+/* a swell for a moment of mystery: up over `rise` seconds, held, and away */
+export function swell(peak = 0.05, hold = 5, rise = 2.5) {
+  const c = SND.ctx; if (!c) return;
+  try { if (!SND.pad) padMake(); const t = c.currentTime, g = SND.pad.gain; g.cancelScheduledValues(t); g.setTargetAtTime(peak, t, rise / 3); g.setTargetAtTime(0, t + rise + hold, 2.2);
+    SND.padF.frequency.cancelScheduledValues(t); SND.padF.frequency.setTargetAtTime(620, t, rise / 2); SND.padF.frequency.setTargetAtTime(300, t + rise + hold, 2.5); } catch (e) {}
+}
+/* a sign is learned: three soft partials, like a small bowl struck once */
+export function chime(v = 0.055) {
+  const c = SND.ctx; if (!c) return;
+  try { const t = c.currentTime + 0.02, base = 659.3 * rnd(0.99, 1.01);
+    [[1, 1, 2.4], [2.004, 0.42, 1.7], [2.99, 0.2, 1.1], [1.5, 0.3, 2.0]].forEach(([m, a, d], i) => { const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = base * m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * a, t + 0.012 + i * 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g); g.connect(SND.near); o.start(t); o.stop(t + d + 0.1); });
+  } catch (e) {}
+}
+/* an owl, far off: two short soft notes and a longer one, falling a little */
+export function owl(pos, v = 0.16) {
+  const c = SND.ctx; if (!c) return;
+  try { const p = panner(pos, 14, false), f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900; p.connect(f); f.connect(SND.world); const t0 = c.currentTime + 0.05, hz = 372 * rnd(0.96, 1.04);
+    [[0, 0.22], [0.36, 0.2], [0.78, 0.62]].forEach(([at, len]) => { const o = c.createOscillator(), g = c.createGain(), t = t0 + at; o.type = 'sine'; o.frequency.setValueAtTime(hz * 1.04, t); o.frequency.exponentialRampToValueAtTime(hz * 0.9, t + len);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 0.06); g.gain.setTargetAtTime(0, t + len * 0.55, len * 0.22); o.connect(g); g.connect(p); o.start(t); o.stop(t + len + 0.6); });
+  } catch (e) {}
+}
+
+$('mute').onclick = e => { e.stopPropagation(); SND.on = !SND.on; $('mute').classList.toggle('off', !SND.on); try { localStorage.setItem('homestead.world3d.mute', SND.on ? '0' : '1'); } catch (_) {} if (SND.master) SND.master.gain.setTargetAtTime(SND.on ? 0.9 : 0, SND.ctx.currentTime, 0.1); };

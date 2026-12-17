@@ -1,15 +1,16 @@
-# Credits: Homestead, the walkable test (world3d)
+# Credits: Homestead: The Hand Remembers, in three dimensions (world3d)
 
-Everything drawn in this slice is made in code for this project: the walker in the long coat, the trees, the gate,
-the fire, the grass, the sky and the too-big moon are built from simple forms and small shaders in `main.js`.
+Everything drawn here is made in code for this project: the hands, the walker in the long coat, the trees, the gate,
+the cob house and its kitchen, the barn, the white crow, the grey cat, the fire, the grass, the sky and the too-big
+moon are built from simple forms and small shaders in `world/`, `core/` and `regions/`.
 No outside models, textures or art are used, and no other game's names, characters or assets.
 
 ## Words
 
-All journal lines, goal lines and their pencilled reasons are taken word for word from the 2D game
-"Homestead: The Hand Remembers" (`homestead/blend/regions/a_opening.js` and the story lines it reads from
-`homestead/blend/story/ch1.js`). The open questions are the 2D game's own, from
-`homestead/blend/regions/m_mystery.js`.
+All journal lines, need lines and their pencilled reasons, the notes kept for each sign, and the open questions are
+taken word for word from the 2D game "Homestead: The Hand Remembers" (`homestead/blend/regions/a_opening.js`,
+`homestead/blend/regions/m_mystery.js` and the story files in `homestead/blend/story/`). The glyphs for the signs are
+the 2D game's own pencil marks, redrawn from its paths. Only short interface words are written for this version.
 
 ## Code
 
@@ -50,3 +51,22 @@ but is kept here. The low hum by the cairns is two quiet sine tones made live in
 | `wood_knock_1.mp3` | lavender-cc0-sounds/kenney_impactsounds/Audio/impactWood_medium_000.ogg | Kenney (kenney.nl) | CC0 1.0 |
 | `hinge_1.mp3` | lavender-cc0-sounds/bb - Toolbox Rummaging (Sept 2021)/Metal Hinge 1.wav | Ben Burnes | CC0 1.0 |
 | `chain_1.mp3` | lavender-cc0-sounds/BB_Retail Therapy Sample Pack/Metal Rattling 1.wav | Ben Burnes | CC0 1.0 |
+| `bird_robin_1.mp3` | BigSoundBank #1667 Robin #1 | Joseph Sardin | CC0 1.0 |
+| `bird_blackbird_2.mp3` | BigSoundBank #3476 Common Blackbird #3 | Le tiroir du fond | CC0 1.0 |
+| `bird_small_1.mp3` | BigSoundBank #3466 Eurasian blackcap #1 | Le tiroir du fond | CC0 1.0 |
+| `goat_1.mp3` | BigSoundBank #0279 Bleating Goat #1 | DenisChardonnet | CC0 1.0 |
+| `goat_3.mp3` | BigSoundBank #1380 Goat #1 | Joseph Sardin | CC0 1.0 |
+| `arc_crow.mp3` | BigSoundBank #3461 Carrion crow #1 | Le tiroir du fond | CC0 1.0 |
+| `arc_purr.mp3` | BigSoundBank #0981 Cat purring #2 | Joseph Sardin | CC0 1.0 |
+| `blow_1.mp3` | BigSoundBank #1602 Blow hard #1 | Joseph Sardin | CC0 1.0 |
+| `tick_1.mp3` | BigSoundBank #0007 Clock | Joseph Sardin | CC0 1.0 |
+| `arc_stone_1.mp3`, `arc_stone_2.mp3` | lavender-cc0-sounds/kenney_impactsounds/Audio/impactMining_000.ogg, _001.ogg | Kenney (kenney.nl) | CC0 1.0 |
+| `step_wood_1.mp3` to `step_wood_3.mp3` | lavender-cc0-sounds/kenney_impactsounds footstep_wood | Kenney (kenney.nl) | CC0 1.0 |
+| `door_open_1.mp3`, `door_close_1.mp3` | lavender-cc0-sounds/kenney_rpgaudio/Audio/doorOpen_1.ogg, doorClose_1.ogg | Kenney (kenney.nl) | CC0 1.0 |
+| `creak_1.mp3` | lavender-cc0-sounds/kenney_rpgaudio/Audio/creak1.ogg | Kenney (kenney.nl) | CC0 1.0 |
+| `step_stone_1.mp3` to `step_stone_3.mp3` | lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_concrete_000.ogg to _002.ogg | Kenney (kenney.nl) | CC0 1.0 |
+| `iron_open_1.mp3` | lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_open_01.ogg | numbered CC0 pack (lavender-cc0-sounds) | CC0 1.0 |
+| `hearth_iron_close.mp3` | lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_close_01.ogg | numbered CC0 pack (lavender-cc0-sounds) | CC0 1.0 |
+
+The cairn hum, the low pads under the strange moments, the chime when a sign is learned, the owl, and the
+room's reverb are made in the page with Web Audio. No file, nothing to credit.

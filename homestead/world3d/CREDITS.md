@@ -8,7 +8,8 @@ No outside models, textures or art are used, and no other game's names, characte
 
 All journal lines, goal lines and their pencilled reasons are taken word for word from the 2D game
 "Homestead: The Hand Remembers" (`homestead/blend/regions/a_opening.js` and the story lines it reads from
-`homestead/blend/story/ch1.js`).
+`homestead/blend/story/ch1.js`). The open questions are the 2D game's own, from
+`homestead/blend/regions/m_mystery.js`.
 
 ## Code
 
@@ -27,7 +28,7 @@ All journal lines, goal lines and their pencilled reasons are taken word for wor
 
 Copied unchanged from `homestead/blend/snd/` (see the CREDITS files there for the full table). All are CC0 1.0,
 from the free-sfx-library collection (https://github.com/Robj1925/free-sfx-library). Attribution is not required
-but is kept here.
+but is kept here. The low hum by the cairns is two quiet sine tones made live in the page.
 
 | File | Source | Author | Licence |
 |---|---|---|---|

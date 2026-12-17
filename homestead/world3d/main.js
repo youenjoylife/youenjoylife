@@ -41,10 +41,11 @@ const U = {
   uSunDir: { value: new THREE.Vector3(0.22, 0.3, -1).normalize() },
   uShadow: { value: C('#000') }, uLight: { value: C('#fff') }, uFogCol: { value: C('#000') }, uGlowCol: { value: C('#000') },
   uFogK: { value: 0.0105 }, uFirePos: { value: new THREE.Vector3(FX, 0.5, FZ) }, uFire: { value: 0 }, uFireCol: { value: C('#ffb060') },
-  uPlayer: { value: new THREE.Vector3() }
+  uPlayer: { value: new THREE.Vector3() }, uFP: { value: 1 },
+  uBow: { value: 0 }, uQuiet: { value: 0 }, uHead: { value: new THREE.Vector2(0, -1) }
 };
 const COMMON = `
-uniform float uTime,uWarm,uWind,uFogK,uFire;
+uniform float uTime,uWarm,uWind,uFogK,uFire,uFP,uBow,uQuiet;uniform vec2 uHead;
 uniform vec3 uSunDir,uShadow,uLight,uFogCol,uGlowCol,uFirePos,uFireCol,uPlayer;
 float pathX(float z){return -1.6*sin(z*.11);}
 float hgt(vec2 p){
@@ -75,7 +76,7 @@ catch (e) { $('err').style.display = 'flex'; $('title').style.display = 'none'; 
 renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
 renderer.setClearColor('#262c58');
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(58, 1, 0.2, 520);
+const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 520); scene.add(camera);
 
 /* quality: starts by device, steps down by itself if frames run slow. ?q=0..3 pins it. */
 const QL = [
@@ -126,7 +127,7 @@ const PAINT_V = `
 attribute vec3 color;attribute vec3 aOut;attribute float aSway;
 varying vec3 vC;varying vec3 vN;varying vec3 vW;
 ${COMMON}
-uniform float uOutW;
+uniform float uOutW,uOutMin;
 void main(){
   vec4 wp=modelMatrix*vec4(position,1.);
   float g=smoothstep(.2,1.,sin(dot(wp.xz,vec2(.8,.6))*.11-uTime*.9));
@@ -136,9 +137,12 @@ void main(){
   vec4 mv=viewMatrix*wp;
   #ifdef OUTLINE
   vec3 on=normalize(mat3(viewMatrix)*mat3(modelMatrix)*aOut);
-  mv.xyz+=on*clamp(-mv.z*uOutW,.012,.16);
+  mv.xyz+=on*clamp(-mv.z*uOutW,uOutMin,.16);
   #endif
   gl_Position=projectionMatrix*mv;
+  #ifdef HANDS
+  gl_Position.z=-gl_Position.w+(gl_Position.z+gl_Position.w)*.04;
+  #endif
 }`;
 const PAINT_F = `
 varying vec3 vC;varying vec3 vN;varying vec3 vW;
@@ -161,8 +165,8 @@ void main(){
 }`;
 function paintMat(opt = {}) {
   return new THREE.ShaderMaterial({
-    uniforms: { ...U, uOutW: { value: opt.w || 0.0042 }, uInk: { value: C('#3a2430') }, uGlowAdd: { value: opt.glow || 0 } },
-    vertexShader: PAINT_V, fragmentShader: PAINT_F, defines: opt.outline ? { OUTLINE: 1 } : {}, side: opt.outline ? THREE.BackSide : (opt.side || THREE.FrontSide)
+    uniforms: { ...U, uOutW: { value: opt.w || 0.0042 }, uOutMin: { value: opt.min || 0.012 }, uInk: { value: C('#3a2430') }, uGlowAdd: { value: opt.glow || 0 } },
+    vertexShader: PAINT_V, fragmentShader: PAINT_F, defines: Object.assign(opt.outline ? { OUTLINE: 1 } : {}, opt.hands ? { HANDS: 1 } : {}), side: opt.outline ? THREE.BackSide : (opt.side || THREE.FrontSide)
   });
 }
 const MAT = paintMat(), MAT2 = paintMat({ side: THREE.DoubleSide }), INK = paintMat({ outline: true }), INKTHIN = paintMat({ outline: true, w: 0.0028 });
@@ -175,10 +179,10 @@ function painted(geom, ink = INK, mat = MAT) {
 
 /* ------------------------------------------------------------------ sky, too-big moon, hills, clouds */
 const sky = new THREE.Mesh(new THREE.SphereGeometry(480, 32, 20), new THREE.ShaderMaterial({
-  uniforms: { ...U, uTop: { value: C('#000') }, uMid: { value: C('#000') }, uLow: { value: C('#000') }, uMoon: { value: new THREE.Vector3(0.25, 0.4, -1).normalize() } },
+  uniforms: { ...U, uTop: { value: C('#000') }, uMid: { value: C('#000') }, uLow: { value: C('#000') }, uMoon: { value: new THREE.Vector3(0.25, 0.4, -1).normalize() }, uMoonR: { value: 0.135 } },
   side: THREE.BackSide, depthWrite: false, depthTest: false,
   vertexShader: `varying vec3 vD;void main(){vD=position;vec4 p=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.);gl_Position=p.xyww;}`,
-  fragmentShader: `varying vec3 vD;uniform vec3 uTop,uMid,uLow,uMoon,uSunDir,uGlowCol;uniform float uTime,uWarm;
+  fragmentShader: `varying vec3 vD;uniform vec3 uTop,uMid,uLow,uMoon,uSunDir,uGlowCol;uniform float uTime,uWarm,uMoonR;
 ${NOISE}
 void main(){
   vec3 d=normalize(vD);
@@ -189,7 +193,7 @@ void main(){
   float sd=max(dot(normalize(d.xz),normalize(uSunDir.xz)),0.);
   c+=uGlowCol*pow(sd,6.)*(1.-smoothstep(0.,.42,d.y))*.55;
   /* the moon, far too big, with soft seas */
-  float a=acos(clamp(dot(d,uMoon),-1.,1.));float R=.135;
+  float a=acos(clamp(dot(d,uMoon),-1.,1.));float R=uMoonR;
   vec3 mx=normalize(cross(uMoon,vec3(0.,1.,0.)));vec3 my=cross(mx,uMoon);vec2 q=vec2(dot(d,mx),dot(d,my))/R;
   float sea=smoothstep(.45,.6,noise(q*1.7+3.))*.5+smoothstep(.5,.62,noise(q*3.6+9.))*.3;
   vec3 moon=mix(vec3(.99,.95,.86),vec3(.93,.78,.66),sea*.55);
@@ -303,6 +307,7 @@ void main(){
   float y=position.y;
   float edge=1.-smoothstep(uTile*.4,uTile*.5,length(p-c));
   float hs=aData.y*edge*(1.-smoothstep(.15,.6,pathMask(p)))*smoothstep(.15,.5,abs(p.y)+step(1.3,abs(p.x))*9.);
+  hs*=mix(1.,mix(.28,.92,smoothstep(.5,4.5,length(p-cameraPosition.xz))),uFP);
   float ca=cos(aData.x),sa=sin(aData.x);
   float lx=position.x*aData.z*uWide*(1.-y*.8);
   vec3 wp=vec3(p.x+lx*ca,hgt(p),p.y+lx*sa);
@@ -313,7 +318,9 @@ void main(){
   /* the grass ripples in toward whoever walks it, and parts round their feet */
   vec2 dp=p-uPlayer.xz;float dl=length(dp)+.001;
   float rip=sin(dl*1.4+uTime*2.1)*.5+.5;float ra=smoothstep(12.,4.,dl)*smoothstep(.8,2.4,dl);
-  bend-=dp/dl*rip*ra*.42*max(uWind,.4);
+  bend-=dp/dl*rip*ra*.42*max(uWind,.4)*(1.+uQuiet*.9);
+  vec2 dq=p-(uPlayer.xz+uHead*1.5);float ql=length(dq)+.001;bend+=dq/ql*(1.-smoothstep(.2,1.5,ql))*.6*uFP;
+  bend+=vec2(.15,-1.)*uBow*(1.-smoothstep(2.5,12.,length(p)))*1.2;
   bend+=dp/dl*(1.-smoothstep(.2,1.2,dl))*.8;
   float k=y*y;
   wp.xz+=bend*k*hs;wp.y+=y*hs*(1.-.22*min(dot(bend,bend),1.5)*k);
@@ -384,7 +391,7 @@ function tree(x, z, sc = 1, far = false) {
       v => { const k = sm(cy - r * 0.6, cy + r * 0.7, v.y) * 0.8 + 0.2 * Math.sin(v.x * 3.1 + v.z * 2.7); return t.copy(dk).lerp(base, clamp(Math.round(k * 3) / 3, 0, 1)); },
       { round: true, sway: v => clamp((v.y - top + sc) / (3 * sc), 0.15, 1) });
   }
-  if (!far) { colliders.push([x, z, tr * 1.25 + 0.35]); blockers.push([x, top + 0.7 * sc, z, 3.1 * sc]); }
+  if (!far) { colliders.push([x, z, 1.9 * sc]); blockers.push([x, top + 0.7 * sc, z, 3.1 * sc]); }
 }
 [[-6.5, 15, 1.05], [7.5, 18, 0.95], [-10.5, 4.5, 1.2], [9, 6, 1.1], [-6.5, -7.5, 1], [8.5, -8, 1.15], [-13, -19, 1.25], [11.5, -21, 1.1], [7.5, -29, 1.3], [-17, 24, 1.2], [15, 29, 1.1], [-5.5, 31, 1], [19, 9, 1.2], [-21, -4, 1.3]]
   .forEach(t => tree(t[0], t[1], t[2]));
@@ -535,6 +542,66 @@ function poseWalker(dt, t) {
   who.position.set(P.x, hgt(P.x, P.z), P.z); who.rotation.y = P.h;
 }
 
+/* ------------------------------------------------------------------ first person: two cartoon hands, and what they hold */
+const hands = new THREE.Group(); camera.add(hands);
+const HMAT = paintMat({ hands: true }), HMAT2 = paintMat({ hands: true, side: THREE.DoubleSide }), HINK = paintMat({ outline: true, hands: true, w: 0.011, min: 0.003 });
+const handR = new THREE.Group(), handL = new THREE.Group(), held = {};
+{
+  const hand = () => {
+    const b = new Builder(), skin = vary('#e2bd92', 0.03);
+    b.add(cyl(0.05, 0.06, 0.32, 9), M(0, -0.012, 0.215, Math.PI / 2, 0, 0), shade2('#7a4226', '#a05a30', -0.06, 0.04));
+    b.add(cyl(0.062, 0.062, 0.04, 9), M(0, -0.012, 0.06, Math.PI / 2, 0, 0), vary('#5a301e', 0.03));
+    b.add(ball(1, 2), M(0, 0, -0.02, 0, 0, 0, 0.052, 0.033, 0.068), skin, { round: true });
+    b.add(ball(1, 2), M(0, 0.014, -0.086, 0.5, 0, 0, 0.047, 0.026, 0.032), skin, { round: true });
+    b.add(ball(1, 1), M(-0.052, 0.014, -0.03, 0, 0.5, 0, 0.02, 0.02, 0.036), skin, { round: true });
+    const m = painted(b.build(), HINK, HMAT); m.frustumCulled = false; return m;
+  };
+  handR.add(hand()); const l = hand(); l.scale.x = -1; handL.add(l); hands.add(handR, handL);
+  const item = (k, b, parent, x = 0, y = 0.04, z = -0.03, ink = HINK) => { const m = painted(b.build(), ink, HMAT2); m.frustumCulled = false; m.position.set(x, y, z); m.visible = false; parent.add(m); held[k] = m; return m; };
+  let b = new Builder(); const iron = vary('#c2b49a', 0.05);
+  b.add(new THREE.TorusGeometry(0.024, 0.007, 6, 14), M(0, 0.03, 0), iron); b.add(box(0.011, 0.085, 0.011), M(0, 0.094, 0), iron, { round: true });
+  b.add(box(0.028, 0.01, 0.01), M(0.014, 0.13, 0), iron, { round: true }); b.add(box(0.022, 0.01, 0.01), M(0.011, 0.108, 0), iron, { round: true });
+  item('key', b, handR, 0, 0.03, -0.05).rotation.set(-0.3, 0.3, -0.25);
+  b = new Builder(); b.add(ball(1, 2), M(0, 0.02, 0, 0, 0, 0, 0.07, 0.038, 0.065), vary('#eadfb8', 0.06), { round: true });
+  for (let i = 0; i < 9; i++) b.add(cyl(0.0035, 0.0035, rr(0.1, 0.16), 4), M(rr(-0.03, 0.03), 0.045, rr(-0.03, 0.03), rr(0.9, 2.2), rnd() * 6, 0), vary('#c9ae80', 0.12));
+  item('nest', b, handR, -0.01, 0.035, -0.04, null);
+  b = new Builder(); for (let i = 0; i < 8; i++) b.add(cyl(0.005, 0.007, rr(0.2, 0.3), 5), M(rr(-0.025, 0.025), 0.1, rr(-0.02, 0.02), rr(-0.35, 0.1), 0, rr(-0.3, 0.3)), vary('#8a6a48', 0.18));
+  item('twigs', b, handR, 0, 0.0, -0.04);
+  b = new Builder(); b.add(cyl(0.045, 0.05, 0.34, 5), M(0, 0.03, 0, 0, 0, 1.25), shade2('#9a744a', '#c9a070', 0, 0.08));
+  item('wood', b, handR, -0.03, 0.045, -0.04);
+  b = new Builder(); b.add(box(0.085, 0.03, 0.055), M(0, 0.015, 0, 0, 0.3, 0), vary('#d27a30', 0.03), { round: true }); b.add(box(0.087, 0.012, 0.057), M(0, 0.015, 0, 0, 0.3, 0), vary('#6b3f1c', 0.03), { round: true });
+  item('box', b, handL, 0, 0.035, -0.04);
+  b = new Builder(); b.add(cyl(0.004, 0.004, 0.11, 5), M(0, 0.055, 0), vary('#f0e2c0', 0.03)); b.add(ball(0.008, 1), M(0, 0.112, 0), vary('#9A4B2A', 0.03), { round: true });
+  const match = item('match', b, handR, 0, 0.03, -0.06, null); match.rotation.set(-0.25, 0, -0.2);
+  /* its small flat flame */
+  const fl = new THREE.Group(); fl.position.set(0, 0.12, 0); match.add(fl); held.flame = fl;
+  [['#E9A24E', 1], ['#FFD58A', 0.66], ['#FBF4E2', 0.36]].forEach(([c, k], i) => {
+    const sh = new THREE.Shape(); sh.moveTo(0, 0.07 * k); sh.quadraticCurveTo(0.03 * k, 0.03 * k, 0.018 * k, 0.006); sh.quadraticCurveTo(0, -0.012 * k, -0.018 * k, 0.006); sh.quadraticCurveTo(-0.03 * k, 0.03 * k, 0, 0.07 * k);
+    const m = new THREE.Mesh(new THREE.ShapeGeometry(sh, 6), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide, depthTest: false })); m.renderOrder = 30 + i; m.frustumCulled = false; fl.add(m);
+  });
+}
+const HELD = { 'the old key': 'key', 'the tinder nest': 'nest', 'the twigs': 'twigs', 'the split wood': 'wood', 'the box of matches': 'box' };
+const HV = { d: 0.5, hw: 0.16, hh: 0.35, s: 1, show: 0, showL: 0 };
+function poseHands(dt, t) {
+  hands.visible = view == 'fp' && G.started && !G.ended; if (!hands.visible) return;
+  const k = HELD[G.has], striking = G.matchT > 0; if (striking) G.matchT -= dt;
+  for (const n of ['key', 'nest', 'twigs', 'wood']) held[n].visible = k == n && !striking;
+  held.box.visible = k == 'box' || striking; held.match.visible = striking;
+  const lit = striking && G.matchT < 2.5; held.flame.visible = lit;
+  if (lit) { const f = RM ? 1 : 0.9 + 0.12 * Math.sin(t * 17) + 0.06 * Math.sin(t * 31); held.flame.scale.set(1.5 * f, 1.5 * (2 - f), 1); held.flame.quaternion.copy(held.match.getWorldQuaternion(new THREE.Quaternion()).invert()).multiply(camera.quaternion); }
+  HV.pop = Math.max(0, (HV.pop || 0) - dt * 2.2); { const e = HV.pop, c = Math.cos(e * 10) * e; for (const n of ['key', 'nest', 'twigs', 'wood', 'box']) held[n].scale.set(1 - 0.22 * c, 1 + 0.4 * c, 1 - 0.22 * c); }
+  const reach = Math.sin(clamp(P.reach, 0, 1) * Math.PI), warm = G.sitting ? P.sit : 0, two = k == 'nest' || k == 'wood' || k == 'box' || striking || warm > 0;
+  HV.show += (((k && k != 'box') || striking || warm > 0 || P.reach > 0.02 ? 1 : 0) - HV.show) * Math.min(1, dt * 7);
+  HV.showL += ((two ? 1 : 0) - HV.showL) * Math.min(1, dt * 7);
+  const w = clamp(P.speed / 2.6, 0, 1), sx = RM ? 0 : Math.sin(P.ph) * 0.012 * w, sy = RM ? 0 : Math.abs(Math.cos(P.ph)) * 0.014 * w + Math.sin(t * 1.6) * 0.004;
+  const bx = Math.min(HV.hw * 0.56, 0.3), by = -HV.hh * (0.44 + 0.36 * warm), s = HV.s;   /* sat down, both hands are held out to the warmth */
+  handR.scale.setScalar(s); handL.scale.setScalar(s);
+  handR.position.set(bx - bx * 0.75 * reach + sx, by - (1 - HV.show) * HV.hh * 1.7 + HV.hh * 0.3 * reach + sy, -HV.d - 0.16 * reach);
+  handR.rotation.set(0.5 - 0.25 * reach + (striking ? 0.15 : 0) + 0.35 * warm, 0.32 + 0.2 * reach, -0.08);
+  handL.position.set(-bx - sx, by - (1 - HV.showL) * HV.hh * 1.7 + sy * 0.8, -HV.d);
+  handL.rotation.set(0.5 + 0.35 * warm, -0.32, 0.08);
+}
+
 /* ------------------------------------------------------------------ fire: flat layered flame, glow, sparks */
 const fire = new THREE.Group(); fire.position.set(FX, 0.12, FZ); scene.add(fire);
 const flame = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 2.7).translate(0, 1.35, 0), new THREE.ShaderMaterial({
@@ -587,8 +654,8 @@ const motes = (() => {
   for (let i = 0; i < n; i++) { o[i * 3] = rnd() * 40; o[i * 3 + 1] = rnd(); o[i * 3 + 2] = rnd() * 40; s[i * 2] = rnd(); s[i * 2 + 1] = i % 3 == 0 ? 1 : 0; }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(o, 3)); g.setAttribute('aS', new THREE.BufferAttribute(s, 2));
   const m = new THREE.Points(g, new THREE.ShaderMaterial({
-    uniforms: { ...U, uPx: { value: 1 }, uCenter: { value: new THREE.Vector2() }, uStill: { value: RM ? 1 : 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    vertexShader: `attribute vec2 aS;uniform float uPx,uStill;uniform vec2 uCenter;varying vec3 vC;varying float vK;${COMMON}
+    uniforms: { ...U, uPx: { value: 1 }, uCenter: { value: new THREE.Vector2() }, uStill: { value: RM ? 1 : 0 }, uGather: { value: 0 }, uGC: { value: new THREE.Vector3() }, uGR: { value: new THREE.Vector3(1, 0, 0) } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `attribute vec2 aS;uniform float uPx,uStill,uGather;uniform vec2 uCenter;uniform vec3 uGC,uGR;varying vec3 vC;varying float vK;${COMMON}
 void main(){
   float seedK=aS.y;float t=uTime*(1.-uStill*.7);
   vec2 drift=vec2(.8,.6)*t*(seedK>.5?.55:.08);
@@ -598,7 +665,9 @@ void main(){
   float edge=1.-smoothstep(15.,20.,length(p-uCenter));
   float blink=seedK>.5?.75+.25*sin(t*1.3+aS.x*9.):smoothstep(.1,.9,sin(t*(1.2+aS.x)+aS.x*40.)*.5+.5);
   if(uStill>.5)blink=.8;
-  vK=seedK;vC=(seedK>.5?mix(vec3(1.,.93,.75),uGlowCol,.4):vec3(.96,.83,.37))*blink*edge*(seedK>.5?.8:1.);
+  if(seedK<.5){float ga=aS.x*6.283+uTime*.35;float gk=uGather*smoothstep(0.,1.,uGather*1.6-aS.x*.6);
+    wp=mix(wp,uGC+uGR*cos(ga)*1.25+vec3(0.,sin(ga)*1.25,0.),gk);blink=mix(blink,1.,gk);edge=mix(edge,1.,gk);}
+  vK=seedK;vC=(seedK>.5?mix(vec3(1.,.93,.75),uGlowCol,.4):vec3(.96,.83,.37))*blink*edge*(seedK>.5?.8:1.)*(1.+uQuiet*.6);
   vec4 mv=viewMatrix*vec4(wp,1.);gl_Position=projectionMatrix*mv;
   gl_PointSize=uPx*(seedK>.5?40.:24.)/max(-mv.z,1.5);
 }`,
@@ -706,22 +775,27 @@ const RAIN = "The keyhole faces the sky, rimmed with dried mud. Years of rain we
 const NEED_GATE = ['get through the gate', 'it is chained, and the padlock hangs on the yard side'], KEYWHY = 'the key is where the rain once went';
 const T = {   /* things that can be tapped: where they are, where to stand, how big the ring is */
   cairn: { p: [-2.6, 0.5, 1.6], stand: [-1.2, 3.4], r: 1.5, flat: 1 },
-  note: { p: [-1.47, 1.42, 0.16], stand: [-1.25, 1.25], r: 0.62 },
-  bucket: { p: [1.47, 1.36, 0.3], stand: [1.5, 1.3], r: 0.62 },
-  lock: { p: [1.12, 0.9, 0.1], stand: [0.85, 1.15], r: 0.55 },
+  note: { p: [-1.47, 1.42, 0.16], stand: [-1.2, 1.9], r: 0.62 },
+  bucket: { p: [1.47, 1.36, 0.3], stand: [1.55, 2.0], r: 0.62 },
+  lock: { p: [1.12, 0.9, 0.1], stand: [0.75, 1.85], r: 0.55 },
   ring: { p: [FX, 0.08, FZ], stand: 1.75, r: 3.1, flat: 1 },
   basket: { p: [BASKET.x, 0.25, BASKET.z], stand: 0.95, r: 1.0 },
   twigs: { p: [TWIGS.x, 0.12, TWIGS.z], stand: 0.9, r: 0.95 },
   wood: { p: [LEAN.x - 0.1, 0.4, LEAN.z + 0.3], stand: [LEAN.x - 0.9, LEAN.z + 1.55], r: 1.2 },
   matches: { p: [MSTONE.x, 0.2, MSTONE.z], stand: 0.85, r: 0.7 },
-  seat: { p: [SEAT.x, 0.4, SEAT.z], stand: [SEAT.x, SEAT.z + 0.75], r: 1.5 }
+  seat: { p: [SEAT.x, 0.4, SEAT.z], stand: [SEAT.x, SEAT.z + 0.75], r: 1.5 },
+  /* not asked for by any goal: there for whoever is curious */
+  cairn0: { p: [pathX(15) + 1.7, 0.55, 15], stand: 1.25, r: 1.1 },
+  feather: { p: [-1.47, 2.02, 0.16], stand: [-1.2, 2.1], r: 0.6 },
+  mark: { p: [FX + Math.cos(1.714) * 0.98, 0.22, FZ + Math.sin(1.714) * 0.98], stand: [FX + Math.cos(1.714) * 2.3, FZ + Math.sin(1.714) * 2.3], r: 0.6 },
+  hill: { far: 1, r: 3, get p() { const x = camera.position.x + 121.5, z = camera.position.z - 272; return [x, 30 - hgt(x, z), z]; } }
 };
-const hold = (name) => { G.has = name; $('hand').textContent = name ? 'In my hand: ' + name : ''; $('hand').classList.toggle('on', !!name); };
+const hold = (name) => { if (name) { HV.pop = 1; buzz(8); } G.has = name; $('hand').textContent = name ? 'In my hand: ' + name : ''; $('hand').classList.toggle('on', !!name); };
 const STEPS = [
   { id: 'road', need: ['follow the cairns', 'somebody keeps them, and there is a light'], t: 'cairn', label: 'Follow the cairns.', near: 7.5,
     act() { write("The last cairn stands at a five-bar gate, chained and padlocked. A note is nailed to one post. A rusty bucket hangs on the other."); } },
   { id: 'note', need: NEED_GATE, t: 'note', label: 'Read the note.',
-    act() { sfx('arc_page', 0.25); write(["A note nailed to the post, soft from weather:", { l: "If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start at the end. The beginning never was. The key is where the rain once went." }, "The padlock hangs on the far side of the chain. The yard side."]); } },
+    act() { sfx('arc_page', 0.25); write(["A note nailed to the post, soft from weather:", { l: "If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start at the end. The beginning never was. The key is where the rain once went." }, "The padlock hangs on the far side of the chain. The yard side.", ask('gate')]); } },
   { id: 'rust', need: [NEED_GATE[0], KEYWHY], t: 'bucket', label: 'Read the rust on the bucket.',
     act() { sfx('tin_1', 0.12, 0.7); write(["Rust has eaten a line round it a hand below the rim, the same line inside and out. It stood the right way up for years, full of rain, and the water sat at that line.", "Then somebody hung it upside down, with whatever the rain had left in it."]); } },
   { id: 'knock', t: 'bucket', label: 'Knock the bucket out.',
@@ -737,7 +811,7 @@ const STEPS = [
     act() { sfx('latch_1', 0.5); sfx('chain_1', 0.2, 1, 0.5); sfx('hinge_1', 0.4, 1, 1.5); sfx('creak_2', 0.22, 0.7, 2.2); hold(null); G.gateOpen = true; anim.gate = 0.001; chain.visible = false; padlock.visible = false;
       write(["The key slides all the way in, turns stiffly, then all at once, and the shackle springs.", "I unwind the chain from the yard side, three turns. Whoever locked this gate locked it from inside.", "The gate swings wide with a long, dry creak.", "Carved into the beam over the gate, worn smooth by hands:", { v: "Let go, and go in." }]); } },
   { id: 'goin', need: ['make a fire before dark', 'the cold is coming up out of the ground'], t: 'ring', label: 'Go to the fire circle.', near: 5,
-    act() { write("A ring of stones, swept clean. Beside it, a basket of dry grass and cattail fluff, a heap of twigs, and split wood stacked under a lean-to, as if someone knew I was coming."); } },
+    act() { write(["A ring of stones, swept clean. Beside it, a basket of dry grass and cattail fluff, a heap of twigs, and split wood stacked under a lean-to, as if someone knew I was coming.", ask('fire')].filter(Boolean)); } },
   { id: 'tinder', need: ['make a fire before dark', 'everything I need is laid out. by whom?'], t: 'basket', label: 'Take some tinder from the basket.',
     act() { sfx('cloth_1', 0.3); hold('the tinder nest'); write("A twist of dry grass, and a fistful of cattail fluff folded into its heart. A nest."); } },
   { id: 'layT', t: 'ring', label: 'Put it in the ring.', act() { sfx('cloth_1', 0.2, 0.8); hold(null); laid.nest.visible = true; write("I set the nest in the ring, soft heart up."); } },
@@ -748,11 +822,11 @@ const STEPS = [
   { id: 'matches', need: ['strike a match', 'three in the box. only three'], t: 'matches', label: 'Take the matches.',
     act() { sfx('wood_knock_1', 0.08, 2.2); hold('the box of matches'); matchbox.visible = false; write("I pick up the box. It rattles thin."); } },
   { id: 'strike', t: 'ring', label: 'Strike a match at the ring.',
-    act() { sfx('match_1', 0.5); sfx('fire_catch_1', 0.4, 1, 1.1); G.lit = true; G.litAt = G.t + 0.9; hold(null);
+    act() { sfx('match_1', 0.5); sfx('fire_catch_1', 0.4, 1, 1.1); G.lit = true; G.litAt = G.t + 0.9; G.matchT = 3.4; hold(null);
       write(["I strike one. A hiss, a bloom of sulphur, a small flame shaking in my cupped hands.", "I hold it under the grass. The grass takes it and hands it up to the twigs, and the twigs to the sticks, the way the pile seemed to ask.", "It works. I'm glad the box was there."]); } },
   { id: 'sit', need: ['watch the night come', 'the light is going over the ridge'], t: 'seat', label: 'Sit by the fire.',
     act() { G.sitting = true; P.x = SEAT.x; P.z = SEAT.z + 0.12; P.h = Math.atan2(FX - P.x, FZ - P.z); cam.auto = 99;
-      write(["The fire is going. It doesn't need me right now, and that feels like a kind of welcome.", "I sit by the stones. After a while I realize the quiet isn't empty. It's full of small things: a cricket, the grass settling, my own breath.", { v: "Sitting is also a way of beginning." }], () => setTimeout(endSlice, G.instant ? 300 : 4200)); } }
+      write(["The fire is going. It doesn't need me right now, and that feels like a kind of welcome.", "I sit by the stones. After a while I realize the quiet isn't empty. It's full of small things: a cricket, the grass settling, my own breath.", () => { G.lookHill = 1; }, "On the far hill, where there is no house, a light. Small and steady, the colour of a lamp turned low.", ask('light') || '{note:' + QN.light + '}', { v: "Sitting is also a way of beginning." }], () => setTimeout(endSlice, G.instant ? 300 : 4600)); } }
 ];
 const anim = { gate: 0, bucket: 0, lock: 0 };
 function setNeed(n) {
@@ -767,10 +841,11 @@ function goStep(i) {
   for (let k = i; k >= 0; k--) if (STEPS[k].need) { if (curNeed !== STEPS[k].need) { curNeed = STEPS[k].need; setNeed(curNeed); } break; }
   $('label').textContent = s.label;
 }
-function doStep() { const s = STEPS[G.step]; if (!s) return; P.reach = s.near ? 0 : 1; s.act(); goStep(G.step + 1); }
+function doStep() { const s = STEPS[G.step]; if (!s) return; P.reach = s.near ? 0 : 1; if (!s.near) react(s.t); s.act(); goStep(G.step + 1); }
 function endSlice() {
   if (G.ended) return; G.ended = true; $('need').classList.remove('on'); $('label').classList.remove('on');
   $('quiet').textContent = 'Sitting is also a way of beginning.';
+  const ol = $('open'); (G.asked || []).forEach(id => { const li = document.createElement('li'); li.textContent = QN[id]; ol.appendChild(li); });
   const e = $('end'); e.style.display = 'flex'; void e.offsetWidth; e.classList.add('on'); jbox.classList.remove('on');
   loopVol('loop_wind_1', 0.08, 5); loopVol('loop_crickets_1', 0.1, 5);
 }
@@ -782,8 +857,9 @@ const walk = { pts: [], act: null, stuck: 0 };
 const keys = {};
 function standPoint(k) {
   const t = T[k]; if (Array.isArray(t.stand)) return t.stand;
+  const far = view == 'fp' ? (k == 'ring' ? 1.1 : 0.4) : 0;
   let dx = P.x - t.p[0], dz = P.z - t.p[2]; const d = Math.hypot(dx, dz) || 1; if (k == 'ring' && d < 0.3) { dx = 0; dz = 1; }
-  return [t.p[0] + dx / d * t.stand, t.p[2] + dz / d * t.stand];
+  return [t.p[0] + dx / d * (t.stand + far), t.p[2] + dz / d * (t.stand + far)];
 }
 function goTo(x, z, act) {
   x = clamp(x, -38, 38); z = clamp(z, -40, 36);
@@ -795,8 +871,9 @@ function goTo(x, z, act) {
   pts.push([x, z]); walk.pts = pts; walk.act = act || null; walk.stuck = 0;
 }
 function useThing(k) {
+  if (T[k].far) return extra(k);
   const cur = STEPS[G.step], t = T[k], sp = standPoint(k);
-  goTo(sp[0], sp[1], () => { P.h = Math.atan2(t.p[0] - P.x, t.p[2] - P.z); if (cur && cur === STEPS[G.step] && cur.t == k && !cur.near) doStep(); else if (k == 'lock' || k == 'note') look(k); });
+  goTo(sp[0], sp[1], () => { P.h = Math.atan2(t.p[0] - P.x, t.p[2] - P.z); if (cur && cur === STEPS[G.step] && cur.t == k && !cur.near) doStep(); else if (EXTRA[k]) extra(k); else if (k == 'lock' || k == 'note') look(k); });
 }
 function look(k) {
   if (J.busy) return;
@@ -813,7 +890,7 @@ function collide() {
 }
 let stepSide = 0;
 function moveWalker(dt) {
-  if (G.sitting) { P.speed = 0; P.sit = Math.min(1, P.sit + dt * 1.4); return; }
+  if (G.sitting) { P.speed = 0; P.sit = Math.min(1, P.sit + dt * 1.4); P.reach = Math.max(0, P.reach - dt * 1.3); return; }
   let vx = 0, vz = 0, want = 0;
   const kx = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0), kz = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0);
   if (kx || kz) {
@@ -842,15 +919,154 @@ function moveWalker(dt) {
   P.moving = want > 0; P.reach = Math.max(0, P.reach - dt * 1.3);
 }
 
+/* ------------------------------------------------------------------ small wonders: things noticed and not explained */
+/* a white feather set in the crack of the gatepost */
+const feather = (() => {
+  const b = new Builder(), wc = shade2('#b9b2b0', '#FBF4E2', 0.0, 0.1);
+  b.add(box(0.012, 0.3, 0.006), M(0, 0.14, 0), vary('#e8e0d0', 0.02));
+  b.add(ball(1, 1), M(0.0, 0.17, 0, 0, 0, 0, 0.05, 0.13, 0.008), wc, { round: true });
+  const m = painted(b.build(), INKTHIN, paintMat({ glow: 0.16, side: THREE.DoubleSide })); m.position.set(-1.47, 1.9, 0.14); m.rotation.set(0.25, 0.5, -0.5); scene.add(m); return m;
+})();
+const CAIRN0 = { x: pathX(15) + 1.7, z: 15 }, MARK = { x: FX + Math.cos(1.714) * 0.98, z: FZ + Math.sin(1.714) * 0.98 }, HILL = { ox: 121.5, oz: -272, y: 30 };
+/* a few soft lights, pooled: the cairns' glow, the mark on the ring stone, the light on the hill and its answer, a shimmer */
+const GLN = 7, glows = (() => {
+  const g = new THREE.BufferGeometry(), col = new Float32Array(GLN * 3);
+  [[1, 0.86, 0.55], [1, 0.86, 0.55], [0.8, 0.95, 1], [1, 0.8, 0.5], [1, 0.62, 0.3], [1, 0.93, 0.7], [1, 1, 0.95]].forEach((c, i) => col.set(c, i * 3));
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(GLN * 3), 3)); g.setAttribute('aA', new THREE.BufferAttribute(new Float32Array(GLN), 1));
+  g.setAttribute('aSz', new THREE.BufferAttribute(new Float32Array(GLN), 1)); g.setAttribute('aC', new THREE.BufferAttribute(col, 3));
+  const m = new THREE.Points(g, new THREE.ShaderMaterial({
+    uniforms: { uPx: { value: 1 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `attribute float aA,aSz;attribute vec3 aC;uniform float uPx;varying vec3 vC;void main(){vC=aC*aA;vec4 mv=viewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;
+      gl_PointSize=aSz<0.?-aSz*uPx:uPx*aSz/max(-mv.z,.6);}`,
+    fragmentShader: `varying vec3 vC;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d);gl_FragColor=vec4(vC*(a*a*.7+smoothstep(.14,.02,d)*.6),1.);}`
+  }));
+  m.frustumCulled = false; m.renderOrder = 8; scene.add(m); return m;
+})();
+const glow = (i, x, y, z, a, sz) => { const P_ = glows.geometry.attributes.position, A = glows.geometry.attributes.aA, Z = glows.geometry.attributes.aSz; P_.setXYZ(i, x, y, z); A.setX(i, a); Z.setX(i, sz); };
+/* dust, petals and sparks that puff out of a touched thing: one small pool */
+const PN = 44, puffs = (() => {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(PN * 3), 3)); g.setAttribute('aA', new THREE.BufferAttribute(new Float32Array(PN), 1)); g.setAttribute('aC', new THREE.BufferAttribute(new Float32Array(PN * 3), 3));
+  const m = new THREE.Points(g, new THREE.ShaderMaterial({
+    uniforms: { uPx: { value: 1 } }, transparent: true, depthWrite: false,
+    vertexShader: `attribute float aA;attribute vec3 aC;uniform float uPx;varying vec4 vC;void main(){vC=vec4(aC,aA);vec4 mv=viewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=uPx*(10.+16.*aA)/max(-mv.z,.5);}`,
+    fragmentShader: `varying vec4 vC;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.32,d)*vC.a;if(a<.02)discard;gl_FragColor=vec4(vC.rgb,a);}`
+  }));
+  m.frustumCulled = false; m.renderOrder = 9; m.userData = { v: new Float32Array(PN * 3), life: new Float32Array(PN), next: 0, live: 0 }; scene.add(m); return m;
+})();
+const PUFF = { dust: ['#C9AE80', '#e3cfa2', '#a8906a'], petal: ['#F4D35E', '#FBF4E2', '#E9A24E', '#E3B44A'], spark: ['#FFD58A', '#E9A24E', '#FBF4E2'], pale: ['#FBF4E2', '#d9cfe6'] };
+function puff(x, y, z, kind = 'dust', n = 8) {
+  if (RM) n = Math.min(n, 3);
+  const d = puffs.userData, Pp = puffs.geometry.attributes.position, Cc = puffs.geometry.attributes.aC, cs = PUFF[kind], c = new THREE.Color();
+  for (let i = 0; i < n; i++) {
+    const k = d.next = (d.next + 1) % PN; Pp.setXYZ(k, x + (Math.random() - 0.5) * 0.1, y + (Math.random() - 0.5) * 0.1, z + (Math.random() - 0.5) * 0.1);
+    d.v[k * 3] = (Math.random() - 0.5) * 1.1; d.v[k * 3 + 1] = 0.4 + Math.random() * (kind == 'dust' ? 0.5 : 1.1); d.v[k * 3 + 2] = (Math.random() - 0.5) * 1.1; d.life[k] = 0.7 + Math.random() * 0.5;
+    c.set(cs[i % cs.length]); Cc.setXYZ(k, c.r, c.g, c.b);
+  }
+  Cc.needsUpdate = true; d.live = 1.4;
+}
+function stepPuffs(dt) {
+  const d = puffs.userData; puffs.visible = d.live > 0; if (d.live <= 0) return; d.live -= dt;
+  const Pp = puffs.geometry.attributes.position, A = puffs.geometry.attributes.aA;
+  for (let k = 0; k < PN; k++) {
+    if (d.life[k] <= 0) { A.setX(k, 0); continue; }
+    d.life[k] -= dt; d.v[k * 3 + 1] -= dt * 1.5; d.v[k * 3] *= 1 - dt * 1.5; d.v[k * 3 + 2] *= 1 - dt * 1.5;
+    Pp.setXYZ(k, Pp.getX(k) + d.v[k * 3] * dt + 0.25 * dt, Pp.getY(k) + d.v[k * 3 + 1] * dt, Pp.getZ(k) + d.v[k * 3 + 2] * dt + 0.18 * dt); A.setX(k, clamp(d.life[k] * 1.6, 0, 1));
+  }
+  Pp.needsUpdate = true; A.needsUpdate = true;
+}
+/* touch: a small buzz where the phone can, an ink ripple where the finger landed, a wobble in the thing used */
+const buzz = p => { try { if (navigator.vibrate && !RM) navigator.vibrate(p); } catch (e) {} };
+const blooms = [0, 1, 2].map(() => { const d = document.createElement('i'); d.className = 'bloom'; document.body.appendChild(d); return d; }); let bloomI = 0;
+function bloom(x, y, warm) { const d = blooms[bloomI++ % 3]; d.style.left = x + 'px'; d.style.top = y + 'px'; d.classList.toggle('warm', !!warm); d.classList.remove('go'); void d.offsetWidth; d.classList.add('go'); }
+const wobs = [], WOB = { note: () => note, matches: () => matchbox, feather: () => feather };
+const PUFFS = { note: 'pale', bucket: 'dust', lock: 'dust', basket: 'petal', twigs: 'petal', wood: 'dust', matches: 'dust', ring: 'dust', seat: 'petal', cairn0: 'pale', feather: 'pale', mark: 'spark' };
+function react(k) {
+  const t = T[k]; if (!t) return;
+  if (WOB[k]) { const o = WOB[k](); wobs.push({ o, t: 0, z: o.userData.rz0 != null ? o.userData.rz0 : (o.userData.rz0 = o.rotation.z) }); }
+  if (!t.far) puff(t.p[0], t.p[1] + hgt(t.p[0], t.p[2]) + 0.1, t.p[2], PUFFS[k] || 'dust', k == 'ring' ? 10 : 7);
+  G.glint = { k, t: 0 }; sfx('cloth_1', 0.07, 1.7); buzz(k == 'ring' ? [10, 30, 14] : 12);
+}
+/* questions the place raises and this evening does not answer (the 2D game's own, word for word) */
+const QN = { gate: 'Who locked this gate from inside?', fire: 'Who laid this fire out for me?', light: 'What is the light on the hill?', marks: 'Who scratches the little cairns?' };
+function ask(id) { G.asked = G.asked || []; if (G.asked.includes(id)) return null; G.asked.push(id); return '{note:' + QN[id] + '}'; }
+const EXTRA = {
+  cairn0() { sfx('wood_knock_1', 0.1, 0.6); const first = !G.sawCairn; G.sawCairn = 1;
+    write(first ? ["I crouch by the nearest cairn. Five stones, smallest on top, balanced so well they have outlasted whoever stacked them.", "On the top stone, scratched very small, a tiny drawing of a cairn. And beside it, words:", { l: "There is no me," }, "That's all. As if the rest were somewhere else.", ask('marks')].filter(Boolean) : ["Five stones and one more, smallest on top.", { l: "There is no me," }]); },
+  feather() { sfx('arc_page', 0.12, 1.3); write(["Rubbed pale at hand height, where someone leaned, morning after morning, looking at the same view. I lean there too. It fits.", "A white feather, grey at the tip. Light as nothing, and it doesn't feel like nothing."]); },
+  mark() { sfx('wood_knock_1', 0.08, 0.5); write(["One stone in the ring has words scratched into it, worn almost smooth by the heat of a thousand fires:", { l: "It is in being with the seasons, the cycles, the changes, that we find out who we actually are (which ironically is no one)." }]); },
+  hill() { const first = !G.sawHill; G.sawHill = 1; buzz(8);
+    write(first ? ["Far off, past where the cairns go, a light on a hill. Small and steady, the colour of a lamp turned low. No road goes that way that I can see.", ask('light')].filter(Boolean) : "Still there. It doesn't flicker once."); }
+};
+function extra(k) { P.reach = T[k].far ? 0 : 1; react(k); EXTRA[k](); }
+/* a low hum by a cairn, made live (two quiet sines) */
+function humTo(v) {
+  if (!SND.ctx) return;
+  try {
+    if (!SND.hum) { const g = SND.ctx.createGain(); g.gain.value = 0; g.connect(SND.master); [98, 147.2].forEach((f, i) => { const o = SND.ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f; const og = SND.ctx.createGain(); og.gain.value = i ? 0.5 : 1; o.connect(og); og.connect(g); o.start(); }); SND.hum = g; }
+    SND.hum.gain.setTargetAtTime(v, SND.ctx.currentTime, 0.5);
+  } catch (e) {}
+}
+const fwd = new THREE.Vector3(), tq = new THREE.Vector3();
+function wonders(dt, t) {
+  /* stillness: stand a while and the place comes a little more alive */
+  G.still = P.moving || ptr.drag || !G.started ? 0 : (G.still || 0) + dt;
+  const q = RM ? 0 : sm(5, 13, G.still); U.uQuiet.value += (q - U.uQuiet.value) * Math.min(1, dt * 1.5);
+  sky.material.uniforms.uMoonR.value = 0.135 * (1 + 0.13 * U.uQuiet.value + 0.05 * U.uWarm.value);
+  camera.getWorldDirection(fwd);
+  /* the fireflies gather in a ring for a moment, then scatter */
+  const mu = motes.material.uniforms; G.gT = G.gT || 0;
+  if (!RM && G.still > 9 && G.gT <= 0 && t > (G.gNext || 0)) { G.gT = 7; G.gNext = t + 20; mu.uGC.value.set(camera.position.x + fwd.x * 5.5, camera.position.y + 0.5, camera.position.z + fwd.z * 5.5); mu.uGR.value.set(-fwd.z, 0, fwd.x).normalize(); }
+  if (G.gT > 0) { G.gT -= dt; if (G.still < 0.2 && G.gT > 1.2) G.gT = 1.2; }
+  mu.uGather.value = G.gT > 0 ? sm(7, 4.5, G.gT) * sm(0, 1.2, G.gT) : 0;
+  /* cairns glow, and hum, as I pass */
+  const pulse = 0.75 + 0.25 * Math.sin(t * 1.3), d0 = Math.hypot(P.x - CAIRN0.x, P.z - CAIRN0.z), d1 = Math.hypot(P.x + 2.6, P.z - 1.6);
+  const c0 = sm(6, 1.6, d0), c1 = sm(6, 1.6, d1);
+  glow(0, CAIRN0.x, hgt(CAIRN0.x, CAIRN0.z) + 0.62, CAIRN0.z, c0 * pulse * 0.8, 170);
+  glow(1, -2.6, hgt(-2.6, 1.6) + 0.72, 1.6, c1 * pulse * 0.8, 180);
+  humTo(Math.max(c0, c1) * 0.05 * (G.started && !G.ended ? 1 : 0));
+  /* the mark on the ring stone shows only at the edge of the eye */
+  tq.set(MARK.x - camera.position.x, 0.2 - camera.position.y, MARK.z - camera.position.z); const md = tq.length(); tq.normalize();
+  const facing = tq.dot(fwd), away = sm(0.985, 0.9, facing) * sm(0.2, 0.5, facing) * sm(16, 7, md);
+  G.markA = (G.markA || 0) + (away - (G.markA || 0)) * Math.min(1, dt * 2.5);
+  glow(2, MARK.x, 0.3, MARK.z, G.markA * 0.9, 120);
+  /* the light on the hill, small and steady; once my fire is going, something over there answers it */
+  const hx = camera.position.x + HILL.ox, hz = camera.position.z + HILL.oz;
+  glow(3, hx, HILL.y, hz, G.started ? 0.85 : 0.5, -9);
+  const ans = G.lit ? sm(G.litAt + 7, G.litAt + 12, t) : 0;
+  glow(4, hx + 9, HILL.y - 0.6, hz + 2, ans * (RM ? 0.8 : 0.6 + 0.25 * Math.sin(t * 9) + 0.15 * Math.sin(t * 23)), -7);
+  /* a shimmer on whatever usable thing the eye rests on, and a glint on a thing just used */
+  let bk = null, bd = 0.16;
+  if (G.started && !G.sitting) for (const k in T) {
+    if (k == 'cairn' || T[k].far || (k == 'lock' && G.gateOpen) || (k == 'matches' && !matchbox.visible)) continue;
+    const tp = T[k].p; tq.set(tp[0] - camera.position.x, tp[1] + hgt(tp[0], tp[2]) - camera.position.y, tp[2] - camera.position.z); const dd = tq.length(); if (dd > 12) continue;
+    const off = 1 - tq.normalize().dot(fwd); if (off < bd * 0.2) { bd = off / 0.2; bk = k; }
+  }
+  if (G.glint) { G.glint.t += dt; if (G.glint.t > 0.6) G.glint = null; }
+  const gk = G.glint ? G.glint.k : bk;
+  G.shA = (G.shA || 0) + ((gk ? 1 : 0) - (G.shA || 0)) * Math.min(1, dt * 5); if (gk) G.shK = gk;
+  if (G.shK && !T[G.shK].far) { const tp = T[G.shK].p, tw = RM ? 0.6 : 0.5 + 0.5 * Math.sin(t * 6); glow(5, tp[0], tp[1] + hgt(tp[0], tp[2]) + 0.05, tp[2], G.shA * (G.glint ? 1.2 * (1 - G.glint.t / 0.6) : 0.28 + 0.22 * tw), G.glint ? 210 : 110); }
+  glow(6, -1.47 + 0.05, 2.08, 0.16, 0.25 + 0.2 * Math.sin(t * 2.1), 36);
+  const ga = glows.geometry.attributes; ga.position.needsUpdate = ga.aA.needsUpdate = ga.aSz.needsUpdate = true;
+  /* wobble, and what the hands just took settling into them */
+  for (let i = wobs.length - 1; i >= 0; i--) { const w = wobs[i]; w.t += dt; w.o.rotation.z = w.z + Math.sin(w.t * 22) * 0.28 * Math.exp(-w.t * 5); if (w.t > 1.2) { w.o.rotation.z = w.z; wobs.splice(i, 1); } }
+  feather.rotation.x = 0.25 + Math.sin(t * 1.9) * 0.07 * U.uWind.value;
+  stepPuffs(dt);
+}
+
 /* ------------------------------------------------------------------ camera: behind and a little above */
-const cam = { yaw: 0, pitch: 0.2, dist: 6.6, auto: 0, intro: 0, pos: new THREE.Vector3(), look: new THREE.Vector3() };
+const cam = { yaw: 0, pitch: 0.2, lp: -0.03, dist: 6.6, auto: 0, intro: 0, pos: new THREE.Vector3(), look: new THREE.Vector3() };
+let view = QS.get('view') == 'tp' ? 'tp' : 'fp';     /* first person by default; third person is one button away */
+function setView(v) { view = v; U.uFP.value = v == 'fp' ? 1 : 0; who.visible = v == 'tp'; cam.started = false; $('view').classList.toggle('tp', v == 'tp'); resize(); }
 let portrait = true, pxScale = 1;
 function resize() {
   const w = innerWidth, h = innerHeight, dpr = Math.min(devicePixelRatio || 1, QL[qLevel].dpr);
   renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
-  portrait = h > w; camera.aspect = w / h; camera.fov = portrait ? 62 : 50; camera.updateProjectionMatrix();
+  portrait = h > w; camera.aspect = w / h; camera.fov = view == 'fp' ? (portrait ? 72 : 60) : (portrait ? 62 : 50); camera.updateProjectionMatrix();
+  HV.hh = Math.tan(camera.fov * Math.PI / 360) * HV.d; HV.hw = HV.hh * camera.aspect; HV.s = clamp(HV.hw * 5.2, 0.7, 1.25);
   pxScale = h * dpr / 900;
   scene.userData.stars.material.uniforms.uPx.value = Math.max(1, dpr);
+  glows.material.uniforms.uPx.value = pxScale; puffs.material.uniforms.uPx.value = pxScale;
   sparks.material.uniforms.uPx.value = pxScale * 1.3; motes.material.uniforms.uPx.value = pxScale * 4.2;
 }
 function applyQuality() {
@@ -861,6 +1077,7 @@ addEventListener('resize', resize);
 const tmpV = new THREE.Vector3(), tmpV2 = new THREE.Vector3();
 function moveCamera(dt, t) {
   cam.auto -= dt;
+  if (view == 'fp') return eyeCamera(dt, t);
   if (G.sitting) { let d = (P.h + Math.PI + 0.3) - cam.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); cam.sitT = (cam.sitT || 0) + dt; cam.yaw += cam.sitT < 5 ? d * Math.min(1, dt * 1.2) : dt * (RM ? 0 : 0.03); }
   else if (P.moving && cam.auto <= 0 && !(keys.KeyS || keys.ArrowDown)) { let d = (P.h + Math.PI) - cam.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); cam.yaw += d * Math.min(1, dt * 0.9); }
   cam.idle = P.moving ? 0 : (cam.idle || 0) + dt;
@@ -888,6 +1105,34 @@ function moveCamera(dt, t) {
   cam.look.lerp(tmpV2, k); camera.lookAt(cam.look);
 }
 
+/* first person: the eye at head height, a very gentle bob, and a look that eases toward where I walk and what I need */
+function eyeCamera(dt, t) {
+  const wrap = d => Math.atan2(Math.sin(d), Math.cos(d)), free = cam.auto <= 0, py = hgt(P.x, P.z), sit = P.sit;
+  cam.idle = P.moving ? 0 : (cam.idle || 0) + dt;
+  const eyeY = py + 1.62 - sit * 0.62;
+  if (G.sitting) {
+    cam.sitT = (cam.sitT || 0) + dt; const sway = RM ? 0 : Math.sin(cam.sitT * 0.25) * 0.12;
+    cam.yaw += wrap(P.h + Math.PI + sway - (G.lookHill ? 0.24 : 0) - cam.yaw) * Math.min(1, dt * (G.lookHill ? 0.5 : 1.3)); cam.lp += (0.1 - cam.lp) * Math.min(1, dt * 1.0);
+  } else if (free && walk.pts.length && P.moving) {
+    cam.yaw += wrap(P.h + Math.PI - cam.yaw) * Math.min(1, dt * 2.6); cam.lp += (-0.05 - cam.lp) * Math.min(1, dt * 1.5);
+  } else if (free && cam.idle > 0.3 && G.started && cam.intro >= 1) {
+    const cs = STEPS[G.step];
+    if (cs) {
+      const tg = G.lit && G.t < G.litAt + 7 ? T.ring : T[cs.t], dx = P.x - tg.p[0], dz = P.z - tg.p[2], dd = Math.hypot(dx, dz);
+      if (dd > 0.5) {
+        const d = wrap(Math.atan2(dx, dz) - cam.yaw), lim = dd > 5 ? (portrait ? 0.12 : 0.25) : 0.03; if (Math.abs(d) > lim) cam.yaw += (d - Math.sign(d) * lim) * Math.min(1, dt * 2.2);
+        const want = clamp(Math.atan2(tg.p[1] + hgt(tg.p[0], tg.p[2]) + (tg.flat ? 1.0 : 0.15) - eyeY, dd), -0.8, 0.3), dp = want - cam.lp, pl = dd > 5 ? 0.14 : 0.03;
+        if (Math.abs(dp) > pl) cam.lp += (dp - Math.sign(dp) * pl) * Math.min(1, dt * 2.2);
+      }
+    }
+  }
+  const w = clamp(P.speed / 2.6, 0, 1), bob = RM ? 0 : Math.sin(P.ph * 2) * 0.022 * w, intro = 1 - sm(0, 1, cam.intro);
+  tmpV.set(P.x, eyeY + bob, P.z);
+  const k = cam.started ? Math.min(1, dt * 12) : 1; cam.started = true;
+  cam.pos.lerp(tmpV, k); camera.position.copy(cam.pos);
+  camera.rotation.set(cam.lp + intro * 0.5, cam.yaw, RM ? 0 : Math.sin(P.ph) * 0.004 * w, 'YXZ');
+}
+
 /* ------------------------------------------------------------------ touch, mouse, keys */
 const ptr = { id: null, x: 0, y: 0, sx: 0, sy: 0, t: 0, drag: false };
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -907,11 +1152,11 @@ function thingAt(x, y) {
 }
 function tap(x, y) {
   if (!G.started || G.ended || G.sitting) return;
-  const k = thingAt(x, y); if (k) { useThing(k); showMark(T[k].p[0], T[k].p[2], true); return; }
+  const k = thingAt(x, y); bloom(x, y, !!k); if (k) { buzz(6); useThing(k); return; }
   ndc.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera);
   const o = ray.ray.origin, d = ray.ray.direction; if (d.y > -0.02) return;
   let tt = -o.y / d.y; for (let i = 0; i < 3; i++) { const hx = o.x + d.x * tt, hz = o.z + d.z * tt; tt = (hgt(hx, hz) - o.y) / d.y; }
-  if (tt > 60) tt = 60; const hx = o.x + d.x * tt, hz = o.z + d.z * tt;
+  if (tt > (view == 'fp' ? 34 : 60)) tt = view == 'fp' ? 34 : 60; const hx = o.x + d.x * tt, hz = o.z + d.z * tt;
   goTo(hx, hz); const e = walk.pts[walk.pts.length - 1]; showMark(e[0], e[1]);
 }
 function showMark(x, z, soft) { mark.visible = true; mark.position.set(x, hgt(x, z) + 0.06, z); mark.userData.t = 0; mark.userData.soft = soft; }
@@ -919,13 +1164,19 @@ canvas.addEventListener('pointerdown', e => { if (ptr.id != null) return; ptr.id
 canvas.addEventListener('pointermove', e => {
   if (e.pointerId != ptr.id) return;
   if (!ptr.drag && Math.hypot(e.clientX - ptr.sx, e.clientY - ptr.sy) > 12) ptr.drag = true;
-  if (ptr.drag && G.started) { cam.yaw -= (e.clientX - ptr.x) * 0.0062; cam.pitch = clamp(cam.pitch + (e.clientY - ptr.y) * 0.004, 0.04, 0.75); cam.auto = 7; }
+  if (ptr.drag && G.started && !G.sitting) {
+    const dx = e.clientX - ptr.x, dy = e.clientY - ptr.y;
+    if (view == 'fp') { cam.yaw -= dx * 0.0052; cam.lp = clamp(cam.lp - dy * 0.0042, -1.05, 0.85); cam.auto = 5; }
+    else { cam.yaw -= dx * 0.0062; cam.pitch = clamp(cam.pitch + dy * 0.004, 0.04, 0.75); cam.auto = 7; }
+  }
   ptr.x = e.clientX; ptr.y = e.clientY;
 });
 const pup = e => { if (e.pointerId != ptr.id) return; ptr.id = null; if (!ptr.drag && e.type == 'pointerup' && performance.now() - ptr.t < 600) tap(e.clientX, e.clientY); };
+$('label').addEventListener('click', e => bloom(e.clientX, e.clientY, true));
 canvas.addEventListener('pointerup', pup); canvas.addEventListener('pointercancel', pup);
 canvas.addEventListener('contextmenu', e => e.preventDefault());
-addEventListener('keydown', e => { if (e.code == 'Enter' || e.code == 'Space') { if (!G.started) return begin(); const c = STEPS[G.step]; if (c && !c.near) useThing(c.t); } keys[e.code] = true; });
+$('view').onclick = e => { e.stopPropagation(); setView(view == 'fp' ? 'tp' : 'fp'); };
+addEventListener('keydown', e => { if (e.code == 'KeyV' && G.started && !e.repeat) setView(view == 'fp' ? 'tp' : 'fp'); if (e.code == 'Enter' || e.code == 'Space') { if (!G.started) return begin(); const c = STEPS[G.step]; if (c && !c.near) useThing(c.t); } keys[e.code] = true; });
 addEventListener('keyup', e => { keys[e.code] = false; });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 
@@ -933,12 +1184,12 @@ addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 function begin() {
   if (G.started) return; G.started = true;
   soundStart(); loop('loop_wind_1', 0.3); loop('loop_crickets_1', 0.13);
-  $('title').classList.add('gone'); $('mute').style.display = 'block';
+  $('title').classList.add('gone'); $('mute').style.display = 'block'; $('view').style.display = 'block';
   setTimeout(() => { goStep(0); }, G.instant ? 0 : 1800);
   G.birdAt = G.t + 5;
 }
 $('title').addEventListener('click', begin);
-if (COARSE) $('how').innerHTML = 'Tap the ground to walk. Drag to look around.<br>Tap a glowing thing to use it.'; else { $('how').innerHTML = 'Click the ground or use W A S D to walk. Drag to look around.<br>Click a glowing thing to use it.'; $('go').textContent = 'Click to begin'; }
+if (COARSE) $('how').innerHTML = 'Tap the ground to walk. Drag to look around.<br>Tap a glowing thing to use it.'; else { $('how').innerHTML = 'W A S D or a click on the ground to walk. Drag to look around.<br>Click a glowing thing to use it. V changes the view.'; $('go').textContent = 'Click to begin'; }
 /* paper grain */
 { const c = document.createElement('canvas'); c.width = c.height = 110; const x = c.getContext('2d'), d = x.createImageData(110, 110); for (let i = 0; i < d.data.length; i += 4) { const v = 120 + Math.random() * 135; d.data[i] = v; d.data[i + 1] = v * 0.94; d.data[i + 2] = v * 0.82; d.data[i + 3] = Math.random() * 255; } x.putImageData(d, 0, 0); $('grain').style.backgroundImage = 'url(' + c.toDataURL() + ')'; }
 
@@ -958,11 +1209,12 @@ function frame(now) {
   /* arriving somewhere is enough for some steps */
   const cur = STEPS[G.step];
   if (cur && cur.near && Math.hypot(P.x - T[cur.t].p[0], P.z - T[cur.t].p[2]) < cur.near) doStep();
-  poseWalker(dt, t); moveCamera(dt, t);
+  poseWalker(dt, t); moveCamera(dt, t); poseHands(dt, t); wonders(dt, t);
+  U.uHead.value.set(Math.sin(P.h), Math.cos(P.h));
   U.uPlayer.value.set(P.x, 0, P.z);
 
   /* the fire, and the dusk warming toward honey */
-  if (G.lit && t > G.litAt) { const a = t - G.litAt; if (!G.fireSnd) { G.fireSnd = true; loop('loop_fire_1', 0.4); } G.fireGrow = sm(0, 4.5, a) * 0.85 + 0.15 * sm(0, 0.5, a); G.warmTo = 1; if (STEPS[G.step] && STEPS[G.step].id == 'sit' && a < 1) $('label').classList.remove('on'); }
+  if (G.lit && t > G.litAt) { const a = t - G.litAt; if (!G.fireSnd) { G.fireSnd = true; loop('loop_fire_1', 0.4); const ws = $('wash'); ws.classList.remove('go'); void ws.offsetWidth; ws.classList.add('go'); buzz([18, 60, 30]); puff(FX, 0.6, FZ, 'spark', 12); } G.fireGrow = sm(0, 4.5, a) * 0.85 + 0.15 * sm(0, 0.5, a); G.warmTo = 1; if (STEPS[G.step] && STEPS[G.step].id == 'sit' && a < 1) $('label').classList.remove('on'); }
   const grow = G.fireGrow || 0, flick = RM ? 1 : 0.86 + 0.09 * Math.sin(t * 11.3) + 0.05 * Math.sin(t * 23.7 + 1.3) + 0.04 * Math.sin(t * 5.1);
   U.uWarm.value += (G.warmTo - U.uWarm.value) * Math.min(1, dt * 0.16); const w = U.uWarm.value;
   U.uFire.value = grow * flick * 1.15;
@@ -983,7 +1235,8 @@ function frame(now) {
   motes.material.uniforms.uCenter.value.set(P.x + fx * 9, P.z + fz * 9);
 
   /* small movements: the gate swinging, the bucket turned over, the padlock lifted */
-  if (anim.gate) { anim.gate = Math.min(1, anim.gate + dt / 3.4); const a = sm(0.3, 1, anim.gate); gate.rotation.y = 1.78 * a + Math.sin(a * Math.PI) * 0.06 * Math.sin(t * 5); }
+  if (anim.gate) { anim.gate = Math.min(1, anim.gate + dt / 5.6); const g = clamp((anim.gate - 0.22) / 0.78, 0, 1), a = 1 - Math.pow(1 - g, 3);   /* a slow swing that settles, and the grass bows to it */
+    gate.rotation.y = 1.78 * a + (RM ? 0 : Math.sin(g * 14) * 0.05 * (1 - g) * sm(0.5, 0.8, g)); U.uBow.value = RM ? 0 : Math.sin(g * Math.PI) * sm(0, 0.15, g); if (anim.gate >= 1) { anim.gate = 0; U.uBow.value = 0; } }
   if (anim.bucket) { anim.bucket = Math.min(1, anim.bucket + dt / 1.4); const a = anim.bucket; bucket.rotation.x = Math.PI * sm(0.35, 1, a); bucket.position.y = 1.36 + Math.sin(sm(0, 0.5, a) * Math.PI) * 0.12; bucket.position.z = 0.27 + Math.sin(a * Math.PI) * 0.12; }
   if (anim.lock) { anim.lock += dt / 0.9; const a = Math.min(1, anim.lock); padlock.rotation.z = Math.sin(a * Math.PI) * 0.8; padlock.position.y = 0.9 + Math.sin(a * Math.PI) * 0.06; if (a >= 1) anim.lock = 0; }
   note.rotation.z = Math.sin(t * 1.4) * 0.03 * U.uWind.value;
@@ -992,9 +1245,9 @@ function frame(now) {
   const showRing = cur && G.started && !G.ended && t - G.stepAt > 0.6 && !(cur.id == 'sit' && t < G.litAt + 5);
   ringMat.uniforms.uA.value += ((showRing ? 1 : 0) - ringMat.uniforms.uA.value) * Math.min(1, dt * 3);
   if (cur) {
-    const tg = T[cur.t]; ring.position.set(tg.p[0], tg.p[1] + hgt(tg.p[0], tg.p[2]), tg.p[2]); ring.scale.setScalar(tg.r);
+    const tg = T[cur.t]; ring.position.set(tg.p[0], tg.p[1] + hgt(tg.p[0], tg.p[2]), tg.p[2]); ring.scale.setScalar(tg.r * (RM ? 1 : 1 + 0.045 * Math.sin(t * 2.2)));
     if (tg.flat) { ring.rotation.set(-Math.PI / 2, 0, 0); ring.position.y += 0.1; } else ring.quaternion.copy(camera.quaternion);
-    screenOf([tg.p[0], tg.p[1] + (tg.flat ? 1.5 : tg.r * 0.62), tg.p[2]], so);
+    screenOf([tg.p[0], tg.p[1] + (tg.flat ? (view == 'fp' ? 0.75 : 1.5) : tg.r * 0.62), tg.p[2]], so);
     const L = $('label'), seen = so.z < 1 && so.x > 20 && so.x < innerWidth - 20 && so.y > 96 && so.y < innerHeight * 0.74;
     L.classList.toggle('on', !!showRing);
     if (showRing) {
@@ -1013,14 +1266,14 @@ function frame(now) {
 
   renderer.render(scene, camera);
 }
-applyQuality();
+setView(view); applyQuality();
 moveCamera(0, 0); poseWalker(0, 0);
 requestAnimationFrame(t => { last = t; frame(t); requestAnimationFrame(() => $('title').classList.add('on')); });
 
 /* a small window for the play test */
 window.__w3d = {
   get step() { return G.step; }, get stepId() { return STEPS[G.step] ? STEPS[G.step].id : 'end'; }, get started() { return G.started; }, get ended() { return G.ended; },
-  get lit() { return G.lit; }, get warm() { return U.uWarm.value; }, get fps() { return fps; }, get q() { return qLevel; }, get busy() { return J.busy; },
+  get view() { return view; }, get asked() { return (G.asked || []).slice(); }, thing(k) { const tp = T[k]; if (!tp) return null; screenOf(tp.p, so); return { x: so.x, y: so.y, front: so.z < 1 }; }, get holding() { return G.has; }, get lit() { return G.lit; }, get warm() { return U.uWarm.value; }, get fps() { return fps; }, get q() { return qLevel; }, get busy() { return J.busy; },
   get player() { return { x: P.x, z: P.z, moving: P.moving }; }, get walking() { return walk.pts.length > 0; },
   get info() { return { calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },
   target() { const c = STEPS[G.step]; if (!c) return null; const tg = T[c.t]; screenOf(tg.p, so); return { x: so.x, y: so.y, front: so.z < 1, near: !!c.near, name: c.t }; },

@@ -1160,7 +1160,47 @@ function tap(x, y) {
   goTo(hx, hz); const e = walk.pts[walk.pts.length - 1]; showMark(e[0], e[1]);
 }
 function showMark(x, z, soft) { mark.visible = true; mark.position.set(x, hgt(x, z) + 0.06, z); mark.userData.t = 0; mark.userData.soft = soft; }
-canvas.addEventListener('pointerdown', e => { if (ptr.id != null) return; ptr.id = e.pointerId; ptr.x = ptr.sx = e.clientX; ptr.y = ptr.sy = e.clientY; ptr.t = performance.now(); ptr.drag = false; try { canvas.setPointerCapture(e.pointerId); } catch (_) {} });
+/* desktop: the mouse is the eye. Moving it turns the view, with no button held. A click locks the pointer where the browser allows
+   it, and then a click uses whatever sits under the small dot in the middle. Without a lock, the view still follows the mouse and
+   keeps turning while the cursor rests near a side edge. */
+const MOUSELOOK = !COARSE;
+const dot = document.createElement('div');
+dot.style.cssText = 'position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#FBF4E2;box-shadow:0 0 0 1.5px rgba(58,40,23,.55),0 0 8px rgba(255,213,138,.7);pointer-events:none;z-index:5;opacity:0;transition:opacity .3s';
+document.body.appendChild(dot);
+const locked = () => document.pointerLockElement === canvas;
+document.addEventListener('pointerlockchange', () => { dot.style.opacity = locked() ? '1' : '0'; canvas.style.cursor = locked() ? 'none' : ''; });
+function lookBy(dx, dy, s) {
+  if (!G.started || G.sitting || G.ended) return;
+  if (view == 'fp') { cam.yaw -= dx * 0.0026 * s; cam.lp = clamp(cam.lp - dy * 0.0022 * s, -1.05, 0.85); cam.auto = 5; }
+  else { cam.yaw -= dx * 0.003 * s; cam.pitch = clamp(cam.pitch + dy * 0.002 * s, 0.04, 0.75); cam.auto = 7; }
+}
+const edge = { x: -1, y: -1 };
+if (MOUSELOOK) {
+  canvas.addEventListener('mousemove', e => {
+    edge.x = e.clientX; edge.y = e.clientY;
+    if (ptr.drag) return;
+    const mx = e.movementX || 0, my = e.movementY || 0;
+    if (Math.abs(mx) > 90 || Math.abs(my) > 90 || edge.fresh) { edge.fresh = false; return; } /* a jump as the cursor enters, not a look */
+    if (locked()) lookBy(mx, my, 1);
+    else if (e.buttons === 0) { lookBy(mx, 0, 0.8); lookBy(0, my, 0.35); }
+  });
+  canvas.addEventListener('mouseleave', () => { edge.x = -1; edge.fresh = true; });
+  canvas.addEventListener('mouseenter', () => { edge.fresh = true; });
+  /* the view keeps turning while the free cursor rests near a side edge */
+  (function edgeTurn() {
+    requestAnimationFrame(edgeTurn);
+    if (locked() || edge.x < 0 || ptr.id != null) return;
+    const m = innerWidth * 0.08; let s = 0;
+    if (edge.x < m) s = -(1 - edge.x / m); else if (edge.x > innerWidth - m) s = 1 - (innerWidth - edge.x) / m;
+    if (s) lookBy(s * 9, 0, 1);
+  })();
+}
+canvas.addEventListener('pointerdown', e => {
+  if (MOUSELOOK && e.pointerType == 'mouse' && G.started && !G.ended) {
+    if (locked()) { e.preventDefault(); tap(innerWidth / 2, innerHeight / 2); return; }
+    try { const r = canvas.requestPointerLock && canvas.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch (_) {}
+  }
+  if (ptr.id != null) return; ptr.id = e.pointerId; ptr.x = ptr.sx = e.clientX; ptr.y = ptr.sy = e.clientY; ptr.t = performance.now(); ptr.drag = false; try { canvas.setPointerCapture(e.pointerId); } catch (_) {} });
 canvas.addEventListener('pointermove', e => {
   if (e.pointerId != ptr.id) return;
   if (!ptr.drag && Math.hypot(e.clientX - ptr.sx, e.clientY - ptr.sy) > 12) ptr.drag = true;
@@ -1189,7 +1229,7 @@ function begin() {
   G.birdAt = G.t + 5;
 }
 $('title').addEventListener('click', begin);
-if (COARSE) $('how').innerHTML = 'Tap the ground to walk. Drag to look around.<br>Tap a glowing thing to use it.'; else { $('how').innerHTML = 'W A S D or a click on the ground to walk. Drag to look around.<br>Click a glowing thing to use it. V changes the view.'; $('go').textContent = 'Click to begin'; }
+if (COARSE) $('how').innerHTML = 'Tap the ground to walk. Drag to look around.<br>Tap a glowing thing to use it.'; else { $('how').innerHTML = 'Move the mouse to look around. W A S D or the arrow keys to walk.<br>Click a glowing thing to use it. Esc frees the mouse. V changes the view.'; $('go').textContent = 'Click to begin'; }
 /* paper grain */
 { const c = document.createElement('canvas'); c.width = c.height = 110; const x = c.getContext('2d'), d = x.createImageData(110, 110); for (let i = 0; i < d.data.length; i += 4) { const v = 120 + Math.random() * 135; d.data[i] = v; d.data[i + 1] = v * 0.94; d.data[i + 2] = v * 0.82; d.data[i + 3] = Math.random() * 255; } x.putImageData(d, 0, 0); $('grain').style.backgroundImage = 'url(' + c.toDataURL() + ')'; }
 

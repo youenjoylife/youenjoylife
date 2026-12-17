@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#2a2238">
+<title>Homestead: a walkable test</title>
+<style>
+@font-face{font-family:"Patrick Hand";src:url(fonts/PatrickHand-400-normal-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/Fraunces-400-normal-latin.woff2) format("woff2");font-display:swap}
+:root{--paper:#F3E7CC;--tan:#C9AE80;--ink:#3A2817;--umber:#6E5638;--moss:#6F8A4E;--honey:#C98A2B;--clay:#9A4B2A;--cream:#FBF4E2;--glow:#FFD58A;--pencil:#d9cfe6;
+ --hand:"Patrick Hand","Segoe Print","Bradley Hand","Noteworthy",cursive;--serif:Alegreya,"Iowan Old Style",Georgia,serif;--title:Fraunces,"Iowan Old Style",Georgia,serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#231c2e;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+/* paper grain and a soft painted edge over the world */
+#grain{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.055;background-size:220px 220px}
+#edge{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(120% 95% at 50% 46%,rgba(0,0,0,0) 56%,rgba(42,24,40,.42) 100%)}
+/* the need line: what I need, and a pencilled reason */
+#need{position:fixed;z-index:3;left:max(14px,env(safe-area-inset-left));right:64px;top:max(12px,env(safe-area-inset-top));max-width:520px;pointer-events:none;
+ color:#fbf1dc;font:18px/1.25 var(--serif);text-shadow:0 1px 8px rgba(30,18,30,.85),0 0 2px rgba(30,18,30,.7);opacity:0;transition:opacity .8s}
+#need.on{opacity:1}
+#need .nw{font-style:italic;color:var(--pencil);font-size:16px}
+#need b{font-weight:600;color:#fff0cf}
+#need small{display:block;font:19px/1.2 var(--hand);color:var(--pencil);margin-top:2px;transform:rotate(-.6deg);transform-origin:left}
+#need.pen>*{animation:needpen .9s ease-out both}#need.pen small{animation-delay:.35s}
+@keyframes needpen{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+#hand{position:fixed;z-index:3;left:max(14px,env(safe-area-inset-left));top:calc(max(12px,env(safe-area-inset-top)) + 62px);pointer-events:none;font:17px/1.2 var(--hand);color:var(--glow);text-shadow:0 1px 6px rgba(30,18,30,.9);opacity:0;transition:opacity .6s}
+#hand.on{opacity:.95}
+#mute{position:fixed;z-index:4;right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;border:1px solid rgba(251,244,226,.22);background:rgba(42,28,40,.22);color:var(--cream);padding:0;cursor:pointer;display:none}
+#mute svg{width:20px;height:20px;vertical-align:middle}
+#mute.off .w{display:none}
+/* the words on the guide ring */
+#label{position:fixed;z-index:2;left:0;top:0;pointer-events:none;white-space:nowrap;font:20px/1 var(--hand);padding:12px 10px;cursor:pointer;color:#fff6dc;text-shadow:0 1px 6px rgba(30,18,10,.95),0 0 12px rgba(255,200,110,.35);opacity:0;transition:opacity .5s;will-change:transform}
+#label.on{opacity:1;pointer-events:auto}
+/* the journal: the hand writes at the foot of the page */
+#journal{position:fixed;z-index:2;left:0;right:0;bottom:0;pointer-events:none;padding:44px max(18px,env(safe-area-inset-right)) calc(max(16px,env(safe-area-inset-bottom)) + 4px) max(18px,env(safe-area-inset-left));
+ background:linear-gradient(rgba(30,20,34,0),rgba(30,20,34,.62) 46%,rgba(30,20,34,.8));opacity:0;transition:opacity 1.2s}
+#journal.on{opacity:1}
+#jin{max-width:640px;margin:0 auto;font:22px/1.28 var(--hand);color:#fbf1dc;text-shadow:0 1px 4px rgba(20,12,20,.8)}
+#jin p{margin:0 0 5px;transition:opacity .9s}
+#jin p.old{opacity:.5}
+#jin p.letter{color:#ffe7b4;padding-left:10px;border-left:2px solid rgba(255,214,150,.4)}
+#jin p.voice{color:var(--glow);text-align:center;font-size:25px;text-shadow:0 0 14px rgba(255,190,90,.35),0 1px 4px rgba(20,12,20,.8)}
+#jin .note{color:var(--pencil);font-size:.86em;display:inline-block;transform:rotate(-1.5deg);margin-left:.3em}
+/* title and end cards */
+.card{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer;
+ background:radial-gradient(90% 70% at 50% 60%,rgba(60,36,40,.55),rgba(26,18,32,.9));color:var(--cream);opacity:0;transition:opacity 2s}
+.card.on{opacity:1}.card.gone{opacity:0;pointer-events:none;transition:opacity 1.6s}
+.card h1{font:400 clamp(52px,15vw,104px)/1 var(--title);letter-spacing:.01em;margin:0;color:var(--paper);text-shadow:0 0 36px rgba(255,190,100,.35)}
+.card .sub{font:italic clamp(17px,4.4vw,23px)/1.3 var(--serif);color:var(--tan);margin:10px 0 0}
+.card .go{font:24px/1 var(--hand);color:var(--glow);margin-top:9vh;animation:breathe 2.8s ease-in-out infinite}
+.card .how{font:17px/1.4 var(--hand);color:var(--pencil);margin-top:16px;opacity:.85}
+.card .quiet{font:clamp(24px,6vw,32px)/1.3 var(--hand);color:var(--glow);max-width:520px;margin:0 0 26px}
+.card button{font:20px/1 var(--hand);color:var(--cream);background:rgba(58,40,23,.5);border:1px solid rgba(255,213,138,.5);border-radius:24px;min-height:46px;padding:10px 24px;cursor:pointer}
+#end{background:radial-gradient(90% 70% at 50% 60%,rgba(120,66,30,.92),rgba(38,22,18,.98));display:none}
+#end h1{font-size:clamp(34px,9vw,56px);margin-bottom:22px}
+@keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
+#err{position:fixed;inset:0;z-index:9;display:none;align-items:center;justify-content:center;padding:30px;text-align:center;font:20px/1.4 var(--hand);color:var(--cream);background:#2a2030}
+@media (min-width:760px){#need{font-size:20px}#jin{font-size:25px}}
+@media (prefers-reduced-motion:reduce){#need.pen>*{animation:none}.card .go{animation:none}.card,.card.gone{transition-duration:.4s}}
+</style>
+</head>
+<body>
+<canvas id="world" tabindex="0" aria-label="A meadow at dusk. Tap the ground to walk, drag to look around, tap a glowing thing to use it."></canvas>
+<div id="grain"></div><div id="edge"></div>
+<div id="need" aria-live="polite"></div>
+<div id="hand"></div>
+<button id="mute" aria-label="Sound on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+<div id="label"></div>
+<div id="journal" aria-live="polite"><div id="jin"></div></div>
+<div id="title" class="card" role="button" tabindex="0" aria-label="Homestead. Tap to begin.">
+  <h1>Homestead</h1>
+  <p class="sub">The Hand Remembers</p>
+  <p class="go" id="go">Tap to begin</p>
+  <p class="how" id="how">Tap the ground to walk. Drag to look around.<br>Tap a glowing thing to use it.</p>
+</div>
+<div id="end" class="card">
+  <h1>Homestead</h1>
+  <p class="quiet" id="quiet"></p>
+  <button id="again">Walk it again</button>
+</div>
+<div id="err">This walk needs WebGL, and this browser would not start it.</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+# STORY.md: the bible for Homestead in 3D
+
+Every later stage follows this file. It uses no em or en dashes, so lines can be copied into the game.
+The owner's own words are quoted where they set the rule. Everything else is the plan built on them.
+
+## 1. The whole thing in one breath
+
+"It's a linear game where you just arrive on this big open expansive land. There's no gate."
+
+I wake on the floor of a wood with my ears ringing. Something enormous has just ended, far away. I do not know what,
+and nobody will ever tell me. I walk out onto a ridge and follow a deer trail. One at a time I meet the people who made
+a life on this land together. They teach me what their hands know. They seem to know me. They are thin at the edges.
+
+The truth, never said outright: I helped found this place. The people I meet are the ones I built it with, and they
+are gone. Each of them is also a way of being that I still carry. Learning their skill, and choosing how I answer
+them, is how I put that way down. At the end I see all of it one more time, whole, and let it go.
+
+"You're not getting rewarded, you're getting rewilded."
+
+## 2. The rules (hard)
+
+1. **Voice.** First person, present tense, a journal read as it is written. Poetic, simple, never corny. Short
+   sentences. A plain physical line, then a short one that turns it. Nobody lectures. Teachings live on things
+   (carved, scratched, left under a stone), not in speeches.
+2. **New writing is allowed.** But never invent words for the owner or the family from the books (Yoshua, Amiya,
+   Aja). They may be mentioned only as the books mention them. The founders are new characters with new names.
+3. **No real people's names.** No authors, no teachers. No state or nation names. No law or permit talk.
+4. **The mystical is felt, never stated.** Nothing about quantum, manifestation or other dimensions as fact. Where
+   the founders went is never explained. A player may believe they are ghosts, memories, or parts of one mind.
+5. **The group** is a gentle intentional community with no leader. Never sinister. Never a lesson in following a
+   guru. Some founders talk like gurus. The others tease them for it.
+6. **No drugs,** with one exception the owner asked for: the mushroom (section 8). No best-friend character. No
+   guardian dog.
+7. **At most 3 choices** for anything. Use the books' numbers exactly, or use no number.
+8. **No points, meters, loot or inventories of rewards.** Progress is seen in the body and the world (section 6).
+9. **Never two prompts at once.** One ring, one line of words. A new verb is taught once, in a few words.
+10. **Phones first, and smooth.** Reduced motion respected. No console errors. Night and interiors stay readable.
+    The fire never fills the screen.
+11. **One fixed arc.** Choices change small things (section 7). Everyone reaches the same ending.
+
+## 3. The catastrophe
+
+Kept vague and felt. It is a low sound at the very start (`api.memory`), a ringing in the ears that fades over the
+first day, and a few sideways lines from the founders. The owner: "a humanity that has been lost, tortured with war
+and disease and tech and greed." The game never shows it and never names a cause, a place or a date.
+
+Allowed: "Far off, something very large is finishing." / "It was loud, and it is over." / an empty sky with no
+roofs and no smoke. Not allowed: news, numbers, maps, weapons, bodies, blame.
+
+Each founder carries one splinter of it as their own struggle (fear, grievance, grief, pride). That is the only way
+the player learns what was lost.
+
+## 4. The arc, in chapters
+
+Each chapter is one day and one night on the land, one founder, one family of skills, and one widening of the world.
+Each is a region file (`regions/a_woods.js`, `b_stream.js`, ...). Sign ids take the chapter's letter (`w_`, `s_`...).
+
+| # | Chapter | Place | Who | What I learn | What opens |
+|---|---|---|---|---|---|
+| 1 | **The woods and the ridge** (built) | Forest floor, the ridge, a deer trail, the old fire pit, a round pen | Tamsin | Look, walk, touch, carry, combine, read a sign, sit still. Tinder, the hand drill, wind and smoke. Shut the gate | The far view. First sense back: I hear the stream |
+| 2 | **The stream** | Down the west slope, willows, a ford, a fish weir | Orrin | Reading water, crossing, willow and cottonwood, taking only what I will eat | The far bank. I can see under water |
+| 3 | **Caves and secret places** | A cold cave under the east hill, a spring box, a child's hiding places | Ilse, and traces of Pim | Keeping food through winter: cold, salt, crocks, a store that mice cannot enter. Certainty with wild food | Darkness stops being empty. The mushroom ring |
+| 4 | **The terraces** | South-facing beds gone wild, a compost yard, a hail-torn frame | Fenn | Compost that heats, seed, reading weeds as a map, what hail leaves | Colours deepen. I see what is alive in soil |
+| 5 | **The gathering place** | A half-fallen round house, the long table, the shared hearth, the oven | Marta and Cade | Cob, a living roof, the jar test, bread, many hands on one wall | The place rebuilds as I work. Others begin to appear together |
+| 6 | **The high meadow** | Above the tree line, a hide frame, a ring of standing poles | Sable and Oona | The ethical hunt, hides, practice until it is boring. The sky as a calendar, drying herbs | Night becomes readable. I move without sound |
+| 7 | **Shedding** | Back along the ridge, the other way | All of them, one at a time, briefly | Nothing new. I give each skill back by doing it once, alone | Coat, pack and name come off. Barefoot for good |
+| 8 | **The last letting go** | The old fire pit where I began | Everyone at the ring, then no one | How to leave a fire for whoever comes next | The gate that was never there |
+
+The gathering place (chapter 5) is the heart of "building this society with these people as it happens": each
+founder I have met adds a seat, a wall, a pot or a row to it, and it is visible from the ridge from chapter 2 on,
+a little more whole each time. In chapter 8 it is whole for one evening.
+
+## 5. The founders
+
+They are people first: warm, funny, wrong about things. Each has a way of doing things, a skill rooted in the
+books, a struggle, a belief about the self that is also a part of me, and a way of hinting that they are gone and
+that they know me. None is a cartoon of a type.
+
+All of them are drawn the same way: solid in the middle, thin at the edges, thinner when I look away
+(`paintMat({ ghost: true })`, and `uSolid` driven by where my eyes are). Animals near them are fully real.
+
+| Founder | The type they are | Their way, and the skill | Their struggle | The self they stand for | How they give themselves away |
+|---|---|---|---|---|---|
+| **Tamsin**, the goat keeper | The hard practical one | Everything shut, checked, done twice. Goats, gates, milking by asking and not by pulling | She kept control because once she did not, and lost something. A goat cannot be told | "I am the one who holds it all together" | Cannot grip the gate. "You always did latch it twice. That part was me." Leaves no prints in the dew |
+| **Orrin**, by the stream | The one who came because the world is broken | Says little. Does one thing all day. Reading water, the ford, leaving the old fish | Grievance. He is still arguing with a world that is not there to hear it | "I am the one who was right about them" | Casts no reflection in still water. Knows which stone I slip on before I step |
+| **Ilse**, of the cold cave | The anxious one who prepares for the worst | Counts jars. Stores for three winters. Cold, salt, crocks, a mouse-proof store | Fear. There is never enough, even with the cave full | "I am the one who will be ready" | Her lamp gives no heat. She has a jar labelled in my handwriting |
+| **Fenn**, on the terraces | The gentle nature lover | Talks to the beds. Trusts everything green. Compost, seed, weeds as a map | Hail took a whole garden once and she called it a gift before she had cried about it | "I am the one who is in harmony" | Walks the rows without bending a stem. Says "you dug this bed" |
+| **Marta**, the builder | The self-sufficient one | Does it alone and does it well. Cob, the jar test, a living roof | Pride. The wall she built alone leaned | "I am the one who needs nobody" | Her handprints in the old cob are a size too small for her hands now. Mine fit beside them |
+| **Cade**, at the hearth | The guru-ish one whose sanity I question | Speaks in sayings, half of them good. Fire, bread, the oven | He needs to be the one who knows. The others loved him and laughed at him | "I am the teacher" | Contradicts himself and is delighted. Quotes things I have not said yet |
+| **Sable**, on the high meadow | The one who carries the war | Few words, exact hands. The hunt, hides, practice | What his hands did before this place | "I am what I have done" | The arrow he looses is never found. He will not say my old name |
+| **Oona**, of the sky poles | The dreamy impractical one | Never finishes a fence. Knows every star. The calendar, herbs, dye | She trusted her visions over a fever once | "I am the one who sees" | Points at stars that are not up yet. Calls me by a name that turns out to be mine |
+| **Pim**, the child | Nobody's type | Stacks small cairns, paints pebbles, hides things for me to find | None. She is waiting for someone to come back | What is left when the rest is put down: play | Heard, not seen, until the end. Her cairns are always one stone short |
+
+A founder may help, may mislead by being wrong, may teach something that only half works. The player is allowed
+to doubt them. One plain warning about unknown mushrooms is given early (Tamsin, chapter 1).
+
+## 6. Rewilding: the only progression
+
+Nothing is counted on screen. The player sees themselves and the world change.
+
+| When | The body | The senses and the world |
+|---|---|---|
+| Ch 1 | Boots on, then a choice to leave them (`barefoot`). Bare feet step quieter and lower | The ringing in the ears fades. At first light the stream can be heard. Signs show from farther off (`sharp`) |
+| Ch 2 | Sleeves pushed up. Hands wet, then cracked | I see through the surface of water. Fish, stones, the old ford |
+| Ch 3 | Hands stained with ash and salt | The dark has shape. A lamp is optional |
+| Ch 4 | Soil in the lines of the palms, for good | Colour deepens. Things that are alive glow a little |
+| Ch 5 | Clay to the elbows. The coat left on a peg for the day | More than one founder visible at once |
+| Ch 6 | No footstep sound on grass. Animals no longer bolt | Night is as readable as day. Stars are a calendar |
+| Ch 7 | Barefoot whatever was chosen. Coat, pack, name put down | The need line at the top of the page grows shorter, then stops |
+| Ch 8 | Hands only | No ring, no words. I already know |
+
+Rules for it: a change is shown by a line in the journal, a change in the hands or the walker, a new sound, or
+signs that were always there becoming visible. Some signs exist only for a changed body (`w_ground` needs bare feet).
+
+### Shedding (hidden state)
+
+Each founder's "way" is a part of me. A choice in their chapter can put a piece of it down. Kept as flags, never
+shown as a number: `shed_control`, `shed_grievance`, `shed_fear`, `shed_harmony`, `shed_alone`, `shed_teacher`,
+`shed_deeds`, `shed_seeing`. What it changes: one line in the journal at once, how that founder says goodbye, a
+small visible thing in chapter 7, and how long that founder stays at the ring in chapter 8. Whatever is not shed
+by choice is shed anyway in chapter 7, more slowly. Nobody is locked out of the ending.
+
+Chapter 1 seed: answering Tamsin with silence sets `shed_control` ("You used to want it all written down.").
+
+## 7. One arc, small branches
+
+Choices never fork the story. They may change: where I sleep, which place I visit first within a chapter, what a
+founder tells me, a small scene or a visual detail, and which of two skills I learn first.
+
+- **Day and night.** Each chapter runs afternoon, dusk, night, first light. At night I choose where to lie down
+  (two or three places). The place changes the dream, where I wake, and one thing I notice in the morning.
+- **Dreams carry clues.** A dream is one or two pencilled lines, marked `{note:a dream}`. Chapter 1: by the fire
+  I dream many hands round the ring, one pair mine. Under the pines I dream roots holding on to one another and
+  someone latching gates. Later dreams show the gathering place whole, a seat kept empty, my own coat on a peg.
+- **Animals answer stillness.** Each chapter has one animal that comes only if I sit still (fox, heron, a bat in
+  the cave mouth, a toad, the swallows, an elk). How I meet it is a small choice.
+- **Creative puzzles** use the skills and signs already learned, and several have more than one answer. Examples:
+  cross the stream by the ford (read the water), by the fallen cottonwood (carry and place), or by waiting for
+  the evening drop (sit still). Light a fire in the rain with what the cave keeps dry, or with what the snag
+  keeps dry. Find Pim's hiding place by her cairns, or by her painted pebbles.
+
+## 8. The mushroom (optional, the owner's request)
+
+A ring of pale mushrooms is seen in the woods in chapter 1 ("I do not know them. I leave them where they are.").
+In chapter 3 the same ring can be found again, and the player may choose to eat one. It is one of three choices
+and the story goes on without it.
+
+If eaten: night comes early, and a short vision plays. Surreal and beautiful, not funny, not frightening for long.
+The trees are one tree. The trail is a line someone is drawing as I walk. The ring of logs is full, and every face
+at the fire, turned to me, is briefly my own. Then first light, a dry mouth, and one clue kept: a seat at the ring
+I know is mine.
+
+Rules: no species, no features to identify it by, no amounts, no method, no claim that it is wise or safe. The
+warning stands in the game ("Do not eat anything in these woods you cannot name."). Ilse's rule from the books
+applies to all wild food and is said plainly in her chapter. The vision is a dream sequence, not a reward, and the
+same clue arrives later without it.
+
+## 9. The slow clues that I founded it
+
+In order. Never more than a nudge. No founder says it.
+
+1. An open hand is cut into a tree. My palm fits it. The same hand is on the fire ring and on the gatepost.
+2. A child's cairn is one stone short, and the stone sits for me the first time.
+3. My hands make a tinder nest, find the notch with a spindle, and drop a second latch I had not seen.
+4. Fire tools were left under a flat stone "for whoever came next". The cloth is tied with my own knot.
+5. One log at the ring is worn to the shape of someone sitting, and it fits me.
+6. "You came down the top way. You always do." Every founder has one line like it.
+7. I have slept here before. I do not know how I know.
+8. A jar in the cave is labelled in my handwriting. A bed on the terraces is one I dug.
+9. Handprints in the cob wall of the round house: theirs, a child's, and mine.
+10. Pim's drawings on the wall show everyone, and a tall figure in my coat and my boots.
+11. The founders are never seen by each other, only by me, until the last evening.
+12. Around the ring there is a seat for each of them and one more.
+
+## 10. The final scene
+
+Evening at the old fire pit where the game began. I lay a fire the way my hands knew on the first day. One by one
+they come up the deer trail and sit, each on their own log, each more solid than they have ever been. Nobody
+explains anything. Cade starts a saying and does not finish it. Tamsin has latched every gate. Pim sets the last
+stone on her cairn.
+
+As night rises out of the valley they thin, without fuss, each at the moment I look at someone else. When I look
+round the ring there are only logs, and my own shadow from the fire, alone, as it has been every night.
+
+Then the turn, told only by what I do: I wrap the spindle and the board in the oiled cloth and put them under the
+flat stone. I leave a twist of tinder dry in the cloth. I stand my boots by the ring, or they are already there
+from the first morning. I cut nothing new into any tree. The hand was already mine.
+
+I walk north along the deer trail, barefoot, with nothing in my hands. The need line is empty. Behind me, in the
+woods where I woke, something stirs on the forest floor. Carved on the old beam of the round house, as in the
+books: "Let go, and go in." The page turns. Begin again is offered, quietly.
+
+Where they went, and where I am going, is not said.
+
+## 11. What is in chapter 1 now (so later stages match it)
+
+- **Verbs taught, once each:** look, walk, touch, pick up and carry, use a held thing, combine two held things,
+  read a sign, sit still. After that the ring and its few words are trusted.
+- **Signs:** deer tracks, a broken twig, wind in the grass, dusk rising from the valley, smoke direction,
+  stillness, the sound of water. Two more only for sharper senses: lichen (after the first night), warm ground
+  (bare feet only).
+- **Seeds planted:** the open hand (tree, ring stone, gatepost), the child's cairn and painted pebble, the circle
+  of logs, the tools left under the stone, "I have slept here before", the mushroom ring, the gathering place not
+  yet seen, the stream as a thread of light, Tamsin's "he is at the stream".
+- **Flags later stages may read:** `barefoot` or `booted`, `sleptFire` or `sleptPines`, `foxStay` or `foxHand`,
+  `banked` or `out_`, `shed_control`, `sharp`.
+- **Open questions in the book:** what happened before the woods, who cut the hand, who stacked the cairn, why my
+  hands know, who sat round the fire, how she knows me.
+
+## 12. For stage 2
+
+Build chapter 2 as `regions/b_stream.js`: the walk down the west slope from the pen (the land already falls to the
+stream at `streamX(z)`), Orrin, the ford puzzle with three answers, a night with two sleeping places, and the heron.
+Move the save to carry `shed_*` forward. Give the hands their first visible change. Let the round house be seen,
+small and broken, from the far bank.

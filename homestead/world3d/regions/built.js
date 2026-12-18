@@ -5,10 +5,10 @@ export const BUILT = {
   a_woods: 1,
 
   /* T1 */
-  b_stream: 0,
+  b_stream: 1,
 
   /* T1 */
-  c_caves: 0,
+  c_caves: 1,
 
   /* T2 */
   d_terraces: 0,

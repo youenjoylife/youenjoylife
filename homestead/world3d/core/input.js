@@ -24,7 +24,8 @@ if (MOUSELOOK) {
     edge.x = e.clientX; edge.y = e.clientY; if (ptr.drag || G.page || G.book || !G.started || G.ended) return;
     const mx = e.movementX || 0, my = e.movementY || 0;
     if (Math.abs(mx) > 90 || Math.abs(my) > 90 || edge.fresh) { edge.fresh = false; return; }      /* a jump as the cursor enters, not a look */
-    if (locked()) lookBy(mx, my, 1); else if (e.buttons === 0) { lookBy(mx, 0, 0.8); lookBy(0, my, 0.35); }
+    const onUi = e.target !== canvas && e.target !== document.documentElement && e.target !== document.body;
+    if (locked()) lookBy(mx, my, 1); else if (e.buttons === 0 && !onUi) { lookBy(mx, 0, 0.8); lookBy(0, my, 0.35); }
   });
   document.documentElement.addEventListener('mouseleave', () => { edge.x = -1; edge.fresh = true; });
   document.documentElement.addEventListener('mouseenter', () => { edge.fresh = true; });
@@ -39,7 +40,7 @@ if (MOUSELOOK) {
 canvas.addEventListener('pointerdown', e => {
   if (MOUSELOOK && e.pointerType == 'mouse' && G.started && !G.ended && !G.page && !G.book) {
     if (locked()) { e.preventDefault(); tap(innerWidth / 2, innerHeight / 2); return; }
-    try { const r = canvas.requestPointerLock && canvas.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch (_) {}
+    /* no automatic pointer lock: the cursor stays free so the hand, the book and every button can be clicked */
   }
   if (ptr.id != null) return; ptr.id = e.pointerId; ptr.x = ptr.sx = e.clientX; ptr.y = ptr.sy = e.clientY; ptr.t = performance.now(); ptr.drag = false; try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
 });
@@ -66,3 +67,18 @@ addEventListener('keyup', e => { keys[e.code] = false; });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 /* a page of choices or the open book needs the cursor back */
 export function stepInput() { if ((G.page || G.book || G.ended) && locked()) free(); }
+
+/* a small hand-drawn compass that turns as I look around */
+let cneedle = null;
+const compass = document.createElement('div');
+compass.setAttribute('aria-hidden', 'true');
+compass.style.cssText = 'position:fixed;right:max(11px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 156px);width:46px;height:46px;z-index:4;pointer-events:none;opacity:0;transition:opacity .8s';
+compass.innerHTML = '<svg viewBox="0 0 46 46" width="46" height="46"><circle cx="23" cy="23" r="20" fill="rgba(58,40,23,.42)" stroke="#F3E7CC" stroke-opacity=".7" stroke-width="1.4"/><g id="cneedle"><path d="M23 6 L27 23 L23 21 L19 23 Z" fill="#E9A24E" stroke="#3A2817" stroke-width=".8"/><path d="M23 40 L19 23 L23 25 L27 23 Z" fill="#F3E7CC" fill-opacity=".75" stroke="#3A2817" stroke-width=".8"/><text x="23" y="5.2" text-anchor="middle" font-size="6.5" font-family="Fraunces,serif" fill="#FBF4E2">N</text></g></svg>';
+document.body.appendChild(compass);
+(function cloop() { requestAnimationFrame(cloop); compassTurn(); })();
+function compassTurn() {
+  if (!cneedle) cneedle = compass.querySelector('#cneedle');
+  const show = G.started && !G.ended && !G.page && !G.book;
+  compass.style.opacity = show ? '0.9' : '0';
+  if (show && cneedle) cneedle.setAttribute('transform', 'rotate(' + (cam.yaw * 180 / Math.PI).toFixed(1) + ' 23 23)');
+}

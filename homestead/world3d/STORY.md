@@ -213,3 +213,43 @@ Build chapter 2 as `regions/b_stream.js`: the walk down the west slope from the 
 stream at `streamX(z)`), Orrin, the ford puzzle with three answers, a night with two sleeping places, and the heron.
 Move the save to carry `shed_*` forward. Give the hands their first visible change. Let the round house be seen,
 small and broken, from the far bank.
+
+## 13. Owner direction added during the build (every chapter must follow)
+
+**The inner life of "I".** The person I play has their own stories, memories, questions and confusions, and works
+through them while walking. This is not backstory dumped in text. It surfaces in small ways:
+- Memory flickers, set off by things in the world: a smell of smoke, a goat bell, a child's cairn. One or two
+  journal lines, sometimes cut off mid-thought, sometimes contradicting an earlier one.
+- Questions I ask myself, kept on the "Things I don't know yet" page. Some are about the land, and some are about
+  me: why my hands know this, who I was before the loud thing, why I am afraid of being alone.
+- Confusions I carry and work through: a belief I hold early that a founder later makes me doubt, and something I
+  remember wrongly until a place shows me otherwise.
+- Each chapter resolves one confusion, leaves one open and adds one new, so the inner arc moves with the outer one.
+- The shed_* choices colour these thoughts. A memory reads differently depending on what I have let go of.
+- The memories are slow clues toward the twist (section 9): fragments of building this place, seen from the inside
+  without knowing it yet.
+- Never put invented words in the mouths of the owner or the family from the books.
+
+**The hand-holding fades.** The game starts by holding my hand, then lets go a little at a time:
+- Chapter 1: the full ring, a few words, and the need line with its why. Every new verb is taught once.
+- Chapters 2 and 3: the ring appears only after I hesitate (about 8 to 12 seconds with no progress), and its words are
+  shorter. The need line still shows, but the why becomes a thought rather than an instruction.
+- Chapters 4 and 5: no ring by default. Hints come from the world instead: a sound, a glint, a founder's glance, a
+  sign I already learned. After a long hesitation (about 25 seconds), a soft glow appears, with no words.
+- Chapters 6 to 8: the need line turns into my own vaguer intentions ("I want to see the meadow at night"). I am
+  trusted to work things out and puzzles have more than one answer. A gentle fallback hint stays available so no
+  one gets stuck: a tap on the need line, or sitting still.
+- Build this as one shared "guidance level" setting read by the ring, the teach text and the need line, so the
+  fading is consistent everywhere.
+
+**Feel and controls (from the owner's play):**
+- The desktop cursor stays free. There is no automatic pointer lock, so the hand and the buttons can always be clicked.
+- Moving the mouse turns the view everywhere except over real buttons.
+- My own look always wins: the camera only guides my eyes when I stop moving it, and never fights me while I sit.
+- Keep the small compass under the right-hand buttons.
+- Clicking things must feel smooth:
+  - a quick, soft, eased walk to the thing, with no stop-start
+  - a clean reach of the hand
+  - an instant small reaction from the thing (motion, sound, buzz)
+  - no camera snaps
+  - never two prompts at once

@@ -20,8 +20,7 @@ import { ptr, onKey, stepInput } from './core/input.js';
 import { REGIONS, THINGS, api, boot, start, goStep, updateGame, target, tp, screenOf, cur } from './core/game.js';
 import { soundStart, listen, audioState } from './audio/audio.js';
 import { journalBusy } from './ui/journal.js';
-import './regions/a_kitchen.js';
-import './regions/a_opening.js';
+import './regions/a_woods.js';
 
 G.speed = SPEED;
 boot();

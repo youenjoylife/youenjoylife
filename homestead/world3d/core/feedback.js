@@ -1,9 +1,12 @@
 /* feedback: what answers a touch. An ink ripple where the finger lands, a small buzz where the phone can, a puff of
-   dust or petals from a touched thing, a wobble, a warm wash over the page, and a small pool of soft lights. */
+   dust or petals from a touched thing, a wobble, a warm wash over the page, and a small pool of soft lights.
+   Every tap on a thing is answered at once (touch): the thing gives a little under the finger, a soft ring of light
+   closes on it and lets go, it makes the sound of what it is made of, and the phone gives a small buzz to match. */
 import { THREE, RM, $, clamp } from './base.js';
-import { scene, canvas, onResize } from './gfx.js';
+import { scene, camera, canvas, onResize } from './gfx.js';
+import { tapSound } from '../audio/audio.js';
 
-export const buzz = p => { try { if (navigator.vibrate && !RM) navigator.vibrate(p); } catch (e) {} };
+export const buzz = p => { FB.buzzes = (FB.buzzes || 0) + 1; try { if (navigator.vibrate && !RM) navigator.vibrate(p); } catch (e) {} };
 const blooms = [0, 1, 2].map(() => { const d = document.createElement('i'); d.className = 'bloom'; document.body.appendChild(d); return d; }); let bloomI = 0;
 export function bloom(x, y, warm) { const d = blooms[bloomI++ % 3]; d.style.left = x + 'px'; d.style.top = y + 'px'; d.classList.toggle('warm', !!warm); d.classList.remove('go'); void d.offsetWidth; d.classList.add('go'); }
 /* waking: my lids are shut; then they open, close once, and open, and the world swims into focus */
@@ -60,6 +63,47 @@ export function puff(x, y, z, kind = 'dust', n = 8) {
   }
   Cc.needsUpdate = true; d.live = 1.4;
 }
+/* ---- what a thing is made of: wood stone cloth water leaf clay. A thing may say (mat: 'stone'); else its name is read */
+const MATRX = [['stone', /stone|rock|cairn|flint|slab|scree|wall|hearth|mark/], ['wood', /wood|twig|log|limb|tree|board|spindle|drill|door|gate|bench|carv|snag|hook|post|fence|shelf|latch|stump|branch|plank|withies/],
+  ['water', /water|seep|stream|spring|pool|ford|drip|rain|well|bucket/], ['leaf', /grass|tuft|leaf|leaves|fluff|cattail|shroom|herb|moss|fern|flower|tinder|nest|willow|reed|root|seed|berry|bush/], ['clay', /clay|cob|pot|jar|crock|bowl|kiln|mud|brick|daub/], ['cloth', /cloth|coat|pack|blanket|rope|cord|sack|boot|scarf|hide|wool/]];
+const BUZZ = { wood: 10, stone: [6, 24, 8], cloth: 5, water: [4, 18, 4, 18, 4], leaf: 4, clay: 14 };
+export function matOf(o) { if (!o) return 'cloth'; if (o.mat) return o.mat; const n = String(o.id || o).toLowerCase(); for (const [m, rx] of MATRX) if (rx.test(n)) return m; return 'cloth'; }
+/* a soft ring of light that closes on a touched thing and lets go: one small quad, drawn only while it lasts */
+const pressM = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
+  uniforms: { uT: { value: 0 }, uWarm: { value: 1 } }, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
+  vertexShader: `varying vec2 vU;void main(){vU=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader: `varying vec2 vU;uniform float uT,uWarm;void main(){float d=length(vU)*2.;
+    float in_=smoothstep(0.,.16,uT),out_=smoothstep(.16,1.,uT);float r=mix(.82,.62,in_)+.3*out_*(2.-out_);
+    float a=(smoothstep(.13,0.,abs(d-r))*.75+smoothstep(.45,0.,abs(d-r))*.28+smoothstep(r,0.,d)*.16*(1.-out_))*(1.-out_)*(1.-out_)*smoothstep(1.,.9,d);
+    gl_FragColor=vec4(mix(vec3(.9,.92,1.),vec3(1.,.84,.5),uWarm)*a,1.);}`
+}));
+pressM.renderOrder = 21; pressM.frustumCulled = false; pressM.visible = false; scene.add(pressM);
+export const FB = { tapAt: 0, taps: 0 };
+export function press(x, y, z, r = 0.6, warm = 1) {
+  pressM.position.set(x, y, z); pressM.scale.setScalar(Math.max(0.2, r * 1.5)); pressM.quaternion.copy(camera.quaternion);
+  pressM.material.uniforms.uT.value = RM ? 0.16 : 0; pressM.material.uniforms.uWarm.value = warm; pressM.visible = true; FB.tapAt = performance.now(); FB.taps++;
+}
+/* a thing gives under the finger, then springs back (its scale, so a wobble can go on at the same time) */
+const sqs = [];
+export function squash(o, amt = 1) {
+  if (!o || !o.scale) return; let q = sqs.find(q => q.o === o);
+  if (!q) { q = { o, s: o.scale.clone(), t: 0, a: amt }; sqs.push(q); } q.t = 0; q.a = amt;
+  const k = 0.07 * amt; o.scale.set(q.s.x * (1 + k * 0.6), q.s.y * (1 - k), q.s.z * (1 + k * 0.6));                    /* at once: the press is seen in the very next frame */
+}
+/* the whole answer to a finger on a thing. o: p [x,y,z], r (its size), mat, mesh (to squash), v (how loud), far */
+export function touch(o) {
+  const mat = matOf(o), p = o.p;
+  if (p) press(p[0], p[1], p[2], o.far ? Math.hypot(p[0] - camera.position.x, p[1] - camera.position.y, p[2] - camera.position.z) * 0.1 : o.r || 0.6);
+  if (o.mesh) squash(o.mesh, o.hard ? 1.6 : 1);
+  tapSound(mat, o.v == null ? 0.6 : o.v); buzz(o.hard ? (Array.isArray(BUZZ[mat]) ? BUZZ[mat] : BUZZ[mat] + 6) : BUZZ[mat]);
+  return mat;
+}
+/* a finger on the bare ground: the smallest answer, the sound of what is underfoot and a breath of dust */
+export function pat(x, y, z, kind) {
+  tapSound(kind == 'water' ? 'water' : kind == 'wood' ? 'wood' : kind == 'stone' || kind == 'scree' ? 'stone' : kind == 'mud' || kind == 'cob' ? 'clay' : 'ground', 0.3);
+  if (kind != 'water' && kind != 'wood' && kind != 'stone') puff(x, y + 0.04, z, 'dust', 2);
+  buzz(3);
+}
 const wobs = [];
 export function wobble(o) { if (o) wobs.push({ o, t: 0, z: o.userData.rz0 != null ? o.userData.rz0 : (o.userData.rz0 = o.rotation.z) }); }
 export function stepFeedback(dt) {
@@ -73,6 +117,11 @@ export function stepFeedback(dt) {
       Pp.setXYZ(k, Pp.getX(k) + d.v[k * 3] * dt + 0.25 * dt, Pp.getY(k) + d.v[k * 3 + 1] * dt, Pp.getZ(k) + d.v[k * 3 + 2] * dt + 0.18 * dt); A.setX(k, clamp(d.life[k] * 1.6, 0, 1));
     }
     Pp.needsUpdate = true; A.needsUpdate = true;
+  }
+  if (pressM.visible) { const u = pressM.material.uniforms.uT; u.value += dt / 0.55; pressM.quaternion.copy(camera.quaternion); if (u.value >= 1) pressM.visible = false; }
+  for (let i = sqs.length - 1; i >= 0; i--) {
+    const q = sqs[i]; q.t += dt; const k = RM ? (q.t < 0.12 ? 0.07 * q.a : 0) : 0.07 * q.a * Math.cos(q.t * 26) * Math.exp(-q.t * 9);
+    q.o.scale.set(q.s.x * (1 + k * 0.6), q.s.y * (1 - k), q.s.z * (1 + k * 0.6)); if (q.t > 0.7) { q.o.scale.copy(q.s); sqs.splice(i, 1); }
   }
   for (let i = wobs.length - 1; i >= 0; i--) { const w = wobs[i]; w.t += dt; w.o.rotation.z = w.z + Math.sin(w.t * 22) * 0.28 * Math.exp(-w.t * 5); if (w.t > 1.2) { w.o.rotation.z = w.z; wobs.splice(i, 1); } }
   flushGlows();

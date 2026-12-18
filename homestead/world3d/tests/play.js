@@ -12,6 +12,8 @@
    The driver itself is play() in tests/lib.js, shared with every chapter's test. */
 const { launch, open, play, begin, shot, sleep, close, SHOTS } = require('./lib.js');
 const PICK = +(process.env.W3D_PICK || 0), DIR = SHOTS + '/play';
+const BUILT = require('fs').readFileSync(require('path').join(__dirname, '../regions/built.js'), 'utf8'), FILES = ['a_woods', 'b_stream', 'c_caves', 'd_terraces', 'e_gathering', 'f_meadow', 'g_shedding', 'h_end'];
+let LAST = 1; while (LAST < 8 && new RegExp(FILES[LAST] + ':\\s*1').test(BUILT)) LAST++;
 /* the moments worth a picture: a step id, and how long to let it settle first */
 const PICS = { look: 2500, walk: 1500, carve: 1200, edge: 1500, stone: 3500, cairn: 1200, grass: 1500, fluff: 1200, fold: 1500, tracks: 2000, trail1: 2500, twig: 1500, trail2: 3000, layT: 4000, twigs: 1200, wood: 1500, flat: 1500, drill1: 1500, wind: 2500, drill2: 1500,
   dusk: 7000, smoke: 6000, sit: 2000, still: 3000, fox: 6000, foxGo: 2500, heart: 4000, bed: 2500, dawn: 3500, boots: 4000, bells: 5000, meet: 2500, gate: 2500, hook: 3500, see: 1500, back: 2500, last: 1200 };
@@ -33,8 +35,9 @@ const PICS = { look: 2500, walk: 1500, carve: 1200, edge: 1500, stone: 3500, cai
   console.log('order:', r.order.join(' '));
   console.log('signs:', end.signs.join(' ')); console.log('questions:', end.open.join(' | ')); console.log('lowest fps (software rendering):', r.minFps.toFixed(1), ' most draw calls:', r.maxCalls);
   for (const s of ['w_tracks', 'w_twig', 'w_wind', 'w_dusk', 'w_smoke', 'w_still', 'w_water']) if (!end.signs.includes(s)) throw new Error('sign not read: ' + s);
-  if (end.open.length != 6) throw new Error('expected six open questions, got ' + end.open.length);
-  if (!/Chapter One ends here/.test(end.quiet)) throw new Error('no end card');
+  /* with only chapter one built the walk ends at its own card; with more built (regions/built.js) it runs on to the last of them */
+  if (LAST == 1) { if (end.open.length != 6) throw new Error('expected six open questions, got ' + end.open.length); if (!/Chapter One ends here/.test(end.quiet)) throw new Error('no end card'); }
+  else { if (end.open.length < 6) throw new Error('expected at least six open questions, got ' + end.open.length); if (!end.quiet.trim()) throw new Error('no end card'); for (let n = 2; n <= LAST; n++) if (!end.flags['ch' + n]) throw new Error('chapter ' + n + ' was not finished'); }
   if (!end.flags.gone || !end.flags.latched || !(end.flags.sleptFire || end.flags.sleptPines)) throw new Error('the morning did not happen: ' + JSON.stringify(end.flags));
   if (!end.flags.ch1) throw new Error('the last step did not set ch1');
   if (!end.founders.some(f => f.id == 'tamsin')) throw new Error('Tamsin is not a founder');

@@ -39,17 +39,20 @@ const PAINT_V = `
 attribute vec3 color;attribute vec3 aOut;attribute float aSway;
 varying vec3 vC;varying vec3 vN;varying vec3 vW;
 ${COMMON}
-uniform float uOutW,uOutMin;
+uniform float uOutW,uOutMin,uLean;
 void main(){
   vec4 wp=modelMatrix*vec4(position,1.);
   float g=smoothstep(.2,1.,sin(dot(wp.xz,vec2(.8,.6))*.11-uTime*.9));
   wp.x+=(sin(uTime*1.1+wp.x*.3+wp.z*.2)*.1+g*.16)*aSway*uWind;
   wp.z+=(cos(uTime*.9+wp.x*.2)*.07+g*.1)*aSway*uWind;
+  #ifndef HANDS
+  if(uVision>0.){float hh=max(wp.y-uVisPt.y-.4,0.);vec2 to=uVisPt.xz-wp.xz;float tl=length(to)+.001;wp.xz+=to/tl*min(hh*hh*.035,tl*.6)*uVision*uLean;}
+  #endif
   vN=normalize(mat3(modelMatrix)*normal);vC=color;vW=wp.xyz;
   vec4 mv=viewMatrix*wp;
   #ifdef OUTLINE
   vec3 on=normalize(mat3(viewMatrix)*mat3(modelMatrix)*aOut);
-  mv.xyz+=on*clamp(-mv.z*uOutW,uOutMin,.16);
+  mv.xyz+=on*clamp(-mv.z*uOutW,uOutMin,.16)*(1.+uVision*uLean*(.7+.7*sin(uTime*1.3+wp.x*.2)));
   #endif
   gl_Position=projectionMatrix*mv;
   #ifdef HANDS
@@ -59,7 +62,7 @@ void main(){
 const PAINT_F = `
 varying vec3 vC;varying vec3 vN;varying vec3 vW;
 ${COMMON}
-uniform vec3 uInk;uniform float uGlowAdd,uSolid;
+uniform vec3 uInk;uniform float uGlowAdd,uSolid,uAlive;
 void main(){
   #ifdef OUTLINE
   gl_FragColor=vec4(applyFog(mix(uInk,uInk*uShadow*1.8,.5),vW),1.);
@@ -74,7 +77,7 @@ void main(){
   vec3 L=uFirePos-vW;float fl=fireAt(vW);
   float fb=smoothstep(-.15,.1,dot(n,normalize(L)))*.6+smoothstep(.45,.55,dot(n,normalize(L)))*.5;
   c+=vC*uFireCol*fl*(.3+fb*1.3);
-  c+=vC*uGlowAdd;
+  c+=vC*(uGlowAdd+uAlive*uDeep*.3);
   #ifdef GHOST
   /* someone who is here and not here: whole in the middle, thin at the edges, thinner when not looked at */
   float nv=abs(dot(n,normalize(cameraPosition-vW)));float ga=mix(.22,1.,smoothstep(.08,.62,nv))*uSolid;
@@ -87,7 +90,7 @@ void main(){
 }`;
 export function paintMat(opt = {}) {
   return new THREE.ShaderMaterial({
-    uniforms: { ...U, uOutW: { value: opt.w || 0.0042 }, uOutMin: { value: opt.min || 0.012 }, uInk: { value: C('#3a2430') }, uGlowAdd: { value: opt.glow || 0 }, uSolid: { value: 1 } },
+    uniforms: { ...U, uOutW: { value: opt.w || 0.0042 }, uOutMin: { value: opt.min || 0.012 }, uInk: { value: C('#3a2430') }, uGlowAdd: { value: opt.glow || 0 }, uSolid: { value: 1 }, uAlive: { value: opt.alive || 0 }, uLean: { value: RM ? 0 : 1 } },
     vertexShader: PAINT_V, fragmentShader: PAINT_F,
     defines: Object.assign(opt.outline ? { OUTLINE: 1 } : {}, opt.hands ? { HANDS: 1 } : {}, opt.inside ? { INSIDE: 1 } : {}, opt.ghost ? { GHOST: 1, GHOSTRATE: RM ? '0.' : '18.' } : {}), side: opt.outline ? THREE.BackSide : (opt.side || THREE.FrontSide)
   });

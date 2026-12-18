@@ -1,48 +1,156 @@
 /* game: the small engine the regions plug into. A region declares signs, questions, things, steps and spots; this file
    walks the steps one at a time, shows the one ring and its few words, keeps what was learned, moves me between places,
-   and saves after every step. Nothing here knows about any one place. See PLUGIN.md. */
+   builds a region when I come near it and lets it go when I am far, and saves after every step.
+   Nothing here knows about any one place. See PLUGIN.md and BUILD.md. */
 import { THREE, RM, COARSE, INSTANT, $, clamp, sm, val, arr } from './base.js';
-import { U, camera } from './gfx.js';
-import { S, G, save, load, wipe, hasSave } from './state.js';
+import { U, camera, scene } from './gfx.js';
+import { S, G, save, load, wipe, hasSave, blank } from './state.js';
 import { PLACES, place, here } from './places.js';
 import { P, walk, goTo, stopWalk } from './player.js';
 import { cam, firstPerson, refreshView } from './camera.js';
-import { handPop, heldModel, strike } from './hands.js';
+import { handPop, heldModel, strike, carry } from './hands.js';
 import { buzz, bloom, puff, wobble, wash, glowSlot, eyesShut, wakeEyes } from './feedback.js';
-import { showCues, ring, showMark } from './cues.js';
-import { sfx, sfxAt, loop, emit, sounds, preload, humTo, swell, chime, owl, setRoom, ringing, memory, bell } from '../audio/audio.js';
+import { showCues, ring, showMark, refreshGlyphs } from './cues.js';
+import { sfx, sfxAt, loop, emit, sounds, preload, humTo, swell, chime, owl, setRoom, ringing, memory, bell, voice, pimSound } from '../audio/audio.js';
 import { write, hush, SIGNS, journalBusy } from '../ui/journal.js';
 import { setNeed, hideNeed } from '../ui/need.js';
 import { page } from '../ui/page.js';
+import { GLYPHS } from '../ui/glyphs.js';
 import { QUESTIONS, signToast, showBookButton, closeBook } from '../ui/book.js';
-import { setMood, outdoors } from '../world/sky.js';
+import { setMood, outdoors, starLine, STARS } from '../world/sky.js';
+import { Builder, painted, INK, INKLEAF } from '../world/paint.js';
+import { colliders, tree, pine, willow, cairn, quad, handMark, jar, crock, lamp } from '../world/props.js';
+import { MAP, ZONES, PATHS, FX, FZ, allowed, route, clampTo, zoneDist, zoneAt } from '../world/map.js';
+import { hgt, pathX, streamX, onDirt } from '../world/land.js';
+import { water } from '../world/water.js';
+import { rain, hail } from '../world/weather.js';
+import { grow } from '../world/gathering.js';
+import { founder, founderNear, faces } from './founders.js';
+import { clock, phase } from './clock.js';
+import { vision, drawnTrail } from './vision.js';
+import { sense, calm, syncBody, needWords } from './body.js';
+import { PUZ, solved, checkSolve, zoneTest, hintThing } from './puzzle.js';
+import { loadChapter, chapterOf, TITLES, WORDS } from './chapters.js';
 
 export const REGIONS = [], THINGS = {}, STEPS = [], SPOTS = [];
-export function region(id, def) { REGIONS.push(Object.assign({ id }, def)); }
+let booted = false;
+/* a region file calls this once. After boot (a chapter fetched later) it is taken in at once. */
+export function region(id, def) { const r = Object.assign({ id, chapter: 1 }, def); REGIONS.push(r); if (booted) define(r); return r; }
 
-/* ---- what a region is handed */
+/* ---- what a region is handed. Each region gets its own copy with solid, leaf and group (see define) */
+const lights = [], beds = {}, surfs = [], walls = [];
 export const api = {
   S, G, P, cam, U, place, PLACES, write, sfx, sfxAt, loop, emit, swell, chime, owl, puff, wobble, wash, buzz, glowSlot, setMood, heldModel, strike, humTo, ringing, memory, bell, eyesShut, wakeEyes, facing: p => facing(p),
   f: k => !!S.f[k], set: (k, v = 1) => { S.f[k] = v; }, read: id => S.signs.includes(id), has: id => S.held.R == id || S.held.L == id,
   hold, drop, enter, sit, rise, lie, veil, run, sync, finish, goTo,
-  after(sec, fn) { return setTimeout(fn, INSTANT ? Math.min(sec * 1000, 120) : sec * 1000 / G.speed); }
+  after(sec, fn) { return setTimeout(fn, INSTANT ? Math.min(sec * 1000, 120) : sec * 1000 / G.speed); },
+  /* the one land */
+  MAP, ZONES, PATHS, FX, FZ, hgt, pathX, streamX, zoneAt, water, grow,
+  /* who is met, and how they are spoken with */
+  founder: (id, o) => founder(id, o), voice, talk: (def, done) => openTalk(def, done),
+  pim(pos, kind = 'laugh') { return pimSound(pos, kind, () => [P.x, P.z]); },
+  /* the day, sleep, and what is seen with the eyes shut */
+  clock, phase, sleep: (p, done) => goSleep(p, done), vision, drawnTrail, faces,
+  /* the body and what it can read */
+  sense, calm, carry: (name, fill, o) => { carry(name, fill, o); if (name) hold(name); else drop(true); },
+  /* puzzles */
+  solved, zoneTest,
+  /* weather, stars, a light */
+  rain, hail, starLine, STARS, light(p, level) { lights.push([p[0], p[1], p[2], level]); },
+  /* a zone's bed of sound: [[loop, vol], ...]. Cross-faded by how far I am from the zone (or 'cave', 'house': while I am in that place) */
+  bed(zone, list) { beds[zone] = list; },
+  /* shared makers */
+  quad, handMark, jar, crock, lamp, tree, pine, willow, cairn,
+  surf(fn) { surfs.push(fn); return fn; }, wall(fn) { walls.push(fn); return fn; }, collider(c) { colliders.push(c); return c; }
 };
 api.S = S;
 
-export function boot() {
+/* ---- taking a region in: its signs, things, steps and spots. Nothing is built yet. */
+function define(r) {
+  if (r.defined) return; r.defined = true;
+  for (const k in r.signs || {}) { SIGNS[k] = r.signs[k]; r.signs[k].region = r; }
+  Object.assign(QUESTIONS, r.questions || {});
+  if (r.glyphs) { Object.assign(GLYPHS, r.glyphs); refreshGlyphs(); }
+  const a = r.api = Object.create(api); a.region = r; a.own = { cols: [], rooms: [], surfs: [], walls: [], founders: [], places: [] };
+  a.room = () => { const g = new THREE.Group(); g.visible = false; scene.add(g); a.own.rooms.push(g); return g; };
+  a.place = (id, def) => { const p = place(id, def); p.region = r; if (!a.own.places.includes(id)) a.own.places.push(id); return p; };
+  a.founder = (id, o) => { const fo = founder(id, o); a.own.founders.push(fo); return fo; };
+  a.collider = c => { colliders.push(c); a.own.cols.push(c); return c; };
+  a.surf = fn => { surfs.push(fn); a.own.surfs.push(fn); return fn; }; a.wall = fn => { walls.push(fn); a.own.walls.push(fn); return fn; };
+  const into = () => ({ solid: a.solid, leaf: a.leaf, cols: a.own.cols });
+  a.tree = (x, z, s, o) => tree(x, z, s, Object.assign({ into: into() }, o)); a.pine = (x, z, s, o) => pine(x, z, s, Object.assign({ into: into() }, o));
+  a.willow = (x, z, s, o) => willow(x, z, s, Object.assign({ into: into() }, o)); a.cairn = (x, z, s, skip) => cairn(x, z, s, skip, a.solid, a.own.cols);
+  for (const k in r.things || {}) THINGS[k] = Object.assign({ id: k, place: 'out', r: 1, stand: 1, region: r }, r.things[k]);
+  (r.steps || []).forEach(s => {
+    s.region = r; s.ch = r.chapter;
+    if (s.page && s.page.choices.length > 3) throw new Error(s.id + ': more than three choices');
+    if (s.talk && (s.talk.answers || []).length + (s.talk.quiet ? 1 : 0) > 3) throw new Error(s.id + ': a talk has at most three answers, counting quiet');
+    if (s.sleep && (s.sleep.places.length < 2 || s.sleep.places.length > 3)) throw new Error(s.id + ': two or three places to sleep');
+    if (s.solve) PUZ[s.id] = s;
+    STEPS.push(s);
+  });
+  (r.spots || []).forEach(s => { s.region = r; SPOTS.push(s); });
+}
+/* build what is seen. Safe to run again after the region was let go. */
+function build(r, now) {
+  if (r.built || r.building) return; r.building = true;
+  const a = r.api, old = r.id == 'a_woods';                /* chapter one bakes into the two shared meshes, and is never let go */
+  a.solid = new Builder(); a.leaf = new Builder(); a.group = new THREE.Group();
+  if (r.sounds) sounds(r.sounds);
+  if (r.build) r.build(a);
+  const bake = () => {
+    if (!old) { if (a.solid.p.length) a.group.add(painted(a.solid.build(), INK)); if (a.leaf.p.length) a.group.add(painted(a.leaf.build(), INKLEAF)); }
+    a.solid = a.leaf = null; outdoors.add(a.group); r.built = true; r.building = false; r.near = true; if (r.sync) r.sync(S.f, a);
+  };
+  if (now) bake(); else jobs.push(bake);
+}
+function free(r) {
+  const a = r.api, o = a.own;
+  const drop_ = g => { g.traverse(m => { if (m.geometry) m.geometry.dispose(); }); if (g.parent) g.parent.remove(g); };
+  drop_(a.group); o.rooms.forEach(drop_); o.rooms.length = 0;
+  o.cols.forEach(c => { const i = colliders.indexOf(c); if (i >= 0) colliders.splice(i, 1); }); o.cols.length = 0;
+  o.surfs.forEach(fn => { const i = surfs.indexOf(fn); if (i >= 0) surfs.splice(i, 1); }); o.walls.forEach(fn => { const i = walls.indexOf(fn); if (i >= 0) walls.splice(i, 1); }); o.surfs.length = o.walls.length = 0;
+  o.founders.forEach(fo => fo.remove()); o.founders.length = 0; o.places.forEach(id => { if (PLACES[id] && id != 'out') PLACES[id].groups = []; });
+  a.group = null; r.built = false; r.near = false;
+}
+/* which regions are built, drawn, or let go: by how far I am from their zone */
+const jobs = [];
+let nearT = 0;
+export function regionsNear(now) {
   for (const r of REGIONS) {
-    Object.assign(SIGNS, r.signs || {}); Object.assign(QUESTIONS, r.questions || {}); if (r.sounds) sounds(r.sounds);
-    if (r.build) r.build(api);
-    for (const k in r.things || {}) THINGS[k] = Object.assign({ id: k, place: 'out', r: 1, stand: 1 }, r.things[k]);
-    (r.steps || []).forEach(s => STEPS.push(s)); (r.spots || []).forEach(s => SPOTS.push(s));
+    if (!r.defined) continue;
+    const mine = here().region === r, out = !!here().outdoor;
+    const d = !r.zone || !ZONES[r.zone] ? 0 : mine ? 0 : out ? zoneDist(r.zone, P.x, P.z) : r.built && r.near ? 0 : 999;
+    if (!r.built) { if (d < 90 && (now || (!G.talk && !G.vision && !G.page))) build(r, now || r.chapter == 1); continue; }
+    r.near = d < 150; if (r.api.group) r.api.group.visible = r.near;
+    if (!r.near && S.ch - r.chapter >= 2 && r.zone != 'a' && r.zone != 'e' && r.chapter != 1) free(r);
   }
 }
-export function sync() { for (const r of REGIONS) if (r.sync) r.sync(S.f, api); }
+export const loaded = () => REGIONS.filter(r => r.built).map(r => r.id);
+export const drawn = zone => REGIONS.some(r => r.built && r.near && r.zone == zone && r.steps && r.steps.length);
+
+export function boot() {
+  REGIONS.sort((a, b) => a.chapter - b.chapter);
+  for (const r of REGIONS) define(r);
+  for (const r of REGIONS) if (r.chapter == 1 || !r.zone) build(r, true);
+  booted = true;
+  /* the open land: where I may stand, the way a tapped walk goes, and what is underfoot */
+  const out = PLACES.out; if (out) {
+    const surf0 = out.surf, light0 = out.light;
+    delete out.bounds;
+    out.allow = (x, z) => allowed(x, z, S.ch); out.clamp = (x0, z0, x1, z1) => clampTo(x0, z0, x1, z1, S.ch);
+    out.route = (x0, z0, x1, z1, via) => route(x0, z0, x1, z1, S.ch, via);
+    out.walls = walls;
+    out.surf = (x, z) => { for (const fn of surfs) { const k = fn(x, z); if (k) return k; } const w = water(); if (w.over(x, z)) return 'water'; return surf0 ? surf0(x, z) : null; };
+    out.light0 = light0;
+  }
+}
+export function sync() { for (const r of REGIONS) if (r.built && r.sync) r.sync(S.f, r.api); syncBody(S.f); }
 
 /* ---- things: where they are */
 const out3 = [0, 0, 0];
 export function tp(t) { const p = val(t.p, camera); out3[0] = p[0]; out3[2] = p[2]; out3[1] = t.far ? p[1] : p[1] + (PLACES[t.place] || here()).floor(p[0], p[2]); return out3; }
-const shown = t => t.place == G.place && (!t.show || t.show(S.f, S));
+const shown = t => t.place == G.place && (!t.region || t.region.built) && (!t.show || t.show(S.f, S));
 function standPoint(t, s) {
   const st = (s && s.stand) || t.stand; if (Array.isArray(st)) return st;
   const p = val(t.p, camera), far = firstPerson() ? 0.4 : 0;
@@ -56,7 +164,7 @@ export function hold(id) { if (S.held.R == id || S.held.L == id) return; if (!S.
 export function drop(id) { if (id === true) S.held.R = S.held.L = null; else { if (S.held.L == id) S.held.L = null; if (S.held.R == id) { S.held.R = S.held.L; S.held.L = null; } } chip(); }
 
 /* ---- a rule: the few things an act can do. Any key may be left out.
-   sfx, take, give, set, mood, sign, ask, say, do(api), then(api) (after the words are written) */
+   sfx, take, give, set, unset, mood, phase, sign, ask, say, talk, do(api), then(api) (after the words are written) */
 export function run(r, after) {
   if (typeof r == 'function') r = r(api);
   if (!r) { if (after) after(); return; }
@@ -66,39 +174,86 @@ export function run(r, after) {
   if (r.set) arr(r.set).forEach(k => { S.f[k] = 1; });
   if (r.unset) arr(r.unset).forEach(k => { delete S.f[k]; });
   if (r.mood) setMood(...arr(r.mood));
+  if (r.phase) phase(...arr(r.phase));
   const lines = arr(val(r.say, S.f, api)).filter(Boolean).slice();
   if (r.sign && !S.signs.includes(r.sign)) { S.signs.push(r.sign); const g = (SIGNS[r.sign] || {}).glyph; lines.push(() => { signToast(g); sfx('arc_page', 0.12, 1.2); chime(); buzz([8, 40, 8]); }, { sign: r.sign }); }
   if (r.ask && !S.asked.includes(r.ask)) { S.asked.push(r.ask); lines.push(() => { showBookButton(); swell(0.05, 4); }, '{note:' + QUESTIONS[r.ask] + '}'); }
   if (r.do) r.do(api);
-  sync();
+  sync(); G.solveCheck = true;
   const fin = (r.then || after) ? () => { if (r.then) r.then(api); if (after) after(); } : null;
+  if (r.talk) { const go = () => openTalk(r.talk, fin); if (lines.length) write(lines, go); else go(); return; }
   if (lines.length) write(lines, fin); else if (fin) fin();
 }
 
 /* ---- steps */
 export const cur = () => G.ended ? null : STEPS[G.si];
 const stepIndex = id => STEPS.findIndex(s => s.id == id);
+function showNeed() { if (!S.need) return; const w = needWords(S.need, S.f); if (w) setNeed(w[0], w[1], w[2]); else hideNeed(); }
 export function goStep(i) {
   while (STEPS[i] && STEPS[i].if && !STEPS[i].if(S.f, S)) i++;
-  G.si = i; G.stepAt = G.t; G.doing = false; G.lookT = 0; const s = STEPS[i];
+  G.si = i; G.stepAt = G.t; G.doing = false; G.lookT = 0; G.hintT = 0; G.hint = null; const s = STEPS[i];
   if (!s) { S.step = 'end'; save(); return finish(); }
+  if (s.ch && s.ch != S.ch) S.ch = s.ch;
   S.step = s.id; S.pos = [P.x, P.z, cam.yaw]; S.place = G.place;
   if (s.need) S.need = s.need.slice(); else if (s.why && S.need) S.need = [S.need[0], s.why];
-  if (S.need) setNeed(S.need[0], S.need[1]);
+  showNeed();
   save();
+  if (s.sleep || s.next) loadChapter(s.ch + 1);          /* the next chapter's file is fetched while this one ends */
   if (s.enter) s.enter(api);
-  if (s.page) openPage(s, i);
+  if (s.page) openPage(s, i); else if (s.talk) { G.doing = true; openTalk(s.talk, () => { G.doing = false; advance(i); }, s.id); } else if (s.sleep) openSleep(s, i);
 }
-function advance(i) { if (G.si == i) goStep(i + 1); }
+/* a step with next: 1 ends its chapter */
+function advance(i) {
+  if (G.si != i) return; const s = STEPS[i];
+  if (!s || !s.next) return goStep(i + 1);
+  const n = s.ch || 1; S.f['ch' + n] = 1; S.ch = n + 1; save(); G.doing = true;
+  loadChapter(n + 1).then(() => {
+    G.doing = false; const nx = STEPS[i + 1];
+    if (!nx) { S.ch = n; return goStep(i + 1); }
+    sync(); const st = nx.region.start; if (st && st.phase) phase(st.phase, 40);
+    if (TITLES[n + 1]) write('{note:' + TITLES[n + 1] + '}');
+    goStep(i + 1);
+  });
+}
 function openPage(s, i) {
   G.doing = true;
   page(arr(val(s.page.say, S.f)), s.page.choices.map(([label, rule]) => [label, () => { G.doing = false; G.still = 0; run(rule, () => advance(i)); }]), s.id);
 }
+/* a talk: a founder's lines, then at most three ways to answer, one of which may be to say nothing for a while */
+export function openTalk(def, done, id) {
+  const ans = def.answers || [], n = ans.length + (def.quiet ? 1 : 0); if (n > 3) throw new Error('a talk has at most three answers, counting quiet');
+  const fo = founderNear(def.who, G.place, P.x, P.z); G.talk = { who: def.who }; if (fo) fo.talking = true;
+  const lines = []; arr(val(def.say, S.f, api)).filter(Boolean).forEach(l => { if (l && l.say) lines.push(() => voice(def.who, def.mood, fo ? [fo.at[0], fo.y + 1.5, fo.at[1]] : null)); lines.push(l); });
+  const end = rule => { G.talk = null; if (fo) fo.talking = false; G.still = 0; run(rule, done); };
+  if (!n) return write(lines, () => end(null));
+  page(lines, ans.map(([w, rule]) => [w, () => end(rule)]), id || 'talk', def.quiet ? { sec: def.quiet[0] / G.speed, words: 'or say nothing', fn: () => end(def.quiet[1]) } : null);
+}
+/* sleep: the page asks where; then I walk there, lie down, dream, and wake at first light a day later */
+function openSleep(s, i) {
+  G.doing = true; const d = s.sleep;
+  page(arr(val(d.say, S.f)), d.places.map(p => [p.words, () => goSleep(p, () => { G.doing = false; advance(i); })]), s.id);
+}
+export function goSleep(p, done) {
+  G.still = 0; if (G.sitting) rise();
+  const down = () => {
+    stopWalk(); G.napping = true; lie();
+    api.after(1.8, () => { eyesShut(); api.after(1.4, () => vision('dream', { say: val(p.dream, S.f), then() {
+      S.f['slept' + p.id] = 1; S.day = (S.day || 1) + 1; phase('first', 0.01);
+      const w = Object.assign({ x: p.at[0], z: p.at[1] }, p.wake), wake = () => {
+        P.x = w.x; P.z = w.z; if (w.yaw != null) { cam.yaw = w.yaw; P.h = w.yaw + Math.PI; } cam.lp = 0.05;
+        rise(); G.napping = false; if (here().outdoor) setMood('dawn', 0.01); clock.applied = 'dawn'; sync(); wakeEyes(RM ? 1 : 5); save();
+        run(val(p.notice, S.f, api), done);
+      };
+      if (w.place && w.place != G.place) enter(w.place, { veil: false, then: wake }); else wake();
+    } })); });
+  };
+  if (p.place && p.place != G.place) enter(p.place, { x: p.at[0], z: p.at[1], then: down }); else goTo(p.at[0], p.at[1], down);
+}
 export function doStep() {
-  const s = cur(); if (!s || G.doing || s.page) return; const i = G.si, t = THINGS[s.t];
+  const s = cur(); if (!s || G.doing || s.page || s.talk || s.sleep || s.solve) return; const i = G.si, t = THINGS[s.t];
   if (t && !s.near && !s.look && !s.still && !t.far) { P.reach = 1; react(t); } else if (s.hands) { handPop(); buzz(10); }
   if (s.teach) S.taught[s.id] = 1;
-  if (s.wait) { G.doing = true; run(s, () => { G.doing = false; advance(i); }); }
+  if (s.wait || s.next) { G.doing = true; run(s, () => { G.doing = false; advance(i); }); }
   else { run(s); goStep(i + 1); }
 }
 export function react(t) {
@@ -106,24 +261,27 @@ export function react(t) {
   if (!t.far) { const p = tp(t); puff(p[0], p[1] + 0.1, p[2], t.puff || 'dust', 7); }
   G.glint = { t, a: 0 }; sfx('cloth_1', 0.07, 1.7); buzz(12);
 }
-/* use a thing: walk to it, then do the step it belongs to, or just look at it */
+const plain = s => s && !s.look && !s.still && !s.page && !s.talk && !s.sleep && !s.solve;
+/* use a thing: walk to it, then do the step it belongs to, or (in a puzzle) use it, or just look at it */
 export function useThing(t) {
-  const s = cur(), mine = s && s.t == t.id && !s.look && !s.still && !s.page;
+  const s = cur(), mine = plain(s) && s.t == t.id, puz = s && s.solve && t.use;
   const act = () => {
     const now = cur(); if (!t.far) { const p = val(t.p, camera); P.h = Math.atan2(p[0] - P.x, p[2] - P.z); }
     if (mine && now === s && !G.doing) { if (!s.near) doStep(); }
-    else if (t.look && !journalBusy()) { if (!t.far) { P.reach = 1; react(t); } run(val(t.look, S.f, api)); }
+    else if (puz && now === s && !G.doing && !journalBusy()) { P.reach = 1; react(t); G.hintT = 0; G.hint = null; run(val(t.use, S.f, api)); }
+    else if (t.look && !journalBusy() && !G.talk) { if (!t.far) { P.reach = 1; react(t); } run(val(t.look, S.f, api)); }
   };
   if (t.far) return act();
   if (G.sitting) { if (G.keepSeat) return; rise(); }
-  const sp = standPoint(t, mine ? s : null); goTo(sp[0], sp[1], act);
+  const sp = standPoint(t, mine ? s : null); goTo(sp[0], sp[1], act, mine ? s.via : null);
 }
 /* the words on the ring were tapped (or Enter pressed): the same as tapping the thing itself */
 export function useCurrent() {
-  const s = cur(); if (!s || !G.started || G.ended || G.doing || G.frozen) return;
+  const s = cur(); if (!s || !G.started || G.ended || G.doing || G.frozen || G.vision) return;
+  if (s.solve) { if (G.hint) useThing(G.hint); return; }
   if (s.hands) return doStep();
   const t = THINGS[s.t]; if (!t || s.look || s.still) return;
-  if (s.near) { if (G.sitting) { if (G.keepSeat) return; rise(); } const sp = standPoint(t, s); goTo(sp[0], sp[1]); } else useThing(t);
+  if (s.near) { if (G.sitting) { if (G.keepSeat) return; rise(); } const sp = standPoint(t, s); goTo(sp[0], sp[1], null, s.via); } else useThing(t);
 }
 
 /* ---- taps */
@@ -133,16 +291,16 @@ function thingAt(x, y) {
   const s = cur(); let best = null, bd = 1e9;
   for (const k in THINGS) {
     const t = THINGS[k]; if (!shown(t) || t.quiet) continue;
-    const isCur = s && s.t == k && !s.look; if (!isCur && !t.look) continue;
+    const isCur = (s && s.t == k && !s.look && !s.solve) || G.hint === t, puz = s && s.solve && t.use; if (!isCur && !t.look && !puz) continue;
     const p = tp(t); screenOf(p); if (so.z > 1) continue;
-    const dist = t.far ? 60 : Math.hypot(camera.position.x - p[0], camera.position.z - p[2]); if (!isCur && !t.far && dist > 14) continue;
+    const dist = t.far ? 60 : Math.hypot(camera.position.x - p[0], camera.position.z - p[2]); if (!isCur && !t.far && dist > (puz ? 24 : 14)) continue;
     const rad = t.far ? 70 : Math.max(isCur ? 44 : 30, (t.r * (isCur ? 0.62 : 0.4)) / Math.max(dist, 0.3) * innerHeight / (2 * Math.tan(camera.fov * Math.PI / 360)));
     const d = Math.hypot(so.x - x, so.y - y) / rad; if (d < 1 && d - (isCur ? 0.5 : 0) < bd) { bd = d - (isCur ? 0.5 : 0); best = t; }
   }
   return best;
 }
 export function tap(x, y) {
-  if (!G.started || G.ended || G.frozen || G.page || G.book || G.lying) return;
+  if (!G.started || G.ended || G.frozen || G.page || G.book || G.lying || G.vision) return;
   G.still = 0;
   const t = thingAt(x, y); bloom(x, y, !!t); if (t) { buzz(6); useThing(t); return; }
   if (G.sitting) { if (G.keepSeat) return; rise(); }
@@ -162,7 +320,7 @@ function setPlace(id) {
   G.place = S.place = id; const pl = PLACES[id];
   for (const k in PLACES) PLACES[k].groups.forEach(g => { g.visible = false; });
   pl.groups.forEach(g => { g.visible = true; }); outdoors.visible = !!pl.outdoor; U.uPlayer.value.y = pl.outdoor ? 1 : 0;
-  setRoom(pl.outdoor ? 0 : 1, 2.2); for (const r of REGIONS) if (r.lazy && r.lazy[id]) preload(r.lazy[id]);          /* a room muffles the world; its own sounds are fetched as I come in */
+  setRoom(pl.outdoor ? 0 : 1, 2.2, pl.room); for (const r of REGIONS) if (r.lazy && r.lazy[id]) preload(r.lazy[id]);          /* a room muffles the world; its own sounds are fetched as I come in */
 }
 /* o: x, z, yaw (where I arrive and which way I face), veil (false to cut without the fade), mood secs, then */
 export function enter(id, o = {}) {
@@ -171,8 +329,8 @@ export function enter(id, o = {}) {
     setPlace(id); const pl = PLACES[id];
     if (o.x != null) { P.x = o.x; P.z = o.z; } if (o.yaw != null) { cam.yaw = o.yaw; P.h = o.yaw + Math.PI; cam.lp = 0; cam.auto = 2; }
     stopWalk(); refreshView(); if (pl.enter) pl.enter(api);
-    const m = val(pl.mood, S.f); if (m) setMood(m, o.mood == null ? 0.01 : o.mood);
-    sync(); if (o.then) o.then(api);
+    const m = val(pl.mood, S.f); if (m) setMood(m, o.mood == null ? 0.01 : o.mood); clock.applied = '';
+    regionsNear(true); sync(); if (o.then) o.then(api);
   };
   if (o.veil === false) go(); else veil(go);
 }
@@ -180,22 +338,36 @@ export function sit(x, z, fx, fz, keep = true) { stopWalk(); G.sitting = true; G
 export function rise() { G.sitting = false; G.keepSeat = false; G.lying = false; G.lookAt = null; G.warmHands = false; cam.auto = 0; }
 export function lie() { stopWalk(); G.lying = true; }
 
-/* ---- beginning, going on, ending */
-export function start(fresh) {
-  if (fresh || !hasSave()) wipe();
-  const ok = !fresh && load(); api.S = S;
-  let i = 0;
-  if (ok) { i = stepIndex(S.step); if (i < 0) i = 0; const rs = STEPS[i].resume; if (rs) i = Math.max(0, stepIndex(rs)); if (STEPS[i].back) { S.pos = STEPS[i].back.pos; S.place = STEPS[i].back.place; } }
-  const first = (REGIONS.find(r => r.start) || {}).start || { place: 'out', x: 0, z: 0, yaw: 0 };
-  setPlace(ok && S.place ? S.place : first.place);
-  if (ok && S.pos) { P.x = S.pos[0]; P.z = S.pos[1]; cam.yaw = S.pos[2]; } else { P.x = first.x; P.z = first.z; cam.yaw = first.yaw; }
-  P.h = cam.yaw + Math.PI; const m = val(here().mood, S.f); if (m) setMood(m, 0.01);
+/* ---- beginning, going on, ending. dbg: { ch, flags, step, phase } from the address (the debug start) */
+export function start(fresh, dbg) {
+  if (dbg) blank(); else if (fresh || !hasSave()) wipe();
+  let ok = !dbg && !fresh && load(); api.S = S; for (const r of REGIONS) if (r.api) r.api.S = S;
+  let i = 0, first = (REGIONS.find(r => r.start) || {}).start || { place: 'out', x: 0, z: 0, yaw: 0 };
+  if (dbg) {
+    const R = REGIONS.find(r => r.chapter == dbg.ch && r.steps && r.steps.length) || REGIONS[0];
+    for (const r of REGIONS) if (r.chapter < dbg.ch) { (r.canon || []).forEach(k => { S.f[k] = 1; }); for (const k in r.signs || {}) if (!S.signs.includes(k)) S.signs.push(k); for (const k in r.questions || {}) if (!S.asked.includes(k)) S.asked.push(k); }
+    for (let n = 1; n < dbg.ch; n++) S.f['ch' + n] = 1;
+    (dbg.flags || []).forEach(k => { if (k[0] == '!') delete S.f[k.slice(1)]; else if (k) S.f[k] = 1; });
+    S.ch = R.chapter; S.day = R.chapter; S.phase = dbg.phase || (R.start && R.start.phase) || 'afternoon';
+    i = Math.max(0, dbg.step ? stepIndex(dbg.step) : STEPS.findIndex(s => s.region === R)); first = Object.assign({ place: 'out' }, first, R.start);
+    if (dbg.step && STEPS[i].back) { first = Object.assign({}, first, { place: STEPS[i].back.place, x: STEPS[i].back.pos[0], z: STEPS[i].back.pos[1], yaw: STEPS[i].back.pos[2] }); }
+  } else if (ok) {
+    if (S.step == 'end') { i = STEPS.findIndex(s => s.ch == S.ch + 1); if (i < 0) { wipe(); ok = false; i = 0; api.S = S; for (const r of REGIONS) if (r.api) r.api.S = S; } else S.ch++; }
+    else { i = stepIndex(S.step); if (i < 0) i = 0; const rs = STEPS[i].resume; if (rs) i = Math.max(0, stepIndex(rs)); if (STEPS[i].back) { S.pos = STEPS[i].back.pos; S.place = STEPS[i].back.place; } }
+  }
+  const want = (ok && S.place) || first.place || 'out';
+  if (ok && S.pos) { P.x = S.pos[0]; P.z = S.pos[1]; cam.yaw = S.pos[2]; } else { P.x = first.x; P.z = first.z; cam.yaw = first.yaw || 0; }
+  if (want != 'out') for (const r of REGIONS) { if (PLACES[want] && PLACES[want].groups.length) break; if (r.defined && r.chapter <= S.ch) build(r, true); }      /* a room is made by the region that owns it */
+  setPlace(PLACES[want] ? want : 'out'); regionsNear(true);
+  P.h = cam.yaw + Math.PI; const m = val(here().mood, S.f); if (m) setMood(m, 0.01); clock.applied = '';
   if (here().enter) here().enter(api);
   refreshView(); sync(); chip(); if (S.signs.length || S.asked.length) showBookButton();
   G.restored = ok; return i;
 }
-export function finish() {
+/* the end card. words: what it says (a chapter's own last line); else the chapter that just ended is named */
+export function finish(words) {
   if (G.ended) return; G.ended = true; hideNeed(); $('label').classList.remove('on'); $('teach').classList.remove('on'); closeBook(); hush();
+  const n = chapterOf(S.f); if (typeof words == 'string') $('quiet').textContent = words; else if (n > 1) $('quiet').textContent = 'Chapter ' + WORDS[n] + ' ends here.';
   const ol = $('open'); ol.innerHTML = ''; S.asked.forEach(id => { if (!QUESTIONS[id]) return; const li = document.createElement('li'); li.textContent = QUESTIONS[id]; ol.appendChild(li); });
   const e = $('end'); e.style.display = 'flex'; void e.offsetWidth; e.classList.add('on');
   loop('loop_wind_1', 0.08, 5);
@@ -207,32 +379,40 @@ const shimmer = glowSlot(1, 0.86, 0.55);
 export function facing(p) { camera.getWorldDirection(fwd); tq.set(p[0] - camera.position.x, p[1] - camera.position.y, p[2] - camera.position.z).normalize(); return Math.acos(clamp(tq.dot(fwd), -1, 1)); }
 export function updateGame(dt, t) {
   const s = cur(), tg = s && THINGS[s.t], L = $('label'), T = $('teach'), busy = journalBusy();
-  if (G.started && !G.ended && s && !G.doing && !G.frozen) {
+  /* regions come and go as I walk; one small job a frame */
+  if (jobs.length && !G.talk && !G.vision) jobs.shift()(); else if ((nearT -= dt) < 0) { nearT = 0.5; regionsNear(false); }
+  if (G.started && !G.ended && s && !G.doing && !G.frozen && !G.vision) {
     const p = tg && tp(tg);
-    if (s.near && tg && tg.place == G.place && Math.hypot(P.x - p[0], P.z - p[2]) < s.near) doStep();
+    if (s.solve) {
+      if (!busy && (G.solveCheck || t - (G.solveAt || 0) > 1)) { G.solveCheck = false; G.solveAt = t; const w = checkSolve(s, api); if (w) { const i = G.si; G.doing = true; G.hint = null; run(val(s.done, S.f, api), () => { G.doing = false; advance(i); }); } }
+      if (!G.doing && s.hint && !busy) { G.hintT = (G.hintT || 0) + dt; if (G.hintT > s.hint.after && !G.hint) G.hint = hintThing(s, THINGS, shown, P); if (G.hint && !shown(G.hint)) G.hint = null; }
+    }
+    else if (s.page || s.talk || s.sleep) {}
+    else if (s.near && tg && tg.place == G.place && Math.hypot(P.x - p[0], P.z - p[2]) < s.near) doStep();
     else if (s.look && tg && cam.intro >= 1 && !G.lying) { if (facing(p) < s.look) { G.lookT += dt; if (G.lookT > 0.5) doStep(); } else G.lookT = 0; }
     else if (s.still && G.sitting && G.still > s.still) doStep();
     else if (s.auto != null && !busy && t - G.stepAt > s.auto && (!s.when || s.when(S.f))) doStep();
   }
   /* spots: a few words for arriving somewhere, once */
-  if (G.started && !G.ended && !busy && !G.page) for (const sp of SPOTS) {
-    if (S.seen[sp.id] || (sp.place || 'out') != G.place || (sp.when && !sp.when(S.f)) || Math.hypot(P.x - sp.at[0], P.z - sp.at[1]) > sp.r) continue;
+  if (G.started && !G.ended && !busy && !G.page && !G.talk && !G.vision) for (const sp of SPOTS) {
+    if (S.seen[sp.id] || (sp.place || 'out') != G.place || (sp.region && !sp.region.built) || (sp.when && !sp.when(S.f)) || Math.hypot(P.x - sp.at[0], P.z - sp.at[1]) > sp.r) continue;
     S.seen[sp.id] = 1; run(sp); break;
   }
   /* the camera leans toward what I need */
   G.focus = null;
-  const c2 = cur(), t2 = c2 && THINGS[c2.t];
+  const c2 = cur(), t2 = c2 && (c2.solve ? G.hint : THINGS[c2.t]);
   if (t2 && t2.place == G.place && !c2.look && !t2.far && t - G.stepAt > (c2.delay || 0)) { const p = tp(t2); G.focus = { p: [p[0], p[1], p[2]], flat: t2.flat, noLook: c2.noLook }; }
   /* the ring */
-  const ready = c2 && G.started && !G.ended && !G.doing && !G.frozen && !G.page && t - G.stepAt > (c2.delay == null ? 0.6 : c2.delay) && !G.lying;
+  const ready = c2 && G.started && !G.ended && !G.doing && !G.frozen && !G.page && !G.vision && !G.talk && t - G.stepAt > (c2.delay == null ? 0.6 : c2.delay) && !G.lying;
   const ringOn = ready && t2 && t2.place == G.place && !c2.look && !c2.still && !t2.far && !c2.hands;
   ring.material.uniforms.uA.value += ((ringOn ? 1 : 0) - ring.material.uniforms.uA.value) * Math.min(1, dt * 3);
   let labOn = false;
   /* a few words that teach one verb, the first time it is needed. They take the place of the words on the ring, so
      there is never more than one thing asking */
   const tw = ready && c2.teach && !S.taught[c2.id] && !busy ? val(typeof c2.teach == 'object' ? (COARSE ? c2.teach.touch : c2.teach.mouse) : c2.teach) : '';
-  if (ready && (c2.label || tw) && (t2 ? t2.place == G.place : true) && !c2.still) {
-    let seen = false, txt = tw || c2.label; const base = txt;
+  const words = c2 && (c2.solve ? (t2 ? t2.label || c2.label : '') : c2.label);
+  if (ready && (words || tw) && (t2 ? t2.place == G.place : !c2.solve) && !c2.still) {
+    let seen = false, txt = tw || words; const base = txt;
     if (c2.hands || c2.look || !t2) { seen = true; so.x = innerWidth / 2; so.y = innerHeight * (c2.hands ? 0.66 : 0.3) + 46; }
     else {
       const p = tp(t2); if (!t2.far) { ring.position.set(p[0], p[1], p[2]); ring.scale.setScalar(t2.r * (RM ? 1 : 1 + 0.045 * Math.sin(t * 2.2))); if (t2.flat) { ring.rotation.set(-Math.PI / 2, 0, 0); ring.position.y += 0.1; } else ring.quaternion.copy(camera.quaternion); }
@@ -247,22 +427,34 @@ export function updateGame(dt, t) {
   L.classList.toggle('on', labOn);
   const tw2 = labOn ? '' : tw;
   if (tw2 && T.textContent != tw2) T.textContent = tw2; T.classList.toggle('on', !!tw2);
-  /* glyphs hang over signs not yet read */
+  /* glyphs hang over signs not yet read. Some need a changed body (when) or a sense come back (tier) */
   cues.length = 0;
-  if (G.started && !G.ended) for (const id in SIGNS) {
-    const sg = SIGNS[id]; if (!sg.at || S.signs.includes(id) || (sg.place || 'out') != G.place || (sg.when && !sg.when(S.f))) continue;
+  if (G.started && !G.ended && !G.vision) { const tier = sense(); for (const id in SIGNS) {
+    const sg = SIGNS[id]; if (!sg.at || S.signs.includes(id) || (sg.place || 'out') != G.place || (sg.region && !sg.region.built) || (sg.tier && tier < sg.tier) || (sg.when && !sg.when(S.f))) continue;
     const p = val(sg.at, camera), d = Math.hypot(camera.position.x - p[0], camera.position.z - p[2]);
-    cues.push({ p, glyph: sg.glyph, a: sg.far ? 0.85 : (S.f.sharp ? sm(46, 14, d) : sm(26, 9, d)) * 0.95, far: sg.far, d });      /* sharper senses see a sign from farther off */
-  }
+    cues.push({ id, p, glyph: sg.glyph, a: sg.far ? 0.85 : (S.f.sharp ? sm(46, 14, d) : sm(26, 9, d)) * 0.95, far: sg.far, d });      /* sharper senses see a sign from farther off */
+  } }
   cues.sort((a, b) => a.d - b.d); showCues(cues, t);
   /* a glint on a thing just used */
   if (G.glint) { G.glint.a += dt; const g = G.glint; if (g.a > 0.6 || g.t.far) G.glint = null; else { const p = tp(g.t); shimmer(p[0], p[1] + 0.05, p[2], 1.2 * (1 - g.a / 0.6), 210); } } else shimmer(0, -99, 0, 0, 1);
+  /* the beds of sound, by how near their zone is */
+  const on = G.started && !G.ended ? 1 : 0;
+  for (const z in beds) { const k = on * (ZONES[z] ? (here().outdoor ? sm(70, 8, zoneDist(z, P.x, P.z)) : 0) : (G.place == z ? 1 : 0)); beds[z].forEach(([n, v, rate]) => emit('bed_' + z + '_' + n, n, null, v * k, 4, { rate, near: !ZONES[z] })); }
+}
+export const shownCues = () => cues.map(c => c.id);
+/* the one warm light: the place's own, or the strongest a region asked for this frame */
+export function warmLight(t, flick) {
+  const pl = here(), l0 = pl.light0 || pl.light; let best = l0 ? l0(t, flick) : 0, bk = best / (1 + ((U.uFirePos.value.x - P.x) ** 2 + (U.uFirePos.value.z - P.z) ** 2) * 0.045);
+  for (const l of lights) { const k = l[3] / (1 + ((l[0] - P.x) ** 2 + (l[2] - P.z) ** 2) * 0.045); if (k > bk) { bk = k; best = l[3] * flick; U.uFirePos.value.set(l[0], l[1], l[2]); } }
+  lights.length = 0; U.uFire.value = best;
 }
 /* for the play tests: what to do next, and where it is on the screen */
 export function target() {
-  const s = cur(); if (!s || G.ended) return null; const t = THINGS[s.t];
-  const kind = G.page ? 'choice' : G.doing || G.frozen ? 'wait' : s.look ? 'look' : s.still ? 'still' : s.hands ? 'hands' : s.auto != null ? 'wait' : s.near ? 'near' : 'tap';
-  const o = { id: s.id, kind, name: s.t || null, label: s.label || '', place: G.place, teaching: !!(s.teach && !S.taught[s.id]) };
-  if (t && t.place == G.place) { const p = tp(t); screenOf(p); o.x = so.x; o.y = so.y; o.front = so.z < 1; tmpV.set(p[0], p[1], p[2]).applyMatrix4(camera.matrixWorldInverse); o.side = tmpV.x < 0 ? -1 : 1; o.dist = Math.hypot(P.x - p[0], P.z - p[2]); o.far = !!t.far; }
+  const s = cur(); if (!s || G.ended) return null; const t = s.solve ? G.hint : THINGS[s.t];
+  const kind = G.vision ? 'wait' : G.page ? 'choice' : G.doing || G.frozen ? 'wait' : s.solve ? 'solve' : s.look ? 'look' : s.still ? 'still' : s.hands ? 'hands' : s.auto != null ? 'wait' : s.near ? 'near' : 'tap';
+  const o = { id: s.id, kind, name: (t && t.id) || s.t || null, label: s.label || '', place: G.place, teaching: !!(s.teach && !S.taught[s.id]), ch: S.ch };
+  const where = (t, o) => { const p = tp(t); screenOf(p); o.x = so.x; o.y = so.y; o.front = so.z < 1; tmpV.set(p[0], p[1], p[2]).applyMatrix4(camera.matrixWorldInverse); o.side = tmpV.x < 0 ? -1 : 1; o.dist = Math.hypot(P.x - p[0], P.z - p[2]); o.far = !!t.far; return o; };
+  if (t && t.place == G.place) where(t, o);
+  if (s.solve) { o.ways = Object.keys(s.solve); o.uses = []; for (const k in THINGS) { const th = THINGS[k]; if (th.use && shown(th)) o.uses.push(where(th, { id: k, way: th.way || null, wx: tp(th)[0], wz: tp(th)[2] })); } }
   return o;
 }

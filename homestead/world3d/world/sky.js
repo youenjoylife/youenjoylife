@@ -12,6 +12,15 @@ export const MOODS = {
   dusk:  { shadow: '#5a5f9c', light: '#ffd9b4', fog: '#9a8fb6', glow: '#f5a96c', skyTop: '#262c58', skyMid: '#75659a', skyLow: '#f0a070', cloud: '#c79aa6', far: '#7d76a8', mid: '#5f6d8c', near: '#4f6a56', star: 0.7, fogK: 0.0095, sun: [-0.85, 0.16, -0.45] },
   ember: { shadow: '#96586a', light: '#ffe2a4', fog: '#d79f78', glow: '#ffd58a', skyTop: '#46355c', skyMid: '#b96f72', skyLow: '#ffcb80', cloud: '#f0b890', far: '#a8788c', mid: '#8b7468', near: '#7a7a4c', star: 0.8, fogK: 0.0095, sun: [-0.85, 0.14, -0.45] },
   night: { shadow: '#353b70', light: '#99a2d6', fog: '#343a66', glow: '#6c6fa6', skyTop: '#0d1029', skyMid: '#1e2450', skyLow: '#454778', cloud: '#3c4170', far: '#2c305c', mid: '#262b52', near: '#222a48', star: 1.5, fogK: 0.011, sun: [0.25, 0.4, -1] },
+  /* the day moods of the later zones (BUILD.md 2.5): the water, the west slope, the beds, the yard, the bald crown */
+  stream: { shadow: '#4f6a7c', light: '#fff2cc', fog: '#b7cdbf', glow: '#fff0b8', skyTop: '#6a98c4', skyMid: '#bcd6d2', skyLow: '#f6e8b8', cloud: '#fff6e0', far: '#8fa6b8', mid: '#7f9c90', near: '#6f9060', star: 0, fogK: 0.0125, sun: [-0.6, 0.55, -0.5] },
+  slope: { shadow: '#62688e', light: '#ffeab8', fog: '#cdbf9e', glow: '#ffcf88', skyTop: '#5c7eb4', skyMid: '#c0b4b8', skyLow: '#ffd494', cloud: '#ffe4bc', far: '#978fae', mid: '#7f8c92', near: '#6f8c5c', star: 0, fogK: 0.0088, sun: [-0.8, 0.34, -0.45] },
+  terraces: { shadow: '#5d6e6a', light: '#fff0bc', fog: '#d2cf9c', glow: '#ffe08e', skyTop: '#6690c0', skyMid: '#c4d2bc', skyLow: '#f8e6a4', cloud: '#fff4d6', far: '#93a2a8', mid: '#84987c', near: '#768f52', star: 0, fogK: 0.0086, sun: [-0.5, 0.6, 0.5] },
+  yard: { shadow: '#6e6472', light: '#ffe9b4', fog: '#dcc39a', glow: '#ffc980', skyTop: '#5e7eb2', skyMid: '#cbb7ae', skyLow: '#ffd592', cloud: '#ffe6c0', far: '#9d92a8', mid: '#88897c', near: '#7a8a56', star: 0, fogK: 0.0084, sun: [-0.7, 0.4, 0.3] },
+  meadow: { shadow: '#5f6c96', light: '#fff4d2', fog: '#c9d2d0', glow: '#ffe2a2', skyTop: '#4f7cc0', skyMid: '#a9c6da', skyLow: '#f2e6c0', cloud: '#ffffff', far: '#8b9cc0', mid: '#7f94a0', near: '#72905e', star: 0, fogK: 0.0058, sun: [-0.6, 0.5, -0.3] },
+  /* rooms: a cold cave by one lamp, a round house by its hearth. Neither is ever black */
+  cave: { shadow: '#3b4660', light: '#c8cfdc', fog: '#2c3446', glow: '#ffd58a', skyTop: '#1a2030', skyMid: '#222a3c', skyLow: '#2c3446', cloud: '#2c3446', far: '#222a3c', mid: '#222a3c', near: '#222a3c', star: 0, fogK: 0.03, sun: [0.3, 0.7, 0.5] },
+  house: { shadow: '#5c4648', light: '#f2ddb4', fog: '#4a3a36', glow: '#ffd58a', skyTop: '#2a2028', skyMid: '#3a2c30', skyLow: '#4a3a36', cloud: '#4a3a36', far: '#3a2c30', mid: '#3a2c30', near: '#3a2c30', star: 0, fogK: 0.02, sun: [0.2, 0.8, 0.4] },
   dawn:  { shadow: '#9a7f86', light: '#fff0c8', fog: '#f1d6a6', glow: '#ffd58a', skyTop: '#86a6c4', skyMid: '#f3caa0', skyLow: '#ffe2a0', cloud: '#fbeccb', far: '#c9aa94', mid: '#a99c7a', near: '#8c9a5c', star: 0, fogK: 0.0072, sun: [0.9, 0.3, 0.2] }
 };
 for (const m in MOODS) { for (const k of K) MOODS[m][k] = C(MOODS[m][k]); MOODS[m].sun = new THREE.Vector3(...MOODS[m].sun).normalize(); }
@@ -46,6 +55,7 @@ void main(){
 }`
 }));
 dome.frustumCulled = false; dome.renderOrder = -10;
+const DOME_R = 470;
 export const moon = dome.material.uniforms;
 
 const stars = (() => {
@@ -60,6 +70,36 @@ const stars = (() => {
   }));
   st.frustumCulled = false; st.renderOrder = -9; return st;
 })();
+
+/* ---- a few bright stars that can be joined into lines, the way Oona reads the sky. STARS[i] is where star i stands:
+   [east of north in radians, height above the horizon in radians]. starLine([i, j, ...]) pencils a line through them
+   (a star may also be given as [bearing, height]); it draws itself over two seconds and returns { clear() }. */
+export const STARS = [[0.15, 0.62], [0.5, 0.78], [0.86, 0.6], [1.2, 0.9], [-0.3, 0.5], [-0.7, 0.72], [-1.1, 0.55], [1.7, 0.5], [2.3, 0.7], [2.9, 0.45], [-1.8, 0.8], [-2.5, 0.6]];
+const starDir = s => { const [a, e] = Array.isArray(s) ? s : STARS[s] || STARS[0]; return new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)); };
+const bright = (() => {
+  const p = new Float32Array(STARS.length * 3); STARS.forEach((s, i) => { const d = starDir(i).multiplyScalar(DOME_R); p[i * 3] = d.x; p[i * 3 + 1] = d.y; p[i * 3 + 2] = d.z; });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+  const m = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms: { uPx: { value: 1 }, uA: { value: 0 }, uTime: U.uTime }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `uniform float uPx;void main(){vec4 p=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.);gl_Position=p.xyww;gl_PointSize=7.*uPx;}`,
+    fragmentShader: `uniform float uA;void main(){vec2 q=gl_PointCoord-.5;float d=length(q);float a=smoothstep(.5,.0,d)*.5+smoothstep(.16,.04,d)+max(0.,1.-abs(q.x)*14.)*max(0.,1.-d*2.2)*.5+max(0.,1.-abs(q.y)*14.)*max(0.,1.-d*2.2)*.5;gl_FragColor=vec4(vec3(1.,.95,.84)*a*uA,1.);}` }));
+  m.frustumCulled = false; m.renderOrder = -9; return m;
+})();
+const lineMat = new THREE.ShaderMaterial({ uniforms: { uA: { value: 0 }, uK: { value: 0 } }, transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide,
+  vertexShader: `attribute float aT;varying float vT;varying vec2 vU;void main(){vT=aT;vU=uv;vec4 p=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.);gl_Position=p.xyww;}`,
+  fragmentShader: `varying float vT;varying vec2 vU;uniform float uA,uK;void main(){float e=1.-abs(vU.y-.5)*2.;float a=smoothstep(0.,.6,e)*step(vT,uK)*(.6+.4*sin(vT*90.))*uA;if(a<.02)discard;gl_FragColor=vec4(vec3(.93,.9,1.),a*.8);}` });
+const lines = [];
+export function starLine(list) {
+  const pts = list.map(starDir), pos = [], aT = [], uv = [], idx = [], n = pts.length; if (n < 2) return { clear() {} };
+  const W = 0.006, side = new THREE.Vector3(); let k = 0;
+  for (let i = 0; i < n - 1; i++) for (let j = 0; j <= 6; j++) {
+    const d = pts[i].clone().lerp(pts[i + 1], j / 6).normalize(); side.crossVectors(d, pts[i + 1].clone().sub(pts[i])).normalize().multiplyScalar(W);
+    const a = d.clone().add(side).multiplyScalar(DOME_R - 4), b = d.clone().sub(side).multiplyScalar(DOME_R - 4), t = (i + j / 6) / (n - 1);
+    pos.push(a.x, a.y, a.z, b.x, b.y, b.z); aT.push(t, t); uv.push(t, 0, t, 1); if (j) idx.push(k - 2, k - 1, k, k, k - 1, k + 1); k += 2;
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aT', new THREE.Float32BufferAttribute(aT, 1)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+  const mat = lineMat.clone(), m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = -8.8; outdoors.add(m);
+  const L = { m, k: RM ? 1 : 0, gone: false, clear() { L.gone = true; } }; lines.push(L); return L;
+}
 
 /* far mountain, middle hills, near hills: flat painted layers that go pastel with distance */
 const ridges = [];
@@ -125,8 +165,8 @@ export function buildMist() {
 }
 /* everything that is only there under the open sky hangs on this one group, so a room can switch it all off at once */
 export const outdoors = new THREE.Group(); scene.add(outdoors);
-outdoors.add(dome, stars, ...ridges, clouds);
-onResize(q => { stars.material.uniforms.uPx.value = Math.max(1, q.dpr); });
+outdoors.add(dome, stars, bright, ...ridges, clouds);
+onResize(q => { stars.material.uniforms.uPx.value = Math.max(1, q.dpr); bright.material.uniforms.uPx.value = Math.max(1, q.dpr); });
 onQuality(q => mists.forEach(m => m.visible = q.mist));
 
 const tc = new THREE.Color();
@@ -137,7 +177,9 @@ export function updateSky(dt, t) {
   U.uShadow.value.copy(c.shadow); U.uLight.value.copy(c.light); U.uFogCol.value.copy(c.fog); U.uGlowCol.value.copy(c.glow);
   const su = dome.material.uniforms; su.uTop.value.copy(c.skyTop); su.uMid.value.copy(c.skyMid); su.uLow.value.copy(c.skyLow);
   su.uMoonA.value += ((m.star > 0.05 ? 1 : 0.12) - su.uMoonA.value) * k;
-  stars.material.uniforms.uA.value = sky.star;
+  stars.material.uniforms.uA.value = sky.star; bright.material.uniforms.uA.value = Math.min(1, sky.star) * (0.8 + 0.3 * U.uLift.value);
+  for (let i = lines.length - 1; i >= 0; i--) { const L = lines[i], u = L.m.material.uniforms; L.k = Math.min(1, L.k + dt / 2); u.uK.value = L.k; u.uA.value += ((L.gone ? 0 : Math.min(1, sky.star)) - u.uA.value) * Math.min(1, dt * 2);
+    if (L.gone && u.uA.value < 0.02) { outdoors.remove(L.m); L.m.geometry.dispose(); L.m.material.dispose(); lines.splice(i, 1); } }
   ridges.forEach(r => r.material.uniforms.uCol.value.copy(c[r.userData.mood]));
   clouds.children[0].material.uniforms.uCol.value.copy(c.cloud); clouds.rotation.y = t * 0.0018 * U.uWind.value;
   su.uMoonR.value = 0.135 * (1 + 0.13 * U.uQuiet.value + 0.05 * U.uWarm.value);

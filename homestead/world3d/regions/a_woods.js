@@ -7,67 +7,36 @@ import { U, camera, Q } from '../core/gfx.js';
 import { region, sit } from '../core/game.js';
 import { G } from '../core/state.js';
 import { P } from '../core/player.js';
-import { flat, clearing, hgt, onDirt, pathX, woodsAt } from '../world/land.js';
+import { hgt, onDirt, pathX, woodsAt } from '../world/land.js';
+import { MAP, FX, FZ, streamX } from '../world/map.js';
 import { M, box, cyl, ball, shade2, vary, paintMat, made, INKTHIN, MAT2 } from '../world/paint.js';
-import { SOLID, LEAF, colliders, stoneC, wood, woodD, tree, pine, cairn } from '../world/props.js';
+import { SOLID, LEAF, colliders, stoneC, wood, woodD, tree, pine, cairn, quad, handMark } from '../world/props.js';
 import { outdoors } from '../world/sky.js';
 import { makeFire } from '../world/fire.js';
 import { motes } from '../world/motes.js';
 
 /* ---- where things are. North is -z; the valley is to the west (-x); the trail is pathX(z) */
-const WAKE = { x: -2, z: 44 }, CARVE = { x: 1.15, z: 36.6 }, GAP = [pathX(26), 1.9, 26];
+const at = p => ({ x: p[0], z: p[1] });
+const WAKE = at(MAP.wake), CARVE = { x: 1.15, z: 36.6 }, GAP = [pathX(26), 1.9, 26];
 const KID = { x: pathX(23.5) + 1.7, z: 23.5 }, STONE = { x: pathX(23.5) + 0.95, z: 24.4 };
-const SEEP = { x: pathX(16) - 3.1, z: 16 }, GTUFT = { x: pathX(19.5) + 1.4, z: 19.6 }, TRACKS = { x: pathX(13.6) - 0.5, z: 13.6 };
-const ROCK = { x: pathX(3), z: 3 }, TWIG = { x: pathX(-2.5) + 1.0, z: -2.5 }, DEER = { x: pathX(-11.5) + 0.3, z: -11.5 };
-export const FX = pathX(-15) + 3.6, FZ = -15;
+const SEEP = at(MAP.seep), GTUFT = { x: pathX(19.5) + 1.4, z: 19.6 }, TRACKS = { x: pathX(13.6) - 0.5, z: 13.6 };
+const ROCK = at(MAP.rock), TWIG = { x: pathX(-2.5) + 1.0, z: -2.5 }, DEER = { x: pathX(-11.5) + 0.3, z: -11.5 };
+export { FX, FZ };
 const WIND = [0.8, 0.6];                                              /* the way the grass leans: away from the valley */
 const SEAT = { x: FX - WIND[0] * 2.7, z: FZ - WIND[1] * 2.7 }, UPWIND = [FX - WIND[0] * 2.05, FZ - WIND[1] * 2.05];
 const TUFT = { x: FX - 1.0, z: FZ + 3.0 }, DEADFALL = { x: FX + 3.6, z: FZ + 2.4 }, SNAG = { x: FX + 2.9, z: FZ - 3.6 }, FLAT = { x: FX + 1.25, z: FZ - 1.05 };
 const RMARK = { a: 3.9 }, BED = { x: FX - 0.2, z: FZ + 2.3 }, PINES = { x: FX + 7.2, z: FZ - 0.6 };
 const F1 = { x: FX + 0.68, z: FZ + 3.26 }, F0 = { x: FX + 12, z: FZ + 6 };
-const PEN = { x: pathX(-52) + 5.5, z: -52, r: 4.2 }, KEEP = { x: pathX(-52) + 0.55, z: -50.0 }, GATE = { x: PEN.x - 4.12, z: PEN.z - 0.79 };
+const PEN = { x: MAP.pen[0], z: MAP.pen[1], r: 4.2 }, KEEP = { x: pathX(-52) + 0.55, z: -50.0 }, GATE = at(MAP.gate);
 const LICHEN = { x: pathX(-30) + 2.2, z: -30 }, WARM = { x: pathX(-39), z: -39 };
-const streamX = z => pathX(z) - 78 + 7 * Math.sin(z * 0.045), STREAM = [streamX(-85), hgt(streamX(-85), -85) + 0.6, -85];
+const STREAM = [MAP.ford[0], hgt(MAP.ford[0], -85) + 0.6, -85];
 
 const A = {}, anim = { gate: 0, flat: 0 };
-let fire, smoke, fox, foxT = null, deerT = null, keeperMat;
+let fire, smoke, fox, foxT = null, deerT = null;
 const Y = hgt, NEED_FIRE = 'make a fire before dark';
 
-/* an open hand, cut small: the mark the founders left. Drawn in the XY plane, facing +z */
-function handMark(b, s, col = vary('#ecdcb2', 0.03)) {
-  b.add(ball(1, 1), M(0, 0, 0, 0, 0, 0, 0.05 * s, 0.055 * s, 0.006 * s), col, { round: true });
-  [-0.038, -0.013, 0.013, 0.038].forEach((x, i) => b.add(box(0.017 * s, (0.075 + (i == 1 || i == 2 ? 0.014 : 0)) * s, 0.008 * s), M(x * s * 1.15, 0.09 * s, 0, 0, 0, -x * 5), col, { round: true }));
-  b.add(box(0.018 * s, 0.06 * s, 0.008 * s), M(-0.066 * s, 0.012 * s, 0, 0, 0, 0.95), col, { round: true });
-}
-/* a four-legged animal from a few forms: it faces +z. One maker serves the deer, the fox and the goats */
-function quad(k) {
-  const g = new THREE.Group(), top = k.tall + k.girth, mat = k.mat || MAT2;
-  g.add(made(b => {
-    b.add(ball(1, 2), M(0, top, 0, 0, 0, 0, k.girth, k.girth * 0.92, k.len / 2), k.col, { round: true });
-    for (const [sx, sz] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) b.add(cyl(k.girth * 0.24, k.girth * 0.14, k.tall + k.girth * 0.4, 5), M(sx * k.girth * 0.5, k.tall / 2 + k.girth * 0.15, sz * k.len * 0.33), k.legc || k.col);
-  }, INKTHIN, mat));
-  const head = new THREE.Group(); head.position.set(0, top + k.girth * 0.25, k.len * 0.4); g.add(head);
-  head.add(made(b => {
-    const hy = k.neck * 0.92, hz = k.neck * 0.5, gi = k.girth;
-    b.add(cyl(gi * 0.38, gi * 0.55, k.neck * 1.1, 6), M(0, k.neck * 0.4, k.neck * 0.2, 0.5, 0, 0), k.col);
-    b.add(ball(1, 2), M(0, hy, hz, 0.25, 0, 0, gi * 0.44, gi * 0.44, gi * 0.62), k.col, { round: true });
-    b.add(ball(1, 1), M(0, hy - gi * 0.1, hz + gi * 0.62, 0.3, 0, 0, gi * 0.22, gi * 0.2, gi * 0.38), k.nose || k.col, { round: true });
-    for (const s of [-1, 1]) {
-      b.add(new THREE.ConeGeometry(gi * 0.17, k.ear, 4), M(s * gi * 0.36, hy + gi * 0.44, hz - gi * 0.12, -0.2, 0, -s * k.earOut), k.earc || k.col);
-      b.add(ball(0.013 + gi * 0.03, 1), M(s * gi * 0.37, hy + gi * 0.1, hz + gi * 0.3), vary('#241a1c', 0.02), { round: true });
-      if (k.horn) b.add(cyl(0.008, 0.022, k.horn, 5), M(s * gi * 0.2, hy + gi * 0.5, hz - gi * 0.2, -0.75, 0, -s * 0.25), vary('#6a5a4a', 0.06));
-    }
-    if (k.beard) b.add(new THREE.ConeGeometry(gi * 0.12, gi * 0.6, 4), M(0, hy - gi * 0.55, hz + gi * 0.5, Math.PI, 0, 0), k.nose || k.col);
-  }, INKTHIN, mat));
-  const tail = new THREE.Group(); tail.position.set(0, top + k.girth * 0.25, -k.len / 2); g.add(tail);
-  tail.add(made(b => k.tail(b), INKTHIN, mat));
-  g.userData = { head, tail, top }; return g;
-}
-
 function build(api) {
-  /* the lie of the land: level where people sat and kept animals, worn earth at the ring, the pen and the seep */
-  flat(FX, FZ, 3.2, 8); flat(PEN.x - 1, PEN.z, 6, 11); flat(SEEP.x, SEEP.z, 1.6, 5); flat(WAKE.x, WAKE.z, 2, 6);
-  clearing(FX, FZ, 2.3); clearing(PEN.x, PEN.z, 4.7); clearing(SEEP.x + 0.9, SEEP.z, 1.7); clearing(ROCK.x, ROCK.z, 1.5);
+  /* the lie of the land (level ground, worn earth) is shaped for every chapter in world/map.js */
 
   /* ---- trees. The woods I wake in, the wooded hill to the east, a few on the shoulder, and many far off */
   const scatter = (n, gap, pick, ok) => { const pts = []; for (let i = 0; pts.length < n && i < n * 40; i++) { const [x, z] = pick(); if (!ok(x, z) || pts.some(p => Math.hypot(p[0] - x, p[1] - z) < gap)) continue; pts.push([x, z]); } return pts; };
@@ -191,37 +160,15 @@ function build(api) {
       tail: b => b.add(ball(1, 1), M(0, 0.05, -0.02, -0.6, 0, 0, 0.03, 0.06, 0.03), vary(c, 0.05), { round: true }) }); outdoors.add(g); return g; };
     A.goats = [[goat('#e9dfcc', '#8a6a4a', 1), -1.6, 0.6, 1.9], [goat('#6a5040', '#3a2c26', 0.92), 0.2, -1.9, -0.6], [goat('#f1e9da', '#c9b08a', 0.62), -0.7, 1.9, 2.6]];
     A.goats.forEach(([g, dx, dz, h]) => { g.position.set(PEN.x + dx, Y(PEN.x + dx, PEN.z + dz), PEN.z + dz); g.rotation.y = h; });
-    /* the keeper of the goats */
-    keeperMat = paintMat({ ghost: true, side: THREE.DoubleSide, glow: 0.06 });
-    A.keeper = made(b => {
-      const dress = shade2('#5f7058', '#9aa67a', 0.1, 1.3), skin = vary('#d2a67c', 0.03), shawl = vary('#b5683a', 0.06), straw = vary('#d9c48a', 0.06);
-      const prof = [[0.0, 0.02], [0.37, 0.02], [0.35, 0.4], [0.25, 0.98], [0.215, 1.26], [0.24, 1.39], [0.19, 1.46], [0.08, 1.51], [0.0, 1.51]].map(p => new THREE.Vector2(p[0], p[1]));
-      b.add(new THREE.LatheGeometry(prof, 12), M(0, 0, 0, 0, 0, 0, 1, 1, 0.8), dress);
-      b.add(new THREE.TorusGeometry(0.17, 0.085, 6, 12), M(0, 1.4, 0, Math.PI / 2 + 0.12, 0, 0), shawl);
-      b.add(ball(0.14, 2), M(0, 1.66, 0.01), skin, { round: true }); b.add(ball(0.146, 2), M(0, 1.69, -0.035, 0, 0, 0, 1, 0.95, 1), vary('#8a8078', 0.05), { round: true });
-      b.add(cyl(0.035, 0.05, 0.5, 6), M(0.02, 1.3, -0.17, 0.12, 0, 0), vary('#8a8078', 0.05));
-      for (const sx of [-1, 1]) b.add(ball(0.017, 1), M(sx * 0.05, 1.672, 0.134), vary('#3a2a2a', 0.02), { round: true });                                                              /* a long grey plait */
-      b.add(cyl(0.4, 0.42, 0.025, 14), M(0, 1.78, 0, 0.1, 0, 0.04), straw); b.add(cyl(0.13, 0.16, 0.13, 10), M(0, 1.85, 0, 0.1, 0, 0.04), straw);
-      b.add(cyl(0.05, 0.06, 0.52, 6), M(0.27, 1.14, 0.06, -0.35, 0, 0.12), dress); b.add(ball(0.055, 1), M(0.3, 0.9, 0.16), skin, { round: true });           /* an arm, a hand on the rail */
-      b.add(cyl(0.05, 0.06, 0.52, 6), M(-0.27, 1.14, 0.02, -0.1, 0, -0.1), dress); b.add(ball(0.055, 1), M(-0.3, 0.88, 0.05), skin, { round: true });
-      b.add(cyl(0.016, 0.02, 1.7, 5), M(-0.34, 0.86, 0.1, 0.05, 0, 0.03), vary('#7c5e46', 0.06));                                                            /* her stick */
-    }, null, keeperMat);
-    A.keeper.position.set(KEEP.x, Y(KEEP.x, KEEP.z), KEEP.z); A.keeper.rotation.y = Math.atan2(0 - 0.6, 1); A.keeper.visible = false; outdoors.add(A.keeper);
+    /* the keeper of the goats: the first of the founders */
+    A.keeper = api.founder('tamsin', { at: [KEEP.x, KEEP.z], when: f => !!f.dawn && !f.gone });
   }
   /* small marks to find on the way down: lichen on a trunk, and the warm trail */
   pine(LICHEN.x, LICHEN.z, 1.1);
   A.lichen = add(b => { for (let i = 0; i < 9; i++) b.add(ball(1, 1), M(rr(-0.12, 0.12), rr(-0.4, 0.4), rr(-0.02, 0.02), 0, 0, 0, rr(0.04, 0.08), rr(0.04, 0.09), 0.012), vary(i % 2 ? '#a9b48c' : '#c2c8a0', 0.08), { round: true }); }, LICHEN.x - 0.25, 1.2, LICHEN.z, null, paintMat({ glow: 0.08 }));
   A.lichen.rotation.y = -Math.PI / 2;
 
-  /* ---- far down: the stream, a thread of light in the fold of the valley */
-  { const pos = [], idx = []; let k = 0;
-    for (let z = 130; z >= -230; z -= 6) { const x = streamX(z), w = 1.5 + 0.5 * Math.sin(z * 0.2), y = Y(x, z) + 0.35; pos.push(x - w, y, z, x + w, y, z); if (k) idx.push(k * 2 - 2, k * 2 - 1, k * 2, k * 2, k * 2 - 1, k * 2 + 1); k++; }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
-    A.stream = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: { uFogCol: U.uFogCol, uGlowCol: U.uGlowCol, uLight: U.uLight, uTime: U.uTime, uFogK: U.uFogK }, side: THREE.DoubleSide,
-      vertexShader: `varying vec3 vW;void main(){vW=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
-      fragmentShader: `varying vec3 vW;uniform vec3 uFogCol,uGlowCol,uLight;uniform float uTime,uFogK;void main(){float d=length(vW-cameraPosition);float f=1.-exp(-d*d*uFogK*uFogK*.35);
-        float s=.82+.18*sin(vW.z*.9+uTime*1.6);vec3 c=mix(vec3(.62,.76,.86),vec3(1.,.97,.9),.45)*uLight*s+uGlowCol*.2;gl_FragColor=vec4(mix(c,uFogCol,clamp(f,0.,.8)),1.);}` }));
-    A.stream.frustumCulled = false; outdoors.add(A.stream); }
+  /* far down, the stream is a thread of light in the fold of the valley: world/water.js draws it for every chapter */
 
   /* ---- what the hands can carry */
   api.heldModel('the small stone', stoneFill(0.36), { pos: [0, 0.05, -0.04] });
@@ -235,7 +182,7 @@ function build(api) {
   api.heldModel('the hearth board', b => { b.add(box(0.15, 0.018, 0.06), M(0, 0.012, 0, 0, 0.3, 0), vary('#b89a6a', 0.05), { round: true }); b.add(ball(0.011, 1), M(0.03, 0.022, 0.018), vary('#241a1c', 0.03), { round: true }); }, { pos: [0, 0.035, -0.04] });
 
   api.place('out', {
-    outdoor: true, floor: hgt, step: 'grass', dirt: onDirt, colliders, bounds: { x0: -25, x1: 27, z0: -61, z1: 53 },
+    outdoor: true, floor: hgt, step: 'grass', dirt: onDirt, colliders,
     surf: (x, z) => Math.hypot(x - ROCK.x, z - ROCK.z) < 1.7 ? 'stone' : woodsAt(x, z) > 0.5 ? 'leaf' : null,
     mood: f => f.dawn ? 'dawn' : f.night ? 'night' : f.lit ? 'ember' : f.pit ? 'dusk' : f.out ? 'ridge' : 'woods',
     light(t, flick) { U.uFirePos.value.set(FX, Y(FX, FZ) + 0.5, FZ); return (G.fireGrow || 0) * flick * 1.15; }
@@ -244,13 +191,14 @@ function build(api) {
 }
 
 /* what the flags mean for what is seen */
-function sync(f) {
+function sync(f, api) {
+  if (api.S.ch == 1) api.S.phase = f.dawn ? 'first' : f.night ? 'night' : f.pit ? 'dusk' : 'afternoon';          /* the clock is told what hour this chapter has reached */
   A.stone.visible = !f.stoneUp || !!f.cairnFixed;
   if (f.cairnFixed) { A.stone.position.set(KID.x, A.top, KID.z); A.stone.scale.setScalar(0.72); }
   A.nest.visible = !!f.laidT && !f.dawn; A.twigsL.visible = !!f.laidW && !f.dawn; A.woodL.visible = !!f.laidS && !f.dawn;
   A.kitSpot.visible = !!f.kit; if (!anim.flat) { A.flat.position.x = FLAT.x + (f.kit ? 0.5 : 0); A.flat.rotation.z = f.kit ? 0.5 : 0; }
   A.boots.visible = !!f.bootsOff && (!f.booted); P.bare = !!f.barefoot;
-  A.keeper.visible = !!f.dawn && !f.gone; if (!anim.gate) A.gate.rotation.y = -Math.PI / 2 - (f.latched ? 0 : 1.15);
+  if (!anim.gate) A.gate.rotation.y = -Math.PI / 2 - (f.latched ? 0 : 1.15);
   A.twig.visible = true; A.shafts.visible = !f.pit;
 }
 
@@ -259,6 +207,8 @@ const westP = c => [c.position.x - 160, c.position.y + 24, c.position.z - 36];
 const foxTo = ph => { if (foxT) { foxT.ph = ph; foxT.t = 0; } };
 
 region('a_woods', {
+  chapter: 1, title: 'The woods and the ridge', zone: 'a', founders: ['tamsin'],
+  canon: ['up', 'hand', 'out', 'stoneUp', 'cairnFixed', 'wet', 'nest', 'rock', 'twig', 'pit', 'laidT', 'laidW', 'laidS', 'kit', 'gust', 'lit', 'night', 'heart', 'banked', 'bootsOff', 'sleptFire', 'dawn', 'sharp', 'barefoot', 'bells', 'latched', 'gone'],
   start: { place: 'out', x: WAKE.x, z: WAKE.z, yaw: 1.25 },
   sounds: ['loop_wind_1', 'loop_crickets_1', 'loop_fire_1', 'loop_creek_1', 'step_grass_1', 'step_grass_2', 'step_grass_3', 'step_grass_4', 'step_dirt_1', 'step_dirt_2', 'step_dirt_3', 'step_dirt_4', 'step_dirt_5',
     'step_stone_1', 'step_stone_2', 'step_stone_3', 'fire_catch_1', 'cloth_1', 'arc_page', 'wood_knock_1', 'arc_stone_1', 'arc_stone_2', 'blow_1', 'mud_1', 'crumble_1', 'latch_1', 'creak_2',
@@ -427,7 +377,7 @@ region('a_woods', {
     { id: 'back', t: 'keeper', look: 0.34, label: 'Look back.', wait: 1, do: api => { api.bell([GATE.x, Y(GATE.x, GATE.z) + 1.3, GATE.z + 1.6], 0.6, 1180); G.bellSwing = 6; },
       say: f => ["When I turn back, the gate is latched and the goats are chewing, and no one is leaning on it.", "No footprints in the dew but mine. On the gatepost a small bell is still swinging, in no wind at all.",
         f.shed_control ? "I do not call after her. The questions I did not ask weigh less than I thought they would." : "I nearly call after her. I do not know what name I would use."] },
-    { id: 'last', auto: 3 }
+    { id: 'last', auto: 3, next: 1 }
   ],
 
   update(dt, t, api) {
@@ -492,11 +442,6 @@ region('a_woods', {
     /* the goats, and the one who keeps them: whole when I look straight at her, thinner at the edge of my eye */
     if (f.dawn) {
       A.goats.forEach(([gt, dx, dz, h], i) => { const u = gt.userData, graze = Math.sin(t * 0.31 + i * 2.2) > 0.1; u.head.rotation.x += ((graze ? 0.95 : 0.05) - u.head.rotation.x) * Math.min(1, dt * 1.6); u.head.rotation.y = graze ? 0 : Math.sin(t * 0.6 + i) * 0.5; u.tail.rotation.z = RM ? 0 : Math.sin(t * 11 + i) * 0.5 * (Math.sin(t * 0.8 + i * 3) > 0.7 ? 1 : 0); });
-      const ky = Y(KEEP.x, KEEP.z), look = sm(0.8, 0.3, api.facing([KEEP.x, ky + 1.2, KEEP.z])), near = sm(26, 12, Math.hypot(P.x - KEEP.x, P.z - KEEP.z));
-      const thin = !RM && look < 0.92 && Math.sin(t * 23) * Math.sin(t * 7.3) > 0.5 ? 0.5 : 1;
-      const want = f.gone ? 0 : (0.34 + 0.6 * look) * thin * (0.35 + 0.65 * near), us = keeperMat.uniforms.uSolid; us.value += (want - us.value) * Math.min(1, dt * (f.gone ? 6 : 9));
-      A.keeper.visible = us.value > 0.02; A.keeper.rotation.y = Math.atan2(P.x - KEEP.x, P.z - KEEP.z) * 0.88 - 0.12;
-      A.keeper.position.y = ky + (RM ? 0 : Math.sin(t * 1.1) * 0.006);
     }
   }
 });

@@ -65,14 +65,18 @@ export function soundStart(opt = {}) {
     SND.near = c.createGain(); SND.near.connect(SND.master);
     SND.verb = c.createConvolver(); SND.verb.buffer = impulse(c, 1.1, 2.6); SND.wet = c.createGain(); SND.wet.gain.value = 0.05; SND.near.connect(SND.wet); SND.wet.connect(SND.verb); SND.verb.connect(SND.master);
     SND.airWet = c.createGain(); SND.airWet.gain.value = 0.05; SND.world.connect(SND.airWet); SND.airWet.connect(SND.verb);
-    soundWake(); setRoom(SND.room, 0.01);
+    soundWake(); setRoom(SND.room, 0.01, SND.roomKind);
     SND.want.forEach(fetchOne);
   } catch (e) { SND.ctx = null; }
 }
-/* 0 under the sky, 1 in a room: the outside is muffled and the room answers */
-export function setRoom(k, sec = 1.2) {
-  SND.room = k; const c = SND.ctx; if (!c) return; const t = c.currentTime;
-  try { SND.muffle.frequency.setTargetAtTime(k ? 520 : 18000, t, sec / 3); SND.world.gain.setTargetAtTime(k ? 0.55 : 1, t, sec / 3); SND.wet.gain.setTargetAtTime(k ? 0.32 : 0.05, t, sec / 3); } catch (e) {}
+/* 0 under the sky, 1 in a room: the outside is muffled and the room answers. kind 'cave': a long stone answer. */
+export function setRoom(k, sec = 1.2, kind) {
+  SND.room = k; SND.roomKind = kind; const c = SND.ctx; if (!c) return; const t = c.currentTime, cave = k && kind == 'cave';
+  try {
+    if (cave && !SND.caveVerb) { SND.caveVerb = c.createConvolver(); SND.caveVerb.buffer = impulse(c, 3.2, 1.7); SND.caveWet = c.createGain(); SND.caveWet.gain.value = 0; SND.near.connect(SND.caveWet); SND.caveWet.connect(SND.caveVerb); SND.caveVerb.connect(SND.master); }
+    SND.muffle.frequency.setTargetAtTime(k ? (cave ? 300 : 520) : 18000, t, sec / 3); SND.world.gain.setTargetAtTime(k ? (cave ? 0.3 : 0.55) : 1, t, sec / 3);
+    SND.wet.gain.setTargetAtTime(k ? (cave ? 0.1 : 0.32) : 0.05, t, sec / 3); if (SND.caveWet) SND.caveWet.gain.setTargetAtTime(cave ? 0.42 : 0, t, sec / 3);
+  } catch (e) {}
 }
 /* where my ears are, and which way they face. Call every frame. */
 const ear = [0, 0, 0];
@@ -202,6 +206,41 @@ export function bell(pos, v = 0.2, hz = 1040) {
   try { const p = panner(pos, 5, false); p.connect(SND.world); const t = c.currentTime + 0.02, base = hz * rnd(0.985, 1.015);
     [[1, 1, 0.7], [2.42, 0.5, 0.42], [3.86, 0.3, 0.26], [5.3, 0.16, 0.16], [0.52, 0.3, 0.5]].forEach(([m, a, d]) => { const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = base * m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * a, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g); g.connect(p); o.start(t); o.stop(t + d + 0.05); });
   } catch (e) {}
+}
+
+/* a founder speaks: no words, one short soft tone at their own pitch, rising if they ask and falling if they are sure.
+   who: a roster id or a pitch in Hz. mood: 'ask' | 'warm' | 'low' | 'laugh'. pos [x,y,z] or nothing (near). Very quiet. */
+const PITCH = { tamsin: 220, orrin: 110, ilse: 247, fenn: 294, marta: 196, cade: 131, sable: 98, oona: 330, pim: 523 };
+export function voice(who, mood, pos, v = 0.035) {
+  const c = SND.ctx; if (!c) return;
+  try {
+    const hz = (typeof who == 'number' ? who : PITCH[who] || 200) * rnd(0.985, 1.015), t = c.currentTime + 0.03, n = mood == 'laugh' ? 3 : 2;
+    const out = c.createGain(), f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = hz * 3.2; out.connect(f);
+    if (pos) { const p = panner(pos, 4, false); f.connect(p); p.connect(here_room() ? SND.near : SND.world); } else f.connect(SND.near);
+    for (let i = 0; i < n; i++) {
+      const at = t + i * (mood == 'laugh' ? 0.13 : 0.24), len = mood == 'laugh' ? 0.12 : i ? 0.42 : 0.2, bend = mood == 'ask' ? 1.09 : mood == 'low' ? 0.92 : mood == 'laugh' ? 1.05 : 0.97;
+      const o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(); o.type = 'triangle'; o2.type = 'sine'; const h0 = hz * (i ? (mood == 'ask' ? 1.12 : 0.94) : 1);
+      o.frequency.setValueAtTime(h0, at); o.frequency.exponentialRampToValueAtTime(h0 * bend, at + len); o2.frequency.setValueAtTime(h0 * 2.01, at); o2.frequency.exponentialRampToValueAtTime(h0 * 2.01 * bend, at + len);
+      g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(v, at + 0.05); g.gain.setTargetAtTime(0, at + len * 0.6, len * 0.25);
+      const g2 = c.createGain(); g2.gain.value = 0.25; o.connect(g); o2.connect(g2); g2.connect(g); g.connect(out); o.start(at); o2.start(at); o.stop(at + len + 0.5); o2.stop(at + len + 0.5);
+    }
+  } catch (e) {}
+}
+const here_room = () => SND.room;
+/* a child who is not seen yet: a laugh, a hum or quick steps from one spot, which is a little farther off each time
+   I come near it. whereAmI() gives [x, z]. Returns { pos, moved, stop() }; call again for another sound. */
+export function pimSound(pos, kind = 'laugh', whereAmI) {
+  const h = { pos: pos.slice(), moved: 0, stop() {} };
+  if (whereAmI) { const me = whereAmI(), dx = h.pos[0] - me[0], dz = h.pos[2] - me[1], d = Math.hypot(dx, dz) || 1; if (d < 9) { const k = (9 + rnd(3, 6)) / d; h.pos[0] = me[0] + dx * k; h.pos[2] = me[1] + dz * k; h.moved = 1; } }
+  const c = SND.ctx; if (!c) return h;
+  if (kind == 'steps') { for (let i = 0; i < 5; i++) shot('step_grass_' + (1 + i % 4), 0.2, 1.5, i * 0.17, [h.pos[0] + i * 0.5, h.pos[1], h.pos[2] + i * 0.4], { ref: 4 }); return h; }
+  if (kind == 'laugh') { voice(PITCH.pim * 1.1, 'laugh', h.pos, 0.05); return h; }
+  try {             /* a hum: four slow notes of no tune I know */
+    const p = panner(h.pos, 5, false), g0 = c.createGain(); g0.connect(p); p.connect(SND.world); const t = c.currentTime + 0.05; let live = true;
+    [1, 1.125, 1.25, 1.125].forEach((m, i) => { const o = c.createOscillator(), g = c.createGain(), at = t + i * 0.62; o.type = 'sine'; o.frequency.value = PITCH.pim * 0.75 * m; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(0.045, at + 0.12); g.gain.setTargetAtTime(0, at + 0.4, 0.12); o.connect(g); g.connect(g0); o.start(at); o.stop(at + 1.2); });
+    h.stop = () => { if (live) { live = false; try { g0.gain.setTargetAtTime(0, c.currentTime, 0.1); } catch (e) {} } };
+  } catch (e) {}
+  return h;
 }
 
 $('mute').onclick = e => { e.stopPropagation(); SND.on = !SND.on; $('mute').classList.toggle('off', !SND.on); try { localStorage.setItem('homestead.world3d.mute', SND.on ? '0' : '1'); } catch (_) {} if (SND.master) SND.master.gain.setTargetAtTime(SND.on ? 0.9 : 0, SND.ctx.currentTime, 0.1); };

@@ -7,18 +7,22 @@ export const U = {
   uShadow: { value: C('#000') }, uLight: { value: C('#fff') }, uFogCol: { value: C('#000') }, uGlowCol: { value: C('#000') },
   uFogK: { value: 0.0105 }, uFirePos: { value: new THREE.Vector3(0, 0.5, 0) }, uFire: { value: 0 }, uFireCol: { value: C('#ffb060') },
   uPlayer: { value: new THREE.Vector3() }, uFP: { value: 1 },
-  uBow: { value: 0 }, uQuiet: { value: 0 }, uHead: { value: new THREE.Vector2(0, -1) }
+  uBow: { value: 0 }, uQuiet: { value: 0 }, uHead: { value: new THREE.Vector2(0, -1) },
+  uDeep: { value: 0 }, uVision: { value: 0 }, uVisPt: { value: new THREE.Vector3() }, uLift: { value: 0 }      /* colour deepened by a changed eye; a vision; where the trees lean to; the dark given shape */
 };
 /* shared GLSL: the uniforms, the fire's reach, and the pastel fog */
 export const COMMON = `
-uniform float uTime,uWarm,uWind,uFogK,uFire,uFP,uBow,uQuiet;uniform vec2 uHead;
-uniform vec3 uSunDir,uShadow,uLight,uFogCol,uGlowCol,uFirePos,uFireCol,uPlayer;
+uniform float uTime,uWarm,uWind,uFogK,uFire,uFP,uBow,uQuiet,uDeep,uVision,uLift;uniform vec2 uHead;
+uniform vec3 uSunDir,uShadow,uLight,uFogCol,uGlowCol,uFirePos,uFireCol,uPlayer,uVisPt;
 float fireAt(vec3 wp){vec3 L=uFirePos-wp;return uFire/(1.+dot(L,L)*.045);}
 vec3 applyFog(vec3 c,vec3 wp){
   vec3 v=wp-cameraPosition;float d=length(v);
   float f=1.-exp(-d*d*uFogK*uFogK);f*=mix(1.,.5,smoothstep(0.,45.,wp.y));
   float g=pow(max(dot(normalize(v.xz),normalize(uSunDir.xz)),0.),3.);
-  return mix(c,mix(uFogCol,uGlowCol,g*.5),clamp(f,0.,1.));}
+  float l=dot(c,vec3(.3,.55,.15));
+  c=mix(vec3(l),c,1.+.42*uDeep);c+=(vec3(.2,.21,.3)*(1.-smoothstep(0.,.5,l)))*uLift;
+  if(uVision>0.){vec3 t=mix(vec3(.2,.26,.13),vec3(1.,.8,.42),smoothstep(.05,.75,l+.06*sin(wp.x*.35+wp.z*.27+uTime*.5)));c=mix(c,t,uVision*.62);}
+  return max(mix(c,mix(uFogCol,uGlowCol,g*.5),clamp(f,0.,1.)),0.);}
 `;
 export const NOISE = `
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}

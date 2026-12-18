@@ -2,35 +2,50 @@
    core/, the painted world in world/, the page furniture in ui/, and the story in regions/ (see PLUGIN.md).
    Address flags: ?q=0..3 pins quality, ?view=tp starts behind the walker, ?rm asks for reduced motion,
    ?nosave keeps nothing, and for tests ?instant (no handwriting) and ?speed=N (a faster clock). */
-import { THREE, RM, COARSE, SPEED, $ } from './core/base.js';
+import { THREE, RM, COARSE, SPEED, QS, $, clamp } from './core/base.js';
 import { U, renderer, scene, camera, Q, applyQuality, watchFrames } from './core/gfx.js';
 import { S, G, hasSave, load, wipe } from './core/state.js';
-import { buildGround } from './world/land.js';
+import './world/map.js';
+import { buildGround, landNear, groundFollow } from './world/land.js';
 import { outdoors, updateSky, buildMist } from './world/sky.js';
 import { buildGrass, updateGrass } from './world/grass.js';
+import { buildWater, updateWater } from './world/water.js';
+import { buildLandmarks, updateLandmarks } from './world/landmarks.js';
+import { updateWeather, weather } from './world/weather.js';
+import { grow } from './world/gathering.js';
 import { motes } from './world/motes.js';
 import { bakeStatic } from './world/props.js';
-import { here } from './core/places.js';
-import { P, walk, moveWalker, poseWalker } from './core/player.js';
-import { cam, V, setView, moveCamera } from './core/camera.js';
+import { here, PLACES } from './core/places.js';
+import { P, walk, moveWalker, poseWalker, stopWalk } from './core/player.js';
+import { cam, V, setView, moveCamera, refreshView } from './core/camera.js';
 import { poseHands } from './core/hands.js';
 import { stepFeedback } from './core/feedback.js';
 import { buildCues, stepMark } from './core/cues.js';
 import { ptr, onKey, stepInput } from './core/input.js';
-import { REGIONS, THINGS, api, boot, start, goStep, updateGame, target, tp, screenOf, cur } from './core/game.js';
+import { REGIONS, THINGS, STEPS, api, region, boot, start, goStep, updateGame, warmLight, regionsNear, loaded, drawn, enter, target, tp, screenOf, cur, shownCues } from './core/game.js';
+import { loadUpTo } from './core/chapters.js';
+import { clock, updateClock } from './core/clock.js';
+import { sense, updateBody } from './core/body.js';
+import { VIS, updateVision, updateInk } from './core/vision.js';
+import { updateFounders, founderList } from './core/founders.js';
+import { solved } from './core/puzzle.js';
 import { soundStart, listen, audioState } from './audio/audio.js';
 import { journalBusy } from './ui/journal.js';
 import './regions/a_woods.js';
 
 G.speed = SPEED;
+/* the debug start: ?ch=N&flags=a,b&step=id&phase=night (and ?mod=path, one more region file, for the tests) */
+const dbg = QS.has('ch') ? { ch: clamp(+QS.get('ch') || 1, 1, 99), flags: (QS.get('flags') || '').split(',').filter(Boolean), step: QS.get('step'), phase: QS.get('phase') } : null;
+if (hasSave()) load();
+if (QS.get('mod')) await import('./' + QS.get('mod').replace(/^[./]+/, ''));
+else await loadUpTo(dbg ? Math.min(8, dbg.ch) : Math.min(8, S.ch + (S.step == 'end' ? 1 : 0)), !!dbg);          /* the chapters this walk has reached; the next is fetched as this one ends */
 boot();
-outdoors.add(buildGround()); buildGrass(); buildMist(); bakeStatic(); buildCues(3);
-if (hasSave()) { load(); if (S.step == 'end') wipe(); }
-let first = start(false);
+outdoors.add(buildGround()); buildGrass(); buildMist(); buildWater(); buildLandmarks(); bakeStatic(); buildCues(3);
+let first = start(false, dbg);
 
 /* ---- begin, or go on */
 function begin(fresh) {
-  if (G.started) return; if (fresh) first = start(true);
+  if (G.started) return; if (fresh) first = start(true, dbg);
   G.started = true; soundStart({ hrtf: Q.level >= 2 });
   $('title').classList.add('gone'); $('mute').style.display = 'block'; $('view').style.display = 'block';
   setTimeout(() => goStep(first), G.instant ? 0 : 1500);
@@ -55,11 +70,14 @@ function frame(now) {
   G.still = P.moving || ptr.drag || !G.started ? 0 : (G.still || 0) + dt;
   poseWalker(dt, t); moveCamera(dt, t); poseHands(dt, t);
   U.uHead.value.set(Math.sin(P.h), Math.cos(P.h)); U.uPlayer.value.x = P.x; U.uPlayer.value.z = P.z;
-  const pl = here(), flick = RM ? 1 : 0.86 + 0.09 * Math.sin(t * 11.3) + 0.05 * Math.sin(t * 23.7 + 1.3) + 0.04 * Math.sin(t * 5.1);
-  U.uFire.value = pl.light ? pl.light(t, flick) : 0;
-  for (const r of REGIONS) if (r.update) r.update(dt, t, api);
-  updateGame(dt, t); updateSky(dt, t);
-  if (pl.outdoor) { const fx = -Math.sin(cam.yaw), fz = -Math.cos(cam.yaw); updateGrass(P.x, P.z, fx, fz); motes.material.uniforms.uCenter.value.set(P.x + fx * 9, P.z + fz * 9); }
+  const pl = here(), out = !!pl.outdoor, flick = RM ? 1 : 0.86 + 0.09 * Math.sin(t * 11.3) + 0.05 * Math.sin(t * 23.7 + 1.3) + 0.04 * Math.sin(t * 5.1);
+  if (out) { landNear(P.x, P.z); groundFollow(P.x, P.z); }
+  updateClock(); updateBody(dt, t);
+  for (const r of REGIONS) if (r.built && r.update && (r.near || r.chapter == 1)) r.update(dt, t, r.api);
+  if (pl.update) pl.update(dt, t, api);
+  updateVision(dt, t, api); updateInk(dt); updateFounders(dt, t);
+  updateGame(dt, t); warmLight(t, flick); updateSky(dt, t); updateWater(dt, S.f); updateWeather(dt, t, out); updateLandmarks(dt, t, drawn, camera);
+  if (out) { const fx = -Math.sin(cam.yaw), fz = -Math.cos(cam.yaw); updateGrass(P.x, P.z, fx, fz); motes.material.uniforms.uCenter.value.set(P.x + fx * 9, P.z + fz * 9); }
   stepFeedback(dt); stepMark(dt); stepInput();
   { const e = pl.ear || ZERO; camera.getWorldDirection(fwd); listen(camera.position.x + e[0], camera.position.y, camera.position.z + e[1], fwd.x, fwd.y, fwd.z); }   /* my ears go where my eyes go */
   renderer.render(scene, camera);
@@ -77,6 +95,13 @@ window.__w3d = {
   get sitting() { return !!G.sitting; }, get lying() { return !!G.lying; }, get still() { return G.still || 0; },
   get player() { return { x: P.x, z: P.z, moving: P.moving }; }, get walking() { return walk.pts.length > 0; },
   get info() { return { calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },
+  /* chapters and the shared systems (BUILD.md 2.8) */
+  get ch() { return S.ch; }, get phase() { return S.phase; }, get day() { return S.day; }, get sense() { return sense(); }, get growth() { return grow.count(); },
+  get founders() { return founderList(); }, solved, get vision() { return G.vision || null; }, get visionK() { return U.uVision.value; }, get loaded() { return loaded(); },
+  get talk() { return G.talk ? G.talk.who : null; }, get quiet() { return !!(G.page && G.page.quiet); }, get body() { return { bare: !!P.bare, quiet: !!P.quiet, load: !!P.load }; },
+  get cues() { return shownCues(); }, get weather() { return weather(); }, get lift() { return U.uLift.value; }, get steps() { return STEPS.map(s => s.id); },
+  /* for the system tests only: the api a region is handed, a way to add a region, and a way to be somewhere at once */
+  api, region, warp(x, z, place) { stopWalk(); if (place && place != G.place) enter(place, { x, z, veil: false }); else { P.x = x; P.z = z; } if (here().outdoor) { landNear(P.x, P.z); groundFollow(P.x, P.z, true); } regionsNear(true); refreshView(); },
   target, thing(k) { const th = THINGS[k]; if (!th) return null; const p = tp(th); screenOf(p, so); return { x: so.x, y: so.y, front: so.z < 1, here: th.place == G.place }; },
   ground(x, z) { screenOf([x, here().floor(x, z), z], so); return { x: so.x, y: so.y, front: so.z < 1 }; },
   cam

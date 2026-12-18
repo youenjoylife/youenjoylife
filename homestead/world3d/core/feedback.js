@@ -18,7 +18,7 @@ function stepEyes(dt) {
 export function wash() { const ws = $('wash'); ws.classList.remove('go'); void ws.offsetWidth; ws.classList.add('go'); }
 
 /* soft lights, pooled: a region asks for a slot once and sets it each frame */
-const GLN = 16, glows = (() => {
+const GLN = 48, glows = (() => {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(GLN * 3), 3)); g.setAttribute('aA', new THREE.BufferAttribute(new Float32Array(GLN), 1));
   g.setAttribute('aSz', new THREE.BufferAttribute(new Float32Array(GLN), 1)); g.setAttribute('aC', new THREE.BufferAttribute(new Float32Array(GLN * 3).fill(1), 3));

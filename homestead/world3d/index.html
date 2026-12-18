@@ -59,6 +59,17 @@ canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-a
 #teach{position:fixed;z-index:2;left:50%;top:46%;transform:translateX(-50%);max-width:min(86vw,460px);text-align:center;pointer-events:none;font:21px/1.25 var(--hand);color:var(--pencil);text-shadow:0 1px 6px rgba(20,12,20,.95),0 0 14px rgba(20,12,20,.6);opacity:0;transition:opacity 1s}
 #teach.on{opacity:.96}
 #label.hands{border:1px solid rgba(255,213,138,.55);border-radius:24px;background:rgba(58,40,23,.45);padding:11px 18px;box-shadow:0 0 22px rgba(255,200,110,.25)}
+/* a dream: the eyes are shut; pencil lines on the dark, and a slow wash moving under them */
+#dream{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.6s;overflow:hidden}
+#dream.on{opacity:1}
+#dream i{position:absolute;inset:-20%;background:radial-gradient(60% 45% at 40% 55%,rgba(201,138,43,.26),rgba(111,138,78,.12) 55%,rgba(0,0,0,0) 80%);animation:dreamwash 9s ease-in-out infinite alternate}
+#dream svg{position:absolute;left:50%;top:44%;width:min(86vw,520px);height:auto;transform:translate(-50%,-50%);color:rgba(243,231,204,.5)}
+#dream path{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420}
+#dream.on path{animation:dreamdraw 5s ease-out forwards}#dream.on path:nth-child(2){animation-delay:.7s}#dream.on path:nth-child(3){animation-delay:1.4s}#dream.on path:nth-child(4){animation-delay:2.1s}
+@keyframes dreamwash{from{transform:translate(-4%,2%) scale(1)}to{transform:translate(5%,-3%) scale(1.12)}}
+@keyframes dreamdraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){#dream i{animation:none}#dream.on path{animation:none;stroke-dashoffset:0}#dream{transition-duration:.3s}}
+#choices p.faint{font:italic 16px/1.3 var(--serif);color:var(--pencil);opacity:.55;margin:2px 0 0 18px}
 /* the rare page of choices: at most three */
 #choices{max-width:640px;margin:8px auto 2px;display:none;flex-direction:column;gap:8px;pointer-events:auto}
 #choices.on{display:flex;animation:rise .6s ease-out both}
@@ -118,7 +129,7 @@ canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-a
 </head>
 <body>
 <canvas id="world" tabindex="0" aria-label="The world, seen through my own eyes. Drag to look around, tap the ground to walk, tap a glowing thing to use it."></canvas>
-<div id="lids"><i class="lt"></i><i class="lb"></i></div><div id="grain"></div><div id="edge"></div><div id="wash"></div>
+<div id="lids"><i class="lt"></i><i class="lb"></i></div><div id="dream" aria-hidden="true"><i></i><svg viewBox="0 0 300 160"><path d="M8 120c40-18 62-52 98-50s44 40 86 34 60-40 100-44"/><path d="M40 140c30-8 50-30 80-28s50 22 90 14"/><path d="M96 70c2-22 16-40 34-40s28 18 30 38"/><path d="M150 30v-18M132 36l-10-14M170 36l10-14"/></svg></div><div id="grain"></div><div id="edge"></div><div id="wash"></div>
 <div id="top"><div id="need" aria-live="polite"></div><div id="hand"></div></div>
 <button id="mute" aria-label="Sound on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
 <button id="view" aria-label="Change the view: through my eyes, or from behind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g class="e"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></g><g class="p"><circle cx="12" cy="6.5" r="2.8"/><path d="M6.5 20.5c0-5 2-8 5.500-8s5.500 3 5.500 8"/></g></svg></button>

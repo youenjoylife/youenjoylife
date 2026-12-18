@@ -4,16 +4,17 @@ import { THREE, RM, clamp } from './base.js';
 import { U, scene, camera } from './gfx.js';
 import { GLYPHS, glyphPaths } from '../ui/glyphs.js';
 
-const NAMES = [], CELL = 64, COLS = 4;
+const NAMES = [], CELL = 64, COLS = 4, pool = [];
 let tex = null;
 function atlas() {
   const names = Object.keys(GLYPHS); NAMES.length = 0; NAMES.push(...names);
   const rows = Math.ceil(names.length / COLS), c = document.createElement('canvas'); c.width = COLS * CELL; c.height = rows * CELL;
   const x = c.getContext('2d'); x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = '#fff'; x.lineWidth = 2.6;
   names.forEach((n, i) => { x.save(); x.translate((i % COLS) * CELL + 4, Math.floor(i / COLS) * CELL + 4); x.scale((CELL - 8) / 40, (CELL - 8) / 40); glyphPaths(n).forEach(d => x.stroke(new Path2D(d))); x.restore(); });
+  if (tex) { tex.image = c; tex.userData.rows = rows; tex.needsUpdate = true; pool.forEach(m => m.material.uniforms.uScale.value.set(1 / COLS, 1 / rows)); return tex; }
   tex = new THREE.CanvasTexture(c); tex.flipY = false; tex.userData = { rows }; return tex;
 }
-const pool = [];
+export function refreshGlyphs() { if (tex) atlas(); }
 export function buildCues(n = 3) {
   atlas();
   for (let i = 0; i < n; i++) {

@@ -6,12 +6,12 @@
      node homestead/world3d/tests/desktop.js */
 const { chromium } = require('playwright');
 const { serve, watch, sleep } = require('./lib.js');
-const SHOTS = process.env.W3D_SHOTS || '/tmp/claude-0/-home-user-youenjoylife/4b8a503a-89c3-5d67-9123-37a0dc74798f/scratchpad/world3d/rework';
+const SHOTS = require('./lib.js').SHOTS + '/desktop';
 
 (async () => {
   require('fs').mkdirSync(SHOTS, { recursive: true });
   const server = await serve(), url = `${server.url}/index.html?instant&speed=${process.env.W3D_SPEED || 3}&q=${process.env.W3D_Q || 2}`;
-  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const browser = await chromium.launch({ args: require('./lib.js').ARGS });
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   const page = await ctx.newPage(), errors = watch(page);
   const shot = async n => { await page.screenshot({ path: `${SHOTS}/desk_${n}.png` }); console.log('  shot', `${SHOTS}/desk_${n}.png`); };

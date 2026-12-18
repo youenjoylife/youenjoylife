@@ -159,7 +159,7 @@ const R = {
 const QN = { house: 'Who built the round house, and who let it fall?', orrin: 'Why does the water not show him?', them: 'Who was I so sure about?' };
 const northP = () => HOUSE;
 const crossed = (f, api) => {
-  const way = api.solved('b_cross'), first = way == 'ford' ? ["Four stones, a stride apart. The third one rocks. My foot knew that before it landed.", "On the last stone, worn nearly flat by water, the open hand. The same hand as the tree."]
+  const way = api.solved('b_cross'), first = way == 'ford' ? ["Four stones, a stride apart. The third one rocks. My foot finds that out for me.", "On the last stone, worn nearly flat by water, the open hand. The same hand as the tree."]
     : way == 'log' ? ["I go over with one hand on the limb and the water pulling at my knees.", "It will not last the spring melt. It does not have to."]
     : ["The stream is half the stream it was. Gravel bars stand out of it like the backs of sleeping animals.", "I walk across on what an hour ago was the bottom."];
   return { set: ['b_far', 'hands_wet'], sfx: [['splash_1', 0.2, 0.9]], say: [...first, "The far bank. Mud, and the smell of cut willow. {note:nobody waved. I crossed anyway}"] };
@@ -205,7 +205,7 @@ region('b_stream', {
       use: () => R.narrows },
     b_logFar: { p: [NARROW_W[0] + 0.6, 0.15, NARROW_W[1]], stand: NARROW_W, r: 1.2, flat: 1, quiet: 1, way: 'log', label: 'Cross, one hand on the limb.', show: f => !!f.b_logSet && !f.b_far, use: {} },
     b_bank: { p: [BANK[0], 0.4, BANK[1]], stand: [BANK[0] + 0.5, BANK[1] + 0.3], r: 1.0, puff: 'dust', way: 'wait', label: 'Sit on the flat stone and wait.', show: f => !f.b_lowWater && !f.b_far && !(f.b_waiting && G.sitting),
-      use: () => ({ set: 'b_waiting', do: a => a.sit(BANK[0] + 0.15, BANK[1] + 0.1, sx(ZG - 2), ZG - 3, false), say: ["A flat stone on the bank, set there for sitting. There is a dark line on the rocks a hand above the water.", "The stream has been higher than this today. So it is going down. {note:streams fed by snow drop in the evening. how do I know that}"] }) },
+      use: () => ({ set: 'b_waiting', do: a => a.sit(BANK[0] + 0.15, BANK[1] + 0.1, sx(ZG - 2), ZG - 3, false), say: ["A flat stone on the bank, set there for sitting. There is a dark line on the rocks a hand above the water.", "The stream has been higher than this today. So it is going down. {note:snow melts by day. by evening there is less of it to come down}"] }) },
     b_lowFar: { p: [LOW_W[0] + 0.6, 0.15, LOW_W[1]], stand: LOW_W, r: 1.3, flat: 1, quiet: 1, way: 'wait', label: 'Walk over on the gravel.', show: f => !!f.b_lowWater && !f.b_far, use: {} },
     b_hand: { p: [STONES[3][0], over(...STONES[3], 0.12), STONES[3][1]], stand: [FORD_W[0] + 0.6, FORD_W[1] + 0.3], r: 0.6, flat: 1, puff: 'pale', show: f => !!f.b_far,
       look: { sfx: [['arc_stone_2', 0.08, 1.3]], do: api => api.swell(0.04, 5), say: "The open hand, cut into the last stone of the ford, under a skin of water. Someone knelt in this stream a long time to cut it." } },
@@ -232,9 +232,9 @@ region('b_stream', {
       look: { say: "His withy, standing in the mud where he knelt, with leaves on it. A willow stake will root if you leave it. It takes more than a night." } }
   },
   spots: [
-    { id: 'b_bell', at: [-15, -59.5], r: 4, when: f => !f.b_far, do: api => api.bell([MAP.pen[0], Y(...MAP.pen) + 0.6, MAP.pen[1]], 0.9, 760), say: ["Behind me, a goat bell. I know the note. {note:lower than the one I remember. remember from where}"] },
+    { id: 'b_bell', at: [-15, -59.5], r: 4, when: f => !f.b_far, do: api => api.bell([MAP.pen[0], Y(...MAP.pen) + 0.6, MAP.pen[1]], 0.9, 760), say: ["Behind me, up the ridge, a goat bell. Then only the grass, and water somewhere under it."] },
     { id: 'b_grass', at: [-44, -74], r: 5, when: f => !f.b_far, say: "The grass on the slope is to my hip and going to seed. Nobody has cut it. Nobody is coming to cut it. It does not seem to be waiting." },
-    { id: 'b_look', at: LOOK, r: 3, when: f => !!f.b_far, say: f => ["From this slab the whole valley runs north. The round house is at the end of it, the size of my thumbnail.", f.b_dawn ? "A bench by the door. I can see the gap in it where one more would sit." : "I want to say I have carried water from here to there. That is not a thing I can know."] }
+    { id: 'b_look', at: LOOK, r: 3, when: f => !!f.b_far, say: f => ["From this slab the whole valley runs north. The round house is at the end of it, the size of my thumbnail.", f.b_dawn ? "A bench by the door. From here it is one pale line." : "It is a long way to carry water. Somebody did."] }
   ],
   steps: [
     /* ---- down the west slope */
@@ -243,7 +243,7 @@ region('b_stream', {
     { id: 'b_slope', t: 'b_bend', near: 6, via: 'slope', delay: D, label: 'Follow the path down.', set: 'b_slopeSeen',
       say: "Halfway down, the path bends, and the valley opens to the north." },
     { id: 'b_house', t: 'b_house', look: 0.42, label: 'Look north, along the valley.', wait: 1, set: 'b_seen', ask: 'house', do: api => api.swell(0.06, 7, 2.5),
-      say: ["There. Far down the valley, where the stream goes: a round wall the colour of the earth it stands on, and half a roof.", "Small and broken. Somebody built that with their hands. {note:the door faces the morning. I have not seen the door}"] },
+      say: ["There. Far down the valley, where the stream goes: a round wall the colour of the earth it stands on, and half a roof.", "Small and broken. Somebody built that with their hands."] },
     /* ---- the willows: the first thing the body does here */
     { id: 'b_willows', t: 'b_willow', near: 5, via: 'slope', delay: D, label: 'Go on down, to the willows.', set: 'sleeves', sfx: [['cloth_1', 0.3, 0.8], ['cloth_1', 0.26, 0.9, 0.4]],
       say: ["Willows. Their branches hang to the grass and move as if the stream were already in them.", "I push my sleeves up past the elbow. I had not decided to."] },
@@ -260,21 +260,21 @@ region('b_stream', {
     { id: 'b_meet', t: 'b_orrin', near: 5.5, delay: D, label: 'Go down the bank to him.', set: 'b_met', need: ['find out what he is making', 'stakes and woven willow, right across the stream'],
       say: ["Two fences of stakes and woven willow come out from the banks and meet in a point downstream. At the point, a basket.", "A weir. The stream walks the fish into it, and nobody has to chase anything."] },
     { id: 'b_first', talk: { who: 'orrin', mood: 'low', say: f => [
-        { say: f.b_cross_log ? "You laid a limb over the narrows. You always do. It will hold until it does not." : f.b_cross_wait ? "You sat until the water dropped. You always do. Longer than anyone." : "You came over by the stones. You always do. The third one rocks." },
+        { say: f.b_cross_log ? "You laid a limb over the narrows. It will hold until it does not." : f.b_cross_wait ? "You sat until the water dropped. Not many will sit that long." : "You came over by the stones. The third one rocks." },
         "He has not looked up. He is pushing a withy between two stakes, and has been, I think, since morning.",
         "The stakes stand doubled in the slack water. So does the willow behind him. He does not."] },
       enter: api => api.set('clue_6') },
     { id: 'b_gap', need: ['close the gap in the weir', 'one gap, and the whole stream goes through it'], label: '',
       enter: api => api.write([{ say: "There is a hole in the near arm. Fish are not stupid. Close it how you like." }, "A gap a stride wide, where the weave has let go. The water goes through it like people through a door."]),
       solve: { withy: f => f.b_woven, stone: f => f.b_stoned }, hint: { after: 40, a: 'b_withies', b: 'b_gapW', c: 'b_rocks', d: 'b_gapS' },
-      done: (f, api) => ({ set: ['b_gapDone', 'clue_4'], say: f.b_woven ? ["I tie off the last withy round the stake. The knot is done before I look at it.", "It is the knot that was on the oiled cloth, under the flat stone, by the fire. {note:whose knot is it}", { say: "That will see out the summer." }]
-          : ["The gap is shut. Behind the stones the water climbs a finger and goes quiet.", "My hands reach for something to tie and find only stone. They wanted a knot. A particular one. {note:whose}", { say: "Stone. That will be there after the willow has rotted. Heavy way to be right." }] }) },
+      done: (f, api) => ({ set: ['b_gapDone', 'clue_4'], say: f.b_woven ? ["I tie off the last withy round the stake. The knot is done before I look at it.", { say: "That will see out the summer." }]
+          : ["The gap is shut. Behind the stones the water climbs a finger and goes quiet.", "I chink the last corner with gravel and stand back.", { say: "Stone. That will be there after the willow has rotted. Heavy way to be right." }] }) },
     { id: 'b_seam', t: 'b_seam', delay: D, label: 'Watch the water below the weir.', sign: 's_seam', ask: 'orrin', wait: 1,
       enter: api => api.write({ say: "Now stand still and look below it. Do not look for fish. Look for the line." }),
       say: ["Below the point the fast water runs out into the slow, and between them there is a line, as plain as a seam in a coat.", "On the slow side of it, shapes. Holding still, noses upstream, letting the fast side bring them supper."] },
     { id: 'b_ask', talk: { who: 'orrin', mood: 'ask', say: [
         { say: "They had all the water in the world. That was never the." }, "He lets the stream finish it. It does not.",
-        { say: "I told them. I told all of them. You were standing about where you are standing." }, "He looks at me for the first time. He is waiting to be agreed with. I think he has been waiting a long while."],
+        { say: "I told them. I told all of them. Standing about where you are standing." }, "He looks at me for the first time. He is waiting to be agreed with. I think he has been waiting a long while."],
       answers: [
         ["Tell him he was right", { set: 'b_agreed', say: ["\"You were right about them.\"", { say: "Yes." }, "He nods, and goes back to the weave, and nothing is any different. Being right does not hold water. I watch him try it again.",
           "I said it so quickly. {note:who am I still arguing with. can they hear}"] }],
@@ -305,14 +305,14 @@ region('b_stream', {
       say: ["When I look round, he is not at the weir. Up the bank, under a lean-to of poles and boughs, there is a fire no bigger than a hat."] },
     { id: 'b_fire', t: 'b_leanto', near: 3.6, delay: D, label: 'Go up to the fire.', wait: 1, sfx: [['fire_catch_1', 0.12, 1.2]],
       say: f => ["He has two green sticks ready. Two small fish go over the coals, and the fat spits, and for a moment it is every evening there has ever been.",
-        "{note:fish on a stick. somebody always burned theirs, and everybody laughed. I cannot see who}",
+        "{note:fish on a stick. somebody burned theirs once, and everybody laughed. I cannot see who}",
         f.fishKept ? { say: "The big one keeps. Take her to Ilse, under the east hill, where it is cold. She will salt her and count her." } : { say: "Take the other two to Ilse, under the east hill, where it is cold. She will salt them and count them. She counts everything." },
         f.shed_grievance ? { say: "Noise. I keep hearing myself say it." } : { say: "I told them, you know." }, "We eat with our fingers. Nobody says anything wise."] },
     { id: 'b_sleep', why: 'the fire is down to its coals', need: ['find a place to sleep', 'the fire is down to its coals'], sleep: { say: ["Where do I lie down?"], places: [
-      { id: 'Willow', words: "Under the big willow, by the pool", at: WBED, dream: ["{note:a dream} Water going by in the dark, carrying voices. A whole table of voices, all talking at once.", "{note:a dream} One of them is mine. I cannot hear what I am saying. Everyone is laughing at it, kindly."], wake: { yaw: -1.9 },
+      { id: 'Willow', words: "Under the big willow, by the pool", at: WBED, dream: ["{note:a dream} Water going by in the dark, carrying voices. A whole table of voices, all talking at once.", "{note:a dream} I cannot hear what any of them is saying. Everyone is laughing at it, kindly."], wake: { yaw: -1.9 },
         notice: { set: ['b_dawn', 'sense_water', 'hands_cracked', 'grow_bench'], say: ["{note:first light} I wake damp to the hip. The willow has rained on me all night without a cloud in the sky.", "My knuckles have split in fine lines, the way a creek bed does when the water leaves it. They do not hurt."] } },
-      { id: 'Leanto', words: "In his lean-to, on the rushes", at: LBED, dream: ["{note:a dream} The round house with all of its roof, and smoke standing straight up out of it.", "{note:a dream} A bench by the door, and everyone on it, shoulder to shoulder. One place is kept. There is a folded coat on it."], wake: { yaw: -1.4 },
-        notice: { set: ['b_dawn', 'sense_water', 'hands_cracked', 'grow_bench', 'clue_7'], say: ["{note:first light} I wake dry, on rushes gone brittle as paper. His fire is cold. Not last night's cold. Grass has come up through the ash.", "I have slept here before. More than once. My hip knows the hollow.", "My knuckles have split in fine lines, like a creek bed when the water leaves it. They do not hurt."] } }] } },
+      { id: 'Leanto', words: "In his lean-to, on the rushes", at: LBED, dream: ["{note:a dream} The round house with all of its roof, and smoke standing straight up out of it.", "{note:a dream} A bench by the door, and people on it, shoulder to shoulder, shelling something into a bowl."], wake: { yaw: -1.4 },
+        notice: { set: ['b_dawn', 'sense_water', 'hands_cracked', 'grow_bench', 'clue_7'], say: ["{note:first light} I wake dry, on rushes gone brittle as paper. His fire is cold. Not last night's cold. Grass has come up through the ash.", "Nobody has slept here in a long while. Except that I just did.", "My knuckles have split in fine lines, like a creek bed when the water leaves it. They do not hurt."] } }] } },
     /* ---- first light: a sense comes back */
     { id: 'b_under', t: 'b_pool', delay: D, label: 'Look into the pool.', sign: 's_under', wait: 1, need: ['look at the water', 'something about it is different this morning'], do: api => api.swell(0.07, 8, 2.5),
       say: ["I go to the pool to wash, and stop with my hands held out.", "I can see the bottom. Every stone of it, and the fish hanging over the stones like thoughts I am not having.", "The shine is still there. I am looking through it. It was a window the whole time, and I was admiring the glass."] },

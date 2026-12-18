@@ -158,7 +158,7 @@ function sync(f, api) {
 function eat(api) {
   C.vs = 0; C.vt = performance.now(); api.rain(false); api.phase('night', 0.01); api.setMood('night', 5);
   api.vision('mushroom', { sec: 78, say: ["Night comes down early, like a lid.", "The trees lean in. They are one tree. I had been counting it as many.",
-    "The trail is a pencil line, and someone is drawing it just ahead of my feet.", "I cannot see the hand that draws. I think I know the handwriting.",
+    "The trail is a pencil line, and someone is drawing it just ahead of my feet.", "I cannot see the hand that draws. It does not seem to need watching.",
     "The ring of logs is full. Firelight on every face.", "They turn to look at me, and every face is my own. Then they are themselves again, and nobody mentions it."],
     scene(api, k) {
       const now = performance.now(), dt = Math.min(0.1, (now - C.vt) / 1000); C.vt = now; const st = k < 0.33 ? 0 : k < 0.6 ? 1 : 2;
@@ -173,11 +173,11 @@ function eat(api) {
       ['c_dawn', 'c_dry', 'sense_dark', 'clue_12'].forEach(k => api.set(k));
       api.enter('out', { x: RING[0] + 1.3, z: RING[1] + 0.9, yaw: -1.2, veil: false }); api.sync(); api.save && api.save();
       api.write(["{note:first light} I am lying in the leaves beside the ring, with a mouth like a dry creek bed.", "Whatever that was, it was not wisdom. A door was left open, and there was a draught.",
-        "One thing stays. The ring of logs, and one log nobody was sitting on. I know whose it is. {note:how do I know that}", "The woods have edges this morning that they did not have. Even the shade under the trees is made of something."]);
+        "One thing stays. The ring of logs, full, and one log nobody was sitting on.", "The woods have edges this morning that they did not have. Even the shade under the trees is made of something."]);
     } });
 }
 
-const QN = { ilse: 'What is she getting ready for?', plums: 'When did I write PLUMS on a jar?', pim: 'Who is the child waiting for?' };
+const QN = { ilse: 'What is she getting ready for?', plums: 'Who wrote PLUMS on a jar, if not her?', pim: 'Who is the child waiting for?' };
 const R = {
   wedge: { set: ['c_st_stone', 'c_stored'], sfx: [['c_stone_1', 0.3, 0.9], ['arc_stone_2', 0.2, 0.8, 0.3]], do: a => a.carry(null), say: ["I turn the stone on its edge and heel it into the gnawed corner until it will not rock.", "A mouse can chew a plank. I have never heard of one chewing a stone."] },
   lid: { set: ['c_st_lid', 'c_stored'], sfx: [['cloth_1', 0.3, 0.7], ['c_lid_1', 0.34, 0.9, 0.6]], say: ["I tip the grain out of the sack into the empty crock, a hiss like rain, and set the lid on. It turns a little and drops home.", "A sack is only a tablecloth to a mouse. A lid that fits is a locked door."] },
@@ -192,7 +192,7 @@ const lit = (f, api) => ({ set: ['c_lit', 'hands_ash'], take: 'the dry tinder', 
     "A small fire, and the whole wet evening arranged round it. My hands are grey with ash to the wrist."] });
 const found = (f, api) => ({ set: ['c_found', 'clue_10', api.solved('c_hide') == 'pebble' ? 'c_hid_log' : 'c_hid_den'], sfx: [['c_tin_1', 0.3, 1], ['c_tin_1', 0.2, 1.2, 0.5]], ask: 'pim', do: a => { C.pim = a.pim([P.x - 7, Y(P.x - 7, P.z + 5) + 0.8, P.z + 5], 'laugh'); },
   say: [f.c_hid_log ? "Inside the hollow log, as far in as a small arm reaches, a tin." : "Under the roots, where a fox would sleep, a tin.",
-    "A blue feather. A snail shell. A bent spoon, polished. And a flat pebble with a figure painted on it: tall, in a long coat, with boots.", "The boots are mine. The coat is the one I am wearing.",
+    "A blue feather. A snail shell. A bent spoon, polished. And a flat pebble with a figure painted on it: tall, in a long coat. She has given it very large feet.", "The paint is not dry. She has been watching me all day, and she paints fast.",
     { say: "You walked right past it. It was a good hiding place, then." }, "A child's voice, pleased, from nowhere I can point to. I put everything back the way it was. The lid goes on with a small tin cough."] });
 const wakeUp = extra => ({ set: ['c_dawn', 'c_dry', 'sense_dark'].concat(extra.set || []), say: extra.say });
 
@@ -229,7 +229,7 @@ region('c_caves', {
       look: f => f.c_cairnSet ? { sfx: [['arc_stone_2', 0.08, 1.4]], say: "It was one stone short when I came. It looks pleased with itself." } : null },
     c_mouthT: { p: [INNER[0], 1.2, INNER[1]], stand: MOUTH, r: 1.6, puff: 'pale' },
     c_handT: { p: [63.9, 1.5, CV[1] + 2.5], stand: [62.5, CV[1] + 2.2], r: 0.7, puff: 'pale', show: f => !!f.c_coldFelt,
-      look: { sfx: [['arc_stone_2', 0.08, 1.2]], do: api => api.swell(0.04, 5), say: "The open hand again, cut into the rock beside the door at the height of my shoulder. My palm covers it exactly. The stone is colder than the day." } },
+      look: { sfx: [['arc_stone_2', 0.08, 1.2]], do: api => api.swell(0.04, 5), say: "The open hand again, cut into the rock beside the door. The stone is colder than the day." } },
     c_niche: { p: [NICHE[0] + 0.1, 1.1, NICHE[1] + 0.1], stand: [NICHE[0] - 1.0, NICHE[1] + 0.2], r: 0.8, puff: 'dust', way: 'shelf', label: 'Reach into the niche in the rock.', show: f => !!f.c_rain && !f.c_tinder,
       use: { set: ['c_tinder', 'c_tin_shelf'], give: 'the dry tinder', sfx: [['arc_page', 0.2, 0.9], ['cloth_1', 0.14, 1.4, 0.3]], say: "A niche in the mouth wall, a hand deep, where rain has never been. Curls of bark, shavings, a twist of dry grass. {note:what the cave keeps dry}" } },
     c_snag: { p: [SNAG[0], 1.3, SNAG[1] + 0.3], stand: [SNAG[0] + 0.3, SNAG[1] + 1.3], r: 1.1, puff: 'dust', way: 'snag', label: 'Split the standing dead tree.', show: f => !!f.c_rain && !f.c_tinder,
@@ -239,7 +239,7 @@ region('c_caves', {
     c_seat: { p: [FSEAT[0], 0.4, FSEAT[1]], stand: [FSEAT[0] - 0.5, FSEAT[1] + 0.5], r: 0.9, puff: 'dust' },
     /* her hiding places: two trails, and either will do */
     c_hc: { p: [HC[0], 0.3, HC[1]], stand: [HC[0] + 0.9, HC[1] + 0.7], r: 0.8, puff: 'pale', way: 'cairn', label: 'Look at the small cairn.', show: f => !!f.c_bats && !f.c_trailC && !f.c_trailP && !f.c_found,
-      use: { set: 'c_trailC', sfx: [['arc_stone_2', 0.12, 1.3]], do: a => { C.pim = a.pim([DEN[0] + 2, Y(...DEN) + 0.8, DEN[1] + 1], 'steps'); }, say: ["A small cairn, with all its stones this time. Beside it, more stones on the ground, in a line, each a little further on.", "It is not a cairn. It is an arrow. It points down through the trees to where an old root has lifted. {note:she builds the way she thinks}"] } },
+      use: { set: 'c_trailC', sfx: [['arc_stone_2', 0.12, 1.3]], do: a => { C.pim = a.pim([DEN[0] + 2, Y(...DEN) + 0.8, DEN[1] + 1], 'steps'); }, say: ["A small cairn, with all its stones. Beside it, more stones on the ground, in a line, each a little further on.", "It is not a cairn. It is an arrow. It points down through the trees to where an old root has lifted. {note:somebody small has thought this through}"] } },
     c_den: { p: [DEN[0] + 0.4, 0.35, DEN[1] + 0.3], stand: [DEN[0] + 1.5, DEN[1] + 1.1], r: 1.0, puff: 'dust', way: 'cairn', label: 'Reach in under the roots.', show: f => !!f.c_trailC && !f.c_found, use: {} },
     c_hp: { p: [HP[0], 0.1, HP[1]], stand: [HP[0] + 1.0, HP[1] - 0.4], r: 0.9, flat: 1, puff: 'pale', way: 'pebble', label: 'Look at the painted pebble.', show: f => !!f.c_bats && !f.c_trailP && !f.c_trailC && !f.c_found,
       use: { set: 'c_trailP', sfx: [['arc_stone_2', 0.1, 1.5]], do: a => { C.pim = a.pim([LOG[0] + 2, Y(...LOG) + 0.8, LOG[1] - 1], 'steps'); }, say: ["A pebble painted orange, wet and bright as a yolk. A stride on, a yellow one. Then red. Then blue.", "Nobody drops painted pebbles in a line. They go off between the trees toward a fallen log. {note:she wants to be followed. slowly}"] } },
@@ -271,10 +271,10 @@ region('c_caves', {
     c_jarT: { place: 'cave', p: [JAR[0], JAR[1] + 0.12, JAR[2] + 0.1], stand: [JAR[0], SHELF + 1.0], r: 0.45, puff: 'pale', wob: () => C.jar },
     c_wallT: { place: 'cave', p: [WALL[0], 1.4, WALL[1]], stand: [WALL[0] - 2.2, WALL[1] + 0.7], r: 1.4, puff: 'pale' },
     c_coat: { place: 'cave', p: [STORE[0] + 0.1, 1.3, 1.15], stand: [STORE[0] - 1.1, 0.5], r: 0.5, puff: 'dust', show: f => !!f.sleptStore,
-      look: { sfx: [['cloth_1', 0.2, 0.8]], say: "A coat on a peg by the store. Grey blue, long, worn pale at the cuffs. I am wearing its twin. I check. I am wearing it." } }
+      look: { sfx: [['cloth_1', 0.2, 0.8]], say: "A coat on a peg by the store. Grey blue, long, worn pale at the cuffs. It could be the twin of mine." } }
   },
   spots: [
-    { id: 'c_logs', at: [FX, FZ + 2], r: 5, when: f => !f.c_inside, say: "The ring of logs. I count them as I pass, without meaning to. {note:why would I count them}" },
+    { id: 'c_logs', at: [FX, FZ + 2], r: 5, when: f => !f.c_inside, say: "The ring of logs. Six of them. The dew has found every one." },
     { id: 'c_hush', at: [40, -3], r: 5, when: f => !f.c_inside, do: api => { C.pim = api.pim([46, Y(46, 4) + 0.8, 4], 'hum'); }, say: "The east woods are older than the first woods, and closer together. Someone small is humming, off to the right. When I turn, it is off to the left." },
     { id: 'c_ringSee', at: RING, r: 4.5, when: f => !f.c_bats, say: ["Pale caps in the leaf litter, in a ring as round as a plate. The ring from the first woods. It cannot be the same ring.", "I do not know them. I leave them where they are."] }
   ],
@@ -283,7 +283,7 @@ region('c_caves', {
     { id: 'c_wake', auto: 2.2, wait: 1, need: ['take the fish to Ilse', 'under the east hill, he said, where it is cold'],
       say: ["The fish are cold against my ribs, wrapped in their dock leaves. Fish do not keep. That is the whole trouble with fish.", "East, then. Back up the slope, along the ridge, and into the trees on the other side."] },
     { id: 'c_climb', t: 'c_gate', near: 6, via: 'slope', delay: D, label: 'Climb back to the gate.', set: 'c_up',
-      say: "The slope is longer going up. At the gate the latch is down. I do not remember latching it. {note:she latches everything}" },
+      say: "The slope is longer going up. At the gate both latches are down, and nobody is leaning on it." },
     { id: 'c_ridge', t: 'c_pit', near: 6, via: 'trail', delay: D, label: 'Go along the ridge, to the old fire.', set: 'c_ridge',
       say: ["My fire from the other night is a grey flower in the ring. Somebody has banked it properly since. A path I did not see before leaves the ring to the east."] },
     { id: 'c_east', t: 'c_peb', near: 4.5, via: 'eastwoods', delay: D, label: 'Take the east path, into the trees.', set: 'c_pebSeen',
@@ -303,7 +303,7 @@ region('c_caves', {
       say: ["Dark, and then not quite dark. One small lamp on a shelf, and a woman with her back to me, touching jars.", { say: "Pears. Plums. Beans, beans, beans. No. Did I count the pears?" }, "Somewhere water is dripping into water, and the whole cave is listening to it."] },
     { id: 'c_meet', t: 'c_ilse', near: 3.4, delay: D, label: 'Go to her.', set: 'c_met', need: ['give her the fish', 'one lamp, and a woman counting jars'] },
     { id: 'c_first', talk: { who: 'ilse', mood: 'ask', say: f => [
-        { say: "Oh. You came by the ridge. You always do, you say the other way is quicker and then you come by the ridge." },
+        { say: "Oh. You came by the ridge. Everyone says the other way is quicker, and everyone comes by the ridge." },
         { say: f.fishKept ? "Is that fish? Give it here, quick, before it turns. Oh, the big one. He let you keep the big one? Well. She will salt. She will see us into the cold." : "Is that fish? Give it here, quick, before it turns. Only the small ones. Good. He is right about the big one, do not tell him I said." },
         "She has not stopped moving. Her hands go from jar to jar as she talks, checking each lid is still a lid.",
         { say: "Cold first. Then salt. Just in case, both. The box is by the wall, where the water comes down." }] },
@@ -317,7 +317,7 @@ region('c_caves', {
       enter: api => api.write({ say: "Now the salt. A layer of salt, a layer of fish. Do not be mean with it. I am never mean with it." }),
       say: ["Grey salt, coarse as gravel, in a wooden bowl. It finds every crack in my knuckles at once.", "Salt pulls the water out of a thing, and nothing that rots can live without water. That is all the trick there is."] },
     { id: 'c_pack', t: 'c_crockT', delay: D, label: 'Pack the crock, and weight it.', set: ['c_packed', 'clue_4'], wait: 1, sfx: [['crumble_1', 0.2, 1.1], ['c_lid_1', 0.34, 0.9, 0.7], ['c_stone_1', 0.3, 1, 1.2]], do: () => { an.pack = 0.001; },
-      say: ["Salt, fish, salt, fish. The brine is rising by the time I reach the top. A plate on that, and a clean stone on the plate, so that everything stays under.", "I tie a cloth over the mouth. The knot is done before I look at it. It is the knot from the fire kit. It is the knot from the weir.",
+      say: ["Salt, fish, salt, fish. The brine is rising by the time I reach the top. A plate on that, and a clean stone on the plate, so that everything stays under.", "I tie a cloth over the mouth and pull the knot down hard.",
         { say: "Salt, cold, a lid that fits. That is all it is. That, and not sleeping." }] },
     { id: 'c_mouse', t: 'c_gnaw', delay: D, label: 'Look at the store door.', sign: 'c_mouse', set: 'c_mouseSeen', need: ['keep the mice out of the grain', 'a pale gnawed corner, low on the store door'],
       enter: api => api.write({ say: "And the store. Something has been at the store. I heard it. I have been hearing it for nights." }),
@@ -326,14 +326,14 @@ region('c_caves', {
       enter: api => api.write("A stone, a lid, a hook. Three ways to tell a mouse no. {note:any one of them. she would do all three}"),
       hint: { after: 40, a: 'c_wedgeT', b: 'c_gapT', c: 'c_lidT', d: 'c_openT', e: 'c_baskT', g: 'c_hookT' }, done: stored },
     { id: 'c_jar', t: 'c_jarT', delay: D, label: 'Look at the jar on the low shelf.', need: ['look along her shelves', 'one of the labels is not in her hand'], set: 'clue_8', ask: 'plums', wait: 1, sfx: [['c_jar_1', 0.3, 1], ['c_glass_1', 0.2, 1.1, 0.5]], do: api => api.swell(0.06, 7, 2),
-      say: ["Every label on these shelves is hers, small and square. One is not.", "A jar, with my writing on it. The word is PLUMS. I have never been so sure of anything as I was of plums.", "The way the P leans. The long tail on the S. I could not copy it better if I tried all day. {note:whose winter was I getting ready for}"] },
+      say: ["Every label on these shelves is hers, small and square. One is not.", "PLUMS, in tall leaning letters, the tail of the S too long. Somebody put up fruit here before she had the shelves to herself.", "I turn the jar so the label faces out, like the others. {note:who else was getting ready for winter}"] },
     /* ---- the talk */
     { id: 'c_ask', talk: { who: 'ilse', mood: 'ask', say: [
         { say: "Three winters. Well. Two and a bit. I count again when I cannot sleep." }, { say: "It will not be enough. It is never. Tell me it will be enough." },
         "She has stopped. Both hands flat on a shelf, as if the shelf might leave. She wants one word from me and she wants it to be yes."],
       answers: [
         ["Promise there will be enough", { set: 'c_promised', say: ["\"There will be enough.\"", { say: "Yes. Yes, there will. Thank you." }, "Her shoulders come down. Then her eyes go along the top shelf, and her lips move. Pears. Plums. Beans.",
-          "I said it so easily. I have said it before, in that voice, to somebody."] }],
+          "I said it so easily. It cost me nothing, and it bought her one breath."] }],
         ["Ask what enough is", { set: ['shed_fear', 'c_asked'], say: ["\"What is enough?\"", "She opens her mouth to give the number. I watch her look for it.", { say: "It is. Well, it is more than. Nobody has asked me that. I ask it all night, and I never once stop to answer." },
           "Something that has been braced in my chest since the woods stands down. I did not know I was holding a door shut. It was never locked from the other side."] }]],
       quiet: [15, { set: 'c_quiet', say: ["I say nothing. The drip counts for both of us.", "It has never once been wrong about how many drops there are."] }] } },
@@ -376,21 +376,21 @@ region('c_caves', {
     { id: 'c_back', if: f => !f.mushroom, t: 'c_mouthT', near: 7, delay: D, label: 'Go back to the cave.', set: 'c_night', phase: ['night', 20],
       say: f => [f.lampTaken ? "Her lamp lights a small room of woods round me as I go, and warms nothing in it." : "It is full dark under the trees. My feet find the path. They are getting good at that.", "The fire under the rock has burned down to an orange eye."] },
     { id: 'c_sleep', if: f => !f.mushroom, why: 'the rain has stopped, and so have I', need: ['find a place to sleep', 'three places, and none of them a bed'], sleep: { say: ["Where do I lie down?"], places: [
-      { id: 'Mouth', words: "In the cave mouth, by the fire", at: MBED, dream: ["{note:a dream} Shelves, going back into the hill further than the hill goes. A jar for everything.", "{note:a dream} Every jar has a name on it, in my writing. Not what is in them. Names. One of them is mine."], wake: { yaw: 1.2 },
+      { id: 'Mouth', words: "In the cave mouth, by the fire", at: MBED, dream: ["{note:a dream} Shelves, going back into the hill further than the hill goes. A jar for everything.", "{note:a dream} Every jar has a name on it. Not what is in them. Names. One of them I cannot read."], wake: { yaw: 1.2 },
         notice: wakeUp({ say: ["{note:first light} I wake with one side warm and one side cold, on the line where the cave's breath meets the morning.", "I look into the mouth, and for the first time the dark looks back as a place. There is a floor in it. There are walls."] }) },
-      { id: 'Store', words: "Inside, on the sacking by the store", at: SBED, place: 'cave', dream: ["{note:a dream} A peg by a door, and a coat on the peg, grey blue, worn pale at the cuffs.", "{note:a dream} I know the coat. I am waiting for whoever owns it to come back for it. I wait a long time."], wake: { yaw: 1.4, place: 'cave' },
-        notice: wakeUp({ say: ["{note:first light} I wake in the dark and it is not dark. A grey light from the mouth has walked all the way in while I slept.", "She is at the shelves. I do not think she lay down. There is a coat on the peg by the store. Was there a coat?"] }) },
+      { id: 'Store', words: "Inside, on the sacking by the store", at: SBED, place: 'cave', dream: ["{note:a dream} Somebody counting, very quietly, so as not to wake me.", "{note:a dream} The number never comes out the same. Nobody minds. The counting is the lullaby."], wake: { yaw: 1.4, place: 'cave' },
+        notice: wakeUp({ say: ["{note:first light} I wake in the dark and it is not dark. A grey light from the mouth has walked all the way in while I slept.", "She is at the shelves. I do not think she lay down. The lamp has not burned any lower."] }) },
       { id: 'Ledge', words: "Up on the ledge, in the open", at: LEDGE, dream: ["{note:a dream} Small feet running on rock, round and round me, and a breath held so as not to laugh.", "{note:a dream} A weight the size of a plum is set down by my hand, very carefully."], wake: { yaw: 1.5 },
         notice: wakeUp({ say: ["{note:first light} I wake on cold rock under a clean sky. By my hand, where there was nothing, an orange pebble. Still tacky.", "Below me the cave mouth is not a hole this morning. I can see a little way in. The dark has a floor."] }) }] } },
     /* ---- first light: the dark has shape */
     { id: 'c_in2', if: () => G.place != 'cave', t: 'c_mouthT', delay: D, label: 'Go into the cave.', wait: 1, need: ['look into the dark', 'I can see further in than I could'], do: api => api.enter('cave', { x: DOOR[0] + 1.3, z: DOOR[1], yaw: -Math.PI / 2 }),
       say: "I go in. I do not stop in the mouth to let my eyes catch up. They are already there." },
     { id: 'c_shapeS', t: 'c_wallT', delay: D, label: 'Look at the far wall.', sign: 'c_shape', set: 'c_shape', wait: 1, need: ['look into the dark', 'I can see further in than I could'], do: api => api.swell(0.07, 8, 2.5),
-      say: ["The dark is not empty. It is just not showing off.", "On the far wall, beside the store, hands. Pressed in ochre and in ash, dozens, at every height. Large ones. One no bigger than a leaf.", "One is at the height of my shoulder. I do not put my hand on it. I do not need to. {note:the dark kept this the whole time. I only had to stop asking it for light}"] },
+      say: ["The dark is not empty. It is just not showing off.", "On the far wall, beside the store, hands. Pressed in ochre and in ash, dozens, at every height. Large ones. One no bigger than a leaf.", "I do not put my hand on any of them. They are not asking. {note:the dark kept this the whole time. I only had to stop asking it for light}"] },
     { id: 'c_bye', talk: { who: 'ilse', mood: 'low', say: f => [
         f.shed_fear ? { say: "Enough. I turned the word over all night. I did not count. Not once. I do not know what I did with the time." } : { say: "The pears were there all along. Behind the beans. I will sleep tonight. Well. I will lie down." },
         f.mushroom ? { say: "You have leaves in your hair, and your mouth is dry. I can hear it. I am not going to ask. Drink from the box." } : f.mushroomAsked ? { say: "You asked. Most do not ask. They are certain right up until they are not." } : { say: "The scraps go to Fenn. Fish heads, the outer leaves. She has a heap for it, and a great many feelings about it." },
-        { say: "Down the hill foot, where the beds are. She will say the hail was a blessing. Let her. Take the long way, you always do." },
+        { say: "Down the hill foot, where the beds are. She will say the hail was a blessing. Let her. Take the long way. It is the one with things in it." },
         "When I look back from the mouth the lamp is burning and nobody is standing in its light. On the shelf by it there is a jar that was not there. The label is turned to the wall."] },
       enter: api => api.set('grow_store') },
     { id: 'c_leave', t: 'c_door', delay: D, label: 'Go out, into the morning.', set: 'c_gone', wait: 1, do: api => api.enter('out', { x: MOUTH[0], z: MOUTH[1], yaw: Math.PI / 2 }), need: ['go down the hill foot', 'south, where the hill has been cut into steps'],

@@ -308,6 +308,20 @@ Checked after every act and once a second; each test gets `(flags, api)`. The fi
 every shown thing with a `use` rule may be tapped (from up to 24 m). After `hint.after` seconds with nothing used, one
 ring appears on the nearest thing the hint names. `api.zoneTest(id, [x, z], r)` is true while I stand there.
 
+### Hints on request, and things to look closer at (STORY.md 16 and 17)
+
+A tap on the need line (or the H key) asks for a hint: `askHint()` in `core/game.js`. It goes in three steps and is never
+counted or saved. First a nudge in the world: the thing glints and one small bell rings where it is. Then a plain clue:
+the step's `clue` (a line, or a function of the flags), else the need line's pencilled reason. Then what to do: the ring
+and its words at once (in a puzzle, on the nearest way's next thing), and the step's `answer` line if it has one.
+
+A "look closer" thing is only a thing with a `look` rule that no step asks for: one true plain thing, then one question
+(`ask`), and a flag (`set`) so the place remembers I looked. The answer comes later as a `sign` (from another look, a
+founder's line, a puzzle), or never. Let one of them open a way in a puzzle (`show: f => f.thatFlag` on a `use` thing).
+Keep the forms still and bake them into `api.solid`/`api.leaf` after everything else in `build`, so they cost no draw
+calls and move nothing that was scattered before them. `wonderGlow(slot, list, f, P, place, t, on)` in
+`regions/bc/forms.js` keeps one faint mote over the nearest one not yet looked at; `mossOn` and `aim` are there too.
+
 ### Sound and small things (2.12, 2.13)
 
 - `api.bed('b', [[loop, vol, rate], ...])`: a zone's bed, faded by how far I am from the zone; for a room, name the place

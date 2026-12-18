@@ -12,7 +12,7 @@ import { P } from '../core/player.js';
 import { MAP, hgt, streamX } from '../world/map.js';
 import { M, box, cyl, ball, shade2, vary, paintMat, made, INKTHIN } from '../world/paint.js';
 import { makeFire } from '../world/fire.js';
-import { bats, stone, bluff, caveShell, daylight, paleRing, pebbleFill } from './bc/forms.js';
+import { bats, stone, bluff, caveShell, daylight, paleRing, pebbleFill, mossOn, wonderGlow } from './bc/forms.js';
 
 /* ---- where things are. Outdoors: the cave mouth faces west, at the end of the east woods path */
 const Y = hgt, D = 8, [FX, FZ] = MAP.fire, GATE = MAP.gate, CV = MAP.cave, CY = Y(CV[0], CV[1]);
@@ -25,6 +25,11 @@ const DOOR = [294.6, 0], SHELF = -4.5, ILSE = [302.6, -3.1], ILSE2 = [303.6, 2.6
 const BOX = [297.9, 3.2], SALT = [300.6, 3.5], CROCK = [301.9, 3.3], ROW = [304.6, 3.9], STORE = [309.3, 0], GNAW = [309.2, 0.75], SACK = [308.3, 1.5], OPEN = [308.2, -1.5], HOOK = [307.6, 1.3];
 const WEDGE = [298.9, 2.2], LID = [306.5, 3.3], BASK = [306.9, -3.7], WALL = [309.4, -2.55], SBED = [306.6, 0.9];
 const WHO = ['tamsin', 'orrin', 'ilse', 'fenn', 'marta', 'cade', 'sable', 'oona'];
+/* things to look closer at (STORY.md 17): moss on the same side of every trunk, an ant hill before the rain, the dry floor
+   under an old fir, the breath of the cave at first light, and what one drip has built on the cave floor */
+const MOSS = [36.5, -2.4], ANTS = [27.2, -6.9], FIR = [58.8, -4.2], BREATH = [60.4, CV[1] - 1.6], KNOB = [299.8, 1.6];
+const WONDER = [{ p: [MOSS[0], Y(...MOSS) + 1.1, MOSS[1] - 0.5], seen: 'c_sawMoss' }, { p: [ANTS[0], Y(...ANTS) + 0.45, ANTS[1]], seen: 'c_sawAnts', when: f => !f.c_rain }, { p: [FIR[0] - 0.5, Y(...FIR) + 1.0, FIR[1] + 0.5], seen: 'c_sawFir', when: f => !f.c_rain },
+  { p: [BREATH[0], Y(...BREATH) + 0.4, BREATH[1]], seen: 'c_sawBreath', when: f => f.c_dawn }, { p: [KNOB[0], 0.22, KNOB[1]], seen: 'c_sawKnob', place: 'cave', when: f => f.c_met }];
 const C = { ringOn: false, vs: -1, vt: 0, batT: -1 }, an = { pack: 0 };
 let fire = null, vfire = null, lamp = null, day = null, bat = null;
 
@@ -115,6 +120,8 @@ function build(api) {
     /* a peg by the door, and a coat on it; and beside the store one smooth face of rock */
     b.add(cyl(0.015, 0.02, 0.14, 5), M(STORE[0] + 0.2, 1.72, 1.15, 0, 0, Math.PI / 2), plank); b.add(box(0.1, 0.8, 0.4), M(STORE[0] + 0.14, 1.3, 1.15, 0, 0, 0.04), shade2('#3f4a5a', '#6a7a8a', 0.9, 1.7), { round: true });
     b.add(box(0.3, 2.6, 2.9), M(WALL[0] + 0.2, 1.3, WALL[1], 0, 0.16, 0), shade2('#77706a', '#a89c8c', 0, 2.6), { round: true });
+    /* what one slow drip has built on the floor: a pale knuckle of stone in a dark wet ring */
+    b.add(cyl(0.3, 0.32, 0.012, 12), M(KNOB[0], 0.006, KNOB[1], 0, 0, 0, 1, 1, 0.85), vary('#3c3e48', 0.03)); b.add(ball(1, 1), M(KNOB[0], 0.03, KNOB[1], 0, 0, 0, 0.12, 0.07, 0.11), vary('#d6d0c2', 0.03), { round: true }); b.add(ball(1, 1), M(KNOB[0] + 0.01, 0.09, KNOB[1], 0, 0, 0, 0.055, 0.07, 0.05), vary('#e6e0d2', 0.03), { round: true });
   }));
   C.water = radd(b => b.add(box(1.05, 0.02, 0.85), M(0, 0, 0), vary('#3a5a6a', 0.04)), BOX[0], 0.36, BOX[1], null, paintMat({ glow: 0.2 }));
   C.fishIn = radd(b => { b.add(ball(1, 1), M(0, 0, 0, 0, 0.5, 0, 0.14, 0.04, 0.09), shade2('#4C6A33', '#86964a', -0.03, 0.04), { round: true }); }, BOX[0] - 0.2, 0.39, BOX[1] + 0.05);
@@ -137,6 +144,19 @@ function build(api) {
   api.heldModel('the dry tinder', b => { for (let i = 0; i < 5; i++) b.add(box(0.09, 0.006, 0.02), M(rr(-0.02, 0.02), 0.03 + i * 0.008, rr(-0.02, 0.02), 0, rnd() * 3, rr(-0.3, 0.3)), vary(i % 2 ? '#e6dcc4' : '#c9b47a', 0.06)); }, { pos: [0, 0.03, -0.04] });
   api.heldModel('the flat stone', b => b.add(ball(1, 1), M(0, 0.02, 0, 0, 0.4, 0, 0.09, 0.03, 0.075), vary('#a39a8c', 0.08), { round: true }), { two: true, pos: [-0.14, 0.04, -0.1] });
   C.glow = [0, 1].map(i => api.glowSlot(...(i ? [1, 0.86, 0.6] : [0.9, 0.9, 0.82])));
+
+  /* ---- things to look closer at, outdoors. All still, all baked into the region's two meshes. Made last, so nothing
+     made before them moves */
+  api.tree(MOSS[0], MOSS[1], 1.25, { fine: true, straight: true, tr: 0.3 }); mossOn(S, MOSS[0], Y(...MOSS) - 0.1, MOSS[1], 0.36, 0, -1, 16);
+  { /* an ant hill thatched with needles, and a line of ants going in */
+    const [x, z] = ANTS, y = Y(x, z); S.add(new THREE.ConeGeometry(0.62, 0.5, 9), M(x, y + 0.22, z, 0.04, 0, -0.05), shade2('#6a4e36', '#a8875a', y, y + 0.5));
+    for (let i = 0; i < 26; i++) { const a = rnd() * 6.28, k = rr(0.15, 0.95); S.add(box(0.07, 0.006, 0.008), M(x + Math.cos(a) * 0.6 * k, y + 0.47 * (1 - k) + 0.03, z + Math.sin(a) * 0.6 * k, 0, -a, -0.65), vary(i % 3 ? '#8a6a46' : '#c2a878', 0.12)); }
+    for (let i = 0; i < 9; i++) { const k = i / 8; S.add(ball(1, 0), M(x - 0.3 - k * 1.5, Y(x - 0.3 - k * 1.5, z + 0.3 + Math.sin(k * 5) * 0.12) + 0.02 + (k < 0.15 ? 0.12 : 0), z + 0.3 + Math.sin(k * 5) * 0.12, 0, 0, 0, 0.016, 0.01, 0.01), vary(i % 3 == 1 ? '#efe6d2' : '#2a2022', 0.04)); } }
+  { /* an old fir: a brown dry floor under it, and dead twigs low on the trunk that its own boughs keep out of the rain */
+    const [x, z] = FIR, y = Y(x, z); api.pine(x, z, 1.5);
+    S.add(ball(1, 1), M(x, y - 0.03, z, 0, 0, 0, 2.2, 0.09, 2.1), vary('#8a6a46', 0.1), { round: true });
+    for (let i = 0; i < 9; i++) { const a = i * 2.4 + 0.3, l = rr(0.45, 0.85), h = 0.7 + i * 0.13; S.add(cyl(0.005, 0.012, l, 4), M(x + Math.cos(a) * (0.2 + l * 0.42), y + h, z + Math.sin(a) * (0.2 + l * 0.42), Math.sin(a) * 1.35, 0, -Math.cos(a) * 1.35), vary('#a39a8c', 0.08)); } }
+  C.wonder = api.glowSlot(0.9, 1, 0.82);
 }
 
 function sync(f, api) {
@@ -177,7 +197,8 @@ function eat(api) {
     } });
 }
 
-const QN = { ilse: 'What is she getting ready for?', plums: 'Who wrote PLUMS on a jar, if not her?', pim: 'Who is the child waiting for?' };
+const QN = { ilse: 'What is she getting ready for?', plums: 'Who wrote PLUMS on a jar, if not her?', pim: 'Who is the child waiting for?',
+  ants: 'Where are the ants all going, with the sky still blue?', fir: 'Why is the ground under this tree as dry as a floor?', breath: 'Did the cave warm in the night, or did the morning go cold?', knob: 'How many drops does it take to build a thumb of stone?' };
 const R = {
   wedge: { set: ['c_st_stone', 'c_stored'], sfx: [['c_stone_1', 0.3, 0.9], ['arc_stone_2', 0.2, 0.8, 0.3]], do: a => a.carry(null), say: ["I turn the stone on its edge and heel it into the gnawed corner until it will not rock.", "A mouse can chew a plank. I have never heard of one chewing a stone."] },
   lid: { set: ['c_st_lid', 'c_stored'], sfx: [['cloth_1', 0.3, 0.7], ['c_lid_1', 0.34, 0.9, 0.6]], say: ["I tip the grain out of the sack into the empty crock, a hiss like rain, and set the lid on. It turns a little and drops home.", "A sack is only a tablecloth to a mouse. A lid that fits is a locked door."] },
@@ -188,7 +209,7 @@ const stored = (f, api) => { const way = api.solved('c_store');
     "She is pleased for the length of one breath. I watch the next worry arrive and sit down in her face."] }; };
 const lit = (f, api) => ({ set: ['c_lit', 'hands_ash'], take: 'the dry tinder', sfx: [['cloth_1', 0.12, 2.2], ['cloth_1', 0.12, 2.3, 0.3], ['blow_1', 0.2, 0.7, 1.2], ['fire_catch_1', 0.4, 1, 2.1]], do: a => a.swell(0.05, 7, 2),
   say: ["Under the lip of the rock the ground is dry in a shape like a held breath. I kneel with my back to the rain and my coat open like a wing.",
-    f.c_tin_snag ? "Slivers from the heart of the dead tree, thin as a fingernail. They take the ember as if they had been waiting all year to be asked." : "Bark and shavings from the niche. They take the ember at once. Whoever stocked that shelf has been rained on before.",
+    f.c_tin_fir ? "Dead twigs from under the fir, grey and thin as wire. They take the ember with a small dry crackle, as if they had never heard of rain." : f.c_tin_snag ? "Slivers from the heart of the dead tree, thin as a fingernail. They take the ember as if they had been waiting all year to be asked." : "Bark and shavings from the niche. They take the ember at once. Whoever stocked that shelf has been rained on before.",
     "A small fire, and the whole wet evening arranged round it. My hands are grey with ash to the wrist."] });
 const found = (f, api) => ({ set: ['c_found', 'clue_10', api.solved('c_hide') == 'pebble' ? 'c_hid_log' : 'c_hid_den'], sfx: [['c_tin_1', 0.3, 1], ['c_tin_1', 0.2, 1.2, 0.5]], ask: 'pim', do: a => { C.pim = a.pim([P.x - 7, Y(P.x - 7, P.z + 5) + 0.8, P.z + 5], 'laugh'); },
   say: [f.c_hid_log ? "Inside the hollow log, as far in as a small arm reaches, a tin." : "Under the roots, where a fox would sleep, a tin.",
@@ -207,6 +228,8 @@ region('c_caves', {
     mouse: '<path d="M6 8h28v24H6z"/><path d="M6 32c0-6 3-9 8-9"/><path d="M14 23c2 2 2 6 0 9"/><path d="M24 30a4 3 0 1 1 8 0M32 30l3 2"/>',
     salt: '<path d="M11 12h18l-2 22H13z"/><path d="M9 12h22"/><path d="M15 18l2 2M22 17l2 2M18 24l2 2M24 26l1 1M15 28l1 1"/><path d="M20 3v5"/>',
     bat: '<path d="M4 16c4-4 8-3 10 1l2-3 2 2h4l2-2 2 3c2-4 6-5 10-1c-4 0-5 3-6 6c-2-2-4-2-6 0l-2 4-2-4c-2-2-4-2-6 0c-1-3-2-6-6-6z"/><path d="M12 32h16"/>',
+    moss: '<path d="M17 4v32M27 4v32"/><path d="M13 9c-3 2-3 5 0 7M12 19c-4 2-4 6 0 8M14 30c-2 1-2 3 0 4"/>',
+    same: '<path d="M5 35c0-13 6-20 15-20s15 7 15 20"/><path d="M13 28h14"/><path d="M20 3v5M9 6l3 4M31 6l-3 4"/>',
     shape: '<path d="M5 34c0-18 6-28 15-28s15 10 15 28"/><path d="M14 30v-5M17 30v-7M20 30v-8M23 30v-7M14 30c0 3 9 3 9 0"/>'
   },
   sounds: ['c_drips_1', 'c_drip_2', 'c_jar_1', 'c_lid_1', 'c_stone_1', 'c_thunder_1', 'c_tin_1', 'c_glass_1', 'loop_wind_1', 'loop_fire_1', 'loop_crickets_1', 'waters_rain_1', 'waters_drip_1', 'arc_stone_1', 'arc_stone_2', 'arc_page', 'cloth_1', 'creak_2', 'blow_1', 'fire_catch_1', 'wood_knock_1', 'splash_1', 'crumble_1',
@@ -216,6 +239,8 @@ region('c_caves', {
     c_drip: { glyph: 'drip', note: 'a dark line down the stone is water that never stops. where it runs the year round, it runs cold', tier: 1, place: 'cave', at: () => [BOX[0], 1.1, BOX[1] + 0.6], when: f => f.c_met },
     c_mouse: { glyph: 'mouse', note: 'a gnawed edge, pale and fresh: a mouse has a door here. a sack will not stop it', tier: 1, place: 'cave', at: () => [STORE[0], 0.5, GNAW[1]], when: f => f.c_packed },
     c_salt: { glyph: 'salt', note: 'a white bloom on a crock is the salt showing. the brine is doing its work under the weight', tier: 2, place: 'cave', at: () => [ROW[0] - 1.3, 0.8, ROW[1] - 0.3], when: f => f.c_packed },
+    c_moss: { glyph: 'moss', note: 'moss has no roots to drink with. it keeps to the side of a trunk that stays damp longest, the side the sun does not reach', at: () => [MOSS[0], Y(...MOSS) + 2.2, MOSS[1] - 0.5], when: f => f.c_pebSeen },
+    c_same: { glyph: 'same', note: 'a cave keeps one cold the whole year. on a hot day its breath is cold, and on a cold morning it is warm' },
     c_bat: { glyph: 'bat', note: 'bats leave a cave at dusk, all at once. where they pour out, the dark behind goes deep' },
     c_shape: { glyph: 'shape', note: 'the dark is not empty. wait, and it gives up its walls, and what is on them', tier: 3, place: 'cave', at: () => [WALL[0], 1.5, WALL[1]], when: f => f.sense_dark }
   },
@@ -237,6 +262,24 @@ region('c_caves', {
     c_hearthA: { p: [FIREP[0], 0.2, FIREP[1]], stand: [FIREP[0] - 0.9, FIREP[1] + 0.5], r: 1.0, flat: 1, puff: 'ash', way: 'shelf', label: 'Lay the fire under the lip of the rock.', show: f => !!f.c_tin_shelf && !f.c_lit, use: lit },
     c_hearthB: { p: [FIREP[0], 0.2, FIREP[1]], stand: [FIREP[0] - 0.9, FIREP[1] + 0.5], r: 1.0, flat: 1, puff: 'ash', way: 'snag', label: 'Lay the fire under the lip of the rock.', show: f => !!f.c_tin_snag && !f.c_lit, use: lit },
     c_seat: { p: [FSEAT[0], 0.4, FSEAT[1]], stand: [FSEAT[0] - 0.5, FSEAT[1] + 0.5], r: 0.9, puff: 'dust' },
+    /* a third way to a fire in the rain, only there for someone who looked under the fir before the rain came */
+    c_firU: { p: [FIR[0] - 0.3, 1.0, FIR[1] + 0.3], stand: [FIR[0] - 1.0, FIR[1] + 1.1], r: 1.1, puff: 'dust', way: 'fir', label: 'Break dead twigs from under the fir.', show: f => !!f.c_rain && !f.c_tinder && !!f.c_sawFir,
+      use: { set: ['c_tinder', 'c_tin_fir'], give: 'the dry tinder', sfx: [['wood_knock_1', 0.2, 1.8], ['wood_knock_1', 0.16, 2.1, 0.25], ['wood_knock_1', 0.14, 1.9, 0.5]], say: ["Out in the open the rain is coming down in ropes. Under the fir it is only a mist, and the floor of needles is still brown.", "I snap a fistful of the dead low twigs off the trunk. Dry all the way through. The tree has held its own roof over them for years. {note:what the fir keeps dry}"] } },
+    c_hearthC: { p: [FIREP[0], 0.2, FIREP[1]], stand: [FIREP[0] - 0.9, FIREP[1] + 0.5], r: 1.0, flat: 1, puff: 'ash', way: 'fir', label: 'Lay the fire under the lip of the rock.', show: f => !!f.c_tin_fir && !f.c_lit, use: lit },
+    /* ---- to look closer at. None of these is ever asked for */
+    c_mossT: { p: [MOSS[0], 0.95, MOSS[1] - 0.4], stand: [MOSS[0] - 0.2, MOSS[1] - 1.8], r: 0.8, puff: 'petal',
+      look: { set: 'c_sawMoss', sign: 'c_moss', say: f => [f.a_sawMoss ? "Moss again, on the same side of this trunk as on the tree in the first woods. And on the next trunk. And the one after." : "Moss, thick as a sleeve, on one side of this trunk and bare bark on the other. The next trunk is the same. And the one after. Always the same side.",
+        "It is the side the sun does not get round to. Moss has no roots to drink with. It lives where the wet stays longest."] } },
+    c_antsT: { p: [ANTS[0], 0.3, ANTS[1]], stand: 1.1, r: 0.8, puff: 'dust',
+      look: f => !f.c_rain ? { set: 'c_sawAnts', ask: 'ants', say: ["An ant hill as high as my knee, thatched with needles. A line of ants is going in, and every one of them is carrying something pale. None are coming out.", "The sky through the branches is as blue as it was."] }
+        : { set: 'c_sawAnts', say: ["The ant hill has shed the rain like a thatched roof. Every needle on it lies pointing down and out.", f.c_sawAnts ? "They were all indoors before the first drop. Maybe they felt it coming. Maybe it was only evening. {note:I do not know}" : "Nothing is moving on it. Everyone is indoors."] } },
+    c_firL: { p: [FIR[0] - 0.3, 1.0, FIR[1] + 0.3], stand: [FIR[0] - 1.0, FIR[1] + 1.1], r: 1.1, puff: 'dust', show: f => !f.c_rain || !!f.c_lit,
+      look: f => f.c_rain ? { set: 'c_sawFir', say: "Under the fir the needles are still brown. The rain went round it, like a stream round a stone." }
+        : { set: 'c_sawFir', ask: 'fir', sfx: [['wood_knock_1', 0.08, 2.2]], say: ["Under this old fir the ground is bare and brown in a circle, soft with needles. Everywhere else is moss and fern.", "Low on the trunk there are dead twigs, grey and thin as wire. I bend one. It snaps clean."] } },
+    c_breathT: { p: [BREATH[0], 0.3, BREATH[1]], stand: [BREATH[0] - 0.8, BREATH[1] + 0.5], r: 0.9, flat: 1, puff: 'pale', show: f => !!f.c_dawn,
+      look: f => ({ set: 'c_sawBreath', ask: f.c_sawSame ? null : 'breath', sfx: [['blow_1', 0.1, 0.6]], say: ["The ferns lean away from the mouth, as they did. But the air coming out over my feet is warm this morning.", f.c_sawSame ? "The same cold as ever, she said. It is the morning that is colder than the cave." : "Yesterday it was as cold as a stream."] }) },
+    c_knobT: { place: 'cave', p: [KNOB[0], 0.14, KNOB[1]], stand: [KNOB[0] + 0.8, KNOB[1] - 0.7], r: 0.5, flat: 1, puff: 'pale', show: f => !!f.c_met,
+      look: { set: 'c_sawKnob', ask: 'knob', sfx: [['c_drip_2', 0.3, 1.1]], say: ["Under the slowest drip the floor has grown a pale knuckle of stone, smooth and wet, no taller than my thumb.", "Each drop leaves a little of the hill behind when it goes."] } },
     /* her hiding places: two trails, and either will do */
     c_hc: { p: [HC[0], 0.3, HC[1]], stand: [HC[0] + 0.9, HC[1] + 0.7], r: 0.8, puff: 'pale', way: 'cairn', label: 'Look at the small cairn.', show: f => !!f.c_bats && !f.c_trailC && !f.c_trailP && !f.c_found,
       use: { set: 'c_trailC', sfx: [['arc_stone_2', 0.12, 1.3]], do: a => { C.pim = a.pim([DEN[0] + 2, Y(...DEN) + 0.8, DEN[1] + 1], 'steps'); }, say: ["A small cairn, with all its stones. Beside it, more stones on the ground, in a line, each a little further on.", "It is not a cairn. It is an arrow. It points down through the trees to where an old root has lifted. {note:somebody small has thought this through}"] } },
@@ -251,7 +294,10 @@ region('c_caves', {
     c_door: { place: 'cave', p: [DOOR[0] - 0.4, 1.2, DOOR[1]], stand: [DOOR[0] + 0.9, DOOR[1]], r: 1.4, puff: 'pale' },
     c_ilse: { place: 'cave', p: [ILSE[0], 1.2, ILSE[1]], stand: [ILSE[0] - 0.4, ILSE[1] + 1.9], r: 1.2, quiet: 1 },
     c_lampT: { place: 'cave', p: [LAMP[0], LAMP[1] + 0.1, LAMP[2]], stand: [LAMP[0] + 0.1, SHELF + 1.0], r: 0.5, puff: 'spark', show: f => !f.lampTaken || !!f.c_dawn },
-    c_boxT: { place: 'cave', p: [BOX[0], 0.5, BOX[1]], stand: [BOX[0] + 0.4, BOX[1] - 1.3], r: 0.9, puff: 'pale' },
+    c_boxT: { place: 'cave', p: [BOX[0], 0.5, BOX[1]], stand: [BOX[0] + 0.4, BOX[1] - 1.3], r: 0.9, puff: 'pale',
+      look: f => f.c_dawn ? { set: 'c_sawSame', sign: 'c_same', sfx: [['splash_1', 0.1, 1.3]], do: api => api.voice('ilse', 'low', E(ILSE[0], 1.4, ILSE[1])),
+        say: ["I put my hand in the spring box. As cold as yesterday, to the hair.", { say: "Same cold, summer and winter. It is the days that move about. The cave stays where it is." }, f.c_sawBreath ? "So nothing in here warmed in the night. The morning outside went colder than the cave, and the cave felt warm." : null] }
+        : f.c_boxed ? { say: "The water in the spring box is cold enough to hurt. It was this cold before I came." } : null },
     c_saltT: { place: 'cave', p: [SALT[0] - 0.2, 0.7, SALT[1] + 0.25], stand: [SALT[0] - 0.1, SALT[1] - 0.9], r: 0.6, puff: 'pale' },
     c_crockT: { place: 'cave', p: [CROCK[0], 0.55, CROCK[1] + 0.45], stand: [CROCK[0], CROCK[1] - 0.6], r: 0.6, puff: 'pale', wob: () => C.weight },
     c_rowT: { place: 'cave', p: [ROW[0] - 0.4, 0.6, ROW[1]], stand: [ROW[0] - 0.5, ROW[1] - 1.3], r: 0.9, puff: 'pale', show: f => !!f.c_packed,
@@ -322,7 +368,7 @@ region('c_caves', {
     { id: 'c_mouse', t: 'c_gnaw', delay: D, label: 'Look at the store door.', sign: 'c_mouse', set: 'c_mouseSeen', need: ['keep the mice out of the grain', 'a pale gnawed corner, low on the store door'],
       enter: api => api.write({ say: "And the store. Something has been at the store. I heard it. I have been hearing it for nights." }),
       say: ["The bottom corner of the plank door has been chewed into a hole the size of a thumb. The edge is pale and new.", "Behind the door, a sack of grain sitting on the floor. An empty crock beside it. A bare hook in the roof."] },
-    { id: 'c_store', label: '', solve: { stone: f => f.c_st_stone, lid: f => f.c_st_lid, basket: f => f.c_st_basket },
+    { id: 'c_store', label: '', solve: { stone: f => f.c_st_stone, lid: f => f.c_st_lid, basket: f => f.c_st_basket }, clue: "{note:a mouse chews wood and cloth. not stone, not fired clay, not a stride of empty air}",
       enter: api => api.write("A stone, a lid, a hook. Three ways to tell a mouse no. {note:any one of them. she would do all three}"),
       hint: { after: 40, a: 'c_wedgeT', b: 'c_gapT', c: 'c_lidT', d: 'c_openT', e: 'c_baskT', g: 'c_hookT' }, done: stored },
     { id: 'c_jar', t: 'c_jarT', delay: D, label: 'Look at the jar on the low shelf.', need: ['look along her shelves', 'one of the labels is not in her hand'], set: 'clue_8', ask: 'plums', wait: 1, sfx: [['c_jar_1', 0.3, 1], ['c_glass_1', 0.2, 1.1, 0.5]], do: api => api.swell(0.06, 7, 2),
@@ -345,9 +391,9 @@ region('c_caves', {
     { id: 'c_out', t: 'c_door', delay: D, label: 'Go out to the mouth.', set: 'c_rain', wait: 1, phase: ['dusk', 30], sfx: [['c_thunder_1', 0.5, 1]], need: ['light a fire in the rain', 'everything out here is wet. nearly everything'],
       do: api => { api.enter('out', { x: MOUTH[0], z: MOUTH[1], yaw: Math.PI / 2 }); api.rain(true, 0.75); },
       say: ["Thunder walks along the hill and the rain comes down all at once, like a sack split open.", "The woods go dark and loud. Every stick on the ground is drinking. I want a fire, and I want it more than is sensible."] },
-    { id: 'c_fire', label: '', solve: { shelf: f => f.c_lit && f.c_tin_shelf, snag: f => f.c_lit && f.c_tin_snag },
+    { id: 'c_fire', label: '', solve: { shelf: f => f.c_lit && f.c_tin_shelf, snag: f => f.c_lit && f.c_tin_snag, fir: f => f.c_lit && f.c_tin_fir }, clue: "{note:rain falls straight down. whatever has had a roof over it is still dry}",
       enter: api => api.write("What stays dry in a rain like this? Whatever is under a roof. Whatever is standing up. {note:look at the rock. look at the trees}"),
-      hint: { after: 45, a: 'c_niche', b: 'c_hearthA', c: 'c_snag', d: 'c_hearthB' },
+      hint: { after: 45, a: 'c_niche', b: 'c_hearthA', c: 'c_snag', d: 'c_hearthB', e: 'c_firU', g: 'c_hearthC' },
       done: () => ({ set: 'c_dry', do: api => api.rain(false), say: ["The rain eases to a drip from every leaf. The fire does not care either way now."] }) },
     { id: 'c_sit', t: 'c_seat', delay: D, label: 'Sit by the fire.', wait: 1, phase: ['dusk', 12], do: api => api.sit(FSEAT[0], FSEAT[1], INNER[0], INNER[1] - 0.5), need: ['sit, and watch the dark come', 'the cave mouth is the last thing still dark blue'],
       say: "I sit with my back to the wet woods and my face to the cave. Steam comes off my sleeves. The mouth of the cave is a darker dark than the evening." },
@@ -360,6 +406,7 @@ region('c_caves', {
     /* ---- the child's hiding place */
     { id: 'c_hide', label: '', need: ['find what the child has hidden', 'she laughed from two places at once'],
       enter: api => { api.rise(); C.pim = api.pim([HC[0] - 2, Y(...HC) + 0.8, HC[1] - 3], 'laugh'); api.write(["A laugh, from down among the trees. Then small feet, running, in two directions.", "She has hidden something, and she has left me a way to it. I think she has left me two. {note:stones. and colours}"]); },
+      clue: "{note:stones that point. colours in a row. a child hides things where a child would look}",
       solve: { cairn: f => f.c_trailC && f.c_at_den, pebble: f => f.c_trailP && f.c_at_log }, hint: { after: 45, a: 'c_hc', b: 'c_den', c: 'c_hp', d: 'c_log' }, done: found },
     /* ---- the ring, there again */
     { id: 'c_ringGo', t: 'c_ringT', near: 3.4, delay: D, label: 'Go back through the trees.', set: 'c_ring', phase: ['dusk', 6], need: ['go back to the cave', 'it is nearly dark'],
@@ -429,6 +476,7 @@ region('c_caves', {
         m.position.set(x, y, z); m.rotation.set(0, -Math.PI / 2 + Math.sin(u * 17 + i) * 0.5, RM ? 0 : Math.sin(t * 34 + i) * 0.6); m.scale.setScalar(2.6); });
       if (C.batT > 1 && any && t > (C.flapAt || 0)) { C.flapAt = t + 0.3; api.sfxAt('cloth_1', [60 + Math.random() * 3, CY + 2, CV[1] + (Math.random() - 0.5) * 4], 0.16, 2.2 + Math.random() * 0.6, 0, { ref: 3 }); }
       if (!any && C.batT > 3) C.batT = -1; }
+    wonderGlow(C.wonder, WONDER, f, P, G.place, t, on && here && !night && !(f.c_rain && !f.c_dry));
     air(api, f, t, on, here, inside, night, dusk);
   }
 });

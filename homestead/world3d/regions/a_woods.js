@@ -14,6 +14,7 @@ import { SOLID, LEAF, colliders, stoneC, wood, woodD, tree, pine, cairn, quad, h
 import { outdoors } from '../world/sky.js';
 import { makeFire } from '../world/fire.js';
 import { motes } from '../world/motes.js';
+import { aim, mossOn, wonderGlow } from './bc/forms.js';
 
 /* ---- where things are. North is -z; the valley is to the west (-x); the trail is pathX(z) */
 const at = p => ({ x: p[0], z: p[1] });
@@ -30,6 +31,12 @@ const F1 = { x: FX + 0.68, z: FZ + 3.26 }, F0 = { x: FX + 12, z: FZ + 6 };
 const PEN = { x: MAP.pen[0], z: MAP.pen[1], r: 4.2 }, KEEP = { x: pathX(-52) + 0.55, z: -50.0 }, GATE = at(MAP.gate);
 const LICHEN = { x: pathX(-30) + 2.2, z: -30 }, WARM = { x: pathX(-39), z: -39 };
 const STREAM = [MAP.ford[0], hgt(MAP.ford[0], -85) + 0.6, -85];
+/* things to look closer at (STORY.md 17): moss on one side of a trunk, two pines the wind has combed, a sapling rubbed
+   bare, a pen post polished by goats, and the dry ground under the pines at first light */
+const MOSS = { x: -3.6, z: 39.4 }, FLAG = { x: pathX(6.6) - 3.4, z: 6.6 }, FLAG2 = { x: FX - 5.4, z: FZ + 2.4 }, RUB = { x: pathX(-7) + 1.7, z: -7 };
+const POSTA = Math.PI + 0.19 + 11 / 15 * (6.283 - 0.38), POST = { x: PEN.x + Math.cos(POSTA) * PEN.r, z: PEN.z + Math.sin(POSTA) * PEN.r }, DEW = { x: PINES.x - 1.7, z: PINES.z + 0.5 };
+const WONDER = [{ p: [MOSS.x, hgt(MOSS.x, MOSS.z) + 1.1, MOSS.z - 0.5], seen: 'a_sawMoss', when: f => f.up }, { p: [FLAG.x, hgt(FLAG.x, FLAG.z) + 2.2, FLAG.z], seen: 'a_sawFlag', when: f => f.out },
+  { p: [RUB.x, hgt(RUB.x, RUB.z) + 0.9, RUB.z], seen: 'a_sawRub', when: f => f.out }, { p: [POST.x, hgt(POST.x, POST.z) + 0.8, POST.z], seen: 'a_sawPost', when: f => f.dawn }, { p: [DEW.x, hgt(DEW.x, DEW.z) + 0.3, DEW.z], seen: 'a_sawDew', when: f => f.dawn }];
 
 const A = {}, anim = { gate: 0, flat: 0 };
 let fire, smoke, fox, foxT = null, deerT = null;
@@ -188,6 +195,29 @@ function build(api) {
     light(t, flick) { U.uFirePos.value.set(FX, Y(FX, FZ) + 0.5, FZ); return (G.fireGrow || 0) * flick * 1.15; }
   });
   A.glow = [0, 1, 2, 3, 4, 5, 6].map(i => api.glowSlot(...(i == 1 || i == 2 ? [0.62, 1, 0.5] : i == 3 ? [0.86, 0.94, 1] : [1, 0.9, 0.62])));
+
+  /* ---- things to look closer at. All still, all in the two shared meshes: no new draw calls. Made last, so nothing
+     that was scattered before them moves */
+  tree(MOSS.x, MOSS.z, 1.2, { fine: true, straight: true, tr: 0.3 }); mossOn(S, MOSS.x, Y(MOSS.x, MOSS.z) - 0.1, MOSS.z, 0.36, 0, -1, 16);
+  /* a pine the wind has combed: it leans from the valley, and every bough it has kept is on the lee side */
+  const flag = (x, z, sc) => { const y = Y(x, z), h = 3.3 * sc, [wx, wz] = WIND, tr = aim(wx * 0.13, 1, wz * 0.13);
+    S.add(cyl(0.04 * sc, 0.12 * sc, h, 6), M(x + wx * 0.2 * sc, y + h / 2 - 0.1, z + wz * 0.2 * sc, tr[0], 0, tr[2]), shade2('#4a342a', '#8a6a4a', y, y + h));
+    for (let i = 0; i < 3; i++) { const hy = 0.5 + i * 0.35, st = aim(-wx, 0.5, -wz); S.add(cyl(0.006, 0.014 * sc, 0.3 * sc, 4), M(x + wx * 0.07 * hy - wx * 0.1, y + hy * sc, z + wz * 0.07 * hy - wz * 0.1, st[0], 0, st[2]), vary('#8f8a84', 0.08)); }      /* stubs on the bare side */
+    for (let i = 0; i < 7; i++) { const k = i / 6, hy = h * (0.3 + 0.66 * k), l = (1.55 - 1.05 * k) * sc, up = 0.12 + 0.5 * k, r = aim(wx, up, wz), off = 0.13 * hy + l * 0.46, n = Math.hypot(1, up);
+      LEAF.add(new THREE.ConeGeometry(0.34 * sc * (1.05 - 0.55 * k), l, 5), M(x + wx * off / n, y + hy + up * l * 0.46 / n, z + wz * off / n, r[0], 0, r[2]), vary(i % 2 ? '#3f5c34' : '#4a6a3a', 0.12), { sway: 0.35 }); }
+    colliders.push([x, z, 0.3]); };
+  flag(FLAG.x, FLAG.z, 1); flag(FLAG2.x, FLAG2.z, 0.85);
+  /* a sapling by the trail, rubbed bare in a strip */
+  { const { x, z } = RUB, y = Y(x, z); S.add(cyl(0.03, 0.06, 2.5, 6), M(x, y + 1.2, z, 0.03, 0, -0.04), shade2('#4a342a', '#7a5a40', y, y + 2.5));
+    S.add(cyl(0.056, 0.064, 0.52, 6), M(x + 0.003, y + 0.78, z, 0.03, 0, -0.04), vary('#ead9ae', 0.04));
+    for (let i = 0; i < 6; i++) { const a = i * 1.05, top = i % 2; S.add(box(0.012, rr(0.08, 0.16), 0.004), M(x + Math.cos(a) * 0.068, y + (top ? 1.06 : 0.5), z + Math.sin(a) * 0.068, rr(-0.5, 0.5), -a, top ? 0.5 : -0.5), vary('#5a4030', 0.1)); }
+    LEAF.add(ball(0.5, 1), M(x - 0.08, y + 2.6, z + 0.05, 0, 0, 0, 1, 0.8, 1), vary('#7a8f4a', 0.14), { round: true, sway: 0.5 }); LEAF.add(ball(0.32, 1), M(x + 0.3, y + 2.25, z - 0.15, 0, 0, 0, 1, 0.8, 1), vary('#86964a', 0.14), { round: true, sway: 0.5 }); }
+  /* the band a goat's shoulder has polished on one post of the pen, and a few pale hairs */
+  { const y = Y(POST.x, POST.z); S.add(box(0.185, 0.3, 0.185), M(POST.x, y + 0.6, POST.z, 0, 0.3, 0), vary('#4e4036', 0.05), { round: true });
+    for (let i = 0; i < 4; i++) S.add(box(0.004, 0.09, 0.004), M(POST.x + Math.cos(POSTA) * 0.1 + rr(-0.04, 0.04), y + 0.56 + rr(0, 0.1), POST.z + Math.sin(POSTA) * 0.1 + rr(-0.04, 0.04), rr(-0.6, 0.6), 0, rr(-0.6, 0.6)), vary('#f1e9da', 0.03)); }
+  /* brown needles under the pines, where the dew does not come */
+  S.add(ball(1, 1), M(PINES.x + 0.9, Y(PINES.x + 0.9, PINES.z + 0.5) - 0.02, PINES.z + 0.5, 0, 0, 0, 2.9, 0.07, 2.7), vary('#8a6a46', 0.1), { round: true });
+  A.wonder = api.glowSlot(0.9, 1, 0.82);
 }
 
 /* what the flags mean for what is seen */
@@ -202,7 +232,8 @@ function sync(f, api) {
   A.twig.visible = true; A.shafts.visible = !f.pit;
 }
 
-const QN = { before: 'What happened, before the woods?', hand: 'Who cut the open hand into the tree?', cairn: 'Who stacked the little cairn?', hands: 'Is this what hands are for?', hearth: 'Who sat round this fire?', her: 'Why does the morning come through her?' };
+const QN = { before: 'What happened, before the woods?', hand: 'Who cut the open hand into the tree?', cairn: 'Who stacked the little cairn?', hands: 'Is this what hands are for?', hearth: 'Who sat round this fire?', her: 'Why does the morning come through her?',
+  moss: 'Why does moss keep to one side of a trunk?', flag: 'What combs a tree to one side?', rub: 'What rubs the bark off a young tree, and why at that height?', dew: 'Why does the dew stop where the branches start?' };
 const westP = c => [c.position.x - 160, c.position.y + 24, c.position.z - 36];
 const foxTo = ph => { if (foxT) { foxT.ph = ph; foxT.t = 0; } };
 
@@ -213,7 +244,9 @@ region('a_woods', {
   sounds: ['loop_wind_1', 'loop_crickets_1', 'loop_fire_1', 'loop_creek_1', 'step_grass_1', 'step_grass_2', 'step_grass_3', 'step_grass_4', 'step_dirt_1', 'step_dirt_2', 'step_dirt_3', 'step_dirt_4', 'step_dirt_5',
     'step_stone_1', 'step_stone_2', 'step_stone_3', 'fire_catch_1', 'cloth_1', 'arc_page', 'wood_knock_1', 'arc_stone_1', 'arc_stone_2', 'blow_1', 'mud_1', 'crumble_1', 'latch_1', 'creak_2',
     'bird_blackbird_1', 'bird_blackbird_2', 'bird_robin_1', 'bird_robin_2', 'bird_small_1', 'bird_small_2', 'bird_small_3', 'goat_1', 'goat_2', 'goat_3', 'goat_5'],
+  glyphs: { rub: '<path d="M16 36V5h7v31"/><path d="M16 15h7M16 24h7"/><path d="M27 14c3 3 3 8 0 11M31 11c5 5 5 12 0 17"/>' },
   signs: {
+    w_rub: { glyph: 'rub', note: 'wood worn smooth in a band: an animal rubs there. the height of the band is the height of the animal', at: () => [POST.x, Y(POST.x, POST.z) + 1.7, POST.z], when: f => f.dawn },
     w_tracks: { glyph: 'tracks', note: 'two toes, deepest at the tip: a deer, walking. it goes where the going is easy', at: () => [TRACKS.x, Y(TRACKS.x, TRACKS.z) + 0.55, TRACKS.z], when: f => f.nest },
     w_twig: { glyph: 'twig', note: 'a twig snapped, pale and wet at the break: something passed, not long ago', at: () => [TWIG.x - 0.4, Y(TWIG.x, TWIG.z) + 1.15, TWIG.z], when: f => f.rock },
     w_wind: { glyph: 'wind', note: 'grass leans away from the wind: kneel with your back to it', at: () => [TUFT.x, Y(TUFT.x, TUFT.z) + 1.5, TUFT.z], when: f => f.gust },
@@ -246,7 +279,24 @@ region('a_woods', {
     deadfall: { p: [DEADFALL.x, 0.2, DEADFALL.z], stand: 1.0, r: 1.0, puff: 'dust' },
     snag: { p: [SNAG.x, 1.3, SNAG.z], stand: 1.0, r: 1.0, puff: 'dust' },
     flat: { p: [FLAT.x, 0.1, FLAT.z], stand: [FLAT.x + 0.75, FLAT.z - 0.75], r: 0.75, flat: 1, show: f => f.laidS },
-    tuft: { p: [TUFT.x, 0.6, TUFT.z], stand: [TUFT.x - 1.0, TUFT.z + 0.7], r: 1.1, puff: 'petal' },
+    tuft: { p: [TUFT.x, 0.6, TUFT.z], stand: [TUFT.x - 1.0, TUFT.z + 0.7], r: 1.1, puff: 'petal', way: 'grass', label: 'Feel which way the wind comes.',
+      use: { set: 'a_windGrass', sfx: [['blow_1', 0.14, 0.8]], sign: 'w_wind', say: ["I wet a finger and hold it up. It goes cold on the valley side.", "The long grass by the ring says the same. Every blade leans away from the valley."] } },
+    /* ---- to look closer at. None of these is ever asked for; each is one true thing and one question */
+    a_moss: { p: [MOSS.x, 0.95, MOSS.z - 0.4], stand: [MOSS.x + 0.3, MOSS.z - 1.8], r: 0.8, puff: 'petal', show: f => !!f.up,
+      look: { set: 'a_sawMoss', ask: 'moss', say: ["Moss on this trunk, thick as a sleeve, from the roots to above my head. But only on the one side.", "Round the back the bark is bare and dry. I walk round it twice to be sure."] } },
+    a_flag: { p: [FLAG.x + 0.5, 1.9, FLAG.z + 0.4], stand: [FLAG.x - 1.5, FLAG.z + 2.0], r: 1.1, puff: 'petal', show: f => !!f.out,
+      look: { set: 'a_sawFlag', ask: 'flag', say: ["A small pine alone on the shoulder of the ridge. Every branch it has is on one side, like a flag on a pole.", "The bare side faces the valley. Nothing has cut it. It grew this way."] } },
+    a_flag2: { p: [FLAG2.x + 0.4, 1.7, FLAG2.z + 0.3], stand: [FLAG2.x + 1.5, FLAG2.z - 1.3], r: 1.1, puff: 'petal', way: 'tree', label: 'Look at the pine by the ring.', show: f => !!f.pit,
+      use: { set: 'a_windTree', sfx: [['blow_1', 0.14, 0.8]], sign: 'w_wind', say: f => ["A pine by the ring with every branch on one side. Bare toward the valley, streaming away from it.",
+        f.a_sawFlag ? "The one on the shoulder was combed the same way. One wind did this, for years, out of the valley. It is the wind that took my smoke." : "No tree grows like that by choice. One wind did this, for years, out of the valley. It is the wind that took my smoke.", "The long grass by the ring leans the same way."] },
+      look: f => ({ say: f.gust ? "The combed pine. It is still pointing where the smoke goes." : "Another pine with all its branches on one side. The same side." }) },
+    a_rub: { p: [RUB.x, 0.8, RUB.z], stand: [RUB.x - 1.0, RUB.z + 0.6], r: 0.7, puff: 'dust', show: f => !!f.out,
+      look: { set: 'a_sawRub', ask: 'rub', sfx: [['wood_knock_1', 0.06, 1.6]], say: ["A sapling by the trail with its bark scraped off in a strip, from my knee to my hip. The wood under it is pale and polished.", "No knife did this. The bark hangs in shreds at the edges. Something leaned here and rubbed, more than once."] } },
+    a_post: { p: [POST.x, 0.62, POST.z], stand: [PEN.x + Math.cos(POSTA) * (PEN.r + 1.5), PEN.z + Math.sin(POSTA) * (PEN.r + 1.5)], r: 0.55, puff: 'dust', show: f => !!f.dawn,
+      look: { set: 'a_sawPost', sign: 'w_rub', sfx: [['wood_knock_1', 0.06, 0.8]], say: f => ["One post of the pen is dark and polished in a band, at the height of a goat's shoulder. Pale hairs are caught in the grain.", "Something leans here and scratches an itch, every day.",
+        f.a_sawRub ? "The sapling on the ridge was rubbed the same way, higher up. A deer stands about that tall." : null] } },
+    a_dew: { p: [DEW.x, 0.06, DEW.z], stand: 1.0, r: 1.1, flat: 1, puff: 'pale', show: f => !!f.dawn,
+      look: { set: 'a_sawDew', ask: 'dew', say: ["Out in the open every blade is grey with dew. Under the pines the needles are dry.", "The line between wet and dry is as sharp as the edge of a roof."] } },
     west: { far: 1, r: 3, p: westP },
     smoke: { p: [FX + WIND[0] * 1.3, 2.3, FZ + WIND[1] * 1.3], stand: [SEAT.x - 0.9, SEAT.z + 1.4], r: 1.3 },
     seat: { p: [SEAT.x, 0.4, SEAT.z], stand: [SEAT.x - 0.6, SEAT.z - 0.45], r: 1.3, puff: 'petal' },
@@ -312,12 +362,13 @@ region('a_woods', {
       say: "A dead tree, still standing, grey and barkless. Wood that died on its feet stays dry. The branches crack off clean." },
     { id: 'layS', t: 'ring', label: 'Lay the wood on.', sfx: [['wood_knock_1', 0.3, 0.85]], take: 'the dry wood', set: 'laidS', need: ['find a way to light it', 'no matches. nothing in my pockets at all'],
       say: ["Thicker pieces over the twigs, with room between them for air.", "It is a good fire. It is not a fire yet. I have nothing to light it with."] },
-    { id: 'flat', t: 'flat', label: 'Lift the flat stone by the ring.', sfx: [['arc_stone_1', 0.2, 0.8], ['arc_page', 0.14, 0.8, 0.7]], give: ['the spindle', 'the hearth board'], set: 'kit', do: () => { anim.flat = 0.001; },
+    { id: 'flat', t: 'flat', label: 'Lift the flat stone by the ring.', clue: "{note:somebody sat here often. where did they keep what they lit it with?}", sfx: [['arc_stone_1', 0.2, 0.8], ['arc_page', 0.14, 0.8, 0.7]], give: ['the spindle', 'the hearth board'], set: 'kit', do: () => { anim.flat = 0.001; },
       say: ["One stone by the ring is too flat to be an accident. I lift it.", "Under it, dry, in a scrap of oiled cloth: a straight stalk as long as my forearm, and a small board with a black notch burned into it.", "Someone left these for whoever came next."] },
     { id: 'drill1', t: 'ring', need: ['spin an ember', 'a stalk, a notched board, and my two palms'], label: 'Spin the stalk on the board.', set: 'gust', do: api => { G.gustT = 4; api.sfx('blow_1', 0.28, 1, 1.6); api.sfx('cloth_1', 0.12, 2.2); api.sfx('cloth_1', 0.12, 2.3, 0.3); api.sfx('cloth_1', 0.12, 2.4, 0.6); api.puff(FX - 1.6, Y(FX, FZ) + 0.2, FZ - 1.2, 'pale', 5); },
       say: ["I kneel on the board to hold it and set the stalk in the notch. Palms flat, down the stalk, and up, and down. It is clumsy. Then it is less clumsy.", "Smoke, a thread of it. Then a breath of wind comes in under my arm and the thread is gone. {note:which way is the wind?}"] },
-    { id: 'wind', t: 'tuft', why: 'the grass by the ring is leaning', label: 'Feel which way the wind comes.', sfx: [['blow_1', 0.14, 0.8]], sign: 'w_wind',
-      say: ["I wet a finger and hold it up. It goes cold on the valley side.", "The long grass by the ring says the same. Every blade leans away from the valley."] },
+    /* a small puzzle, and two answers: the grass, or the combed pine (the one on the shoulder asked the question) */
+    { id: 'wind', label: '', why: 'the wind took my smoke. something here must show which way it comes', solve: { grass: f => f.a_windGrass, tree: f => f.a_windTree },
+      hint: { after: 6, a: 'tuft', b: 'a_flag2' }, clue: "{note:what does the wind lean on, all day, every day?}" },
     { id: 'drill2', t: 'ring', stand: UPWIND, why: 'grass leans away from the wind: kneel with your back to it', label: 'Spin it again, back to the wind.', sfx: [['cloth_1', 0.12, 2.2], ['cloth_1', 0.12, 2.3, 0.3], ['cloth_1', 0.12, 2.4, 0.6], ['blow_1', 0.2, 0.7, 1.4], ['fire_catch_1', 0.4, 1, 2.3]],
       take: ['the spindle', 'the hearth board'], set: 'lit', mood: ['ember', 9], do: () => { G.litAt = G.t + 2.2; },
       say: ["I kneel with my back to the valley, my body between the wind and the notch.", "Smoke. More smoke. Then a coal no bigger than a lentil, glowing in the black dust.", "I tip it into the nest and breathe on it, long and slow. The nest thinks about it. Then it is fire.", "The twigs take it from the grass, and the wood takes it from the twigs."] },
@@ -396,6 +447,7 @@ region('a_woods', {
     smoke.visible = fg > 0.02 || (!!f.dawn && !!f.banked); smoke.material.uniforms.uA.value = f.dawn ? 0.35 : 0.3 + 0.5 * fg; smoke.material.uniforms.uPx.value = Q.px;
     U.uWarm.value += ((f.lit && !f.night ? 1 : f.lit && !f.dawn ? 0.5 : 0) - U.uWarm.value) * Math.min(1, dt * 0.16);
     air(api, f, t);
+    wonderGlow(A.wonder, WONDER, f, P, G.place, t, live && !f.night || live && !!f.dawn);
     /* a breath of wind when the ember is nearly there, and the grass that tells of it */
     if (G.gustT > 0) G.gustT -= dt;
     const wind = RM ? 0.3 : G.gustT > 0 ? 2.1 : f.gust && !f.lit ? 1.35 : 1; U.uWind.value += (wind - U.uWind.value) * Math.min(1, dt * 1.5);

@@ -191,7 +191,7 @@ const stepIndex = id => STEPS.findIndex(s => s.id == id);
 function showNeed() { if (!S.need) return; const w = needWords(S.need, S.f); if (w) setNeed(w[0], w[1], w[2]); else hideNeed(); }
 export function goStep(i) {
   while (STEPS[i] && STEPS[i].if && !STEPS[i].if(S.f, S)) i++;
-  G.si = i; G.stepAt = G.t; G.doing = false; G.lookT = 0; G.hintT = 0; G.hint = null; const s = STEPS[i];
+  G.si = i; G.stepAt = G.t; G.doing = false; G.lookT = 0; G.hintT = 0; G.hint = null; G.hintN = 0; G.nudge = null; const s = STEPS[i];
   if (!s) { S.step = 'end'; save(); return finish(); }
   if (s.ch && s.ch != S.ch) S.ch = s.ch;
   S.step = s.id; S.pos = [P.x, P.z, cam.yaw]; S.place = G.place;
@@ -282,6 +282,20 @@ export function useCurrent() {
   if (s.hands) return doStep();
   const t = THINGS[s.t]; if (!t || s.look || s.still) return;
   if (s.near) { if (G.sitting) { if (G.keepSeat) return; rise(); } const sp = standPoint(t, s); goTo(sp[0], sp[1], null, s.via); } else useThing(t);
+}
+
+/* a hint, asked for (STORY.md 16): a tap on the need line, or H. Three steps. A nudge in the world: a glint and one small
+   bell where the thing is. Then a plain clue: the step's `clue`, else its pencilled reason. Then what to do: the ring and
+   its words at once, and the step's `answer` if it has one. Never counted, never kept */
+export function askHint() {
+  const s = cur(); if (!s || !G.started || G.ended || G.doing || G.frozen || G.page || G.talk || G.vision || G.book || G.lying || s.auto != null || journalBusy()) return 0;
+  const t = s.solve ? (G.hint || (s.hint && hintThing(s, THINGS, shown, P))) : THINGS[s.t]; let n = G.hintN = Math.min(3, (G.hintN || 0) + 1);
+  buzz(6);
+  if (n == 1) { if (t && t.place == G.place && !t.far) { const p = tp(t); G.nudge = { t, a: 0 }; bell([p[0], p[1] + 0.3, p[2]], 0.35, 1320); } else chime(0.05); return 1; }
+  if (n == 2) { const c = val(s.clue, S.f, api) || (S.need && S.need[1] ? '{note:' + S.need[1] + '}' : ''); if (c) { write(c); return 2; } n = G.hintN = 3; }
+  G.stepAt = Math.min(G.stepAt, G.t - 600); if (s.solve && t) { G.hint = t; G.hintT = 1e9; }
+  const a = val(s.answer, S.f, api); if (a) write(a); else if (t && t.place == G.place && !t.far) G.nudge = { t, a: 0 };
+  return 3;
 }
 
 /* ---- taps */
@@ -436,7 +450,9 @@ export function updateGame(dt, t) {
   } }
   cues.sort((a, b) => a.d - b.d); showCues(cues, t);
   /* a glint on a thing just used */
-  if (G.glint) { G.glint.a += dt; const g = G.glint; if (g.a > 0.6 || g.t.far) G.glint = null; else { const p = tp(g.t); shimmer(p[0], p[1] + 0.05, p[2], 1.2 * (1 - g.a / 0.6), 210); } } else shimmer(0, -99, 0, 0, 1);
+  if (G.glint) { G.glint.a += dt; const g = G.glint; if (g.a > 0.6 || g.t.far) G.glint = null; else { const p = tp(g.t); shimmer(p[0], p[1] + 0.05, p[2], 1.2 * (1 - g.a / 0.6), 210); } }
+  else if (G.nudge) { const g = G.nudge; g.a += dt; if (g.a > 2.6 || g.t.place != G.place) { G.nudge = null; shimmer(0, -99, 0, 0, 1); } else { const p = tp(g.t); shimmer(p[0], p[1] + 0.05, p[2], (RM ? 0.8 : 0.35 + 0.75 * Math.abs(Math.sin(g.a * 3.6))) * sm(2.6, 2.0, g.a), 260); } }      /* a hint's first step: the thing glints */
+  else shimmer(0, -99, 0, 0, 1);
   /* the beds of sound, by how near their zone is */
   const on = G.started && !G.ended ? 1 : 0;
   for (const z in beds) { const k = on * (ZONES[z] ? (here().outdoor ? sm(70, 8, zoneDist(z, P.x, P.z)) : 0) : (G.place == z ? 1 : 0)); beds[z].forEach(([n, v, rate]) => emit('bed_' + z + '_' + n, n, null, v * k, 4, { rate, near: !ZONES[z] })); }

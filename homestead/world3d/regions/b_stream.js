@@ -10,7 +10,7 @@ import { P } from '../core/player.js';
 import { MAP, hgt, streamX } from '../world/map.js';
 import { M, box, cyl, ball, shade2, vary, paintMat, made, INKTHIN } from '../world/paint.js';
 import { makeFire } from '../world/fire.js';
-import { heron, fishFill, reeds, stone } from './bc/forms.js';
+import { heron, fishFill, reeds, stone, wonderGlow } from './bc/forms.js';
 
 /* ---- where things are. North is -z and the stream runs north; the far bank is the west one (-x) */
 const sx = streamX, wy = z => hgt(sx(z), z) + 0.6, Y = hgt, D = 8;                  /* D: the ring waits this long for me to find my own way */
@@ -29,6 +29,11 @@ const LEAN = MAP.leanto, LFIRE = [LEAN[0] + 2.0, LEAN[1] - 0.9], LSEAT = [LEAN[0
 const WBED = [sx(ZP - 3) - 6.6, ZP - 3], LOOK = MAP.lookout;
 /* the valley's own far pines have no trunks to walk into, and their lowest boughs are at eye height: I go round these */
 const PINES = [[-76.8, -100.8, 2.3], [-78.7, -94.3, 1.3], [-77.5, -90.3, 1.3], [-80.9, -88.9, 1.3], [-81.5, -92.5, 1.3], [-85.3, -76.8, 1.6], [-85.8, -98.3, 1.3], [-87.3, -95.2, 1.3], [-104.5, -103.8, 2.2]];
+/* things to look closer at (STORY.md 17): silt on the inside of the bend and a cut bank across from it, flood wrack in a
+   willow, a stone with something living under it, a dark line on the rocks, and long-toed prints in the mud */
+const ZS = -68.5, SILT = [sx(ZS) + 3.2, ZS], ZB = -117.7, BAR = [sx(ZB) - 4.2, ZB], DRIFT = [sx(-76) + 7.4, -77], SLACK = [sx(ZB) - 2.0, ZB], CASES = [sx(-97) - 2.5, -97], LINE = [sx(-118.4) - 5.5, -118.4], PRINTS = [sx(-115.6) - 5.5, -115.6];
+const WONDER = [{ p: [SILT[0], wy(ZS) + 0.25, ZS], seen: 'b_sawBend', when: f => f.b_drank && !f.b_far }, { p: [BAR[0], Y(...BAR) + 0.25, BAR[1]], seen: 'b_sawBend', when: f => f.b_far }, { p: [DRIFT[0], Y(...DRIFT) + 0.7, DRIFT[1] + 0.4], seen: 'b_sawDrift', when: f => f.sleeves },
+  { p: [CASES[0], wy(CASES[1]) + 0.3, CASES[1]], seen: 'b_sawCases', when: f => f.b_far }, { p: [LINE[0], Y(...LINE) + 0.5, LINE[1]], seen: 'b_sawLine', when: f => f.b_far }, { p: [PRINTS[0] + 0.8, Y(PRINTS[0] + 0.8, PRINTS[1]) + 0.2, PRINTS[1]], seen: 'b_sawPrints', when: f => f.b_far }];
 const B = {}, an = { limb: 0, basket: 0 };
 let her = null, herT = null, fire = null;
 
@@ -136,6 +141,29 @@ function build(api) {
     if (Math.abs(d) < 5.2 && Math.abs(d) > 3.2) return 'mud'; return null; });
   api.bed('b', [['loop_creek_1', 0.2, 0.92]]);
   B.glow = [0, 1, 2].map(i => api.glowSlot(...(i == 2 ? [1, 0.9, 0.62] : [0.8, 0.94, 1])));
+
+  /* ---- things to look closer at. All still, all baked into the region's one solid mesh. Made last, so nothing made
+     before them moves */
+  { /* the inside of a bend, on the near bank: a bar of pale silt at the water's edge. Across from it the bank is cut, and roots hang out */
+    const z = ZS, w = wy(z); S.add(ball(1, 1), M(SILT[0], w - 0.005, z, 0, 0.12, 0, 1.0, 0.06, 2.3), vary('#dccfa8', 0.04), { round: true }); S.add(ball(1, 1), M(SILT[0] + 0.35, w + 0.005, z + 1.3, 0, 0.1, 0, 0.7, 0.06, 1.3), vary('#d2c49a', 0.04), { round: true });
+    const cx = sx(z) - 2.95; S.add(box(0.36, 0.72, 4.2), M(cx, w + 0.2, z, 0, 0.14, 0.16), shade2('#4a382a', '#8a6e52', w - 0.1, w + 0.6), { round: true });
+    for (let i = 0; i < 6; i++) S.add(cyl(0.007, 0.02, rr(0.35, 0.6), 4), M(cx + 0.3, w + 0.3 + rr(-0.06, 0.12), z - 1.7 + i * 0.68 + i * 0.1 * 0.14, rr(-0.3, 0.3), 0, -1.9 + rr(-0.3, 0.3)), vary('#a08a6a', 0.1)); }
+  /* the inside of the next bend, on the far bank: the pool shelves up to silt on my side, and the high bank across is the cut one */
+  S.add(ball(1, 1), M(BAR[0], Y(...BAR) - 0.005, BAR[1], 0, -0.1, 0, 1.15, 0.06, 2.3), vary('#dccfa8', 0.04), { round: true });
+  { /* flood wrack: dead grass and sticks wound round the foot of a willow, knee high, combed downstream */
+    const [x, z] = DRIFT, y = Y(x, z);
+    for (let i = 0; i < 11; i++) { const a = rr(-1.3, 1.3), r = 0.33 + rr(0, 0.06); S.add(cyl(0.006, 0.01, rr(0.5, 0.95), 4), M(x + Math.sin(a) * r, y + 0.42 + rr(0, 0.22), z + Math.cos(a) * r - 0.12, Math.PI / 2 + rr(-0.25, 0.25), 0, rr(-0.5, 0.5) - a * 0.5), vary(i % 3 ? '#cdbb86' : '#8a735a', 0.12)); }
+    for (let i = 0; i < 4; i++) S.add(ball(1, 1), M(x + rr(-0.3, 0.3), y + 0.5 + rr(0, 0.12), z + 0.36 + rr(0, 0.08), 0, 0, 0, 0.13, 0.06, 0.07), vary('#d8c48a', 0.1), { round: true }); }
+  /* one loose stone at the water's edge on the far bank, with small ones round it */
+  stone(S, CASES[0], Math.max(Y(...CASES), wy(CASES[1])) + 0.07, CASES[1], 0.26, 0.5, vary('#8f8a84', 0.08)); for (let i = 0; i < 4; i++) stone(S, CASES[0] + rr(-0.5, 0.5), Math.max(Y(...CASES), wy(CASES[1])) + 0.03, CASES[1] + rr(-0.5, 0.5), rr(0.07, 0.12), 0.6);
+  { /* a rock by the pool with the water's line drawn along it: pale above, green below */
+    const [x, z] = LINE, y = Y(x, z); stone(S, x, y + 0.26, z, 0.6, 0.62, vary('#c2b8a6', 0.05));
+    S.add(cyl(0.585, 0.6, 0.2, 12), M(x, y + 0.1, z, 0, 0, 0, 1, 1, 0.86), vary('#5c6a52', 0.06)); S.add(cyl(0.59, 0.59, 0.035, 12), M(x, y + 0.215, z, 0, 0, 0, 1, 1, 0.86), vary('#35382f', 0.04)); }
+  { /* prints in the mud, walking into the pool: three long toes forward and one behind */
+    const ink = vary('#3d2e22', 0.05);
+    for (let i = 0; i < 5; i++) { const x = PRINTS[0] + i * 0.42, z = PRINTS[1] + (i % 2 ? 0.1 : -0.1) + i * 0.05, y = Y(x, z) + 0.03;
+      for (const a of [-0.55, 0, 0.55]) S.add(box(0.12, 0.01, 0.018), M(x + Math.cos(a) * 0.06, y, z + Math.sin(a) * 0.06, 0, -a, 0), ink); S.add(box(0.05, 0.01, 0.016), M(x - 0.035, y, z), ink); } }
+  B.wonder = api.glowSlot(0.9, 1, 0.82);
 }
 
 function sync(f, api) {
@@ -156,7 +184,8 @@ const R = {
   weave: { set: 'b_woven', take: 'the willow withies', sfx: [['cloth_1', 0.3, 0.7], ['cloth_1', 0.26, 0.8, 0.4], ['splash_1', 0.1, 1.4, 0.7]], say: "In front of one stake, behind the next. In front, behind. The water finds the weave and leans on it, and the weave leans back." },
   wall: { set: 'b_stoned', sfx: [['arc_stone_2', 0.3, 0.7], ['b_splash_2', 0.24, 1, 0.2], ['arc_stone_1', 0.22, 0.8, 0.8]], do: a => a.carry(null), say: "I set it in the gap, and another on it, and chink the corners with small ones. It is ugly. The water does not mind ugly." }
 };
-const QN = { house: 'Who built the round house, and who let it fall?', orrin: 'Why does the water not show him?', them: 'Who was I so sure about?' };
+const QN = { house: 'Who built the round house, and who let it fall?', orrin: 'Why does the water not show him?', them: 'Who was I so sure about?',
+  bend: 'Why does a stream build one bank and eat the other?', drift: 'What hangs dead grass in a tree, with the stream so far below?', cases: 'What builds itself a house of sand, under a stone in a stream?', prints: 'What walks into the pool on feet like these, and does not walk out?' };
 const northP = () => HOUSE;
 const crossed = (f, api) => {
   const way = api.solved('b_cross'), first = way == 'ford' ? ["Four stones, a stride apart. The third one rocks. My foot finds that out for me.", "On the last stone, worn nearly flat by water, the open hand. The same hand as the tree."]
@@ -168,13 +197,15 @@ const crossed = (f, api) => {
 region('b_stream', {
   chapter: 2, title: 'The stream', zone: 'b', founders: ['orrin'],
   start: { place: 'out', x: GATE[0] - 2.4, z: GATE[1] + 0.2, yaw: 1.35, phase: 'afternoon' },
-  canon: ['b_seen', 'sleeves', 'b_drank', 'b_readWater', 'b_over', 'b_cross_ford', 'b_far', 'b_met', 'b_withy', 'b_woven', 'b_gap_withy', 'b_asked', 'shed_grievance', 'b_lifted', 'b_fishDone', 'fishLeft', 'heronStay', 'b_night', 'sleptWillow', 'b_dawn', 'sense_water', 'hands_cracked', 'grow_bench', 'clue_4', 'clue_6'],
+  canon: ['b_seen', 'sleeves', 'b_drank', 'b_readWater', 'b_over', 'b_cross_ford', 'b_far', 'b_met', 'b_withy', 'b_woven', 'b_gap_withy', 'b_seamRead', 'b_seam_seam', 'b_asked', 'shed_grievance', 'b_lifted', 'b_fishDone', 'fishLeft', 'heronStay', 'b_night', 'sleptWillow', 'b_dawn', 'sense_water', 'hands_cracked', 'grow_bench', 'clue_4', 'clue_6'],
   glyphs: {
     riffle: '<path d="M5 13l4-3 4 3 4-3 4 3 4-3 4 3 4-3"/><path d="M7 22l4-3 4 3M21 22l4-3 4 3"/><path d="M9 31c3-2 6 2 9 0s6-2 9 0"/>',
     seam: '<path d="M7 7c4 8 4 18 0 26"/><path d="M14 7c4 8 4 18 0 26"/><path d="M23 5v30" stroke-dasharray="3 3"/><path d="M33 13a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0zM32 27a2 2 0 1 1-4 0a2 2 0 1 1 4 0z"/>',
     willow: '<path d="M20 33V15"/><path d="M20 15c-8-8-14 0-13 12M20 15c8-8 14 0 13 12M20 15c-3-6-8 2-6 13M20 15c3-6 8 2 6 13"/><path d="M5 36c3-2 5 2 8 0s5-2 8 0s5 2 8 0s4-1 6 0"/>',
     cotton: '<path d="M13 12l-5-5M13 12H6M13 12l-4 5M13 12l2-7M13 12l5 2"/><path d="M13 12l7 11"/><path d="M28 19l-4-4M28 19h-6M28 19l-3 5M28 19l1-6"/><path d="M28 19l5 13"/>',
     heron: '<path d="M14 36V24M19 36V25"/><path d="M10 24c2-6 10-6 14-2c-3 4-10 5-14 2z"/><path d="M22 21c4-3 0-7 3-11c1-2 4-2 5-1l6 1-6 2"/>',
+    bend: '<path d="M9 4c0 12 14 12 14 32"/><path d="M19 4c0 9 14 10 14 32"/><path d="M11 24l2 1M9 29l2 1M13 30l2 1M10 34l2 1"/><path d="M33 14v6"/>',
+    drift: '<path d="M20 36V8"/><path d="M20 14l-8-5M20 12l8-5"/><path d="M5 25h30" stroke-dasharray="3 3"/><path d="M13 22l6 3M22 24l6-3M15 28l4-2"/>',
     under: '<path d="M4 9c4-3 7 3 11 0s7-3 11 0s6 3 10 0"/><path d="M18 31a5 4 0 1 1-10 0a5 4 0 1 1 10 0zM34 32a6 3.5 0 1 1-12 0a6 3.5 0 1 1 12 0z"/><path d="M14 19c3-2 7-2 10 0c-3 2-7 2-10 0zM24 19l4-2v4z"/>'
   },
   sounds: ['loop_creek_1', 'loop_wind_1', 'loop_crickets_1', 'loop_fire_1', 'b_trickle_1', 'b_river_1', 'b_heron_1', 'b_splash_2', 'b_plop_1', 'b_plop_2', 'splash_1', 'mud_1', 'cloth_1', 'wood_knock_1', 'arc_stone_1', 'arc_stone_2', 'fire_catch_1',
@@ -184,6 +215,8 @@ region('b_stream', {
     s_riffle: { glyph: 'riffle', note: 'broken water is shallow water: a stream shows its stones by how it breaks over them', at: () => [RIF[0], wy(ZF) + 1.3, RIF[1]], when: f => f.b_drank },
     s_seam: { glyph: 'seam', note: 'where fast water meets slow there is a line. fish hold in the slow and eat from the fast', tier: 1, at: () => [SEAM[0], wy(SEAM[1]) + 1.2, SEAM[1]], when: f => f.b_gapDone },
     s_cotton: { glyph: 'cotton', note: 'cottonwood means its roots have found water. its dead dry wood makes a hearth board', tier: 1, at: () => [COT[0] - 1, Y(...COT) + 2.2, COT[1] + 0.6], when: f => f.b_drank },
+    s_bend: { glyph: 'bend', note: 'on the outside of a bend the water runs fast and cuts. on the inside it slows and lays down what it carried: shallow inside, deep outside', tier: 2, at: () => [BAR[0], Y(...BAR) + 1.2, BAR[1]], when: f => f.b_dawn },
+    s_drift: { glyph: 'drift', note: 'dead grass caught high in the roots, a dark line along the rocks: the water has stood there, and will again' },
     s_heron: { glyph: 'heron', note: 'where a heron stands, there are fish. she has already done the looking' },
     s_under: { glyph: 'under', note: 'look through the shine, not at it, and the bed of the stream is there', tier: 2, at: () => [POOL[0], wy(ZP) + 1.1, POOL[1]], when: f => f.b_dawn }
   },
@@ -205,7 +238,7 @@ region('b_stream', {
       use: () => R.narrows },
     b_logFar: { p: [NARROW_W[0] + 0.6, 0.15, NARROW_W[1]], stand: NARROW_W, r: 1.2, flat: 1, quiet: 1, way: 'log', label: 'Cross, one hand on the limb.', show: f => !!f.b_logSet && !f.b_far, use: {} },
     b_bank: { p: [BANK[0], 0.4, BANK[1]], stand: [BANK[0] + 0.5, BANK[1] + 0.3], r: 1.0, puff: 'dust', way: 'wait', label: 'Sit on the flat stone and wait.', show: f => !f.b_lowWater && !f.b_far && !(f.b_waiting && G.sitting),
-      use: () => ({ set: 'b_waiting', do: a => a.sit(BANK[0] + 0.15, BANK[1] + 0.1, sx(ZG - 2), ZG - 3, false), say: ["A flat stone on the bank, set there for sitting. There is a dark line on the rocks a hand above the water.", "The stream has been higher than this today. So it is going down. {note:snow melts by day. by evening there is less of it to come down}"] }) },
+      use: () => ({ set: 'b_waiting', sign: 's_drift', do: a => a.sit(BANK[0] + 0.15, BANK[1] + 0.1, sx(ZG - 2), ZG - 3, false), say: ["A flat stone on the bank, set there for sitting. There is a dark line on the rocks a hand above the water.", "The stream has been higher than this today. So it is going down. {note:snow melts by day. by evening there is less of it to come down}"] }) },
     b_lowFar: { p: [LOW_W[0] + 0.6, 0.15, LOW_W[1]], stand: LOW_W, r: 1.3, flat: 1, quiet: 1, way: 'wait', label: 'Walk over on the gravel.', show: f => !!f.b_lowWater && !f.b_far, use: {} },
     b_hand: { p: [STONES[3][0], over(...STONES[3], 0.12), STONES[3][1]], stand: [FORD_W[0] + 0.6, FORD_W[1] + 0.3], r: 0.6, flat: 1, puff: 'pale', show: f => !!f.b_far,
       look: { sfx: [['arc_stone_2', 0.08, 1.3]], do: api => api.swell(0.04, 5), say: "The open hand, cut into the last stone of the ford, under a skin of water. Someone knelt in this stream a long time to cut it." } },
@@ -223,7 +256,29 @@ region('b_stream', {
       use: () => R.wall },
     b_post: { p: () => [B.post ? B.post[0] : WORK[0], 1.0, B.post ? B.post[1] : WORK[1]], stand: [WORK[0] + 0.4, WORK[1] + 1.5], r: 0.6, puff: 'dust', show: f => !!f.b_met,
       look: { sfx: [['wood_knock_1', 0.08, 0.6]], say: ["The oldest post of the weir. Words are cut down the side of it, small, with a knife.", { l: "It's not the amount of inches you've got, it's how you use them." }, "Rain, I think it means. Or water. {note:or days}"] } },
-    b_seam: { p: [SEAM[0], over(...SEAM, 0.1), SEAM[1]], stand: SEAM_ST, r: 1.5, flat: 1, puff: 'pale' },
+    b_seam: { p: [SEAM[0], over(...SEAM, 0.1), SEAM[1]], stand: SEAM_ST, r: 1.5, flat: 1, puff: 'pale', way: 'seam', label: 'Watch the water below the weir.',
+      use: { set: 'b_seamRead', sign: 's_seam', say: ["Below the point the fast water runs out into the slow, and between them there is a line, as plain as a seam in a coat.", "On the slow side of it, shapes. Holding still, noses upstream, letting the fast side bring them supper."] } },
+    /* the same line, where no one built it: only there for someone who looked at the bend on the way down */
+    b_slack: { p: [SLACK[0], over(...SLACK, 0.1), SLACK[1]], stand: [BAR[0] - 0.9, BAR[1] + 0.4], r: 1.5, flat: 1, puff: 'pale', way: 'slack', label: 'Watch the slow water inside the bend.', show: f => !!f.b_gapDone && !!f.b_sawBend && !f.b_seamRead && !f.b_slackRead,
+      use: { set: 'b_slackRead', sign: 's_seam', say: ["Past the weir the stream leans into a bend. Dark and quick under the high far bank. Slow and clear on my side, over a floor of silt.", "Between the two there is a line. On my side of it, shapes, noses upstream, waiting for the quick water to bring them something.", "The bend drew a seam here before anybody drove a stake."] } },
+    b_bar: { p: [BAR[0], 0.1, BAR[1]], stand: [BAR[0] - 1.3, BAR[1] + 0.9], r: 1.2, flat: 1, puff: 'pale', show: f => !!f.b_far,
+      look: f => f.b_dawn ? { set: 'b_sawBend', sign: 's_bend', say: ["I can see the bed of the pool now. Under the high bank it is scooped deep and dark. On my side it shelves up to nothing.", "The fast water digs. The slow water puts down what it was carrying. The whole stream is walking sideways, a grain at a time."] }
+        : f.b_sawBend ? { say: "Silt on my side again, fine as flour, and the far bank cut steep. The stream has turned, and the silt has changed sides with it." }
+        : { set: 'b_sawBend', ask: 'bend', sfx: [['mud_1', 0.12, 1.4]], say: ["On my side the pool shelves up to a bar of silt as fine as flour. My finger leaves a print in it that fills with water.", "Across from it the bank stands high and is cut straight down. The water under it is dark and in a hurry."] } },
+    /* ---- to look closer at. None of these is ever asked for */
+    b_silt: { p: [SILT[0], over(...SILT, 0.12), SILT[1]], stand: [SILT[0] + 1.7, SILT[1] + 0.5], r: 1.3, flat: 1, puff: 'pale', show: f => !!f.b_drank,
+      look: f => f.b_dawn ? { set: 'b_sawBend', sign: 's_bend', say: ["I can see the bed here now. Under the cut bank it is scooped deep and dark. On the silt side it shelves up to nothing.", "The fast water digs. The slow water puts down what it was carrying. The whole stream is walking sideways, a grain at a time."] }
+        : { set: 'b_sawBend', ask: 'bend', sfx: [['mud_1', 0.12, 1.4]], say: ["On this side the stream idles, and has laid down a bar of silt as fine as flour. My finger leaves a print in it that fills with water.", "Across from it the bank is cut straight down, with roots hanging out in the air. The water there is dark and in a hurry."] } },
+    b_drift: { p: [DRIFT[0], 0.6, DRIFT[1] + 0.38], stand: [DRIFT[0] - 0.8, DRIFT[1] + 1.8], r: 0.8, puff: 'dust', show: f => !!f.sleeves,
+      look: { set: 'b_sawDrift', ask: 'drift', sfx: [['cloth_1', 0.1, 1.5]], say: ["Dead grass and small sticks are wound round the foot of this willow, knee high, all combed the same way. Downstream.", "The stream is a stone's throw off, and well below my feet. Nothing on this bank put them there."] } },
+    b_cases: { p: [CASES[0], over(...CASES, 0.15), CASES[1]], stand: [CASES[0] - 1.1, CASES[1] + 0.3], r: 0.7, flat: 1, puff: 'pale', show: f => !!f.b_far,
+      look: { set: 'b_sawCases', ask: 'cases', sfx: [['arc_stone_2', 0.12, 1.3], ['splash_1', 0.06, 1.5, 0.3]], say: ["I turn over a stone at the edge of the water. On its underside, small tubes built of sand grains, each no longer than a fingernail, stuck fast.", "One of them puts out a head and legs, thinks better of it, and goes back in. I set the stone down the way it lay."] } },
+    b_line: { p: [LINE[0], 0.35, LINE[1]], stand: [LINE[0] - 1.1, LINE[1] + 0.6], r: 0.8, puff: 'pale', show: f => !!f.b_far,
+      look: { set: 'b_sawLine', sign: 's_drift', say: f => ["A dark line runs along this rock, a hand above the water, as level as a shelf. Below it the stone is green. Above it, dry and pale.", "The stream stood there not long ago. Higher up the bank there is an older, fainter line, and dead grass caught in the roots.",
+        f.b_sawDrift ? "The grass in the willow, on the other bank. The water hung it there." : null] } },
+    b_prints: { p: [PRINTS[0] + 0.8, 0.06, PRINTS[1]], stand: [PRINTS[0] - 0.4, PRINTS[1] + 0.7], r: 0.9, flat: 1, puff: 'pale', show: f => !!f.b_far,
+      look: f => f.heronStay || f.b_heronUp ? { set: 'b_sawPrints', say: ["Her prints. Three long toes spread wide and one behind, pressed deep.", "They walk into the water and do not walk out. She left by the air."] }
+        : { set: 'b_sawPrints', ask: 'prints', sfx: [['mud_1', 0.1, 1.5]], say: ["Prints in the mud at the edge of the pool. Three long toes spread wide and one behind, each print longer than my hand.", "They walk into the water and do not come out again."] } },
     b_trap: { p: [POINT[0], over(...POINT, 0.2), POINT[1] - 0.3], stand: [POINT[0] - 3.6, POINT[1] - 0.6], r: 0.9, puff: 'pale', wob: () => B.basket },
     b_poolSeat: { p: [SEAT[0], 0.45, SEAT[1]], stand: [SEAT[0] - 0.7, SEAT[1] + 0.5], r: 1.0, puff: 'dust' },
     b_leanto: { p: [LFIRE[0], 0.3, LFIRE[1]], stand: [LSEAT[0] + 0.5, LSEAT[1] + 0.4], r: 1.2, flat: 1, quiet: 1 },
@@ -255,7 +310,8 @@ region('b_stream', {
     { id: 'b_cross', need: ['cross the stream', 'someone is on the far bank, bent over the water'], label: '',
       enter: api => api.write(["Downstream, on the far side, a man is standing in the shallows with his back to me. He does not turn round.", "The stream is wider than it sounded. Smooth in one place, broken in another, narrow under a great tree. {note:three places. look at them}"]),
       solve: { ford: f => f.b_readWater && f.b_over, log: f => f.b_logSet && f.b_over, wait: f => f.b_lowWater && f.b_over },
-      hint: { after: 45, a: 'b_riffle', b: 'b_fordFar', c: 'b_limb', d: 'b_narrows', e: 'b_logFar', g: 'b_bank', h: 'b_lowFar' }, done: crossed },
+      hint: { after: 45, a: 'b_riffle', b: 'b_fordFar', c: 'b_limb', d: 'b_narrows', e: 'b_logFar', g: 'b_bank', h: 'b_lowFar' }, done: crossed,
+      clue: "{note:white water is thin water. a narrow place is a short place. and a stream fed by snow is lower by evening}" },
     /* ---- the weir, and the man who does one thing all day */
     { id: 'b_meet', t: 'b_orrin', near: 5.5, delay: D, label: 'Go down the bank to him.', set: 'b_met', need: ['find out what he is making', 'stakes and woven willow, right across the stream'],
       say: ["Two fences of stakes and woven willow come out from the banks and meet in a point downstream. At the point, a basket.", "A weir. The stream walks the fish into it, and nobody has to chase anything."] },
@@ -266,12 +322,13 @@ region('b_stream', {
       enter: api => api.set('clue_6') },
     { id: 'b_gap', need: ['close the gap in the weir', 'one gap, and the whole stream goes through it'], label: '',
       enter: api => api.write([{ say: "There is a hole in the near arm. Fish are not stupid. Close it how you like." }, "A gap a stride wide, where the weave has let go. The water goes through it like people through a door."]),
-      solve: { withy: f => f.b_woven, stone: f => f.b_stoned }, hint: { after: 40, a: 'b_withies', b: 'b_gapW', c: 'b_rocks', d: 'b_gapS' },
+      solve: { withy: f => f.b_woven, stone: f => f.b_stoned }, hint: { after: 40, a: 'b_withies', b: 'b_gapW', c: 'b_rocks', d: 'b_gapS' }, clue: "{note:willow bends and weaves. stone only has to sit there}",
       done: (f, api) => ({ set: ['b_gapDone', 'clue_4'], say: f.b_woven ? ["I tie off the last withy round the stake. The knot is done before I look at it.", { say: "That will see out the summer." }]
           : ["The gap is shut. Behind the stones the water climbs a finger and goes quiet.", "I chink the last corner with gravel and stand back.", { say: "Stone. That will be there after the willow has rotted. Heavy way to be right." }] }) },
-    { id: 'b_seam', t: 'b_seam', delay: D, label: 'Watch the water below the weir.', sign: 's_seam', ask: 'orrin', wait: 1,
-      enter: api => api.write({ say: "Now stand still and look below it. Do not look for fish. Look for the line." }),
-      say: ["Below the point the fast water runs out into the slow, and between them there is a line, as plain as a seam in a coat.", "On the slow side of it, shapes. Holding still, noses upstream, letting the fast side bring them supper."] },
+    /* a small puzzle: find where the fish hold. Below the weir, as he says; or (for someone who looked at the bend) in the slack inside it */
+    { id: 'b_seam', label: '', solve: { seam: f => f.b_seamRead, slack: f => f.b_slackRead }, hint: { after: 10, a: 'b_seam', b: 'b_slack' }, clue: "{note:a fish does not fight the fast water. it waits beside it}",
+      enter: api => api.write([{ say: "Now stand still and look below it. Do not look for fish. Look for the line." }, api.f('b_sawBend') ? "{note:fast water beside slow. I have seen that once already today}" : null]),
+      done: (f, api) => api.solved('b_seam') == 'slack' ? { ask: 'orrin', sign: 's_bend', say: [{ say: "In the bend. Hm. The stream was drawing that line before I drove a stake. It did not wait for me." }, "He says it to the water. It is the nearest thing to praise I have had from him."] } : { ask: 'orrin' } },
     { id: 'b_ask', talk: { who: 'orrin', mood: 'ask', say: [
         { say: "They had all the water in the world. That was never the." }, "He lets the stream finish it. It does not.",
         { say: "I told them. I told all of them. Standing about where you are standing." }, "He looks at me for the first time. He is waiting to be agreed with. I think he has been waiting a long while."],
@@ -364,6 +421,7 @@ region('b_stream', {
         her.position.set(hx - 8 * e, hy + 14 * e + k * 1.5, hz - 70 * e); her.rotation.set(-0.25 * (1 - k), Math.PI + 0.1, 0); u.pose(0, RM ? 0.2 : Math.sin(c.t * 5.5) * 0.7); if (G.sitting && k < 0.6) G.lookAt = { p: [her.position.x, her.position.y, her.position.z] }; else G.lookAt = null;
         if (k >= 1) { herT = null; her.visible = false; } } }
     else if (her.visible && !RM) her.userData.pose(1, 0, Math.sin(t * 0.5) * 0.05);
+    wonderGlow(B.wonder, WONDER, f, P, G.place, t, on && here && !night);
     air(api, f, t, on, here, night, dusk);
   }
 });

@@ -91,4 +91,19 @@ export function paleRing(S, hgt, cx, cz, r = 0.6, n = 9) {
 }
 /* a painted pebble as a fill: one bright stone, s its size */
 export const pebbleFill = (col, s = 1) => b => b.add(ball(1, 1), M(0, 0, 0, 0, 0.5, 0, 0.055 * s, 0.032 * s, 0.045 * s), vary(col, 0.04), { round: true });
+/* ---- things to look closer at (STORY.md 17) */
+/* the turn that points a form's own up (+y) along a direction: [rx, ry, rz] for M */
+export const aim = (dx, dy, dz) => { const l = Math.hypot(dx, dy, dz) || 1; return [Math.atan2(dz / l, dy / l), 0, -Math.asin(clamp(dx / l, -1, 1))]; };
+/* moss on one side of a trunk: flat green pads round the side that faces (nx, nz), from the roots to head height */
+export function mossOn(S, x, y, z, r, nx, nz, n = 14) {
+  const a0 = Math.atan2(nx, nz);
+  for (let i = 0; i < n; i++) { const a = a0 + rr(-0.95, 0.95), h = 0.06 + (i / n) * 1.75 + rr(0, 0.1), rad = r * (1 - h * 0.11) + 0.012, w = rr(0.09, 0.15) * (1 - Math.abs(a - a0) * 0.3);
+    S.add(ball(1, 1), M(x + Math.sin(a) * rad, y + h, z + Math.cos(a) * rad, 0, a, 0, w, w * rr(1, 1.5), 0.035), vary(i % 3 ? '#6f8f3c' : '#8aa84a', 0.1), { round: true }); }
+}
+/* one faint mote over the nearest thing I have not yet looked at closely. list: [{ p: [x, y, z], seen: 'flag', when(f), place }] */
+export function wonderGlow(slot, list, f, P, place, t, on) {
+  let best = null, bd = 13;
+  if (on) for (const w of list) { if (f[w.seen] || (w.place || 'out') != place || (w.when && !w.when(f))) continue; const d = Math.hypot(P.x - w.p[0], P.z - w.p[2]); if (d < bd) { bd = d; best = w; } }
+  if (best) slot(best.p[0], best.p[1], best.p[2], 0.3 * (RM ? 0.8 : 0.7 + 0.3 * Math.sin(t * 1.7)) * sm(13, 7, bd) * sm(0.8, 2.2, bd), 60); else slot(0, -99, 0, 0, 1);
+}
 export { RM };

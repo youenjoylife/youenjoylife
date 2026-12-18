@@ -5,7 +5,7 @@ import { G } from './state.js';
 import { keys } from './player.js';
 import { cam, V, firstPerson, lookBy, setView } from './camera.js';
 import { bloom } from './feedback.js';
-import { tap, useCurrent } from './game.js';
+import { tap, useCurrent, askHint } from './game.js';
 
 export const ptr = { id: null, x: 0, y: 0, sx: 0, sy: 0, t: 0, drag: false };
 /* desktop: moving the mouse turns the view, with no button held. A click locks the pointer where the browser allows it,
@@ -63,10 +63,14 @@ const pup = e => { if (e.pointerId != ptr.id) return; ptr.id = null; if (!ptr.dr
 canvas.addEventListener('pointerup', pup); canvas.addEventListener('pointercancel', pup);
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 $('label').addEventListener('click', e => { e.stopPropagation(); bloom(e.clientX, e.clientY, true); useCurrent(); });
+/* the need line is where I ask for a hint (H does the same). If the ring's words lie under it, the tap is theirs */
+$('need').addEventListener('click', e => { e.stopPropagation(); const L = $('label'), r = L.getBoundingClientRect();
+  if (L.classList.contains('on') && e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) return useCurrent(); bloom(e.clientX, e.clientY, true); askHint(); });
 $('view').onclick = e => { e.stopPropagation(); setView(V.view == 'fp' ? 'tp' : 'fp'); };
 export const onKey = { begin: null };
 addEventListener('keydown', e => {
   if (e.code == 'KeyV' && G.started && !e.repeat) setView(V.view == 'fp' ? 'tp' : 'fp');
+  if (e.code == 'KeyH' && G.started && !e.repeat) askHint();
   if (e.code == 'Enter' || e.code == 'Space') { if (!G.started) { if (onKey.begin) onKey.begin(); return; } if (!e.repeat) { if (G.page) { const b = $('choices').querySelector('button'); if (b) b.click(); } else useCurrent(); } e.preventDefault(); }
   if (/^Digit[123]$/.test(e.code) && G.page) { const b = $('choices').querySelectorAll('button')[+e.code.slice(5) - 1]; if (b) b.click(); }
   if (e.code == 'Escape' || e.code == 'KeyB') { if (e.code == 'KeyB' && G.started) { free(); $('bookb').click(); } }

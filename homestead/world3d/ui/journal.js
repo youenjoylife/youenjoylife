@@ -27,12 +27,12 @@ function nextLine() {
   if (typeof l == 'function') { l(); return nextLine(); }
   J.busy = G.busy = true; clearTimeout(J.fade); jbox.classList.add('on');
   const p = document.createElement('p');
-  [...jin.children].forEach(c => c.classList.add('old')); while (jin.children.length > 1) jin.firstChild.remove();
+  jin.replaceChildren();                                  /* one line at a time: an older line lingering above read as a second voice */
   let text;
   if (typeof l == 'string') text = clean(l);
   else if (l.sign) { const sg = SIGNS[l.sign] || {}; p.className = 'sign'; p.innerHTML = glyphSvg(sg.glyph); text = sg.note || ''; }
-  else { text = clean(l.l || l.v || l.say || ''); p.className = l.l ? 'letter' : l.say ? 'voice say' : 'voice'; }
-  if (jin.firstChild && jin.firstChild.textContent.length + text.length > 210) jin.firstChild.remove();
+  else { text = clean(l.l || l.v || l.say || ''); p.className = l.l ? 'letter' : l.say ? 'voice say' : 'voice';
+    if (l.say && !/^["\u201c]/.test(text)) text = '\u201c' + text + '\u201d'; }   /* someone else's words wear quotes */
   jin.appendChild(p);
   const parts = []; text.replace(/\{note:([^}]*)\}|([^{]+)/g, (m, n, t) => { parts.push(n != null ? { n } : { t }); });
   const spans = parts.map(x => { const s = document.createElement('span'); if (x.n != null) s.className = 'note'; p.appendChild(s); return [s, x.n != null ? x.n : x.t]; });

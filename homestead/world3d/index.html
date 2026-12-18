@@ -47,10 +47,10 @@ canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-a
 #label.on{opacity:1;pointer-events:auto}
 /* the journal: the hand writes at the foot of the page */
 #journal{position:fixed;z-index:2;left:0;right:0;bottom:0;pointer-events:none;padding:44px max(18px,env(safe-area-inset-right)) calc(max(16px,env(safe-area-inset-bottom)) + 4px) max(18px,env(safe-area-inset-left));
- background:linear-gradient(rgba(30,20,34,0),rgba(30,20,34,.62) 46%,rgba(30,20,34,.8));opacity:0;transition:opacity 1.2s}
+ background:linear-gradient(rgba(24,16,26,0),rgba(24,16,26,.74) 40%,rgba(24,16,26,.88));opacity:0;transition:opacity 1.2s}
 #journal.on{opacity:1}
-#jin{max-width:640px;margin:0 auto;font:22px/1.28 var(--hand);color:#fbf1dc;text-shadow:0 1px 4px rgba(20,12,20,.8)}
-#jin p{margin:0 0 5px;transition:opacity .9s}
+#jin{max-width:620px;margin:0 auto;font:24px/1.34 var(--hand);letter-spacing:.01em;color:#fff6e4;text-shadow:0 1px 2px rgba(10,6,10,.95),0 0 10px rgba(10,6,10,.6)}@media (max-width:480px){#jin{font-size:21px}}
+#jin p{margin:0 0 5px;animation:jfade .35s ease-out}@keyframes jfade{from{opacity:0;transform:translateY(4px)}}@media (prefers-reduced-motion:reduce){#jin p{animation:none}}
 #jin p.old{opacity:.5}
 #jin p.letter{color:#ffe7b4;padding-left:10px;border-left:2px solid rgba(255,214,150,.4)}
 #jin p.voice{color:var(--glow);text-align:center;font-size:25px;text-shadow:0 0 14px rgba(255,190,90,.35),0 1px 4px rgba(20,12,20,.8)}
@@ -76,7 +76,7 @@ canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-a
 #choices button{font:20px/1.2 var(--hand);color:var(--cream);background:rgba(58,40,23,.62);border:1px solid rgba(255,213,138,.5);border-radius:22px;min-height:46px;padding:9px 18px;cursor:pointer;text-align:left}
 #choices button:active{background:rgba(120,70,30,.7)}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-#jin p.say{color:#eef0ff;text-shadow:0 0 14px rgba(200,210,255,.4),0 1px 4px rgba(20,12,20,.8)}
+#jin p.say{color:#e4ebff;font-style:italic;text-shadow:0 0 14px rgba(200,210,255,.4),0 1px 4px rgba(20,12,20,.8)}
 #jin p.sign{color:var(--glow);font-style:italic;display:flex;align-items:center;gap:10px}
 .gly{width:1.7em;height:1.7em;flex:none}
 /* the book of field notes */

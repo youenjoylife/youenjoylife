@@ -24,7 +24,7 @@ if (MOUSELOOK) {
     edge.x = e.clientX; edge.y = e.clientY; if (ptr.drag || G.page || G.book || !G.started || G.ended) return;
     const mx = e.movementX || 0, my = e.movementY || 0;
     if (Math.abs(mx) > 90 || Math.abs(my) > 90 || edge.fresh) { edge.fresh = false; return; }      /* a jump as the cursor enters, not a look */
-    const onUi = e.target !== canvas && e.target !== document.documentElement && e.target !== document.body;
+    const onUi = !!(e.target && e.target.closest && e.target.closest('button, #book, #title, #end, a, input'));   /* only real buttons stop the eye; text and the compass never do */
     if (locked()) lookBy(mx, my, 1); else if (e.buttons === 0 && !onUi) { lookBy(mx, 0, 0.8); lookBy(0, my, 0.35); }
   });
   document.documentElement.addEventListener('mouseleave', () => { edge.x = -1; edge.fresh = true; });

@@ -253,3 +253,12 @@ through them while walking. This is not backstory dumped in text. It surfaces in
   - an instant small reaction from the thing (motion, sound, buzz)
   - no camera snaps
   - never two prompts at once
+
+## 14. The owner's voice (read VOICE.md before writing any line)
+
+The owner asked: "really be creative in pulling from all my words and books to use my language, way of relating,
+thinking, no self path, characters etc". homestead/world3d/VOICE.md is the voice guide. It covers the owner's own
+language and phrasing, how they relate to land, animals, people and family, how they think, the no-self path as they
+walk it, a bank of verbatim quotes with their sources, and character seeds drawn from the books. Every founder, every
+memory and every journal line is written in that voice. Use quotes only verbatim, and only where VOICE.md lists them.
+If VOICE.md is not there yet when you start, git pull again before writing dialogue.

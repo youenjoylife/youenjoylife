@@ -262,3 +262,22 @@ language and phrasing, how they relate to land, animals, people and family, how 
 walk it, a bank of verbatim quotes with their sources, and character seeds drawn from the books. Every founder, every
 memory and every journal line is written in that voice. Use quotes only verbatim, and only where VOICE.md lists them.
 If VOICE.md is not there yet when you start, git pull again before writing dialogue.
+
+## 15. Keep the twist hidden (owner direction)
+
+The owner: "don't make it so obvious that I've been here before, occasional curiosities but mostly you don't realize that until later."
+
+- Chapters 1 to 5: no founder says or implies that I have been here before. No "you always", "this time", "you used to", "again", "you came back". Founders treat me as a newcomer they are oddly at ease with.
+- What is allowed: at most ONE small curiosity per chapter that a player could easily miss and explain away (my hands know a knot a little too well, a mark the size of my palm, a goat that is not afraid of me). Never explained, never commented on by anyone.
+- Chapter 6: two or three curiosities, still deniable; a founder may pause before answering a question.
+- Chapters 7 and 8: the realization lands, quietly, as written in sections 9 and 10.
+- One journal line at a time is shown. A founder's words appear in quotes and italics; "I" lines are plain.
+
+## 16. Hands, puzzles and reading (owner direction)
+
+The owner: "the text in general should be fixed, more readable. I like that you can interact with things, puzzles, pick things up, maybe even hold a few things at once. You are led but also have to figure things out; though the game feels linear you arrive at places and solve puzzles while learning."
+
+- Every chapter: more things to pick up and look at; I can hold up to three at once (`api.hold/carry`), shown in the hands, and some puzzles need two held things together.
+- Each place I arrive at has a puzzle I work out myself from what the founder taught and the signs, with more than one answer. The path leads me there; the solving is mine.
+- Text is short and readable: one line at a time, large, high contrast, never over a busy part of the screen without its dark band.
+- Hints on request: I can always ask for a hint when stuck (tap the need line, or ask the nearest founder or the land). Hints come in three steps: a nudge in the world (a glint, a sound), then a plain clue in the voice, then what to do. Asking is never punished and never counted.

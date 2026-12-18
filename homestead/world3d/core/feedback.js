@@ -1,11 +1,20 @@
 /* feedback: what answers a touch. An ink ripple where the finger lands, a small buzz where the phone can, a puff of
    dust or petals from a touched thing, a wobble, a warm wash over the page, and a small pool of soft lights. */
 import { THREE, RM, $, clamp } from './base.js';
-import { scene, onResize } from './gfx.js';
+import { scene, canvas, onResize } from './gfx.js';
 
 export const buzz = p => { try { if (navigator.vibrate && !RM) navigator.vibrate(p); } catch (e) {} };
 const blooms = [0, 1, 2].map(() => { const d = document.createElement('i'); d.className = 'bloom'; document.body.appendChild(d); return d; }); let bloomI = 0;
 export function bloom(x, y, warm) { const d = blooms[bloomI++ % 3]; d.style.left = x + 'px'; d.style.top = y + 'px'; d.classList.toggle('warm', !!warm); d.classList.remove('go'); void d.offsetWidth; d.classList.add('go'); }
+/* waking: my lids are shut; then they open, close once, and open, and the world swims into focus */
+let blurT = 0, blurD = 1;
+export function eyesShut() { const l = $('lids'); l.classList.remove('open'); l.classList.add('shut'); }
+export function wakeEyes(sec = 9) { const l = $('lids'); l.classList.remove('shut'); l.classList.add('open'); blurD = RM ? 1 : sec; blurT = 0.0001; setTimeout(() => l.classList.remove('open'), 6000); }
+function stepEyes(dt) {
+  if (blurT <= 0) return; blurT += dt; const k = clamp(blurT / blurD, 0, 1), e = (1 - k) * (1 - k);
+  canvas.style.filter = k >= 1 ? '' : `blur(${(e * (RM ? 5 : 13) * (RM ? 1 : 0.78 + 0.22 * Math.sin(blurT * 2.3))).toFixed(1)}px) brightness(${(1 + e * 0.3).toFixed(2)})`;
+  if (k >= 1) blurT = 0;
+}
 export function wash() { const ws = $('wash'); ws.classList.remove('go'); void ws.offsetWidth; ws.classList.add('go'); }
 
 /* soft lights, pooled: a region asks for a slot once and sets it each frame */
@@ -54,6 +63,7 @@ export function puff(x, y, z, kind = 'dust', n = 8) {
 const wobs = [];
 export function wobble(o) { if (o) wobs.push({ o, t: 0, z: o.userData.rz0 != null ? o.userData.rz0 : (o.userData.rz0 = o.rotation.z) }); }
 export function stepFeedback(dt) {
+  stepEyes(dt);
   const d = puffs.userData; puffs.visible = d.live > 0;
   if (d.live > 0) {
     d.live -= dt; const Pp = puffs.geometry.attributes.position, A = puffs.geometry.attributes.aA;

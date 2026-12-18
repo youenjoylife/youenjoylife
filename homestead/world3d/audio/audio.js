@@ -1,5 +1,5 @@
-/* audio: the sound of the place. Recorded one-shots and loops (see CREDITS.md) and a few voices made live (a low hum,
-   an unearthly pad, the chime of a sign learned, a far owl).
+/* audio: the sound of the place. Recorded one-shots and loops (see CREDITS.md) and a few voices made live (a low pad, the
+   chime of a sign learned, a far owl, a ringing in the ears, the low memory of something ending, a goat's bell).
    Every source in the world has a position: it is heard from where it is, turns as I turn, fades and dulls with
    distance. Indoors the outside world is muffled and the room answers with a small reverb.
      world bus : positioned sources under the sky  -> a lowpass that closes indoors -> master
@@ -166,6 +166,41 @@ export function owl(pos, v = 0.16) {
   try { const p = panner(pos, 14, false), f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900; p.connect(f); f.connect(SND.world); const t0 = c.currentTime + 0.05, hz = 372 * rnd(0.96, 1.04);
     [[0, 0.22], [0.36, 0.2], [0.78, 0.62]].forEach(([at, len]) => { const o = c.createOscillator(), g = c.createGain(), t = t0 + at; o.type = 'sine'; o.frequency.setValueAtTime(hz * 1.04, t); o.frequency.exponentialRampToValueAtTime(hz * 0.9, t + len);
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 0.06); g.gain.setTargetAtTime(0, t + len * 0.55, len * 0.22); o.connect(g); g.connect(p); o.start(t); o.stop(t + len + 0.6); });
+  } catch (e) {}
+}
+
+/* the ringing in my ears after whatever happened: two very high, very quiet tones that beat against each other.
+   Set its level; it eases there over `sec` seconds. Zero lets it go. */
+export function ringing(v, sec = 4) {
+  const c = SND.ctx; if (!c) return;
+  try {
+    if (!SND.ring) { if (v <= 0) return; const g = SND.ring = c.createGain(); g.gain.value = 0; g.connect(SND.master); [[5720, 1], [5731, 0.8], [8410, 0.22]].forEach(([hz, a]) => { const o = c.createOscillator(), og = c.createGain(); o.type = 'sine'; o.frequency.value = hz; og.gain.value = a; o.connect(og); og.connect(g); o.start(); }); SND.ringV = -1; }
+    if (Math.abs(v - SND.ringV) > 0.0004) { SND.ringV = v; SND.ring.gain.setTargetAtTime(v, c.currentTime, sec / 3); }
+  } catch (e) {}
+}
+/* the far end of something very large, heard as a memory: slow low noise and a tone almost too deep to hear, rising,
+   held, and gone. Keep peak under 0.5. */
+export function memory(peak = 0.3, hold = 5, rise = 2) {
+  const c = SND.ctx; if (!c) return;
+  try {
+    if (!SND.mem) {
+      const n = c.sampleRate * 4, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); let x = 0;
+      for (let i = 0; i < n; i++) { x = (x + (Math.random() * 2 - 1) * 0.03) / 1.012; d[i] = x * 3.2; }
+      for (let i = 0; i < 2400; i++) { const k = i / 2400; d[i] = d[i] * k + d[n - 2400 + i] * (1 - k); }                 /* so the loop does not click */
+      const src = c.createBufferSource(); src.buffer = b; src.loop = true; src.loopEnd = (n - 2400) / c.sampleRate;
+      const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 110; f.Q.value = 0.9; const g = SND.mem = c.createGain(); g.gain.value = 0;
+      src.connect(f); f.connect(g); g.connect(SND.master); g.connect(SND.wet); src.start();
+      const o = c.createOscillator(), og = c.createGain(); o.type = 'sine'; o.frequency.value = 41; og.gain.value = 0.5; o.connect(og); og.connect(g); o.start();
+      const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = 0.13; lg.gain.value = 9; l.connect(lg); lg.connect(o.frequency); l.start();
+    }
+    const t = c.currentTime, g = SND.mem.gain; g.cancelScheduledValues(t); g.setTargetAtTime(peak, t, rise / 3); g.setTargetAtTime(0, t + rise + hold, 2.6);
+  } catch (e) {}
+}
+/* a small bell on an animal's neck: a dull struck note with a few partials that do not agree, heard from where it is */
+export function bell(pos, v = 0.2, hz = 1040) {
+  const c = SND.ctx; if (!c) return;
+  try { const p = panner(pos, 5, false); p.connect(SND.world); const t = c.currentTime + 0.02, base = hz * rnd(0.985, 1.015);
+    [[1, 1, 0.7], [2.42, 0.5, 0.42], [3.86, 0.3, 0.26], [5.3, 0.16, 0.16], [0.52, 0.3, 0.5]].forEach(([m, a, d]) => { const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = base * m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * a, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g); g.connect(p); o.start(t); o.stop(t + d + 0.05); });
   } catch (e) {}
 }
 

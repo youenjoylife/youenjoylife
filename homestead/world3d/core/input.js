@@ -31,9 +31,9 @@ if (MOUSELOOK) {
   (function edgeTurn() {
     requestAnimationFrame(edgeTurn);
     if (locked() || edge.x < 0 || ptr.id != null || G.page || G.book) return;
-    const m = innerWidth * 0.08; let s = 0;
+    const m = innerWidth * 0.06; let s = 0;
     if (edge.x < m) s = -(1 - edge.x / m); else if (edge.x > innerWidth - m) s = 1 - (innerWidth - edge.x) / m;
-    if (s) lookBy(s * 9, 0, 1);
+    if (s) lookBy(s * Math.abs(s) * 2.6, 0, 1);                 /* gently: a cursor left at the edge is not a spin */
   })();
 }
 canvas.addEventListener('pointerdown', e => {

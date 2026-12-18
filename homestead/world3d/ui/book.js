@@ -16,7 +16,7 @@ export function openBook() {
     + `<h3>Things I don't know yet</h3>` + (qs.length ? `<ul class="bqs">` + qs.map(q => `<li>${esc(QUESTIONS[q])}</li>`).join('') + `</ul>` : `<p class="none">Nothing yet.</p>`)
     + `<div class="bfoot"><button id="bclose">Close</button><button id="bagain" class="quiet">Begin again</button></div>`;
   $('bclose').onclick = closeBook;
-  $('bagain').onclick = e => { const b = e.currentTarget; if (b.dataset.sure) { wipe(); location.reload(); } else { b.dataset.sure = 1; b.textContent = 'Begin again from the dark?'; } };
+  $('bagain').onclick = e => { const b = e.currentTarget; if (b.dataset.sure) { wipe(); location.reload(); } else { b.dataset.sure = 1; b.textContent = 'Begin again from the woods?'; } };
   el.classList.add('on'); btn.classList.remove('new'); G.book = true;
 }
 export function closeBook() { el.classList.remove('on'); G.book = false; }

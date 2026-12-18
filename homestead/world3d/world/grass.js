@@ -1,5 +1,5 @@
 /* grass: blades and wildflowers, instanced, wrapped round the walker so a small patch covers the whole land. They lean with
-   the wind (always from the ridge), ripple toward whoever walks, part round the feet, and thin out on dirt. */
+   the wind (always up out of the valley), ripple toward whoever walks, part round the feet, and thin out on dirt. */
 import { THREE, rnd, rr } from '../core/base.js';
 import { U, COMMON, MAXN, onQuality } from '../core/gfx.js';
 import { LAND } from './land.js';
@@ -15,7 +15,7 @@ void main(){
   vec2 p=mod(aOff.xz-c+uTile*.5,uTile)-uTile*.5+c;
   float y=position.y;
   float edge=1.-smoothstep(uTile*.4,uTile*.5,length(p-c));
-  float hs=aData.y*edge*(1.-smoothstep(.15,.6,pathMask(p)))*smoothstep(.15,.5,abs(p.y)+step(1.3,abs(p.x))*9.);
+  float hs=aData.y*edge*(1.-smoothstep(.15,.6,pathMask(p)))*mix(1.,WOODK,woodsAt(p));
   hs*=mix(1.,mix(.28,.92,smoothstep(.5,4.5,length(p-cameraPosition.xz))),uFP);
   float ca=cos(aData.x),sa=sin(aData.x);
   float lx=position.x*aData.z*uWide*(1.-y*.8);
@@ -29,7 +29,6 @@ void main(){
   float rip=sin(dl*1.4+uTime*2.1)*.5+.5;float ra=smoothstep(12.,4.,dl)*smoothstep(.8,2.4,dl);
   bend-=dp/dl*rip*ra*.42*max(uWind,.4)*(1.+uQuiet*.9);
   vec2 dq=p-(uPlayer.xz+uHead*1.5);float ql=length(dq)+.001;bend+=dq/ql*(1.-smoothstep(.2,1.5,ql))*.6*uFP;
-  bend+=vec2(.15,-1.)*uBow*(1.-smoothstep(2.5,12.,length(p)))*1.2;
   bend+=dp/dl*(1.-smoothstep(.2,1.2,dl))*.8;
   float k=y*y;
   wp.xz+=bend*k*hs;wp.y+=y*hs*(1.-.22*min(dot(bend,bend),1.5)*k);
@@ -75,11 +74,11 @@ function grassLayer(count, tile, wide, hMin, hMax, flower) {
   g.instanceCount = count;
   const m = new THREE.Mesh(g, new THREE.ShaderMaterial({
     uniforms: { ...U, uTile: { value: tile }, uWide: { value: wide }, uCenter: { value: new THREE.Vector2() } }, side: THREE.DoubleSide,
-    defines: flower ? { FLOWER: 1 } : {}, vertexShader: GRASS_V, fragmentShader: `varying vec3 vC;void main(){gl_FragColor=vec4(vC,1.);}`
+    defines: flower ? { FLOWER: 1, WOODK: '0.12' } : { WOODK: '0.5' }, vertexShader: GRASS_V, fragmentShader: `varying vec3 vC;void main(){gl_FragColor=vec4(vC,1.);}`
   }));
   m.frustumCulled = false; outdoors.add(m); return m;
 }
-export const WIND_DIR = [0.8, 0.6];                 /* the way the grass leans: away from the ridge */
+export const WIND_DIR = [0.8, 0.6];                 /* the way the grass leans: away from the valley */
 let near, far, flowers;
 export function buildGrass() {
   near = grassLayer(MAXN.near, 30, 1, 0.42, 0.78);

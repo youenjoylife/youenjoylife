@@ -1,5 +1,5 @@
 /* sky: the brushed dome with its too-big moon, stars, three painted ridges, flat clouds, bands of mist, and the moods
-   the light moves between (dusk, the honey of a fire, night, the first dawn, a dark room, a warm one). */
+   the light moves between (under the trees, the gold of the open ridge, dusk, the honey of a fire, night, first light). */
 import { THREE, C, rnd, rr, RM } from '../core/base.js';
 import { U, NOISE, scene, onResize, onQuality } from '../core/gfx.js';
 import { hgt } from './land.js';
@@ -7,18 +7,16 @@ import { hgt } from './land.js';
 /* every mood names the same colours; setMood eases all of them at once */
 const K = ['shadow', 'light', 'fog', 'glow', 'skyTop', 'skyMid', 'skyLow', 'cloud', 'far', 'mid', 'near'];
 export const MOODS = {
-  dusk:  { shadow: '#5a5f9c', light: '#ffd9b4', fog: '#9a8fb6', glow: '#f5a96c', skyTop: '#262c58', skyMid: '#75659a', skyLow: '#f0a070', cloud: '#c79aa6', far: '#7d76a8', mid: '#5f6d8c', near: '#4f6a56', star: 0.7, fogK: 0.0105, sun: [0.22, 0.3, -1] },
-  ember: { shadow: '#96586a', light: '#ffe2a4', fog: '#d79f78', glow: '#ffd58a', skyTop: '#46355c', skyMid: '#b96f72', skyLow: '#ffcb80', cloud: '#f0b890', far: '#a8788c', mid: '#8b7468', near: '#7a7a4c', star: 0.8, fogK: 0.0105, sun: [0.22, 0.3, -1] },
-  night: { shadow: '#2c315f', light: '#8e97cc', fog: '#343a66', glow: '#6c6fa6', skyTop: '#0d1029', skyMid: '#1e2450', skyLow: '#454778', cloud: '#3c4170', far: '#2c305c', mid: '#262b52', near: '#222a48', star: 1.5, fogK: 0.012, sun: [0.25, 0.4, -1] },
-  dawn:  { shadow: '#9a7f86', light: '#fff0c8', fog: '#f1d6a6', glow: '#ffd58a', skyTop: '#86a6c4', skyMid: '#f3caa0', skyLow: '#ffe2a0', cloud: '#fbeccb', far: '#c9aa94', mid: '#a99c7a', near: '#8c9a5c', star: 0, fogK: 0.0125, sun: [0.9, 0.34, 0.35] },
-  dark:  { shadow: '#06060a', light: '#15131c', fog: '#050508', glow: '#0a0910', skyTop: '#050508', skyMid: '#050508', skyLow: '#050508', cloud: '#050508', far: '#050508', mid: '#050508', near: '#050508', star: 0, fogK: 0.02, sun: [0, 0.4, -1] },
-  room:  { shadow: '#3f3a5c', light: '#b3a3ad', fog: '#2a2438', glow: '#6a5a78', skyTop: '#0d1029', skyMid: '#1e2450', skyLow: '#454778', cloud: '#3c4170', far: '#2c305c', mid: '#262b52', near: '#222a48', star: 1.3, fogK: 0.004, sun: [0.5, 0.55, -0.6] },
-  roomWarm: { shadow: '#8a5a3c', light: '#ffe6b0', fog: '#5a3a26', glow: '#ffd58a', skyTop: '#0d1029', skyMid: '#1e2450', skyLow: '#454778', cloud: '#3c4170', far: '#2c305c', mid: '#262b52', near: '#222a48', star: 1.3, fogK: 0.004, sun: [0.5, 0.55, -0.6] },
-  roomDawn: { shadow: '#b08a62', light: '#fff3cf', fog: '#e9c98f', glow: '#ffd58a', skyTop: '#86a6c4', skyMid: '#f3caa0', skyLow: '#ffe2a0', cloud: '#fbeccb', far: '#c9aa94', mid: '#a99c7a', near: '#8c9a5c', star: 0, fogK: 0.004, sun: [0.75, 0.5, -0.45] }
+  woods: { shadow: '#4f6274', light: '#fff0c4', fog: '#aebd96', glow: '#ffe9a8', skyTop: '#6f97c2', skyMid: '#b9d0cf', skyLow: '#f4e3ae', cloud: '#fff4dc', far: '#8fa3b8', mid: '#7f9a8c', near: '#6f8f5c', star: 0, fogK: 0.017, sun: [-0.7, 0.5, -0.6] },
+  ridge: { shadow: '#6a6494', light: '#ffe6b6', fog: '#d6b89c', glow: '#ffc078', skyTop: '#5674ae', skyMid: '#c4a8b4', skyLow: '#ffc98a', cloud: '#ffdcb4', far: '#9a8fb0', mid: '#7f8a94', near: '#6f8a5c', star: 0, fogK: 0.0082, sun: [-0.85, 0.26, -0.45] },
+  dusk:  { shadow: '#5a5f9c', light: '#ffd9b4', fog: '#9a8fb6', glow: '#f5a96c', skyTop: '#262c58', skyMid: '#75659a', skyLow: '#f0a070', cloud: '#c79aa6', far: '#7d76a8', mid: '#5f6d8c', near: '#4f6a56', star: 0.7, fogK: 0.0095, sun: [-0.85, 0.16, -0.45] },
+  ember: { shadow: '#96586a', light: '#ffe2a4', fog: '#d79f78', glow: '#ffd58a', skyTop: '#46355c', skyMid: '#b96f72', skyLow: '#ffcb80', cloud: '#f0b890', far: '#a8788c', mid: '#8b7468', near: '#7a7a4c', star: 0.8, fogK: 0.0095, sun: [-0.85, 0.14, -0.45] },
+  night: { shadow: '#353b70', light: '#99a2d6', fog: '#343a66', glow: '#6c6fa6', skyTop: '#0d1029', skyMid: '#1e2450', skyLow: '#454778', cloud: '#3c4170', far: '#2c305c', mid: '#262b52', near: '#222a48', star: 1.5, fogK: 0.011, sun: [0.25, 0.4, -1] },
+  dawn:  { shadow: '#9a7f86', light: '#fff0c8', fog: '#f1d6a6', glow: '#ffd58a', skyTop: '#86a6c4', skyMid: '#f3caa0', skyLow: '#ffe2a0', cloud: '#fbeccb', far: '#c9aa94', mid: '#a99c7a', near: '#8c9a5c', star: 0, fogK: 0.0072, sun: [0.9, 0.3, 0.2] }
 };
 for (const m in MOODS) { for (const k of K) MOODS[m][k] = C(MOODS[m][k]); MOODS[m].sun = new THREE.Vector3(...MOODS[m].sun).normalize(); }
-export const sky = { name: 'dusk', secs: 0.01, cur: {}, star: 0.7 };
-for (const k of K) sky.cur[k] = MOODS.dusk[k].clone();
+export const sky = { name: 'woods', secs: 0.01, cur: {}, star: 0 };
+for (const k of K) sky.cur[k] = MOODS.woods[k].clone();
 export function setMood(name, secs = 6) { if (!MOODS[name]) return; sky.name = name; sky.secs = Math.max(0.01, secs); if (secs <= 0.02) updateSky(1e3, 0); }
 
 const dome = new THREE.Mesh(new THREE.SphereGeometry(480, 32, 20), new THREE.ShaderMaterial({
@@ -43,7 +41,7 @@ void main(){
   moon=mix(moon,uGlowCol*1.05,smoothstep(.3,1.1,length(q+vec2(.25,.2)))*.28);
   float disc=1.-smoothstep(R-.004,R+.004,a);
   c+=vec3(1.,.9,.72)*(exp(-a*5.5)*.3+exp(-a*16.)*.25)*uMoonA;
-  c=mix(c,mix(c,moon,.35+.65*uMoonA),disc);
+  c=mix(c,mix(c,moon,.1+.9*uMoonA),disc);
   gl_FragColor=vec4(c,1.);
 }`
 }));
@@ -112,7 +110,8 @@ const clouds = new THREE.Group();
 /* layered mist that turns the far shapes pastel */
 const mists = [];
 export function buildMist() {
-  [[-52, 170, 7, 0.34], [-84, 260, 11, 0.42], [-122, 360, 16, 0.5], [46, 200, 8, 0.3]].forEach(([z, w, h, a], i) => {
+  /* the mist lies in the valley, in long bands seen from the ridge */
+  [[-58, 260, 8, 0.3], [-92, 380, 13, 0.42], [-140, 520, 20, 0.5]].forEach(([x, w, h, a], i) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h).translate(0, h / 2 - 0.6, 0), new THREE.ShaderMaterial({
       uniforms: { uFogCol: U.uFogCol, uGlowCol: U.uGlowCol, uTime: U.uTime, uA: { value: a }, uK: { value: i * 3.1 } }, transparent: true, depthWrite: false, side: THREE.DoubleSide,
       vertexShader: `varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
@@ -121,7 +120,7 @@ export function buildMist() {
         float a=smoothstep(1.,.0,vU.y+w*.35)*smoothstep(0.,.12,vU.x)*smoothstep(1.,.88,vU.x)*smoothstep(0.,.08,vU.y);
         gl_FragColor=vec4(mix(uFogCol,uGlowCol,.25)*1.06,a*uA);}`
     }));
-    m.position.set(0, hgt(0, z) - 0.2, z); m.renderOrder = 3; outdoors.add(m); mists.push(m);
+    m.position.set(x, hgt(x, -20) - 0.5, -20); m.rotation.y = Math.PI / 2; m.renderOrder = 3; outdoors.add(m); mists.push(m);
   });
 }
 /* everything that is only there under the open sky hangs on this one group, so a room can switch it all off at once */

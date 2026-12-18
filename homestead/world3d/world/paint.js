@@ -1,6 +1,6 @@
 /* paint: the toon look. A builder bakes simple forms into one buffer with a colour per vertex, an outward direction for
    the ink hull, and a sway weight for leaves. One material draws banded light with tinted shadows; its twin draws the ink. */
-import { THREE, C, clamp, sm, rnd } from '../core/base.js';
+import { THREE, C, RM, clamp, sm, rnd } from '../core/base.js';
 import { U, COMMON } from '../core/gfx.js';
 
 export class Builder {
@@ -59,7 +59,7 @@ void main(){
 const PAINT_F = `
 varying vec3 vC;varying vec3 vN;varying vec3 vW;
 ${COMMON}
-uniform vec3 uInk;uniform float uGlowAdd;
+uniform vec3 uInk;uniform float uGlowAdd,uSolid;
 void main(){
   #ifdef OUTLINE
   gl_FragColor=vec4(applyFog(mix(uInk,uInk*uShadow*1.8,.5),vW),1.);
@@ -75,14 +75,21 @@ void main(){
   float fb=smoothstep(-.15,.1,dot(n,normalize(L)))*.6+smoothstep(.45,.55,dot(n,normalize(L)))*.5;
   c+=vC*uFireCol*fl*(.3+fb*1.3);
   c+=vC*uGlowAdd;
+  #ifdef GHOST
+  /* someone who is here and not here: whole in the middle, thin at the edges, thinner when not looked at */
+  float nv=abs(dot(n,normalize(cameraPosition-vW)));float ga=mix(.22,1.,smoothstep(.08,.62,nv))*uSolid;
+  float gh=fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233))+floor(uTime*GHOSTRATE)*.37)*43758.5453);
+  if(gh>ga)discard;
+  c=mix(c,uGlowCol*.85+c*.35,(1.-smoothstep(.08,.62,nv))*.55);
+  #endif
   gl_FragColor=vec4(applyFog(c,vW),1.);
   #endif
 }`;
 export function paintMat(opt = {}) {
   return new THREE.ShaderMaterial({
-    uniforms: { ...U, uOutW: { value: opt.w || 0.0042 }, uOutMin: { value: opt.min || 0.012 }, uInk: { value: C('#3a2430') }, uGlowAdd: { value: opt.glow || 0 } },
+    uniforms: { ...U, uOutW: { value: opt.w || 0.0042 }, uOutMin: { value: opt.min || 0.012 }, uInk: { value: C('#3a2430') }, uGlowAdd: { value: opt.glow || 0 }, uSolid: { value: 1 } },
     vertexShader: PAINT_V, fragmentShader: PAINT_F,
-    defines: Object.assign(opt.outline ? { OUTLINE: 1 } : {}, opt.hands ? { HANDS: 1 } : {}, opt.inside ? { INSIDE: 1 } : {}), side: opt.outline ? THREE.BackSide : (opt.side || THREE.FrontSide)
+    defines: Object.assign(opt.outline ? { OUTLINE: 1 } : {}, opt.hands ? { HANDS: 1 } : {}, opt.inside ? { INSIDE: 1 } : {}, opt.ghost ? { GHOST: 1, GHOSTRATE: RM ? '0.' : '18.' } : {}), side: opt.outline ? THREE.BackSide : (opt.side || THREE.FrontSide)
   });
 }
 export const MAT = paintMat(), MAT2 = paintMat({ side: THREE.DoubleSide }), INK = paintMat({ outline: true }), INKTHIN = paintMat({ outline: true, w: 0.0028 }), INKLEAF = paintMat({ outline: true, w: 0.0052 });

@@ -16,6 +16,15 @@ canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-a
 /* paper grain and a soft painted edge over the world */
 #grain{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.055;background-size:220px 220px}
 #edge{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(120% 95% at 50% 46%,rgba(0,0,0,0) 56%,rgba(42,24,40,.42) 100%)}
+/* my own eyelids, for waking */
+#lids{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+#lids i{position:absolute;left:-12%;right:-12%;height:58%;background:#0b0810;box-shadow:0 0 60px 40px #0b0810}
+#lids .lt{top:0;border-radius:0 0 50% 50%/0 0 26% 26%;transform:translateY(-130%)}#lids .lb{bottom:0;border-radius:50% 50% 0 0/26% 26% 0 0;transform:translateY(130%)}
+#lids.shut .lt,#lids.shut .lb{transform:none}
+#lids.open .lt{animation:lidt 5.2s cubic-bezier(.3,0,.2,1) both}#lids.open .lb{animation:lidb 5.2s cubic-bezier(.3,0,.2,1) both}
+@keyframes lidt{0%{transform:none}26%{transform:translateY(-46%)}38%{transform:translateY(-8%)}100%{transform:translateY(-130%)}}
+@keyframes lidb{0%{transform:none}26%{transform:translateY(46%)}38%{transform:translateY(8%)}100%{transform:translateY(130%)}}
+@media (prefers-reduced-motion:reduce){#lids.open .lt,#lids.open .lb{animation-duration:.5s}}
 /* the need line: what I need, and a pencilled reason */
 #top{position:fixed;z-index:3;left:max(14px,env(safe-area-inset-left));right:64px;top:max(12px,env(safe-area-inset-top));max-width:520px;pointer-events:none}
 #need{
@@ -34,7 +43,7 @@ canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-a
 #view .p{display:none}#view.tp .p{display:inline}#view.tp .e{display:none}
 #mute.off .w{display:none}
 /* the words on the guide ring */
-#label{position:fixed;z-index:2;left:0;top:0;pointer-events:none;white-space:nowrap;font:20px/1 var(--hand);padding:12px 10px;cursor:pointer;color:#fff6dc;text-shadow:0 1px 6px rgba(30,18,10,.95),0 0 12px rgba(255,200,110,.35);opacity:0;transition:opacity .5s;will-change:transform}
+#label{position:fixed;z-index:2;left:0;top:0;pointer-events:none;max-width:calc(100vw - 16px);text-align:center;font:20px/1.15 var(--hand);padding:12px 10px;cursor:pointer;color:#fff6dc;text-shadow:0 1px 6px rgba(30,18,10,.95),0 0 12px rgba(255,200,110,.35);opacity:0;transition:opacity .5s;will-change:transform}
 #label.on{opacity:1;pointer-events:auto}
 /* the journal: the hand writes at the foot of the page */
 #journal{position:fixed;z-index:2;left:0;right:0;bottom:0;pointer-events:none;padding:44px max(18px,env(safe-area-inset-right)) calc(max(16px,env(safe-area-inset-bottom)) + 4px) max(18px,env(safe-area-inset-left));
@@ -109,7 +118,7 @@ canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-a
 </head>
 <body>
 <canvas id="world" tabindex="0" aria-label="The world, seen through my own eyes. Drag to look around, tap the ground to walk, tap a glowing thing to use it."></canvas>
-<div id="grain"></div><div id="edge"></div><div id="wash"></div>
+<div id="lids"><i class="lt"></i><i class="lb"></i></div><div id="grain"></div><div id="edge"></div><div id="wash"></div>
 <div id="top"><div id="need" aria-live="polite"></div><div id="hand"></div></div>
 <button id="mute" aria-label="Sound on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
 <button id="view" aria-label="Change the view: through my eyes, or from behind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g class="e"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></g><g class="p"><circle cx="12" cy="6.5" r="2.8"/><path d="M6.5 20.5c0-5 2-8 5.500-8s5.500 3 5.500 8"/></g></svg></button>
@@ -128,7 +137,7 @@ canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-a
 </div>
 <div id="end" class="card">
   <h1>Homestead</h1>
-  <p class="quiet" id="quiet">Chapter One ends here.</p>
+  <p class="quiet" id="quiet">Chapter One ends here. The trail goes on down, to the water.</p>
   <ul id="open"></ul>
   <button id="again">Begin again</button>
 </div>

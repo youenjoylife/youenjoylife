@@ -8,9 +8,9 @@ import { PLACES, place, here } from './places.js';
 import { P, walk, goTo, stopWalk } from './player.js';
 import { cam, firstPerson, refreshView } from './camera.js';
 import { handPop, heldModel, strike } from './hands.js';
-import { buzz, bloom, puff, wobble, wash, glowSlot } from './feedback.js';
+import { buzz, bloom, puff, wobble, wash, glowSlot, eyesShut, wakeEyes } from './feedback.js';
 import { showCues, ring, showMark } from './cues.js';
-import { sfx, sfxAt, loop, emit, sounds, preload, humTo, swell, chime, owl, setRoom } from '../audio/audio.js';
+import { sfx, sfxAt, loop, emit, sounds, preload, humTo, swell, chime, owl, setRoom, ringing, memory, bell } from '../audio/audio.js';
 import { write, hush, SIGNS, journalBusy } from '../ui/journal.js';
 import { setNeed, hideNeed } from '../ui/need.js';
 import { page } from '../ui/page.js';
@@ -22,7 +22,7 @@ export function region(id, def) { REGIONS.push(Object.assign({ id }, def)); }
 
 /* ---- what a region is handed */
 export const api = {
-  S, G, P, cam, U, place, PLACES, write, sfx, sfxAt, loop, emit, swell, chime, owl, puff, wobble, wash, buzz, glowSlot, setMood, heldModel, strike, humTo,
+  S, G, P, cam, U, place, PLACES, write, sfx, sfxAt, loop, emit, swell, chime, owl, puff, wobble, wash, buzz, glowSlot, setMood, heldModel, strike, humTo, ringing, memory, bell, eyesShut, wakeEyes, facing: p => facing(p),
   f: k => !!S.f[k], set: (k, v = 1) => { S.f[k] = v; }, read: id => S.signs.includes(id), has: id => S.held.R == id || S.held.L == id,
   hold, drop, enter, sit, rise, lie, veil, run, sync, finish, goTo,
   after(sec, fn) { return setTimeout(fn, INSTANT ? Math.min(sec * 1000, 120) : sec * 1000 / G.speed); }
@@ -210,9 +210,9 @@ export function updateGame(dt, t) {
   if (G.started && !G.ended && s && !G.doing && !G.frozen) {
     const p = tg && tp(tg);
     if (s.near && tg && tg.place == G.place && Math.hypot(P.x - p[0], P.z - p[2]) < s.near) doStep();
-    else if (s.look && tg && cam.intro >= 1) { if (facing(p) < s.look) { G.lookT += dt; if (G.lookT > 0.5) doStep(); } else G.lookT = 0; }
+    else if (s.look && tg && cam.intro >= 1 && !G.lying) { if (facing(p) < s.look) { G.lookT += dt; if (G.lookT > 0.5) doStep(); } else G.lookT = 0; }
     else if (s.still && G.sitting && G.still > s.still) doStep();
-    else if (s.auto != null && !busy && t - G.stepAt > s.auto) doStep();
+    else if (s.auto != null && !busy && t - G.stepAt > s.auto && (!s.when || s.when(S.f))) doStep();
   }
   /* spots: a few words for arriving somewhere, once */
   if (G.started && !G.ended && !busy && !G.page) for (const sp of SPOTS) {
@@ -228,29 +228,31 @@ export function updateGame(dt, t) {
   const ringOn = ready && t2 && t2.place == G.place && !c2.look && !c2.still && !t2.far && !c2.hands;
   ring.material.uniforms.uA.value += ((ringOn ? 1 : 0) - ring.material.uniforms.uA.value) * Math.min(1, dt * 3);
   let labOn = false;
-  if (ready && c2.label && (t2 ? t2.place == G.place : true) && !c2.still) {
-    let seen = false, txt = c2.label;
+  /* a few words that teach one verb, the first time it is needed. They take the place of the words on the ring, so
+     there is never more than one thing asking */
+  const tw = ready && c2.teach && !S.taught[c2.id] && !busy ? val(typeof c2.teach == 'object' ? (COARSE ? c2.teach.touch : c2.teach.mouse) : c2.teach) : '';
+  if (ready && (c2.label || tw) && (t2 ? t2.place == G.place : true) && !c2.still) {
+    let seen = false, txt = tw || c2.label; const base = txt;
     if (c2.hands || c2.look || !t2) { seen = true; so.x = innerWidth / 2; so.y = innerHeight * (c2.hands ? 0.66 : 0.3) + 46; }
     else {
       const p = tp(t2); if (!t2.far) { ring.position.set(p[0], p[1], p[2]); ring.scale.setScalar(t2.r * (RM ? 1 : 1 + 0.045 * Math.sin(t * 2.2))); if (t2.flat) { ring.rotation.set(-Math.PI / 2, 0, 0); ring.position.y += 0.1; } else ring.quaternion.copy(camera.quaternion); }
       screenOf([p[0], p[1] + (t2.far ? 0 : t2.flat ? (firstPerson() ? 0.75 : 1.5) : t2.r * 0.62), p[2]]);
       seen = so.z < 1 && so.x > 20 && so.x < innerWidth - 20 && so.y > 96 && so.y < innerHeight * 0.74;
-      if (!seen) { tmpV.set(p[0], p[1], p[2]).applyMatrix4(camera.matrixWorldInverse); txt = tmpV.x < 0 ? '\u2039 ' + c2.label : c2.label + ' \u203a'; }
+      if (!seen) { tmpV.set(p[0], p[1], p[2]).applyMatrix4(camera.matrixWorldInverse); txt = tmpV.x < 0 ? '\u2039 ' + base : base + ' \u203a'; }
     }
     labOn = true; if (L.textContent != txt) L.textContent = txt; L.classList.toggle('hands', !!c2.hands);
     const wd = L.offsetWidth || 160; lab.x = seen ? clamp(so.x - wd / 2, 8, innerWidth - wd - 8) : (innerWidth - wd) / 2; lab.y = seen ? so.y - 46 : innerHeight * 0.2;
     L.style.transform = `translate(${lab.x.toFixed(1)}px,${lab.y.toFixed(1)}px)`;
   }
   L.classList.toggle('on', labOn);
-  /* a few words that teach one verb, the first time it is needed */
-  const tw = ready && c2.teach && !S.taught[c2.id] && !busy ? val(typeof c2.teach == 'object' ? (COARSE ? c2.teach.touch : c2.teach.mouse) : c2.teach) : '';
-  if (tw && T.textContent != tw) T.textContent = tw; T.classList.toggle('on', !!tw);
+  const tw2 = labOn ? '' : tw;
+  if (tw2 && T.textContent != tw2) T.textContent = tw2; T.classList.toggle('on', !!tw2);
   /* glyphs hang over signs not yet read */
   cues.length = 0;
   if (G.started && !G.ended) for (const id in SIGNS) {
     const sg = SIGNS[id]; if (!sg.at || S.signs.includes(id) || (sg.place || 'out') != G.place || (sg.when && !sg.when(S.f))) continue;
     const p = val(sg.at, camera), d = Math.hypot(camera.position.x - p[0], camera.position.z - p[2]);
-    cues.push({ p, glyph: sg.glyph, a: sg.far ? 0.85 : sm(26, 9, d) * 0.95, far: sg.far, d });
+    cues.push({ p, glyph: sg.glyph, a: sg.far ? 0.85 : (S.f.sharp ? sm(46, 14, d) : sm(26, 9, d)) * 0.95, far: sg.far, d });      /* sharper senses see a sign from farther off */
   }
   cues.sort((a, b) => a.d - b.d); showCues(cues, t);
   /* a glint on a thing just used */
@@ -260,7 +262,7 @@ export function updateGame(dt, t) {
 export function target() {
   const s = cur(); if (!s || G.ended) return null; const t = THINGS[s.t];
   const kind = G.page ? 'choice' : G.doing || G.frozen ? 'wait' : s.look ? 'look' : s.still ? 'still' : s.hands ? 'hands' : s.auto != null ? 'wait' : s.near ? 'near' : 'tap';
-  const o = { id: s.id, kind, name: s.t || null, label: s.label || '', place: G.place };
+  const o = { id: s.id, kind, name: s.t || null, label: s.label || '', place: G.place, teaching: !!(s.teach && !S.taught[s.id]) };
   if (t && t.place == G.place) { const p = tp(t); screenOf(p); o.x = so.x; o.y = so.y; o.front = so.z < 1; tmpV.set(p[0], p[1], p[2]).applyMatrix4(camera.matrixWorldInverse); o.side = tmpV.x < 0 ? -1 : 1; o.dist = Math.hypot(P.x - p[0], P.z - p[2]); o.far = !!t.far; }
   return o;
 }

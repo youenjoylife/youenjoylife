@@ -7,14 +7,14 @@ import { here, floorAt } from './places.js';
 import { Builder, M, box, cyl, ball, shade2, vary, painted, INKTHIN } from '../world/paint.js';
 import { sfx } from '../audio/audio.js';
 
-export const P = { x: 0, z: 0, h: Math.PI, ph: 0, speed: 0, sit: 0, lie: 0, reach: 0, moving: false, pz: 0 };
+export const P = { x: 0, z: 0, h: Math.PI, ph: 0, speed: 0, sit: 0, lie: 0, reach: 0, moving: false, pz: 0, bare: false };
 export const walk = { pts: [], act: null, stuck: 0 };
 export const keys = {};
 export const input = { yaw: () => 0 };              /* the camera tells the walker which way the keys point */
 export const who = new THREE.Group(); scene.add(who);
 const body = new THREE.Group(); who.add(body);
 const part = (b, x, y, z, parent = body, ink = INKTHIN) => { const m = painted(b.build(), ink); m.position.set(x, y, z); parent.add(m); return m; };
-let legL, legR, armL, armR, tail, torso;
+let legL, legR, armL, armR, tail, torso; const boots = [], bare = [];
 {
   const coat = shade2('#6b3a24', '#a05a30', 0.3, 1.5), coatD = vary('#5a301e', 0.04), skin = vary('#d9b48a', 0.03);
   let b = new Builder();
@@ -31,14 +31,17 @@ let legL, legR, armL, armR, tail, torso;
   b.add(box(0.2, 0.22, 0.09), M(0.27, 0.9, -0.05, 0, 0, 0.08), vary('#C9AE80', 0.04), { round: true });                    /* satchel */
   b.add(box(0.035, 0.75, 0.02), M(0.03, 1.22, -0.2, 0, 0, 0.62), vary('#8A6a4a', 0.03));                                   /* its strap, across the back */
   torso = part(b, 0, 0, 0);
-  const leg = () => { const b = new Builder(); b.add(cyl(0.075, 0.065, 0.48, 7), M(0, -0.24, 0), coatD); b.add(box(0.13, 0.11, 0.25), M(0, -0.5, 0.05), vary('#2e2018', 0.03), { round: true }); return b; };
+  const leg = () => { const b = new Builder(); b.add(cyl(0.075, 0.065, 0.48, 7), M(0, -0.24, 0), coatD); return b; };
+  const foot = (c, h) => { const b = new Builder(); b.add(box(0.13, h, 0.25), M(0, -0.5 - (0.11 - h) / 2, 0.05), vary(c, 0.03), { round: true }); return b; };
   legL = part(leg(), -0.11, 0.56, 0); legR = part(leg(), 0.11, 0.56, 0);
+  for (const l of [legL, legR]) { boots.push(part(foot('#2e2018', 0.11), 0, 0, 0, l)); bare.push(part(foot('#d9b48a', 0.07), 0, 0, 0, l)); }
   const arm = () => { const b = new Builder(); b.add(cyl(0.062, 0.07, 0.56, 7), M(0, -0.27, 0), coat); b.add(ball(0.062, 1), M(0, -0.58, 0), skin, { round: true }); return b; };
   armL = part(arm(), -0.275, 1.4, 0); armR = part(arm(), 0.275, 1.4, 0); armL.rotation.z = -0.1; armR.rotation.z = 0.1;
   b = new Builder(); b.add(box(0.1, 0.42, 0.03), M(0, -0.21, 0), shade2('#C98A2B', '#E3B44A', 1.0, 1.5), { round: true });
   tail = part(b, 0.07, 1.5, -0.14); tail.rotation.x = 0.25;
 }
 export function poseWalker(dt, t) {
+  boots.forEach(m => { m.visible = !P.bare; }); bare.forEach(m => { m.visible = !!P.bare; });
   const w = clamp(P.speed / 2.6, 0, 1), s = Math.sin(P.ph), sit = P.sit;
   const sw = 0.62 * w, bob = RM ? 0 : Math.abs(Math.cos(P.ph)) * 0.045 * w, breath = Math.sin(t * 1.7) * 0.008 * (1 - w);
   legL.rotation.x = lerp(s * sw, -1.45, sit); legR.rotation.x = lerp(-s * sw, -1.45, sit);
@@ -89,10 +92,12 @@ function stepOnce(dt) {
     const before = Math.floor(P.ph / Math.PI); P.ph += moved * 2.35;
     if (Math.floor(P.ph / Math.PI) != before) {
       const pl = here(), kind = (pl.surf && pl.surf(P.x, P.z)) || (pl.step == 'wood' ? 'wood' : pl.dirt && pl.dirt(P.x, P.z) ? 'dirt' : pl.step);   /* the sound of a step is the ground it lands on */
+      const q = P.bare ? 0.55 : 1, lo = P.bare ? 0.84 : 1;          /* bare feet are quieter */
       if (kind == 'wood') sfx('step_wood_' + (1 + (stepSide++ % 3)), 0.14, 0.9 + Math.random() * 0.16);
-      else if (kind == 'stone') sfx('step_stone_' + (1 + (stepSide++ % 3)), 0.13, 0.9 + Math.random() * 0.16);
-      else if (kind == 'dirt') sfx('step_dirt_' + (1 + (stepSide++ % 5)), 0.16, 0.92 + Math.random() * 0.16);
-      else sfx('step_grass_' + (1 + (stepSide++ % 4)), 0.22, 0.92 + Math.random() * 0.16);
+      else if (kind == 'stone') sfx('step_stone_' + (1 + (stepSide++ % 3)), 0.13 * q, (0.9 + Math.random() * 0.16) * lo);
+      else if (kind == 'dirt') sfx('step_dirt_' + (1 + (stepSide++ % 5)), 0.16 * q, (0.92 + Math.random() * 0.16) * lo);
+      else if (kind == 'leaf') { sfx('step_grass_' + (1 + (stepSide++ % 4)), 0.16 * q, (0.74 + Math.random() * 0.12) * lo); sfx('step_dirt_' + (1 + (stepSide % 5)), 0.07 * q, 0.8); }
+      else sfx('step_grass_' + (1 + (stepSide++ % 4)), 0.22 * q, (0.92 + Math.random() * 0.16) * lo);
     }
   } else { P.ph += (Math.round(P.ph / Math.PI) * Math.PI - P.ph) * Math.min(1, dt * 8); }
   P.moving = want > 0;

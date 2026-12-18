@@ -1,8 +1,8 @@
 # Credits: Homestead: The Hand Remembers, in three dimensions (world3d)
 
 Everything drawn here is made in code for this project: the hands, the walker in the long coat and the boots, the trees and
-pines, the deer, the fox, the goats and their keeper, the pen, the fire, the grass, the sky and the too-big
-moon are built from simple forms and small shaders in `world/`, `core/` and `regions/`.
+pines and willows, the deer, the fox, the goats, the nine founders, the pen, the fire, the grass, the stream, the rain,
+the far gathering place, the sky, its stars and the too-big moon are built from simple forms and small shaders in `world/`, `core/` and `regions/`.
 No outside models, textures or art are used, and no other game's names, characters or assets.
 
 ## Words
@@ -62,6 +62,17 @@ but is kept here. Nothing was downloaded for this version.
 | `blow_1.mp3` | BigSoundBank #1602 Blow hard #1 | Joseph Sardin | CC0 1.0 |
 | `arc_stone_1.mp3`, `arc_stone_2.mp3` | lavender-cc0-sounds/kenney_impactsounds/Audio/impactMining_000.ogg, _001.ogg | Kenney (kenney.nl) | CC0 1.0 |
 | `step_stone_1.mp3` to `step_stone_3.mp3` | lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_concrete_000.ogg to _002.ogg | Kenney (kenney.nl) | CC0 1.0 |
+| `step_wood_1.mp3` to `step_wood_3.mp3` | lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_wood_000.ogg to _002.ogg | Kenney (kenney.nl) | CC0 1.0 |
+| `splash_1.mp3` | lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/splash_01.ogg | numbered CC0 pack (lavender-cc0-sounds) | CC0 1.0 |
+| `waters_rain_1.mp3` | lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/loop_rain.ogg | numbered CC0 pack (lavender-cc0-sounds) | CC0 1.0 |
+| `waters_drip_1.mp3` | sfx-kit/everyday-props/props-drip.wav | Wyzowl sfx-kit | CC0 1.0 |
+| `garden_hail_1.mp3` | BigSoundBank #0201 Raw rice poured into a saucepan; #2123 to #2128 Ice cubes in a glass #1 to #6 | Joseph Sardin | CC0 1.0 |
 
 The ringing in the ears, the low memory of what happened, the goat bells, the low pads under the strange moments,
-the chime when a sign is learned and the owl are made in the page with Web Audio. No file, nothing to credit.
+the chime when a sign is learned, the owl, the short wordless tone of each founder, the child's laugh and hum, and the
+long answer of the cave are made in the page with Web Audio. No file, nothing to credit.
+
+The steps on wood, the splash, the rain, the drip and the hail were added with the shared systems (wading, weather, the
+cave). Sounds added by the later chapters are listed by the track that added them:
+[`credits/T1.md`](credits/T1.md) (the stream, the caves), [`credits/T2.md`](credits/T2.md) (the terraces, the gathering place),
+[`credits/T3.md`](credits/T3.md) (the high meadow, the second visits), [`credits/T4.md`](credits/T4.md) (shedding, the last letting go).

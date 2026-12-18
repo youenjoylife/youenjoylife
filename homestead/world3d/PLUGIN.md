@@ -1,36 +1,41 @@
 # Homestead in 3D: how the parts fit, and how to add a place
 
-Plain ES modules, no build step. `index.html` loads `main.js`; `main.js` loads everything else. Chapter one is one
-region file, `regions/a_woods.js`. A later stage adds the stream, the garden or the hearth as more region files and one
-import line in `main.js`. Nothing in `core/`, `world/`, `ui/` or `audio/` knows about any one place.
+Plain ES modules, no build step. `index.html` loads `main.js`; `main.js` loads the engine and chapter one
+(`regions/a_woods.js`). Each later chapter is one more region file, fetched when the chapter before it ends. Nothing in
+`core/`, `world/`, `ui/` or `audio/` knows about any one place.
 
-The story, its cast and its rules are in `STORY.md`: read it before writing a line. The 2D game in `homestead/blend/`
-is not touched; its sounds may be copied from `homestead/blend/snd/`.
+The story, its cast and its rules are in `STORY.md`: read it before writing a line. `BUILD.md` fixes the map, who owns
+which file, every shared flag and each chapter's beats; this file says how to call what `BUILD.md` section 2 names.
+The 2D game in `homestead/blend/` is not touched; its sounds may be copied from `homestead/blend/snd/`.
 
 ## The folders
 
 | Folder | What lives there |
 |---|---|
-| `core/` | `base` (three.js, flags, small maths), `gfx` (renderer, shared uniforms, quality that scales itself), `state` (what is saved), `places`, `player` (walking, bumping, the walker), `camera` (first person, or from behind), `hands` (two hands and what they hold), `feedback` (ripple, buzz, puffs, soft lights), `cues` (the ring, and the glyph over an unread sign), `input` (finger, mouse, keys), `game` (the engine regions plug into) |
-| `world/` | `land` (height, dirt, the ground), `paint` (the toon material, ink outlines, the builder), `sky` (dome, moon, ridges, clouds, mist, moods), `grass`, `fire`, `motes`, `props` (`tree`, `pine`, `cairn`, rocks, the two baked meshes) |
-| `ui/` | `journal` (the hand writing at the foot), `need` (the line at the head), `page` (choices), `book` (field notes), `glyphs` |
-| `audio/` | the sound: recorded one-shots and loops placed in the world, a room's muffle and reverb, and a few made voices (ringing ears, the memory, pad, chime, owl, bell) |
-| `regions/` | the story: `a_woods.js` (chapter one: the woods, the ridge, the fire pit, the night, the keeper of the goats) |
-| `tests/` | `play.js` (all of chapter one by touch on a phone), `desktop.js` (mouse, keys, save) |
+| `core/` | `base` (three.js, flags, small maths), `gfx` (renderer, shared uniforms, quality that scales itself), `state` (the save), `places`, `player` (walking, bumping, the walker and what it wears), `camera`, `hands` (and what work leaves on them), `feedback`, `cues` (the ring, the glyphs), `input`, `game` (regions, steps, rules, taps, loading), `chapters`, `clock`, `founders`, `vision`, `body`, `puzzle` |
+| `world/` | `land` (height, dirt, the ground that follows me), `map` (every anchor, zone and path; where I may stand), `paint` (the toon material, ink, the builder), `sky` (dome, moon, stars, moods), `grass`, `fire`, `motes`, `water` (the stream), `weather` (rain, hail), `landmarks` (four far things), `gathering` (how whole the gathering place is), `props` (`tree pine willow cairn quad handMark jar crock lamp`) |
+| `ui/` | `journal` (the hand writing at the foot), `need` (the line at the head), `page` (choices, and the one faint line of a quiet answer), `book` (field notes), `glyphs` |
+| `audio/` | the sound: recorded one-shots and loops placed in the world, a room's muffle and reverb, a cave's long answer, and a few made voices (ringing ears, the memory, pad, chime, owl, bell, a founder's tone, Pim) |
+| `regions/` | the story: `a_woods.js` (chapter one), then `b_stream c_caves d_terraces e_gathering f_meadow g_shedding h_end` and `visits.js`; `built.js` says which of them exist |
+| `tests/` | `lib.js` (server, iPhone page, the touch driver), `play.js` (chapter one by touch), `desktop.js` (mouse, keys, save), `sys.js` and `sys_region.js` (every shared system on a small made-up chapter), `all.js` (every built chapter on one save) |
 
 ## A region
 
 ```js
 import { region } from '../core/game.js';
 
-region('b_barn', {
-  start:     { place, x, z, yaw },          // only the first region of the game needs this
+region('b_stream', {
+  chapter: 2, title: 'The stream', zone: 'b',   // which chapter, its name, and the zone of the map it is built in
+  start:     { place, x, z, yaw, phase: 'afternoon' },   // where a debug start puts me, and the hour the chapter opens at
+  canon:     ['b_ford', 'sleptWillow', 'sense_water'],   // the flags the plainest playthrough sets (a debug start of a later chapter sets them)
+  glyphs:    { weir: '<path d="..."/>' },   // new marks: 40 x 40, stroke only, as ui/glyphs.js
+  founders:  ['orrin'],                     // who is met here (a note for readers; the engine does not need it)
   sounds:    ['goat_1', ...],               // files in snd/ this region plays, fetched at load
   lazy:      { barn: ['hay_1', ...] },      // files fetched only as I walk into that place
   signs:     { id: { glyph, note, at, place, when, far } },
   questions: { id: 'What is ...?' },
-  build(api) { ... },                       // once, at load: shape the land, add forms, declare places and held things
-  sync(f)    { ... },                       // set what is seen from the flags. Called after every act and after a load.
+  build(api) { ... },                       // when I come within 90 m: add forms, declare places and held things. Must be safe to run again
+  sync(f, api) { ... },                     // set what is seen from the flags. Called after every act, after a build and after a load.
   things:    { id: { ... } },
   steps:     [ { ... }, ... ],
   spots:     [ { id, at: [x, z], r, when, say, ... } ],   // a few words for arriving somewhere, once
@@ -38,8 +43,23 @@ region('b_barn', {
 });
 ```
 
-Regions are read in import order and their steps run one after another, so a new chapter is a new file whose steps
-follow the last. Import it in `main.js` after the others.
+Steps run one after another, chapter after chapter. A chapter is one file named in `core/chapters.js`
+(`b_stream.js` is chapter 2, and so on). The engine only fetches a file that `regions/built.js` marks `1`, so turn your
+own line on when your chapter plays; the lines are kept apart so two tracks never touch the same one. Never import a
+region from `main.js`.
+
+**What is built when.** A region's `things`, `steps`, `signs` and `spots` are taken in as soon as its file loads.
+`build(api)` runs when I am within 90 m of its `zone` (in a quiet frame, never during a talk or a vision). Its meshes
+are hidden beyond 150 m, and let go when the region is also two or more chapters behind (zones `a` and `e` never are).
+So everything a region draws goes into one of three places the engine can free:
+
+- `api.solid`, `api.leaf`: builders, baked into one mesh each when `build` returns (`api.solid.add(geometry, M(...), colour)`; `leaf` sways).
+  `api.tree`, `api.pine`, `api.willow`, `api.cairn(x, z, s, skip)` add to them (`skip`: the index of a stone to leave out, 0 at the foot to 4 at the top).
+- `api.group`: a `THREE.Group` for anything that moves or has its own material (`api.group.add(made(fill))`).
+- `api.room()`: a group for a room's inside; pass it in a place's `groups`.
+
+Use `api.place`, `api.founder`, `api.collider([x, z, r])`, `api.surf(fn)` and `api.wall(fn)` from the `api` handed to
+`build`, so they are let go with the region too. Budget per region: 45 draw calls, 60k triangles, 12 loops.
 
 ### Signs
 
@@ -48,7 +68,8 @@ follow the last. Import it in `main.js` after the others.
 while `when(flags)` is true and the sign is unread. A step or a look teaches it with `sign: 'id'`: the note is written
 under the journal line, the glyph flies to the book, and it is saved. Let a sign pay for itself: the wind sign in
 chapter one decides where I kneel to spin the ember, and the tracks lead to the fire pit. A sign with `when: f => f.sharp`
-or `f.barefoot` is one I could not see before my senses changed: that is how rewilding shows.
+or `f.barefoot` is one I could not see before my senses changed: that is how rewilding shows. `tier: n` does the same by
+sense tier (see the body, below): the sign is not there at all until `api.sense() >= n`.
 
 ### Things
 
@@ -64,6 +85,7 @@ A thing is a spot that can be tapped.
 | `look` | a rule (or a function of the flags giving one) for a curious tap when no step asks for it |
 | `puff`, `wob` | what puffs out when touched (`dust petal spark pale ash`), and a mesh to wobble |
 | `quiet` | never tapped directly (a place to walk to) |
+| `use` | a rule run when I tap it while a puzzle step is current (see puzzles). `label` is the words on its ring if it becomes the hint; `way` names the puzzle way it belongs to (for the tests) |
 
 ### Steps: one verb at a time
 
@@ -78,11 +100,16 @@ Exactly one step is current. It owns the ring and the few words on it. Its kind 
 | `still: 7` | I am sitting and have not moved or looked round for that many seconds |
 | `page: { say, choices: [[words, rule], ...] }` | I choose. Never more than three |
 | `auto: 1` | by itself, after that many seconds |
+| `talk: { who, say, answers, quiet }` | I answer a founder, or say nothing (see talk) |
+| `solve: { way: f => bool, ... }` | any one of its ways comes true (see puzzles) |
+| `sleep: { say, places }` | I have chosen where to lie down, slept, dreamed and woken (see sleep) |
 
 Every step may also carry `id` (saved), `label` (the words on the ring), `need: [need, why]` or just `why` (the line at
 the head of the page), `teach` (a few words shown the first time only, a string or `{ touch, mouse }`), `if(f)` (skip
 it when false), `wait: 1` (the next step begins only when the words are written), `delay`, `stand`, `enter(api)`,
-`resume: 'stepId'` (after a reload, go on from that earlier step) and `back: { place, pos }`. An `auto` step may carry
+`resume: 'stepId'` (after a reload, go on from that earlier step), `back: { place, pos }`, `via: 'slope'` (walk there
+along that path of the map) and `next: 1` (this step ends the chapter: `ch<N>` is set, the save is written, the next
+chapter's file is fetched and its title is pencilled as one line; if there is no next chapter yet, the end card). An `auto` step may carry
 `when(f)` and waits until it is true. The teaching words take the place of the words on the ring, so there is never
 more than one prompt on the screen.
 
@@ -98,7 +125,9 @@ A step is also a rule, and so is a `look`, a spot, and what a choice does. Any k
 { sfx: [['latch_1', 0.4], ['latch_1', 0.3, 0.9, 0.28]],   // name, or [name, volume, rate, delay]
   take: 'the old key', give: 'the tinder nest',        // hands: right first, then left; take: true empties both
   set: 'latched', unset: 'x',                          // flags (saved)
-  mood: ['night', 22],                                 // ease the light to a mood over that many seconds
+  mood: ['night', 22],                                 // ease the light to a mood over that many seconds (chapter one)
+  phase: ['dusk', 30],                                 // move the day on (from chapter two the light follows the phase)
+  talk: { who, say, answers, quiet },                  // a look that opens a talk
   sign: 'w_wind', ask: 'hearth',                      // keep a sign; raise a question
   say: ["a line", { l: 'words read off a page' }, { v: "the land's voice" }, { say: "a visitor's voice" }, "{note:a pencilled note}"],
   do(api) { ... }, then(api) { ... } }                 // now; and once the words are written
@@ -111,7 +140,7 @@ no dashes, and never an invented word in the mouth of anyone from the books.
 
 ```js
 api.place('barn', { outdoor: false, fp: true, groups: [room], floor: (x, z) => 0, step: 'wood',
-  bounds: { cx, cz, r } /* or { x0, x1, z0, z1 } */, colliders: [[x, z, r]], walls: [p => { ... }],
+  bounds: { cx, cz, r } /* or { x0, x1, z0, z1 } */, colliders: [[x, z, r]], walls: [p => { ... }], room: 'cave', dark: 1, ear: [dx, dz],
   route(x0, z0, x1, z1) { return [[x, z], ...]; }, mood: f => 'room', light(t, flick) { return 0.4; },
   enter(api) {}, leave(api) {} });
 api.enter('barn', { x, z, yaw });          // a short veil, then I am there
@@ -119,13 +148,17 @@ api.enter('barn', { x, z, yaw });          // a short veil, then I am there
 
 Only the place I am in is drawn: a room's `groups` are shown and the whole outdoors is switched off, and the other way
 round. Build a room far from the land (say at x = 300). `light` puts the one warm light where the room's
-fire is and returns how strong it is. Give a room `fp: true`: rooms are seen through my own eyes.
+fire is and returns how strong it is. Give a room `fp: true`: rooms are seen through my own eyes. `room: 'cave'` gives
+the long stone reverb, `dark: 1` says night sight applies inside, and `update(dt, t, api)` runs while I am there. The open land
+is the place `'out'`; it belongs to chapter one, has no bounds, and nobody else declares it.
 
 ### What `api` gives
 
-`place enter sit rise lie veil` · `hold drop has` · `f set read` · `run sync write` · `sfx sfxAt loop emit swell chime owl humTo` ·
-`ringing memory bell` · `puff wobble wash buzz glowSlot` · `eyesShut wakeEyes facing` · `setMood strike heldModel` ·
-`after(sec, fn)` · `S G P cam U`
+`place enter sit rise lie veil goTo` · `hold drop has carry` · `f set read` · `run sync write finish` · `sfx sfxAt loop emit bed swell chime owl humTo voice pim` ·
+`ringing memory bell` · `puff wobble wash buzz glowSlot light` · `eyesShut wakeEyes facing` · `setMood strike heldModel` ·
+`after(sec, fn)` · `S G P cam U` · `MAP ZONES PATHS FX FZ hgt pathX streamX zoneAt water grow` · `founder talk faces` ·
+`clock phase sleep vision drawnTrail` · `sense calm` · `solved zoneTest` · `rain hail starLine STARS` ·
+`quad handMark jar crock lamp tree pine willow cairn` · and, inside `build`, `solid leaf group room collider surf wall`
 
 `api.eyesShut()` and `api.wakeEyes(sec)` are the eyelids and the slow swim into focus. `api.facing([x, y, z])` is the
 angle between my gaze and a point, for things that are only there while I look at them.
@@ -145,45 +178,196 @@ Every source stands somewhere. The listener is the camera, so a sound can be tur
 Indoors the engine muffles the world and adds a small room reverb; pass `near: true` for a sound that is in the room
 with me. A room built far from the meadow gives its place `ear: [dx, dz]` so my ears stand where the house stands and
 the land is heard through the wall. A place's `step` (or `surf(x, z)` for one spot) picks the footstep: `grass`,
-`dirt`, `leaf`, `stone`. Bare feet (`P.bare`, set from the `barefoot` flag) step more quietly. Sound must wake inside the first tap on a phone: `soundStart` handles that, do not make
+`dirt`, `leaf`, `stone`, `wood`, `water`, `mud`, `cob`, `scree`. Outdoors a region adds its own spots with
+`api.surf((x, z) => 'wood' or null)`; the stream is `water` by itself. Bare feet (`P.bare`, set from the `barefoot` flag) step more quietly. Sound must wake inside the first tap on a phone: `soundStart` handles that, do not make
 another AudioContext. Keep files mono, small, and listed in `CREDITS.md`.
 
 `api.heldModel(name, fill, { pos, rot, ink, two })` gives a carried thing its shape in the hands; the name is the
 thing's own name ("the small stone").
 
+## The shared systems (BUILD.md section 2)
+
+`tests/sys_region.js` is a small made-up chapter that calls every one of these once; read it beside this section.
+
+### The land and the map (2.2)
+
+There is one land. `world/map.js` names every anchor, zone and path of `BUILD.md` section 1 and shapes the ground for
+all eight chapters before it is built; a region never calls `flat`, `clearing`, `path`, `hill` or `bench` itself.
+
+- `api.MAP`: anchors as `[x, z]`: `wake mushrooms seep rock fire pen gate`, `ford cottonwood weir pool leanto lookout`,
+  `cave log den ledge snag caveRoom caveEar`, `compost beds frame shelf`, `house houseR table hearth oven clay yardGate houseRoom houseEar`,
+  `crown hide butt poles polesR herbs elk`. `MAP.beds` is four `[x, z, y]`. `api.FX`, `api.FZ` are the fire.
+- `api.ZONES.b` is `{ x0, x1, z0, z1, ch }`; `api.PATHS.slope` is `{ pts: [[x, z], ...], ch }`. `api.zoneAt(x, z)` gives `'a'..'f'` or null.
+- `api.hgt(x, z)` is the ground. Heights are never stored. `api.pathX(z)` is the deer trail, `api.streamX(z)` the stream.
+- I may stand inside any zone whose chapter has been reached, or within 4 m of an open path. A tapped walk goes straight
+  where that is allowed and along the best open path where it is not; a step with `via: 'slope'` always takes that path.
+- Only the nearest 4 flats, 6 clearings, 6 path segments, 3 hills and 6 benches reach the ground shader, and the fine
+  part of the ground mesh follows the walker, so every zone has small cells underfoot.
+- The four terrace benches are at `MAP.beds`: z -92, -100, -108, -116, at heights 2.2, 3.8, 5.4 and 7.0. They climb
+  toward the crown of their hill, which lies to the south: the lowest bench is the northern one, nearest the compost yard.
+- `api.water('b')` is the stream: `{ x(z), y(z), bed(z), half(z), over(x, z), depth(x, z), low(k), clear, mesh }`.
+  `over` is true where a spot is under water, `low(1)` drops it for the evening, and the `sense_water` flag clears the
+  surface so the stones and fish show. Founders are never mirrored in it.
+- One spare `flat` a zone: ask in your first commit message; S writes it into `SPARE` in `world/map.js`.
+- Far landmarks (`world/landmarks.js`: the gathering place, the pole ring, the terrace lines, the cave's dark notch)
+  show from chapter two and hide by themselves while a region with steps is drawn in their zone.
+
+### Founders (2.3)
+
+```js
+const o = api.founder('orrin', { at: [x, z], face: [x, z], pose: 'stand' | 'sit' | 'kneel' | 'work',
+  place: 'out', when: f => true, alt: [[x, z], ...], solid: null });
+o.appear(sec = 3); o.fade(sec = 4); o.to([x, z], sec); o.pose(p); o.hide(); o.at; o.y; o.group; o.seen; o.solid; o.visible
+```
+
+The roster (`tamsin orrin ilse fenn marta cade sable oona pim`: build, colours, what they carry, the pitch of the voice)
+is in `core/founders.js`. The ghost look is automatic: firm when I look straight at them, thin at the edge of my eye,
+and after three seconds unlooked at a founder with `alt` is at the next of those spots when I turn back. `solid: 1` pins one
+firm (chapter 8). Only one founder is drawn at a time, the nearest, unless `sense_many` is set; one who is speaking, or
+whose `appear()` was just called, takes that place. `when(f)` false hides them. `o.seen` counts the seconds I have looked.
+Pim is not drawn before chapter 8: `api.pim([x, y, z], 'laugh' | 'hum' | 'steps')` plays a sound there, or a little
+farther off if I am within 9 m, and returns `{ pos, moved, stop() }`. `api.faces(true)` gives every founder in view my
+own outline for a breath (the vision at the ring).
+
+### Talk (2.4)
+
+```js
+{ id: 'b_ask', talk: { who: 'orrin', mood: 'ask', say: f => [{ say: "..." }, "what I notice"],
+    answers: [["words I say", rule], ["other words", rule]], quiet: [9, rule] } }
+```
+
+A step kind, a rule key (`look: { talk: {...} }`), or `api.talk(def, done)`. At most three answers counting `quiet`;
+a fourth throws when the region loads. `quiet: [sec, rule]` makes silence an answer, shown as the one faint line "or say
+nothing". The founder turns to me and firms while the talk is open, and each `{ say }` line is led by their wordless tone
+(`api.voice(who, mood)`, moods `ask warm low laugh`). A talk with no answers ends by itself.
+
+### The clock (2.5)
+
+Phases `afternoon dusk night first`; `api.clock.phase`, `api.clock.day`. Move it with the rule key `phase: ['dusk', 30]`
+or `api.phase(name, sec)`. From chapter two the light outdoors is chosen from the phase and where I stand: by day the
+moods `stream slope woods terraces yard meadow ridge`, then the shared `dusk night dawn`. Rooms name their own (`cave`,
+`house`). Chapter one keeps its `mood` rules. Do not call `setMood` outdoors after chapter one; the clock would undo it.
+
+### Sleep and dreams (2.6)
+
+```js
+{ id: 'b_sleep', sleep: { say: ["Where do I lie down?"], places: [
+  { id: 'Willow', words: "Under the willow", at: [x, z], place: 'out', dream: ["{note:a dream} ..."], wake: { x, z, yaw, place }, notice: rule },
+  { id: 'Leanto', ... } ] } }          // two or three places
+```
+
+The page asks, so there is still one prompt. The engine walks me there (through a door if `place` is a room), lies me
+down, shuts my eyes, plays the dream, sets `slept<Id>`, adds a day, moves the phase to `first`, wakes me and runs
+`notice`. `api.sleep(place, done)` does the same from code.
+
+### Vision (2.7)
+
+`api.vision(kind, { sec, say, scene(api, k), then(api) })`. `'dream'`: 4 to 8 seconds, eyes shut, pencil lines and a slow
+wash, the lines written at once. `'mushroom'`: 60 to 90 seconds, eyes open, looking but no walking or tapping; `U.uVision`
+runs 0 to 1, colours drift toward honey and moss, ink lines breathe, tall things lean toward one point, and the `say`
+lines come one at a time through the whole of it. `scene` is called every frame with `k` from 0 to 1. `api.drawnTrail(true)`
+inks the deer trail ahead as I look along it. Reduced motion: a still wash and the words. `G.vision` is the kind while one runs.
+
+### Chapters, the save, the debug start (2.8)
+
+The save is `homestead.world3d.v3`: `ch step f signs asked held place pos day phase` (and `seen`, `taught`). A v2 save is
+read and carried on. After a chapter's last step the save stays, so the next chapter is offered when it exists.
+Debug start: `?ch=N&flags=a,b,!c&step=id&phase=night`. It fetches chapter N's file whatever `built.js` says, sets every
+earlier chapter's `canon` flags, signs and questions and `ch1..ch(N-1)`, then `flags` (`!` unsets), and starts at the
+region's `start` or at `step`. It never reads or writes the stored save. `?mod=tests/sys_region.js` loads one more region file.
+`?instant`, `?speed=N`, `?nosave`, `?q=0..3`, `?rm`, `?view=tp` are as before.
+
+`window.__w3d` for tests: `stepId started ended restored view audio place asked signs flags holding fps q busy page sitting lying still player walking info target() thing(id) ground(x, z) cam`,
+and now `ch phase day sense growth founders solved(id) vision visionK loaded talk quiet body cues weather lift steps api region(id, def) warp(x, z, place)`.
+
+### The gathering place grows (2.9)
+
+`api.grow.has('gate' | 'bench' | 'store' | 'rows' | 'wall' | 'roof' | 'hearth' | 'hides' | 'herbs' | 'whole')` and
+`api.grow.count()` (0 to 10) read the `grow_*` flags; `gate` is there once chapter one is done, and `grow_whole` counts
+for all of them. Set the flag (`set: 'grow_bench'`); the far landmark rebuilds itself, with a thread of smoke for `hearth`.
+
+### The body and what it can read (2.10)
+
+Set flags; the engine shows them. `barefoot` / `booted`, `bare_all` (quiet low steps), `sleeves`, `hands_cracked`,
+`hands_ash`, `hands_soil`, `hands_clay` (the hands), `hands_wet` (cleared after two minutes), `coat_off`, `pack_off`
+(the walker), `quiet_step` (no footstep on grass; `api.calm()` is true), `name_off` (the need line is gone; with
+`bare_all` its pencilled reason goes, with `pack_off` too the words "I need to" go). `api.sense()` is 0 to 6:
+`sharp`, `sense_water`, `sense_dark`, `sense_life`, `sense_many`, `sense_night`. Night and dark rooms lift with
+`sense_dark` and more with `sense_night`; `sense_life` deepens colour and makes `paintMat({ alive: 1 })` things glow a little.
+
+### Puzzles (2.11)
+
+```js
+{ id: 'b_cross', need: ['cross the stream', 'he is on the far bank'],
+  solve: { ford: f => f.b_onFar && f.b_readWater, log: f => f.b_logSet, wait: f => f.b_lowWater },
+  hint: { after: 50, ford: 'b_riffle', log: 'b_cottonwood', wait: 'b_bank' }, done: rule }
+```
+
+Checked after every act and once a second; each test gets `(flags, api)`. The first way that is true sets `<id>_<way>`,
+`done` runs, and `api.solved('b_cross')` gives the way's name from then on. While it is current there is no ring, and
+every shown thing with a `use` rule may be tapped (from up to 24 m). After `hint.after` seconds with nothing used, one
+ring appears on the nearest thing the hint names. `api.zoneTest(id, [x, z], r)` is true while I stand there.
+
+### Sound and small things (2.12, 2.13)
+
+- `api.bed('b', [[loop, vol, rate], ...])`: a zone's bed, faded by how far I am from the zone; for a room, name the place
+  (`api.bed('cave', ...)`). Use it instead of `api.loop`, so chapters never fight over one loop.
+- `api.voice(who, mood, [x, y, z])`, `api.pim(...)`: above. `place.room: 'cave'`: the cave's reverb.
+- `api.quad({ len, tall, girth, neck, col, legc, nose, ear, earOut, earc, horn, beard, tail(b) })`: a four-legged animal
+  facing +z; `g.userData.head` and `.tail` are groups to turn. `api.handMark(b, s, col)`: the open hand, into a builder.
+- `api.jar(label, { s, fill, lid })` and `api.crock({ s, col })` return small meshes (the label is drawn in the hand font);
+  pass `{ into: api.solid, at: M(...) }` to bake one into the region's mesh instead (no label).
+- `api.lamp(x, y, z)` returns a group; call `lamp.userData.set(level, t)` each frame, and `api.light(lamp.userData.p, level)`
+  if it should warm what is near it. `api.light(p, level)` may be called by any region each frame; the nearest strongest wins.
+- `api.carry(name, fill, { pos })` puts a two-handed load in my arms (the walk slows); `api.carry(null)` sets it down.
+- `api.rain(on, strength)` and `api.hail(on)`: pooled, one draw call each, with their sound.
+- `api.STARS` are the bright stars; `api.starLine([i, j, k])` draws a line through them and returns `{ clear() }`.
+
 ## The land, the light, the gone
 
-`world/land.js` shapes one ridge running north along the deer trail (`pathX(z)`), a long fall to the valley in the
-west, and woods (`woodsAt`) that thin the grass. The height is mirrored in GLSL, so change both together.
-`tree(x, z, scale, { far, fine, straight })` and `pine(x, z, scale)` go into the baked meshes. The moods in
-`world/sky.js` are `woods ridge dusk ember night dawn`; a day is a walk through them, and night is never black.
-
-A founder is built with `paintMat({ ghost: true })`: a screen-door dither that thins at the edges of the form, with
-`uSolid` from 0 to 1. Drive it from `api.facing` so they are firmest when looked at and gone when I look away and back.
+`world/land.js` shapes one ridge running north along the deer trail (`pathX(z)`), a long fall to the valley and the
+stream in the west, and woods (`woodsAt`) that thin the grass. The height is mirrored in GLSL, so change both together.
+The moods in `world/sky.js` are `woods ridge dusk ember night dawn`, the day moods of the later zones, and the two
+rooms; night is never black.
 
 Hidden state: what I have shed is a plain flag (`shed_control` in chapter one). It is never shown as a number. It
-changes a journal line, a body detail, or what a founder says. `STORY.md` lists the flags later chapters read.
+changes a journal line, a body detail, or what a founder says. `BUILD.md` section 3 lists every shared flag.
 
 ## Keeping it light
 
-Still forms go into the two shared builders in `world/props.js` (`SOLID`, and `LEAF` for what sways); they bake into
-two meshes. A thing that moves is its own small mesh (`made(fill)`), added to `outdoors` or to a room group. Lights
+Still forms go into `api.solid` and `api.leaf` (chapter one uses the two shared builders in `world/props.js`); they bake
+into two meshes a region. A thing that moves is its own small mesh (`made(fill)`), added to `api.group` or to a room group. Lights
 are slots in one pooled cloud of points (`api.glowSlot`), puffs are pooled, grass and flowers are instanced and wrap
 round the walker. Quality starts by device and steps down by itself when frames run slow. Reduced motion stills the
 sway, the bob and the handwriting.
 
 ## Saving
 
-`core/state.js` keeps one object in this browser (`homestead.world3d.v2`): the step, the flags, the signs read, the
-questions raised, what is held, the place and where I stand. It is written at every step. The title card offers to go
-on; "Begin again" is there quietly, on the title card and at the foot of the book. `?nosave` keeps nothing.
+`core/state.js` keeps one object in this browser (`homestead.world3d.v3`): the chapter, the step, the flags, the signs
+read, the questions raised, what is held, the place, where I stand, the day and the phase. It is written at every step.
+The title card offers to go on; "Begin again" is there quietly, on the title card and at the foot of the book.
+`?nosave` keeps nothing, and neither does a debug start.
 
 ## Tests
 
 ```
-NODE_PATH=/path/to/node_modules node homestead/world3d/tests/play.js       # iPhone 13, touch, waking in the woods to the empty gate
-NODE_PATH=/path/to/node_modules node homestead/world3d/tests/desktop.js    # mouse look, W A S D, the book, the save
+export NODE_PATH=/path/to/node_modules
+node homestead/world3d/tests/play.js       # iPhone 13, touch: chapter one, waking in the woods to the empty gate
+node homestead/world3d/tests/desktop.js    # mouse look, W A S D, the book, the save
+node homestead/world3d/tests/sys.js        # every shared system, on tests/sys_region.js
+node homestead/world3d/tests/all.js        # every built chapter on one save
 ```
 
-Both fail on any console error. `?instant` drops the handwriting and `?speed=3` runs the clock faster; `window.__w3d`
-is a small window onto the game for them (`target()` says what the current step wants and where it is on the screen).
+All fail on any console error. A chapter's own test uses `tests/lib.js`:
+
+```js
+const { launch, open, play, begin, state, shot, tap, drag, sleep, close } = require('./lib.js');
+const browser = await launch();                              // chromium with the swiftshader arguments
+const page = await open(browser, 'ch=2&flags=barefoot');     // an iPhone 13 page with touch, waiting at the title; page.errors is watched
+await play(page, { until: 'b_sleep', choose: { b_ask: 1, b_fish: 'quiet' }, ways: { b_cross: 'log' }, pics: { b_ford: 2000 } });
+```
+
+`play` drives `__w3d.target()` by taps: it answers pages (`choose`, else the first answer), finishes puzzles by the way
+asked (`ways`, else the first; give each `use` thing a `way`), turns the view for `look` steps, and throws on a console
+error, two prompts at once, or a fourth choice. It returns `{ order, minFps, maxCalls, choices }`. `watch(page)` gives the
+list of errors. Screenshots go to the scratchpad (`W3D_SHOTS`), never into the repo.

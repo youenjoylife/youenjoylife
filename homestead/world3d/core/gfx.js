@@ -21,7 +21,7 @@ vec3 applyFog(vec3 c,vec3 wp){
   float g=pow(max(dot(normalize(v.xz),normalize(uSunDir.xz)),0.),3.);
   float l=dot(c,vec3(.3,.55,.15));
   c=mix(vec3(l),c,1.+.42*uDeep);c+=(vec3(.2,.21,.3)*(1.-smoothstep(0.,.5,l)))*uLift;
-  if(uVision>0.){vec3 t=mix(vec3(.2,.26,.13),vec3(1.,.8,.42),smoothstep(.05,.75,l+.06*sin(wp.x*.35+wp.z*.27+uTime*.5)));c=mix(c,t,uVision*.62);}
+  if(uVision>0.){vec3 t=mix(vec3(.2,.26,.13),vec3(1.,.8,.42),smoothstep(.05,.75,l+.06*sin(wp.x*.35+wp.z*.27${RM ? '' : '+uTime*.5'})));c=mix(c,t,uVision*.62);}
   return max(mix(c,mix(uFogCol,uGlowCol,g*.5),clamp(f,0.,1.)),0.);}
 `;
 export const NOISE = `

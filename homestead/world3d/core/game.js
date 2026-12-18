@@ -352,7 +352,7 @@ export function start(fresh, dbg) {
     i = Math.max(0, dbg.step ? stepIndex(dbg.step) : STEPS.findIndex(s => s.region === R)); first = Object.assign({ place: 'out' }, first, R.start);
     if (dbg.step && STEPS[i].back) { first = Object.assign({}, first, { place: STEPS[i].back.place, x: STEPS[i].back.pos[0], z: STEPS[i].back.pos[1], yaw: STEPS[i].back.pos[2] }); }
   } else if (ok) {
-    if (S.step == 'end') { i = STEPS.findIndex(s => s.ch == S.ch + 1); if (i < 0) { wipe(); ok = false; i = 0; api.S = S; for (const r of REGIONS) if (r.api) r.api.S = S; } else S.ch++; }
+    if (S.step == 'end') { i = STEPS.findIndex(s => s.ch == S.ch + 1); if (i < 0) i = STEPS.length; else { S.ch++; const st = STEPS[i].region.start; if (st && st.phase) S.phase = st.phase; } }          /* the next chapter if it has come; else the end card again, and the save is kept for it */
     else { i = stepIndex(S.step); if (i < 0) i = 0; const rs = STEPS[i].resume; if (rs) i = Math.max(0, stepIndex(rs)); if (STEPS[i].back) { S.pos = STEPS[i].back.pos; S.place = STEPS[i].back.place; } }
   }
   const want = (ok && S.place) || first.place || 'out';

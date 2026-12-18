@@ -1,7 +1,8 @@
 /* Homestead: The Hand Remembers, in three dimensions. This file only starts things and turns the frame: the engine is in
    core/, the painted world in world/, the page furniture in ui/, and the story in regions/ (see PLUGIN.md).
    Address flags: ?q=0..3 pins quality, ?view=tp starts behind the walker, ?rm asks for reduced motion,
-   ?nosave keeps nothing, and for tests ?instant (no handwriting) and ?speed=N (a faster clock). */
+   ?nosave keeps nothing, and for tests ?instant (no handwriting) and ?speed=N (a faster clock).
+   The debug start is ?ch=N&flags=a,b&step=id&phase=night (see PLUGIN.md); it never touches the save. */
 import { THREE, RM, COARSE, SPEED, QS, $, clamp } from './core/base.js';
 import { U, renderer, scene, camera, Q, applyQuality, watchFrames } from './core/gfx.js';
 import { S, G, hasSave, load, wipe } from './core/state.js';

@@ -1,7 +1,7 @@
 /* landmarks: four far things that say where the land goes, drawn in a few hundred triangles with the ordinary paint
    (so they take the fog and the hour): the gathering place, a little more whole each chapter; the ring of poles on
    the bald crown; the lines of the terraces; and the dark notch of the cave. Each hides when its own region is drawn. */
-import { THREE } from '../core/base.js';
+import { THREE, RM } from '../core/base.js';
 import { scene } from '../core/gfx.js';
 import { S } from '../core/state.js';
 import { Builder, M, box, cyl, shade2, vary, painted, MAT2 } from './paint.js';
@@ -38,13 +38,13 @@ export function buildLandmarks() {
   /* the terrace walls, four pale lines across the hill */
   { const b = new Builder(); MAP.beds.forEach(([x, z, y], i) => { b.add(box(40, 0.9, 0.5), M(x, y - 0.35, z - 3.4), vary('#b3a492', 0.06)); b.add(box(38, 0.18, 3.6), M(x, y + 0.06, z), vary(i % 2 ? '#7a8a4c' : '#8a7a4a', 0.08)); }); L.terraces = mesh(b); }
   /* the cave: a dark mouth in pale rock, facing west */
-  { const b = new Builder(), [cx, cz] = MAP.cave, y = hgt(cx, cz); b.add(new THREE.SphereGeometry(4.2, 7, 5, 0, 6.283, 0, 1.6), M(cx + 2.6, y - 0.3, cz, 0, 0, 0, 1, 1.05, 1.5), shade2('#8f8a84', '#c2b8a6', y, y + 4)); b.add(box(0.6, 2.6, 3), M(cx - 0.9, y + 1.2, cz), vary('#1c1a22', 0.02)); L.notch = mesh(b); }
+  { const b = new Builder(), [cx, cz] = MAP.cave, y = hgt(cx, cz); b.add(new THREE.SphereGeometry(4.2, 7, 5, 0, 6.283, 0, 1.6), M(cx + 2.6, y - 0.3, cz, 0, 0, 0, 1, 1.05, 1.5), shade2('#8f8a84', '#c2b8a6', y, y + 4)); b.add(new THREE.SphereGeometry(1, 8, 6), M(cx - 1.25, y + 0.9, cz, 0, 0, 0, 0.5, 2.2, 1.7), vary('#1c1a22', 0.02)); L.notch = mesh(b); }
   L.gather = painted(gatherGeom(), null, MAT2); L.gather.frustumCulled = false; outdoors.add(L.gather); L.key = grow.key();
   /* a thread of smoke from the shared hearth, seen from far */
   const [ex, ez] = MAP.hearth;
-  L.smoke = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 16).translate(0, 8, 0), new THREE.ShaderMaterial({ uniforms: { uT: { value: 0 }, uCol: { value: new THREE.Color('#e9e2d6') }, uA: { value: 0 } }, transparent: true, depthWrite: false, side: THREE.DoubleSide,
-    vertexShader: `varying vec2 vU;uniform float uT;void main(){vU=uv;vec3 p=position;p.x+=sin(uv.y*5.-uT*.5)*.5*uv.y+uv.y*uv.y*3.;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
-    fragmentShader: `varying vec2 vU;uniform vec3 uCol;uniform float uA;void main(){float a=smoothstep(.5,.1,abs(vU.x-.5))*smoothstep(0.,.1,vU.y)*smoothstep(1.,.4,vU.y)*uA;if(a<.01)discard;gl_FragColor=vec4(uCol,a*.5);}` }));
+  L.smoke = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 14).translate(0, 7, 0), new THREE.ShaderMaterial({ uniforms: { uT: { value: 0 }, uCol: { value: new THREE.Color('#e9e2d6') }, uA: { value: 0 } }, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    vertexShader: `varying vec2 vU;uniform float uT;void main(){vU=uv;vec3 p=position;p.x*=.4+uv.y*1.6;p.x+=sin(uv.y*5.-uT*.5)*.4*uv.y+uv.y*uv.y*3.;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+    fragmentShader: `varying vec2 vU;uniform vec3 uCol;uniform float uA;void main(){float a=smoothstep(.5,.1,abs(vU.x-.5))*smoothstep(0.,.1,vU.y)*smoothstep(1.,.4,vU.y)*uA;if(a<.01)discard;gl_FragColor=vec4(uCol,a*.34);}` }));
   L.smoke.position.set(ex, hgt(ex, ez) + 0.5, ez); L.smoke.renderOrder = 3; outdoors.add(L.smoke);
 }
 /* drawn(zone): is that zone's own region drawn just now */
@@ -52,5 +52,5 @@ export function updateLandmarks(dt, t, drawn, cam) {
   if (!L.gather) return; const far = S.ch >= 2;                /* the far view opens with the second chapter */
   const k = grow.key(); if (k != L.key) { L.key = k; L.gather.geometry.dispose(); L.gather.geometry = gatherGeom(); }
   const e = drawn('e'); L.gather.visible = far && !e; L.poles.visible = far && !drawn('f'); L.terraces.visible = far && !drawn('d'); L.notch.visible = far && !drawn('c');
-  const sm_ = L.smoke.material.uniforms; L.smoke.visible = far && !e && grow.has('hearth'); sm_.uT.value = t; sm_.uA.value = 0.8; L.smoke.rotation.y = Math.atan2(cam.position.x - L.smoke.position.x, cam.position.z - L.smoke.position.z);
+  const sm_ = L.smoke.material.uniforms; L.smoke.visible = far && !e && grow.has('hearth'); sm_.uT.value = RM ? 0 : t; sm_.uA.value = 0.8; L.smoke.rotation.y = Math.atan2(cam.position.x - L.smoke.position.x, cam.position.z - L.smoke.position.z);
 }

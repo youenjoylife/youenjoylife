@@ -18,7 +18,7 @@ document.body.appendChild(dot);
 const locked = () => document.pointerLockElement === canvas;
 const free = () => { if (locked() && document.exitPointerLock) document.exitPointerLock(); };
 document.addEventListener('pointerlockchange', () => { dot.style.opacity = locked() ? '1' : '0'; canvas.style.cursor = locked() ? 'none' : ''; });
-const edge = { x: -1, y: -1, fresh: false };
+const edge = { x: -1, y: -1, fresh: false, out: 0, outT: 0 };
 if (MOUSELOOK) {
   addEventListener('mousemove', e => {                      /* on the window, so the ring's words under the cursor do not stop the eye */
     edge.x = e.clientX; edge.y = e.clientY; if (ptr.drag || G.page || G.book || !G.started || G.ended) return;
@@ -27,14 +27,23 @@ if (MOUSELOOK) {
     const onUi = !!(e.target && e.target.closest && e.target.closest('button, #book, #title, #end, a, input'));   /* only real buttons stop the eye; text and the compass never do */
     if (locked()) lookBy(mx, my, 1); else if (e.buttons === 0 && !onUi) { lookBy(mx, 0, 0.8); lookBy(0, my, 0.35); }
   });
-  document.documentElement.addEventListener('mouseleave', () => { edge.x = -1; edge.fresh = true; });
-  document.documentElement.addEventListener('mouseenter', () => { edge.fresh = true; });
+  /* the cursor slipping out the side keeps the turn going (for a few seconds) instead of stopping dead */
+  document.documentElement.addEventListener('mouseleave', () => {
+    const w = innerWidth; edge.out = edge.x >= 0 && edge.x < w * 0.2 ? -1 : edge.x > w * 0.8 ? 1 : 0; edge.outT = performance.now();
+    edge.x = -1; edge.fresh = true;
+  });
+  document.documentElement.addEventListener('mouseenter', () => { edge.fresh = true; edge.out = 0; });
+  addEventListener('blur', () => { edge.out = 0; edge.x = -1; });
+  let lastT = performance.now();
   (function edgeTurn() {
     requestAnimationFrame(edgeTurn);
-    if (locked() || edge.x < 0 || ptr.id != null || G.page || G.book) return;
-    const m = innerWidth * 0.06; let s = 0;
+    const now = performance.now(), k = Math.min(4, (now - lastT) / 16.7); lastT = now;   /* the same speed at any frame rate */
+    if (locked() || ptr.id != null || G.page || G.book || !G.started || G.ended) return;
+    if (edge.out) { if (performance.now() - edge.outT < 4000) lookBy(edge.out * 5 * k, 0, 1); else edge.out = 0; return; }
+    if (edge.x < 0) return;
+    const m = innerWidth * 0.12; let s = 0;
     if (edge.x < m) s = -(1 - edge.x / m); else if (edge.x > innerWidth - m) s = 1 - (innerWidth - edge.x) / m;
-    if (s) lookBy(s * Math.abs(s) * 2.6, 0, 1);                 /* gently: a cursor left at the edge is not a spin */
+    if (s) lookBy(Math.sign(s) * (0.25 + 0.75 * Math.abs(s)) * Math.abs(s) * 6 * k, 0, 1);   /* near the edge the view keeps turning, faster the closer */
   })();
 }
 canvas.addEventListener('pointerdown', e => {

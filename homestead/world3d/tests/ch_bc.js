@@ -58,6 +58,6 @@ const RUNS = [
     } catch (e) { failed++; sum.push('FAIL ' + r.name + ': ' + String(e.message).split('\n').slice(0, 6).join(' | ')); console.log(sum[sum.length - 1]); }
     await page.ctx.close();
   }
-  console.log('\n' + sum.join('\n'));
+  console.log(`\n${failed ? 'FAIL' : 'PASS'}: ${runs.length - failed} of ${runs.length} runs of chapters 2 and 3 played to their end by touch` + (failed ? '\n' + sum.filter(l => l.startsWith('FAIL')).join('\n') : ', no console errors'));
   await browser.close(); close(); process.exit(failed ? 1 : 0);
 })();

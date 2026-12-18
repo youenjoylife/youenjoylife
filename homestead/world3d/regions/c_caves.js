@@ -18,7 +18,7 @@ import { bats, stone, bluff, caveShell, daylight, paleRing, pebbleFill } from '.
 const Y = hgt, D = 8, [FX, FZ] = MAP.fire, GATE = MAP.gate, CV = MAP.cave, CY = Y(CV[0], CV[1]);
 const PEB = [22.3, -9.0], SHORT = [48.6, 3.6], MOUTH = [62.3, CV[1]], INNER = [64.3, CV[1]];
 const NICHE = [63.9, CV[1] - 2.3], FIREP = [61.0, CV[1] + 3.3], FSEAT = [59.2, CV[1] + 1.2], SNAG = MAP.snag;
-const HC = [58.4, 0.6], DEN = MAP.den, HP = [57.2, 12.4], LOG = [36.8, 25.2], RING = [41, 4.6], LEDGE = [75, 11], MBED = [61.6, CV[1] - 2.6];
+const HC = [58.4, 0.6], DEN = MAP.den, HP = [57.2, 12.4], LOG = [36.8, 25.2], RING = [41, 4.6], LEDGE = [66.4, -3.9], MBED = [61.6, CV[1] - 2.6];
 /* indoors: a room built far away. It is an egg of rock lying east and west; the mouth is its west end */
 const RX = 302.6, EAR = MAP.caveEar, E = (x, y, z) => [x + EAR[0], y, z + EAR[1]];
 const DOOR = [294.6, 0], SHELF = -4.5, ILSE = [302.6, -3.1], ILSE2 = [303.6, 2.6], LAMP = [300.9, 0.98, -4.4], JAR = [304.5, 0.5, -4.35], SLATE = [306.1, 1.35, -4.2];

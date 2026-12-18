@@ -62,9 +62,9 @@ function eyeCamera(dt, t) {
   if (G.lying) { cam.lp += (1.05 - cam.lp) * Math.min(1, dt * 0.8); }
   else if (G.sitting) {
     cam.sitT += dt;
-    if (G.lookAt) easeTo(f.p[0], f.p[1], f.p[2], eyeY, dt, false, 0.7);
+    if (G.lookAt && free) easeTo(f.p[0], f.p[1], f.p[2], eyeY, dt, false, 0.7);       /* my own eyes win: guide only when I am not looking */
     else if (free) { const sway = RM ? 0 : Math.sin(cam.sitT * 0.25) * 0.1; cam.yaw += wrap((G.sitYaw == null ? P.h + Math.PI : G.sitYaw) + sway - cam.yaw) * Math.min(1, dt * 1.3); cam.lp += (0.06 - cam.lp) * Math.min(1, dt); }
-  } else if (G.lookAt && cam.intro >= 1) { easeTo(f.p[0], f.p[1], f.p[2], eyeY, dt, false, 1.6); }
+  } else if (G.lookAt && cam.intro >= 1 && free) { easeTo(f.p[0], f.p[1], f.p[2], eyeY, dt, false, 1.6); }
   else if (free && walk.pts.length && P.moving) {
     cam.yaw += wrap(P.h + Math.PI - cam.yaw) * Math.min(1, dt * 2.6); cam.lp += (-0.05 - cam.lp) * Math.min(1, dt * 1.5);
   } else if (free && cam.idle > 0.3 && G.started && cam.intro >= 1 && f && !f.noLook) {

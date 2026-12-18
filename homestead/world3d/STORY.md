@@ -281,3 +281,12 @@ The owner: "the text in general should be fixed, more readable. I like that you 
 - Each place I arrive at has a puzzle I work out myself from what the founder taught and the signs, with more than one answer. The path leads me there; the solving is mine.
 - Text is short and readable: one line at a time, large, high contrast, never over a busy part of the screen without its dark band.
 - Hints on request: I can always ask for a hint when stuck (tap the need line, or ask the nearest founder or the land). Hints come in three steps: a nudge in the world (a glint, a sound), then a plain clue in the voice, then what to do. Asking is never punished and never counted.
+
+## 17. Wonder: learning the land by looking (owner direction)
+
+The owner: "I'd like more things that make you wonder, really learning about this environment and things in it, makes you look at the way the forest or water is, ask questions, teaches you through observation, through puzzles, through learning."
+
+- Every place holds three to five small "look closer" things that reward attention: how moss grows thicker on one side of a trunk, how water slows and drops silt on the inside of a bend, which way the wind has bent the grass, ants carrying seeds before rain, where frost lingers, a hollow under roots that stays dry, bark rubbed by deer, how smoke leans before weather.
+- Looking is its own action: tap a thing to look; "I" notices one true thing, then asks one question ("Why only this side?"). The answer is not given right away; it comes later from a founder, a sign, or from seeing the same thing elsewhere. Answered questions go into the signs book.
+- Observations are used: at least one puzzle per place is solved by something I could only know from looking (the dry side, the slow water, the wind's direction).
+- Real, plain natural facts only, gently put; no species identification for eating, no invented science. Wonder stays wonder: some questions never get answered.

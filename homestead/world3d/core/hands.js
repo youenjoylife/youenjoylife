@@ -244,7 +244,9 @@ const ease = k => k * k * (3 - 2 * k);
 /* a hand goes out to a place in the world (or just forward), and comes back */
 export function reach(p, key) {
   const k = key || (!S.held.R ? 'R' : !S.held.L ? 'L' : 'R'), r = RC[k == 'L' ? 'L' : 'R'];
-  r.t = 0; r.aim = p ? new THREE.Vector3(p[0], p[1], p[2]) : null;
+  /* a hand already out does not snap back to start again: it carries on from where it is */
+  const now = reachOf(r); let t0 = 0; if (now > 0.001) { let lo = 0, hi = 1; for (let i = 0; i < 12; i++) { const m = (lo + hi) / 2; if (ease(m) < now) lo = m; else hi = m; } t0 = lo * 0.2; }
+  r.t = t0; r.aim = p ? new THREE.Vector3(p[0], p[1], p[2]) : null;
 }
 /* the game says where a thing just taken was lying, or where a thing let go of should be set */
 export function took(id, p) { if (p) hint.src[id] = { p: new THREE.Vector3(p[0], p[1], p[2]), t: G.t }; else delete hint.src[id]; }
@@ -351,11 +353,15 @@ function models(dt, striking) {
   }
   return moving;
 }
-const reachOf = r => r.t < 0.2 ? ease(r.t / 0.2) : r.t < 0.4 ? 1 : r.t < 0.95 ? 1 - ease((r.t - 0.4) / 0.55) : 0;
+function reachOf(r) { return r.t < 0.2 ? ease(r.t / 0.2) : r.t < 0.4 ? 1 : r.t < 0.95 ? 1 - ease((r.t - 0.4) / 0.55) : 0; }
 const base = new THREE.Vector3(), aim = new THREE.Vector3(), ST = { curlR: 0.1, curlL: 0.1, upR: 0, upL: 0, hug: 0, insp: 0 };
-function aimOf(r, side, out) {
-  if (r.aim) { out.copy(r.aim); camera.worldToLocal(out); if (out.z < -0.05) { out.normalize().multiplyScalar(0.64); out.x = clamp(out.x, -HV.hw * 1.05, HV.hw * 1.05); out.y = clamp(out.y, -HV.hh * 0.9, HV.hh * 0.5); return out; } }
-  return out.set(side * HV.hw * 0.12, -HV.hh * 0.3, -HV.d - 0.14);
+function aimOf(r, side, out, dt) {
+  let ok = false;
+  if (r.aim) { out.copy(r.aim); camera.worldToLocal(out); if (out.z < -0.05) { out.normalize().multiplyScalar(0.64); out.x = clamp(out.x, -HV.hw * 1.05, HV.hw * 1.05); out.y = clamp(out.y, -HV.hh * 0.9, HV.hh * 0.5); ok = true; } }
+  if (!ok) out.set(side * HV.hw * 0.12, -HV.hh * 0.3, -HV.d - 0.14);
+  /* a new aim while the hand is out: it bends toward it, it does not jump */
+  if (!r.cur || RM) r.cur = out.clone(); else r.cur.lerp(out, Math.min(1, dt * 12));
+  return out.copy(r.cur);
 }
 export function poseHands(dt, t) {
   const vis = firstPerson() && G.started && !G.ended && !G.lying && G.vision != 'dream'; hands.visible = vis;
@@ -387,13 +393,13 @@ export function poseHands(dt, t) {
   handR.scale.setScalar(s); handL.scale.setScalar(s);
   /* right */
   base.set(bx * (1 - 0.62 * j) - bx * 0.2 * turnR, by - (1 - HV.show) * HV.hh * 1.7 + HV.hh * (0.05 * j + 0.2 * turnR), -HV.d + 0.03 * turnR);
-  aimOf(RC.R, 1, aim); base.lerp(aim, rR * 0.72);
+  aimOf(RC.R, 1, aim, dt); base.lerp(aim, rR * 0.72);
   handR.position.set(base.x + SW.x, base.y + SW.y, base.z);
   handR.rotation.set(0.5 - 0.22 * rR + (striking ? 0.15 : 0) + 0.35 * warm + 0.16 * insp + 0.3 * turnR - SW.vy * 0.25, 0.32 + 0.18 * rR - 0.22 * j, -0.08 + SW.r + 0.25 * j);
   /* left */
   ST.hug += ((kT ? 1 : 0) - ST.hug) * Math.min(1, dt * 5);
   base.set(-bx * (1 - 0.62 * j) + bx * 0.2 * turnL + bx * 0.1 * ST.hug, by - (1 - HV.showL) * HV.hh * 1.7 + HV.hh * (0.05 * j + 0.2 * turnL + 0.05 * ST.hug), -HV.d + 0.03 * turnL);
-  aimOf(RC.L, -1, aim); base.lerp(aim, rL * 0.72);
+  aimOf(RC.L, -1, aim, dt); base.lerp(aim, rL * 0.72);
   handL.position.set(base.x + SW.x * 0.85, base.y + SW.y * 0.9, base.z);
   handL.rotation.set(0.5 - 0.22 * rL + 0.35 * warm + 0.16 * insp + 0.3 * turnL - SW.vy * 0.22 + 0.1 * ST.hug, -0.32 - 0.18 * rL + 0.22 * j + 0.14 * ST.hug, 0.08 + SW.r * 0.9 - 0.25 * j);
   /* palms turn up to hold; a hand that only reaches goes out palm down. Fingers close on what they hold */

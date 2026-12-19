@@ -1,6 +1,6 @@
 /* fire: a flat layered flame in honey and clay, its glow, and a few sparks. One maker serves the ring outdoors and the
    small flame behind the stove door. The flame always turns to face the eye. */
-import { THREE, RM, rnd } from '../core/base.js';
+import { THREE, RM, rnd, clamp } from '../core/base.js';
 import { U, onResize } from '../core/gfx.js';
 
 export function makeFire(opt = {}) {
@@ -52,7 +52,14 @@ halo.position.y = 0.9; halo.renderOrder = 4; fire.add(halo);
   fire.scale.setScalar(s);
   onResize(q => { sparks.material.uniforms.uPx.value = q.px * 1.3 * s; });
   /* grow 0..1, flick about 1, t seconds, and where the eye is */
+  const gs = { g: -1, v: 0, t: 0 };
   fire.userData.set = (grow, flick, t, cam) => {
+    /* the fire never jumps: a flare swells and a dying fire sinks, on a soft spring (critically damped, about a third of
+       a second), whatever the story asks of it in one step */
+    { const dt = clamp(t - gs.t, 0, 0.1); gs.t = t;
+      if (gs.g < 0 || RM) { gs.g = grow; gs.v = 0; }
+      else { const w = grow > gs.g ? 9 : 6; for (let left = dt; left > 1e-5; left -= 0.02) { const h = Math.min(0.02, left); gs.v += (-(w * w) * (gs.g - grow) - 2 * w * gs.v) * h; gs.g += gs.v * h; } }
+      grow = Math.max(0, gs.g); if (grow < 0.0015 && gs.v <= 0) grow = 0; }
     flame.visible = halo.visible = grow > 0.001; sparks.visible = grow > 0.001 && sparks.geometry.attributes.position.count > 0;
     flame.material.uniforms.uT.value = RM ? t * 0.35 : t; flame.material.uniforms.uGrow.value = grow;
     flame.rotation.y = halo.rotation.y = Math.atan2(cam.position.x - fire.position.x, cam.position.z - fire.position.z) - fire.rotation.y;

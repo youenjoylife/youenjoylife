@@ -1,13 +1,13 @@
 /* player: where I stand, how I walk (a tapped spot, or the keys), what I bump into, and the walker in the long coat who
    is only seen in third person. */
-import { THREE, RM, clamp, lerp, wrap } from './base.js';
+import { THREE, RM, clamp, lerp, wrap, sm } from './base.js';
 import { U, scene } from './gfx.js';
 import { G } from './state.js';
 import { here, floorAt } from './places.js';
 import { Builder, M, box, cyl, ball, shade2, vary, painted, INKTHIN } from '../world/paint.js';
 import { sfx } from '../audio/audio.js';
 
-export const P = { x: 0, z: 0, h: Math.PI, ph: 0, speed: 0, sit: 0, lie: 0, reach: 0, moving: false, pz: 0, bare: false, quiet: false, load: 0 };
+export const P = { x: 0, z: 0, h: Math.PI, ph: 0, speed: 0, acc: 0, sv: 0, lv: 0, sit: 0, lie: 0, reach: 0, moving: false, pz: 0, bare: false, quiet: false, load: 0 };
 export const walk = { pts: [], act: null, stuck: 0 };
 export const keys = {};
 export const input = { yaw: () => 0 };              /* the camera tells the walker which way the keys point */
@@ -62,7 +62,8 @@ export function poseWalker(dt, t) {
   body.position.y = bob - sit * 0.33; body.rotation.x = 0.07 * w + sit * 0.06; body.rotation.z = Math.sin(P.ph) * 0.025 * w;
   torso.scale.y = coatM.scale.y = shirtM.scale.y = 1 + breath; torso.rotation.y = coatM.rotation.y = shirtM.rotation.y = packM.rotation.y = Math.sin(P.ph) * 0.06 * w;
   tail.rotation.x = 0.25 + 0.5 * w + Math.sin(t * 2.3) * 0.12 * U.uWind.value; tail.rotation.z = Math.sin(t * 1.7 + 1) * 0.15 * U.uWind.value;
-  who.position.set(P.x, floorAt(P.x, P.z), P.z); who.rotation.y = P.h;
+  if (P.hs == null || dt <= 0) P.hs = P.h; else P.hs += wrap(P.h - P.hs) * Math.min(1, dt * 10);          /* the body turns; it never flips */
+  who.position.set(P.x, floorAt(P.x, P.z), P.z); who.rotation.y = P.hs;
 }
 
 
@@ -86,22 +87,34 @@ function collide(ox, oz) {
 }
 let stepSide = 0;
 function stepOnce(dt) {
-  let vx = 0, vz = 0, want = 0;
+  let vx = 0, vz = 0, want = 0, cap = 99, glide = false;
   const kx = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0), kz = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0);
   if ((kx || kz) && !G.page && !G.frozen && !G.vision) {
     walk.pts = []; walk.act = null; const yaw = input.yaw(), fx = -Math.sin(yaw), fz = -Math.cos(yaw);
-    vx = fx * kz - fz * kx; vz = fz * kz + fx * kx; const l = Math.hypot(vx, vz); vx /= l; vz /= l; want = 1;
-  } else if (walk.pts.length) {
+    vx = fx * kz - fz * kx; vz = fz * kz + fx * kx; const l = Math.hypot(vx, vz); vx /= l; vz /= l; want = 1; P.kb = true; P.dx = vx; P.dz = vz;
+  } else if (walk.pts.length) { P.kb = false;
     const [tx, tz] = walk.pts[0], dx = tx - P.x, dz = tz - P.z, d = Math.hypot(dx, dz);
-    if (d < 0.12) { walk.pts.shift(); if (!walk.pts.length && walk.act) { const a = walk.act; walk.act = null; a(); } }
-    else { vx = dx / d; vz = dz / d; want = walk.pts.length > 1 ? 1 : clamp(d / 1.15, 0.3, 1); }      /* only the last stretch slows: a walk eases out where it ends */
-  }
+    const last = walk.pts.length == 1;
+    if (d < (last ? 0.03 : 0.3)) { walk.pts.shift(); if (!walk.pts.length && walk.act) { const a = walk.act; walk.act = null; a(); } }
+    else { vx = dx / d; vz = dz / d; want = 1; if (last) cap = Math.min(Math.sqrt(3.2 * d), 4 * d); }      /* only the last stretch slows: a walk eases out where it ends, to almost nothing */
+  } else if (P.kb && P.speed > 0.03 && !G.frozen) { vx = P.dx; vz = P.dz; glide = true; }      /* the keys let go: a step or two of slowing, not a dead stop */
   const target = want * 2.7 * (1 - 0.3 * P.load);
-  P.speed += (target - P.speed) * Math.min(1, dt * (target > P.speed ? 3.6 : 7));          /* and eases in: I lean into a step, I do not jump into it */
+  /* and eases in: I lean into a step, I do not jump into it. The speed is a soft spring, so it never starts or stops dead */
+  P.acc += ((target - P.speed) * (target > P.speed ? 3.2 : 5) - P.acc) * Math.min(1, dt * 9); P.speed = Math.max(0, P.speed + P.acc * dt);
+  if (P.speed > cap) { P.acc = Math.min(P.acc, (cap - P.speed) / Math.max(dt, 1e-3)); P.speed = cap; }
   P.pz = P.z; P.px = P.x; const ox = P.x, oz = P.z;
-  if (want) {
-    P.x += vx * P.speed * dt; P.z += vz * P.speed * dt;
-    P.h += wrap(Math.atan2(vx, vz) - P.h) * Math.min(1, dt * 9);
+  /* a tree or a stone in the way: lean round it before touching it, rather than bumping and sliding off it */
+  if (want && walk.pts.length) { const pl = here(), [tx, tz] = walk.pts[0];
+    for (const c of pl.colliders) { const dx = P.x - c[0], dz = P.z - c[1], d = Math.hypot(dx, dz), m = c[2] + 0.7; if (d >= m || d < 1e-4 || Math.hypot(tx - c[0], tz - c[1]) < m + 0.05) continue;
+      const nx = dx / d, nz = dz / d, dot = vx * nx + vz * nz; if (dot >= 0) continue; const w = sm(m, c[2], d);
+      vx -= nx * dot * w; vz -= nz * dot * w; const l = Math.hypot(vx, vz); if (l > 1e-3) { vx /= l; vz /= l; } else { vx = -nz; vz = nx; } } }
+  /* the way I go turns on a curve, never on a point: round a corner of a route, or as the keys change */
+  if (want) { if (P.mx == null || P.speed < 0.05) { P.mx = vx; P.mz = vz; } else { const k = Math.min(1, dt * 7); P.mx += (vx - P.mx) * k; P.mz += (vz - P.mz) * k; const l = Math.hypot(P.mx, P.mz) || 1; P.mx /= l; P.mz /= l; }
+    if (walk.pts.length != 1 || Math.hypot(walk.pts[0][0] - P.x, walk.pts[0][1] - P.z) > 0.5) { vx = P.mx; vz = P.mz; } }
+  if (want || glide) {
+    const st = walk.pts.length == 1 ? Math.min(P.speed * dt, Math.hypot(walk.pts[0][0] - P.x, walk.pts[0][1] - P.z)) : P.speed * dt;
+    P.x += vx * st; P.z += vz * st;
+    if (P.speed > 0.02) P.h += wrap(Math.atan2(vx, vz) - P.h) * Math.min(1, dt * 7);
     collide(ox, oz);
     const moved = Math.hypot(P.x - ox, P.z - oz);
     if (walk.pts.length) { walk.stuck = moved < P.speed * dt * 0.35 ? walk.stuck + dt : 0; if (walk.stuck > 0.7) { const a = walk.act, [tx, tz] = walk.pts[walk.pts.length - 1]; walk.pts = []; walk.act = null; if (a && Math.hypot(tx - P.x, tz - P.z) < 1.8) a(); } }
@@ -121,12 +134,15 @@ function stepOnce(dt) {
       else sfx('step_grass_' + (1 + (stepSide++ % 4)), 0.22 * q, (0.92 + Math.random() * 0.16) * lo);
     }
   } else { P.ph += (Math.round(P.ph / Math.PI) * Math.PI - P.ph) * Math.min(1, dt * 8); }
-  P.moving = want > 0;
+  P.moving = want > 0 || glide;
 }
+/* sitting down, getting up, lying down and waking are critically damped springs: they ease in and out, with no jolt */
+const spring = (x, v, to, w, dt) => { const h = Math.min(dt, 0.04); for (let left = dt; left > 1e-5; left -= h) { const s = Math.min(h, left); v += (-(w * w) * (x - to) - 2 * w * v) * s; x += v * s; } return [x, v]; };
 export function moveWalker(dt) {
   P.reach = Math.max(0, P.reach - dt * 1.3);
-  P.sit += ((G.sitting ? 1 : 0) - P.sit) * Math.min(1, dt * (G.sitting ? 1.4 : 3.5)); if (!G.sitting && P.sit < 0.01) P.sit = 0;
-  P.lie += ((G.lying ? 1 : 0) - P.lie) * Math.min(1, dt * 1.2);
-  if (G.sitting || G.lying || G.frozen) { P.speed = 0; P.moving = false; return; }
+  if (RM) { P.sit = G.sitting ? 1 : 0; P.lie = G.lying ? 1 : 0; P.sv = P.lv = 0; }
+  else { [P.sit, P.sv] = spring(P.sit, P.sv, G.sitting ? 1 : 0, G.sitting ? 3.2 : 4.5, dt); [P.lie, P.lv] = spring(P.lie, P.lv, G.lying ? 1 : 0, 2.6, dt);
+    if (!G.sitting && P.sit < 0.002 && Math.abs(P.sv) < 0.01) P.sit = P.sv = 0; P.sit = clamp(P.sit, 0, 1.02); P.lie = clamp(P.lie, 0, 1.02); }
+  if (G.sitting || G.lying || G.frozen) { P.speed = P.acc = 0; P.moving = false; return; }
   for (let left = dt; left > 0.0001; left -= 0.05) stepOnce(Math.min(0.05, left));   /* small steps, so a fast clock cannot walk through a fence */
 }

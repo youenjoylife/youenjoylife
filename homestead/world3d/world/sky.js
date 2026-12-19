@@ -26,7 +26,7 @@ export const MOODS = {
 for (const m in MOODS) { for (const k of K) MOODS[m][k] = C(MOODS[m][k]); MOODS[m].sun = new THREE.Vector3(...MOODS[m].sun).normalize(); }
 export const sky = { name: 'woods', secs: 0.01, cur: {}, star: 0 };
 for (const k of K) sky.cur[k] = MOODS.woods[k].clone();
-export function setMood(name, secs = 6) { if (!MOODS[name]) return; sky.name = name; sky.secs = Math.max(0.01, secs); if (secs <= 0.02) updateSky(1e3, 0); }
+export function setMood(name, secs = 6) { if (!MOODS[name]) return; sky.name = name; sky.secs = Math.max(0.01, secs); sky.ramp = secs > 0.5 ? 0 : 1; if (secs <= 0.02) updateSky(1e3, 0); }
 
 const dome = new THREE.Mesh(new THREE.SphereGeometry(480, 32, 20), new THREE.ShaderMaterial({
   uniforms: { ...U, uTop: { value: C('#000') }, uMid: { value: C('#000') }, uLow: { value: C('#000') }, uMoon: { value: new THREE.Vector3(0.25, 0.4, -1).normalize() }, uMoonR: { value: 0.135 }, uMoonA: { value: 1 } },
@@ -171,7 +171,9 @@ onQuality(q => mists.forEach(m => m.visible = q.mist));
 
 const tc = new THREE.Color();
 export function updateSky(dt, t) {
-  const m = MOODS[sky.name], k = 1 - Math.exp(-dt * 3 / sky.secs), c = sky.cur;
+  /* a change of light eases in as well as out: the first part of a fade starts slow, so dusk and dawn never lurch */
+  sky.ramp = Math.min(1, (sky.ramp == null ? 1 : sky.ramp) + dt / Math.max(0.2, sky.secs * 0.3)); const rk = sky.ramp * sky.ramp * (3 - 2 * sky.ramp);
+  const m = MOODS[sky.name], k = (1 - Math.exp(-dt * 3 / sky.secs)) * rk, c = sky.cur;
   for (const key of K) c[key].lerp(m[key], k);
   sky.star += (m.star - sky.star) * k; U.uFogK.value += (m.fogK - U.uFogK.value) * k; U.uSunDir.value.lerp(m.sun, k).normalize();
   U.uShadow.value.copy(c.shadow); U.uLight.value.copy(c.light); U.uFogCol.value.copy(c.fog); U.uGlowCol.value.copy(c.glow);

@@ -12,7 +12,7 @@ import { handPop, heldModel, strike, carry, reach, took, put, turn, cycle, hitHa
 import { buzz, bloom, puff, wobble, wash, glowSlot, eyesShut, wakeEyes, touch, pat, squash, matOf, FB } from './feedback.js';
 import { showCues, ring, showMark, refreshGlyphs } from './cues.js';
 import { sfx, sfxAt, loop, emit, sounds, preload, humTo, swell, chime, owl, setRoom, ringing, memory, bell, voice, pimSound } from '../audio/audio.js';
-import { write, hush, SIGNS, journalBusy } from '../ui/journal.js';
+import { write, hush, SIGNS, journalBusy, placeJournal, skipLine } from '../ui/journal.js';
 import { setNeed, hideNeed } from '../ui/need.js';
 import { page } from '../ui/page.js';
 import { GLYPHS } from '../ui/glyphs.js';
@@ -145,7 +145,33 @@ export function boot() {
     out.light0 = light0;
   }
 }
-export function sync() { for (const r of REGIONS) if (r.built && r.sync) r.sync(S.f, r.api); syncBody(S.f); }
+export function sync() {
+  /* a thing the story shows or hides after an act does not pop: it grows in, or sinks away (see stepSoft). Under the veil,
+     before the walk begins, and with reduced motion, it is simply there or not */
+  const live = G.started && !G.frozen && !RM, before = live ? new Map() : null;
+  if (live) { for (const [o, e] of SOFT) if (e.dir < 0) o.visible = false; eachSoft(o => before.set(o, o.visible)); }
+  for (const r of REGIONS) if (r.built && r.sync) r.sync(S.f, r.api); syncBody(S.f);
+  if (live) { for (const [o, v] of before) if (o.visible != v) soften(o, o.visible); for (const [o, e] of SOFT) if (e.dir < 0) o.visible = true; }
+}
+const SOFT = new Map();
+function eachSoft(fn) {
+  for (const o of outdoors.children) fn(o);
+  for (const r of REGIONS) if (r.built && r.api) { if (r.api.group) for (const o of r.api.group.children) fn(o); for (const g of r.api.own.rooms) for (const o of g.children) fn(o); }
+}
+function soften(o, on) {
+  /* only a thing drawn about its own middle can grow from it (a mesh baked in world places would fly in from afar) */
+  if (!SOFT.has(o)) { if (o.geometry) { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); const b = o.geometry.boundingSphere; if (!b || b.center.length() > Math.max(1, b.radius * 1.5)) return; } else if (o.position.lengthSq() < 1e-4) return; }
+  const e = SOFT.get(o) || { k: on ? 0 : 1, base: o.scale.clone(), set: null }; e.dir = on ? 1 : -1; SOFT.set(o, e);
+}
+function stepSoft(dt) {
+  for (const [o, e] of SOFT) {
+    if (e.set && !o.scale.equals(e.set)) e.base.copy(o.scale);          /* the region moved its scale itself this frame: grow from that */
+    e.k = clamp(e.k + e.dir * dt / (e.dir > 0 ? 0.42 : 0.32), 0, 1);
+    const k = e.k, f = e.dir > 0 ? 1 - (1 - k) ** 3 * (1 - 1.4 * k * (1 - k)) : k * k * (3 - 2 * k);      /* in: a quick swell that settles; out: a soft sink */
+    if ((e.dir > 0 && k >= 1) || (e.dir < 0 && k <= 0)) { o.scale.copy(e.base); if (e.dir < 0) o.visible = false; SOFT.delete(o); continue; }
+    o.visible = true; o.scale.copy(e.base).multiplyScalar(Math.max(0.001, f)); e.set = (e.set || new THREE.Vector3()).copy(o.scale);
+  }
+}
 
 /* ---- things: where they are */
 const out3 = [0, 0, 0];
@@ -331,6 +357,7 @@ function thingAt(x, y) {
   return best;
 }
 export function tap(x, y) {
+  if (G.started && !G.ended) skipLine();          /* a tap while the hand writes: the line is all there at once */
   if (!G.started || G.ended || G.frozen || G.page || G.book || G.lying || G.vision) return;
   G.still = 0;
   const t = thingAt(x, y), s = cur(), mine = t && s && s.t == t.id, hk = mine ? null : hitHand(x, y);
@@ -417,10 +444,11 @@ export function finish(words) {
 }
 
 /* ---- every frame: arrivals, looking, stillness, the ring and its words, the glyphs over unread signs */
-const lab = { x: 0, y: 0 }, fwd = new THREE.Vector3(), tq = new THREE.Vector3(), cues = [];
+const AV = [], so2 = { x: 0, y: 0, z: 0 }, lab = { x: 0, y: 0 }, fwd = new THREE.Vector3(), tq = new THREE.Vector3(), cues = [];
 const shimmer = glowSlot(1, 0.86, 0.55);
 export function facing(p) { camera.getWorldDirection(fwd); tq.set(p[0] - camera.position.x, p[1] - camera.position.y, p[2] - camera.position.z).normalize(); return Math.acos(clamp(tq.dot(fwd), -1, 1)); }
 export function updateGame(dt, t) {
+  if (SOFT.size) stepSoft(dt);
   const s = cur(), tg = s && THINGS[s.t], L = $('label'), T = $('teach'), busy = journalBusy();
   /* regions come and go as I walk; one small job a frame */
   if (jobs.length && !G.talk && !G.vision) jobs.shift()(); else if ((nearT -= dt) < 0) { nearT = 0.5; regionsNear(false); }
@@ -470,6 +498,17 @@ export function updateGame(dt, t) {
   L.classList.toggle('on', labOn);
   const tw2 = labOn ? '' : tw;
   if (tw2 && T.textContent != tw2) T.textContent = tw2; T.classList.toggle('on', !!tw2);
+  /* the journal's words keep out of the way of the thing I am about to touch, its ring's words, and the teaching line */
+  AV.length = 0;
+  if (labOn) { const lh = L.offsetHeight || 40, lw = L.offsetWidth || 160; AV.push({ x0: lab.x, y0: lab.y, x1: lab.x + lw, y1: lab.y + lh }); }
+  if (t2 && t2.place == G.place && !t2.far && G.started && !G.ended) {
+    const p = tp(t2), sp = screenOf([p[0], p[1] + (t2.flat ? 0 : t2.r * 0.3), p[2]], so2);
+    if (sp.z < 1) { const d = Math.max(0.5, camera.position.distanceTo(tmpV.set(p[0], p[1], p[2]))), px = clamp((t2.r || 1) * innerHeight / (d * 2 * Math.tan(camera.fov * Math.PI / 360)), 26, 150);
+      AV.push({ x0: sp.x - px, y0: sp.y - px, x1: sp.x + px, y1: sp.y + px * 0.8 }); }
+  }
+  if (G.lookAt && G.lookAt.p && G.started) { const sp = screenOf(G.lookAt.p, so2); if (sp.z < 1) AV.push({ x0: sp.x - 70, y0: sp.y - 80, x1: sp.x + 70, y1: sp.y + 50 }); }      /* what the story turns my eyes to */
+  if (tw2) { const r = T.getBoundingClientRect(); if (r.height) AV.push({ x0: r.left, y0: r.top, x1: r.right, y1: r.bottom }); }
+  placeJournal(dt, AV);
   /* glyphs hang over signs not yet read. Some need a changed body (when) or a sense come back (tier) */
   cues.length = 0;
   if (G.started && !G.ended && !G.vision) { const tier = sense(); for (const id in SIGNS) {
@@ -491,7 +530,10 @@ export const shownCues = () => cues.map(c => c.id);
 export function warmLight(t, flick) {
   const pl = here(), l0 = pl.light0 || pl.light; let best = l0 ? l0(t, flick) : 0, bk = best / (1 + ((U.uFirePos.value.x - P.x) ** 2 + (U.uFirePos.value.z - P.z) ** 2) * 0.045);
   for (const l of lights) { const k = l[3] / (1 + ((l[0] - P.x) ** 2 + (l[2] - P.z) ** 2) * 0.045); if (k > bk) { bk = k; best = l[3] * flick; U.uFirePos.value.set(l[0], l[1], l[2]); } }
-  lights.length = 0; U.uFire.value = best;
+  lights.length = 0;
+  /* the warm light never jumps when a fire catches or goes out: it may change only so fast (the flicker is slower than this) */
+  const dt = clamp(t - (warmLight.t ?? t), 0, 0.1), mx = RM ? 99 : 4 * dt + 0.002; warmLight.t = t;
+  U.uFire.value += clamp(best - U.uFire.value, -mx, mx);
 }
 /* for the play tests: what to do next, and where it is on the screen */
 export function target() {

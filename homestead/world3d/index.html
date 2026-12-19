@@ -45,18 +45,25 @@ canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-a
 /* the words on the guide ring */
 #label{position:fixed;z-index:2;left:0;top:0;pointer-events:none;max-width:calc(100vw - 16px);text-align:center;font:20px/1.15 var(--hand);padding:12px 10px;cursor:pointer;color:#fff6dc;text-shadow:0 1px 6px rgba(30,18,10,.95),0 0 12px rgba(255,200,110,.35);opacity:0;transition:opacity .5s;will-change:transform}
 #label.on{opacity:1;pointer-events:auto}
-/* the journal: the hand writes at the foot of the page */
-#journal{position:fixed;z-index:2;left:0;right:0;bottom:0;pointer-events:none;padding:44px max(18px,env(safe-area-inset-right)) calc(max(16px,env(safe-area-inset-bottom)) + 4px) max(18px,env(safe-area-inset-left));
- background:linear-gradient(rgba(24,16,26,0),rgba(24,16,26,.74) 40%,rgba(24,16,26,.88));opacity:0;transition:opacity 1.2s}
+/* the journal: the hand writes a little below the middle, near the horizon, so the eye never has to drop to the foot of
+   the screen. No band across the page: only a soft shadow behind the words themselves. ui/journal.js sets its height on
+   the screen each frame, and moves it a little out of the way of whatever I am about to touch */
+#journal{position:fixed;z-index:2;left:50%;top:0;width:min(26em,calc(100vw - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)));font-size:21px;pointer-events:none;
+ transform:translate(-50%,60vh);opacity:0;transition:opacity .9s ease;will-change:transform,opacity}
+#journal::before{content:"";position:absolute;z-index:-1;left:-8%;right:-8%;top:-30px;bottom:-30px;pointer-events:none;border-radius:50%;
+ background:radial-gradient(closest-side,rgba(22,14,24,.5),rgba(22,14,24,.3) 58%,rgba(22,14,24,0));transition:opacity .4s}
 #journal.on{opacity:1}
-#jin{max-width:620px;margin:0 auto;font:24px/1.34 var(--hand);letter-spacing:.01em;color:#fff6e4;text-shadow:0 1px 2px rgba(10,6,10,.95),0 0 10px rgba(10,6,10,.6)}@media (max-width:480px){#jin{font-size:21px}}
-#jin p{margin:0 0 5px;animation:jfade .35s ease-out}@keyframes jfade{from{opacity:0;transform:translateY(4px)}}@media (prefers-reduced-motion:reduce){#jin p{animation:none}}
+#jin{position:relative;font:1em/1.34 var(--hand);letter-spacing:.01em;color:#fff6e4;text-align:center;
+ text-shadow:0 1px 2px rgba(10,6,10,.95),0 0 6px rgba(10,6,10,.75),0 0 16px rgba(10,6,10,.45)}
+#jin p{margin:0 0 5px;animation:jfade .55s cubic-bezier(.2,.7,.3,1) both}@keyframes jfade{from{opacity:0;transform:translateY(7px)}}
+#jin p.gone{position:absolute;left:0;right:0;top:0;margin:0;animation:jgone .4s ease-in both;pointer-events:none}@keyframes jgone{from{opacity:1}to{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){#jin p,#jin p.gone{animation:none}#jin p.gone{display:none}}
 #jin p.old{opacity:.5}
-#jin p.letter{color:#ffe7b4;padding-left:10px;border-left:2px solid rgba(255,214,150,.4)}
+#jin p.letter{color:#ffe7b4;padding:0 10px;border-left:2px solid rgba(255,214,150,.4);text-align:left}
 #jin p.voice{color:var(--glow);text-align:center;font-size:25px;text-shadow:0 0 14px rgba(255,190,90,.35),0 1px 4px rgba(20,12,20,.8)}
 #jin .note{color:var(--pencil);font-size:.86em;display:inline-block;transform:rotate(-1.5deg);margin-left:.3em}
 /* a few words that teach one verb, once */
-#teach{position:fixed;z-index:2;left:50%;top:46%;transform:translateX(-50%);max-width:min(86vw,460px);text-align:center;pointer-events:none;font:21px/1.25 var(--hand);color:var(--pencil);text-shadow:0 1px 6px rgba(20,12,20,.95),0 0 14px rgba(20,12,20,.6);opacity:0;transition:opacity 1s}
+#teach{position:fixed;z-index:2;left:50%;top:38%;transform:translateX(-50%);max-width:min(86vw,460px);text-align:center;pointer-events:none;font:21px/1.25 var(--hand);color:var(--pencil);text-shadow:0 1px 6px rgba(20,12,20,.95),0 0 14px rgba(20,12,20,.6);opacity:0;transition:opacity 1s}
 #teach.on{opacity:.96}
 #label.hands{border:1px solid rgba(255,213,138,.55);border-radius:24px;background:rgba(58,40,23,.45);padding:11px 18px;box-shadow:0 0 22px rgba(255,200,110,.25)}
 /* a dream: the eyes are shut; pencil lines on the dark, and a slow wash moving under them */
@@ -71,16 +78,19 @@ canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-a
 @media (prefers-reduced-motion:reduce){#dream i{animation:none}#dream.on path{animation:none;stroke-dashoffset:0}#dream{transition-duration:.3s}}
 #choices p.faint{font:italic 16px/1.3 var(--serif);color:var(--pencil);opacity:.55;margin:2px 0 0 18px}
 /* the rare page of choices: at most three */
-#choices{max-width:640px;margin:8px auto 2px;display:none;flex-direction:column;gap:8px;pointer-events:auto}
-#choices.on{display:flex;animation:rise .6s ease-out both}
-#choices button{font:20px/1.2 var(--hand);color:var(--cream);background:rgba(58,40,23,.62);border:1px solid rgba(255,213,138,.5);border-radius:22px;min-height:46px;padding:9px 18px;cursor:pointer;text-align:left}
-#choices button:active{background:rgba(120,70,30,.7)}
+#choices{margin:10px auto 2px;display:none;flex-direction:column;gap:8px;pointer-events:auto}
+#choices.on{display:flex;animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
+#choices.on button{animation:rise .5s cubic-bezier(.2,.7,.3,1) both}#choices.on button:nth-child(2){animation-delay:.07s}#choices.on button:nth-child(3){animation-delay:.14s}
+#choices.leaving{display:flex;pointer-events:none;animation:sink .28s ease-in both}@keyframes sink{to{opacity:0;transform:translateY(6px)}}
+#choices button{font:20px/1.2 var(--hand);transition:background .2s,transform .15s;color:var(--cream);background:rgba(58,40,23,.62);border:1px solid rgba(255,213,138,.5);border-radius:22px;min-height:46px;padding:9px 18px;cursor:pointer;text-align:left}
+#choices button:active{background:rgba(120,70,30,.7);transform:scale(.98)}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-#jin p.mind{font-size:.8em;text-align:center;font-style:italic;letter-spacing:.03em;color:rgba(214,220,236,.7);text-shadow:0 1px 3px rgba(10,6,10,.9);animation:jfade 1.2s ease-out,mshake 2.6s ease-in-out 1.2s infinite}
+#jin p.mind{font-size:.8em;text-align:center;font-style:italic;letter-spacing:.03em;color:rgba(214,220,236,.7);text-shadow:0 1px 3px rgba(10,6,10,.9);animation:jfade 1.2s ease-out both,mshake 2.6s ease-in-out 1.2s infinite}
+#journal.mind::before{opacity:.55}
 @keyframes mshake{0%,100%{transform:translate(0,0) rotate(0)}20%{transform:translate(.5px,-.4px) rotate(-.2deg)}45%{transform:translate(-.4px,.3px)}70%{transform:translate(.3px,.5px) rotate(.15deg)}}
 @media (prefers-reduced-motion:reduce){#jin p.mind{animation:none}}
 #jin p.say{color:#e4ebff;font-style:italic;text-shadow:0 0 14px rgba(200,210,255,.4),0 1px 4px rgba(20,12,20,.8)}
-#jin p.sign{color:var(--glow);font-style:italic;display:flex;align-items:center;gap:10px}
+#jin p.sign{color:var(--glow);font-style:italic;display:flex;align-items:center;justify-content:center;gap:10px;text-align:left}
 .gly{width:1.7em;height:1.7em;flex:none}
 /* the book of field notes */
 #bookb{position:fixed;z-index:4;right:max(12px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 104px);width:44px;height:44px;border-radius:50%;border:1px solid rgba(251,244,226,.22);background:rgba(42,28,40,.22);color:var(--cream);padding:0;cursor:pointer;display:none}
@@ -126,8 +136,8 @@ canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-a
 @media (prefers-reduced-motion:reduce){.bloom.go{animation-duration:.2s}#wash.go{animation:none}}
 @keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
 #err{position:fixed;inset:0;z-index:9;display:none;align-items:center;justify-content:center;padding:30px;text-align:center;font:20px/1.4 var(--hand);color:var(--cream);background:#2a2030}
-@media (min-width:760px){#need{font-size:20px}#jin{font-size:25px}}
-@media (prefers-reduced-motion:reduce){#choices.on{animation:none}#veil{transition-duration:.2s}#need.pen>*{animation:none}.card .go{animation:none}.card,.card.gone{transition-duration:.4s}}
+@media (min-width:760px){#need{font-size:20px}}@media (min-width:760px) and (min-height:520px){#journal{font-size:24px}}
+@media (prefers-reduced-motion:reduce){#choices.on,#choices.on button,#choices.leaving{animation:none}#choices.leaving{display:none}#veil{transition-duration:.2s}#need.pen>*{animation:none}.card .go{animation:none}.card,.card.gone{transition-duration:.4s}}
 /* home: the choice of paths, floating in a soft painted space; the card for trying it for real; the quiet close */
 #paths{position:fixed;inset:0;z-index:4;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:max(24px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));opacity:0;transition:opacity 1.1s;
  background:radial-gradient(70% 46% at 50% 48%,rgba(251,244,226,.34),rgba(201,174,128,.16) 55%,rgba(38,24,28,.55) 100%);-webkit-backdrop-filter:blur(7px) saturate(1.08);backdrop-filter:blur(7px) saturate(1.08)}

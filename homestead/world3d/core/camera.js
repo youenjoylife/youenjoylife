@@ -8,7 +8,8 @@ import { P, walk, keys, who, input } from './player.js';
 import { blockers } from '../world/props.js';
 import { QS } from './base.js';
 
-export const cam = { yaw: 0, pitch: 0.2, lp: -0.03, auto: 0, intro: 0, idle: 0, sitT: 0, started: false, pos: new THREE.Vector3(), look: new THREE.Vector3() };
+export const cam = { yaw: 0, pitch: 0.2, lp: -0.03, auto: 0, intro: 0, idle: 0, sitT: 0, started: false, pos: new THREE.Vector3(), look: new THREE.Vector3(),
+  vy: 0, vp: 0, off: new THREE.Vector3(), offV: new THREE.Vector3(), last: new THREE.Vector3(), dt: 0, t: 0 };
 export const V = { view: QS.get('view') == 'tp' ? 'tp' : 'fp' };
 export const firstPerson = () => V.view == 'fp' || !!here().fp;
 input.yaw = () => cam.yaw;
@@ -17,14 +18,36 @@ export function setView(v) { V.view = v; cam.started = false; $('view').classLis
 export function refreshView() { const fp = firstPerson(); U.uFP.value = fp ? 1 : 0; who.visible = !fp; cam.started = false; resize(); }
 export function lookBy(dx, dy, s) {
   if (!G.started || G.ended || G.frozen || G.lying) return;
-  G.still = 0;
+  G.still = 0; cam.vy = cam.vp = 0;                 /* my own look always wins: whatever the guide was doing stops at once */
   if (firstPerson()) { cam.yaw -= dx * 0.0026 * s; cam.lp = clamp(cam.lp - dy * 0.0022 * s, -1.05, 0.85); cam.auto = 5; }
   else { cam.yaw -= dx * 0.003 * s; cam.pitch = clamp(cam.pitch + dy * 0.002 * s, 0.04, 0.75); cam.auto = 7; }
 }
 const tmpV = new THREE.Vector3(), tmpV2 = new THREE.Vector3();
+/* the guide (the camera leaning toward where I walk or what I need) asks for a turn; the turn itself is the second half
+   of a critically damped spring: its rate eases in and out, so a guide that starts or stops never jerks. */
+const GUIDE = 10;
+function guided(dt, yaw0, lp0) {
+  if (dt <= 0) return;
+  const k = Math.min(1, dt * GUIDE), wy = clamp((cam.yaw - yaw0) / dt, -2.2, 2.2), wp = clamp((cam.lp - lp0) / dt, -1.4, 1.4);      /* and never faster than a calm turn of the head */
+  cam.vy += (wy - cam.vy) * k; cam.vp += (wp - cam.vp) * k;
+  cam.yaw = yaw0 + cam.vy * dt; cam.lp = clamp(lp0 + cam.vp * dt, -1.05, 1.1);
+}
+/* a cut in where I stand (sitting down on a seat, a wake somewhere else) is not a cut for the eye: the jump is taken up
+   by an offset that springs back to nothing in about half a second. A veil or shut eyes hide a real cut */
+function settle(dt, x, y, z) {
+  const jx = x - cam.last.x, jy = y - cam.last.y, jz = z - cam.last.z, j = Math.hypot(jx, jy, jz);
+  if (cam.started && dt > 0 && j > Math.max(0.12, 4.5 * dt) && j < 4 && !G.frozen) cam.off.add(tmpV2.set(-jx, -jy, -jz));
+  cam.last.set(x, y, z);
+  if (RM || G.frozen) { cam.off.set(0, 0, 0); cam.offV.set(0, 0, 0); return; }
+  const w = 9, h = Math.min(dt, 0.05);                /* critically damped: x'' = -w^2 x - 2w x' */
+  for (let left = dt; left > 1e-5; left -= h) { const s = Math.min(h, left);
+    cam.offV.addScaledVector(cam.off, -w * w * s).multiplyScalar(Math.max(0, 1 - 2 * w * s)); cam.off.addScaledVector(cam.offV, s); }
+  if (cam.off.lengthSq() < 1e-8) { cam.off.set(0, 0, 0); cam.offV.set(0, 0, 0); }
+}
 export function moveCamera(dt, t) {
-  cam.auto -= dt; cam.idle = P.moving ? 0 : cam.idle + dt;
-  if (firstPerson()) return eyeCamera(dt, t);
+  cam.auto -= dt; cam.idle = P.moving ? 0 : cam.idle + dt; cam.dt = dt; cam.t += dt;
+  const yaw0 = cam.yaw, lp0 = cam.lp;
+  if (firstPerson()) { eyeCamera(dt, t, yaw0, lp0); return; }
   const f = G.focus;
   if (G.sitting) { cam.sitT += dt; if (cam.auto <= 0) cam.yaw += cam.sitT < 5 ? wrap(P.h + Math.PI + 0.3 - cam.yaw) * Math.min(1, dt * 1.2) : dt * (RM ? 0 : 0.03); }
   else if (P.moving && cam.auto <= 0 && !(keys.KeyS || keys.ArrowDown)) cam.yaw += wrap(P.h + Math.PI - cam.yaw) * Math.min(1, dt * 0.9);
@@ -32,6 +55,7 @@ export function moveCamera(dt, t) {
     const dx = P.x - f.p[0], dz = P.z - f.p[2];
     if (Math.hypot(dx, dz) > 1.2) { const d = wrap(Math.atan2(dx, dz) - cam.yaw), lim = Q.portrait ? 0.16 : 0.3; if (Math.abs(d) > lim) cam.yaw += (d - Math.sign(d) * lim) * Math.min(1, dt * 1.6); }
   }
+  if (cam.auto > 0) { cam.vy = cam.vp = 0; } else guided(dt, yaw0, lp0);
   const intro = 1 - sm(0, 1, cam.intro), sit = P.sit;
   const D = (Q.portrait ? 7.2 : 6.4) + intro * 7 + sit * 1.2, pitch = cam.pitch + intro * 0.22 - sit * 0.04;
   const py = floorAt(P.x, P.z);
@@ -55,7 +79,7 @@ function easeTo(tx, ty, tz, eyeY, dt, far, rate = 2.2) {
   const want = clamp(Math.atan2(ty - eyeY, dd), -0.8, 0.5), dp = want - cam.lp, pl = far ? 0.14 : 0.03;
   if (Math.abs(dp) > pl) cam.lp += (dp - Math.sign(dp) * pl) * Math.min(1, dt * rate);
 }
-function eyeCamera(dt, t) {
+function eyeCamera(dt, t, yaw0, lp0) {
   const free = cam.auto <= 0, py = floorAt(P.x, P.z), sit = P.sit, lie = P.lie;
   const eyeY = py + 1.62 - sit * 0.62 - lie * 1.05;
   const f = G.lookAt || G.focus;
@@ -71,9 +95,10 @@ function eyeCamera(dt, t) {
     const dd = Math.hypot(P.x - f.p[0], P.z - f.p[2]);
     easeTo(f.p[0], f.p[1] + (f.flat ? 1.0 : 0.15), f.p[2], eyeY, dt, dd > 5);
   }
-  const w = clamp(P.speed / 2.6, 0, 1), bob = RM ? 0 : Math.sin(P.ph * 2) * 0.022 * w, intro = 1 - sm(0, 1, cam.intro);
-  tmpV.set(P.x, eyeY + bob, P.z);
-  const k = cam.started ? Math.min(1, dt * 12) : 1; cam.started = true;
-  cam.pos.lerp(tmpV, k); camera.position.copy(cam.pos);
+  if (free) guided(dt, yaw0, lp0); else { cam.vy = cam.vp = 0; }
+  /* a gentle head bob: a soft rise and fall with each step, gone as I slow */
+  const w = clamp(P.speed / 2.6, 0, 1), bob = RM ? 0 : (1 - Math.cos(P.ph * 2)) * 0.011 * w * w, intro = 1 - sm(0, 1, cam.intro);
+  settle(dt, P.x, eyeY, P.z);
+  cam.started = true; cam.pos.set(P.x + cam.off.x, eyeY + bob + cam.off.y, P.z + cam.off.z); camera.position.copy(cam.pos);
   camera.rotation.set(cam.lp + intro * 0.5 * (here().outdoor ? 1 : 0), cam.yaw, (RM ? 0 : Math.sin(P.ph) * 0.004 * w) + lie * 0.5, 'YXZ');
 }

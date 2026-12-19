@@ -56,22 +56,7 @@ void main(){
   #ifdef SKIN
   float sk=1.-vCloth;
   /* sun: forearms and the backs of the hands go brown */
-  base=mix(base,base*vec3(.9,.76,.64),uMarks2.x*sk*(.5+.3*smoothstep(.01,-.01,vL.y)));
-  /* calluses: pale hard pads where a handle sits, at the roots of the fingers and the heel of the palm */
-  float pad=smoothstep(.022,.008,abs(vL.z+.05))+smoothstep(.03,.012,length(vL.xz-vec2(.016,.02)))*.8;
-  base=mix(base,vec3(.95,.84,.62),uMarks2.y*sk*smoothstep(.004,.012,vL.y)*clamp(pad,0.,1.)*(.42+.3*g2));
-  /* scratches and cracks: thin dark lines over the knuckles and the back of the hand */
-  float l1=abs(fract(vL.x*33.+vL.z*19.+g1*1.3)-.5),l2=abs(fract(vL.x*-14.+vL.z*41.+g2*1.1)-.5);
-  float scr=smoothstep(.05,.0,l1)*smoothstep(.5,.7,noise(vL.xz*36.+5.))+smoothstep(.04,.0,l2)*smoothstep(.56,.74,noise(vL.zx*29.+11.));
-  base=mix(base,base*vec3(.6,.38,.34),uMarks.z*sk*clamp(scr,0.,1.)*.85*smoothstep(.2,-.02,vL.z));
-  /* soil: under the nails, in the creases, up the fingers */
-  float dirt=smoothstep(-.095,-.13,vL.z)*.4+smoothstep(.52,.8,g1)*.5+smoothstep(.64,.82,g2)*.28;
-  base=mix(base,vec3(.25,.19,.14)*(.85+.3*g2),uMarks.x*sk*clamp(dirt,0.,.82)*smoothstep(.12,.0,vL.z));
-  /* ash: grey thumbed smudges */
-  base=mix(base,vec3(.62,.6,.57),uMarks.y*sk*smoothstep(.46,.72,noise(vL.xz*42.+7.))*.7*smoothstep(.1,.0,vL.z));
-  /* clay: a pale slip to the elbow, cracking where it has dried */
-  float ce=smoothstep(.27,.19,vL.z+(g1-.5)*.07);
-  base=mix(base,vec3(.86,.81,.72)*(.9+.2*g2)*(1.-.35*smoothstep(.06,.0,l1)*smoothstep(.4,.7,g2)),uMarks.w*sk*ce*.94);
+  base=mix(base,base*vec3(.93,.83,.74),uMarks2.x*sk*.6*(.5+.3*smoothstep(.01,-.01,vL.y)));      /* only ever a faint warmth */
   /* cloth: the weave of the sleeve */
   base*=1.-vCloth*.1*(g2-.5)*2.;
   #endif
@@ -84,9 +69,21 @@ void main(){
   base*=1.-.3*smoothstep(.035,.0,w1)*smoothstep(.55,.75,noise(vL.xy*31.+vL.z*17.+9.));
   #endif
   vec3 v=normalize(cameraPosition-vW);
-  float nl=dot(n,uSunDir)*.5+.5+n.y*.12+(g1-.5)*.07+(g2-.5)*.03+.13*max(dot(n,v),0.);      /* a little light from where I stand, so what I hold can be read */
+  #ifdef SKIN
+  float nl=dot(n,uSunDir)*.5+.5+n.y*.12+(g1-.5)*.012*vCloth+.16*max(dot(n,v),0.);
+  #else
+  float nl=dot(n,uSunDir)*.5+.5+n.y*.12+(g1-.5)*.07+(g2-.5)*.03+.13*max(dot(n,v),0.);
+  #endif      /* a little light from where I stand, so what I hold can be read */
+  #ifdef SKIN
+  /* skin is not banded like the painted world: one soft continuous wash of light, a warm blush where light turns to
+     shadow (light through skin), and the fingertips a touch rosier still */
+  float band=smoothstep(.12,.92,nl);
+  vec3 c=base*mix(uShadow*1.08,uLight,band);
+  c+=base*vec3(.3,.1,.05)*smoothstep(.15,.5,nl)*smoothstep(.85,.45,nl)*(1.-vCloth)*.5;
+  #else
   float band=smoothstep(.36,.41,nl)*.5+smoothstep(.62,.67,nl)*.5;
   vec3 c=base*mix(uShadow,uLight,band);
+  #endif
   vec3 L=uFirePos-vW;float fl=fireAt(vW);
   float fb=smoothstep(-.15,.1,dot(n,normalize(L)))*.6+smoothstep(.45,.55,dot(n,normalize(L)))*.5;
   c+=base*uFireCol*fl*(.3+fb*1.3);
@@ -97,8 +94,12 @@ void main(){
   float rim=pow(1.-clamp(dot(n,v),0.,1.),2.4);
   float lit=dot(uLight,vec3(.33));
   vec3 rc=mix(vec3(1.,.8,.52),uFireCol,clamp(fl*1.5,0.,1.));
+  #ifdef SKIN
+  c+=rc*base*rim*smoothstep(-.5,.5,n.y+dot(n,uSunDir)*.6)*(.16+.26*lit+fl*.7);      /* a soft rim only */
+  #else
   c+=rc*base*rim*smoothstep(-.5,.5,n.y+dot(n,uSunDir)*.6)*(.3+.5*lit+fl*.9);
   c+=rc*rim*(.07+.05*lit);
+  #endif
   c+=base*uGlowAdd+base*uMarks2.z*(.1+.5*smoothstep(.72,.9,g2)*rim);       /* wet: a shine */
   c+=vec3(1.,.84,.55)*(rim*.8+.12)*uPulse;                                /* touched: the edge glows */
   gl_FragColor=vec4(applyFog(c,vW),1.);
@@ -113,7 +114,7 @@ function hmat(o = {}) {
   });
 }
 const CURL = { R: { value: 0 }, L: { value: 0 } }, PULSE = { value: 0 };
-const SKINM = { R: hmat({ skin: 1, curl: CURL.R }), L: hmat({ skin: 1, curl: CURL.L }) }, SKINK = { R: hmat({ skin: 1, outline: 1, curl: CURL.R }), L: hmat({ skin: 1, outline: 1, curl: CURL.L }) };
+const SKINM = { R: hmat({ skin: 1, curl: CURL.R }), L: hmat({ skin: 1, curl: CURL.L }) };
 const HOBJ = hmat({ wear: 1, side: THREE.DoubleSide, pulse: PULSE }), HINK = hmat({ outline: 1 });
 
 /* ---- a builder that takes the hard corners off: a box becomes a chamfered box, a closed cylinder gets a bevelled rim.
@@ -148,47 +149,65 @@ function carved(fill, ink, mat) {
 const hands = new THREE.Group(); camera.add(hands);
 const handR = new THREE.Group(), handL = new THREE.Group(), inner = {}, held = {}, meta = {};
 {
-  const back = new THREE.Color('#dcb38a'), palm = new THREE.Color('#e9c29b'), rosy = new THREE.Color('#e3a184'), tc = new THREE.Color();
-  const skin = (v, n) => { tc.copy(n.y > 0.2 ? palm : back); if (v.z < -0.095) tc.lerp(rosy, 0.3); return tc.multiplyScalar(1 + (rnd() - 0.5) * 0.05); };
-  const nail = vary('#f1dcc6', 0.03);
-  const FING = [[-0.0365, 0.05, 0.0108], [-0.0125, 0.066, 0.012], [0.0125, 0.073, 0.0125], [0.037, 0.066, 0.012]];      /* little, ring, middle, first: x, length, thickness */
-  const fill = (b, bare) => {
-    /* the palm, the heel of it, the ball of the thumb, and the back with its four knuckles */
-    b.add(ball(1, 2), M(0, 0, -0.012, 0, 0, 0, 0.05, 0.0225, 0.056), skin, { round: true });
-    b.add(ball(1, 1), M(-0.02, 0.008, 0.022, 0, 0.3, 0, 0.026, 0.015, 0.026), skin, { round: true });
-    b.add(ball(1, 1), M(0.027, 0.009, 0.006, 0, -0.4, 0, 0.022, 0.017, 0.034), skin, { round: true });
-    for (const [x, L, r] of FING) {
-      const w = v => clamp((ZK - v.z) / L, 0.001, 1);
-      b.add(ball(1, 1), M(x, -0.011, ZK - 0.002, 0, 0, 0, r * 1.05, 0.009, r * 1.1), skin, { round: true });                        /* knuckle */
-      b.add(ball(1, 1), M(x, 0.002, ZK - L * 0.3, 0, 0, 0, r, r * 0.92, L * 0.37), skin, { round: true, sway: w });
-      b.add(ball(1, 1), M(x * 1.02, 0.002, ZK - L * 0.72, 0, 0, 0, r * 0.9, r * 0.84, L * 0.32), skin, { round: true, sway: w });
-      b.add(ball(1, 1), M(x * 1.02, -r * 0.66, ZK - L * 0.88, 0.1, 0, 0, r * 0.6, 0.0035, r * 0.8), nail, { round: true, sway: w });
+  /* soft forms only: smooth spheres and tapered lathes with smooth normals, coloured by a smooth function (no speckle),
+     with no ink hull. Palm up is +y, the back of the hand (what I see most) is -y */
+  const back = new THREE.Color('#c39279'), palm = new THREE.Color('#d9ac94'), rosy = new THREE.Color('#cc8a7c'), nailC = new THREE.Color('#efcfbf'), tc = new THREE.Color();
+  const SPH = () => new THREE.SphereGeometry(1, 22, 16);
+  const skinAt = (v, n) => tc.copy(back).lerp(palm, sm(-0.35, 0.55, n.y)).lerp(rosy, 0.3 * sm(-0.08, -0.125, v.z));
+  /* where two forms meet, a little shade, so the fingers read apart without a line between them */
+  const sideShade = (v, n) => tc.multiplyScalar(1 - 0.2 * sm(0.5, 0.95, Math.abs(n.x)));
+  /* a finger: one tapered form from the root to a rounded tip, a little fuller at the middle joint, flattened a touch */
+  const fingerGeo = (r, len) => {
+    const pts = [new THREE.Vector2(0.0001, -r * 0.9), new THREE.Vector2(r * 0.6, -r * 0.75), new THREE.Vector2(r * 0.92, -r * 0.35)];
+    const body = len - r * 0.75;
+    for (let i = 0; i <= 10; i++) { const t = i / 10; pts.push(new THREE.Vector2(r * (1 - 0.3 * t) * (1 + 0.04 * Math.sin(t * Math.PI * 2.1 + 0.4)), t * body)); }
+    const rt = r * 0.7; for (let j = 1; j <= 6; j++) { const a = j / 6 * Math.PI / 2; pts.push(new THREE.Vector2(Math.max(0.0001, rt * Math.cos(a)), body + rt * 0.95 * Math.sin(a))); }
+    return new THREE.LatheGeometry(pts, 14);
+  };
+  /* the palm and the back of the hand: one smooth form, not a stack of balls. A sphere pushed square across the
+     knuckles, narrowing into the wrist, a little domed on the back, with the ball of the thumb swelling out of it */
+  const palmGeo = () => {
+    const g = new THREE.SphereGeometry(1, 28, 20), P = g.attributes.position, v = new THREE.Vector3();
+    for (let i = 0; i < P.count; i++) {
+      v.fromBufferAttribute(P, i); const sq = a => Math.sign(a) * Math.abs(a) ** 0.72;
+      const zz = v.z, front = sm(0.1, -0.9, zz), wrist = sm(0.0, 1, zz);
+      let x = sq(v.x) * (0.05 - 0.016 * wrist), y = v.y * (0.019 + 0.003 * front * (v.y < 0 ? 1 : 0) - 0.003 * wrist), z = (zz < 0 ? -sq(-zz) * 0.06 : zz * 0.125) - 0.006;      /* and on into the wrist, in one piece */
+      const th = Math.exp(-(((v.x - 0.55) / 0.42) ** 2) - (((zz - 0.15) / 0.55) ** 2)); if (v.y > 0) y += 0.008 * th * v.y; x += 0.006 * th * Math.max(v.x, 0);      /* the ball of the thumb */
+      P.setXYZ(i, x, y, z);
     }
-    /* the thumb: two joints, out to the side and a little forward */
+    g.computeVertexNormals(); return g;
+  };
+  /* lay a form along -z from (x, y, z), turned out by yaw (toward +x), flattened in its depth */
+  const along = (x, y, z, yaw, flat = 0.84, pitch = 0) => new THREE.Matrix4().makeTranslation(x, y, z).multiply(new THREE.Matrix4().makeRotationY(-yaw)).multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2 + pitch)).multiply(new THREE.Matrix4().makeScale(1, 1, flat));
+  const FING = [[-0.036, 0.049, 0.0104, 1.16, -0.13], [-0.0122, 0.064, 0.0114, 1.08, -0.04], [0.0125, 0.071, 0.0119, 1.0, 0.02], [0.036, 0.064, 0.0114, 0.92, 0.09]];      /* little, ring, middle, first: x, length, thickness, how much it curls, splay */
+  const fill = (b, bare) => {
+    /* the palm, with its back gently domed, the heel, and the ball of the thumb, all melting into one another */
+    b.add(palmGeo(), M(0, 0, 0), skinAt);
+    for (const [x, L, r, k, splay] of FING) {
+      const w = v => clamp((ZK + 0.004 - v.z) / L, 0.001, 1) ** 1.15 * k;
+      const z0 = ZK + 0.01, tipZ = z0 - L;
+      const col = (v, n) => { skinAt(v, n); const nl = sm(-0.25, -0.7, n.y) * sm(tipZ + L * 0.3, tipZ + L * 0.12, v.z); tc.lerp(nailC, nl * 0.4); return sideShade(v, n); };      /* the nail: only a paler, pinker patch */
+      b.add(fingerGeo(r, L + 0.01), along(x, -0.001, z0, splay * 0.5, 0.84), col, { sway: w });
+    }
+    /* the thumb: one tapered form from the ball of the thumb, out to the side and forward */
     const tw = v => -clamp(Math.hypot(v.x - 0.04, v.z + 0.004) / 0.07, 0.05, 1);
-    b.add(ball(1, 1), M(0.057, 0.004, -0.026, 0, -0.55, 0, 0.0155, 0.0135, 0.03), skin, { round: true, sway: tw });
-    b.add(ball(1, 1), M(0.071, 0.005, -0.056, 0, -0.32, 0, 0.0128, 0.0115, 0.024), skin, { round: true, sway: tw });
-    b.add(ball(1, 1), M(0.0735, -0.0045, -0.066, 0.1, -0.32, 0, 0.0075, 0.0035, 0.0095), nail, { round: true, sway: tw });
-    /* the wrist */
-    b.add(cyl(0.033, 0.036, 0.07, 9), M(0, -0.004, 0.058, Math.PI / 2, 0, 0, 1, 1, 0.72), skin);
-    b.add(ball(0.011, 1), M(-0.03, -0.012, 0.05, 0, 0, 0, 1, 0.7, 1.3), skin, { round: true });
+    b.add(fingerGeo(0.0148, 0.074), along(0.04, 0.006, 0.0, 0.38, 0.86, 0.12), (v, n) => { skinAt(v, n); return tc.lerp(nailC, 0.4 * sm(-0.25, -0.7, n.y) * sm(-0.05, -0.064, v.z)); }, { sway: tw });
     if (bare) {
       /* sleeves pushed up, or the coat left on its peg: a bare forearm and a roll of cloth near the elbow */
-      b.add(new THREE.LatheGeometry([[0, -0.19], [0.03, -0.19], [0.0335, -0.15], [0.037, -0.08], [0.045, 0.03], [0.05, 0.13], [0.05, 0.17], [0, 0.17]].map(q => new THREE.Vector2(q[0], q[1])), 12), M(0, -0.008, 0.215, Math.PI / 2, 0, 0, 1, 1, 0.84), skin);
-      b.add(new THREE.TorusGeometry(0.052, 0.016, 5, 10), M(0, -0.008, 0.36, 0, 0, 0, 1, 0.88, 1.5), vary('#a05a30', 0.05), { sway: 2 });
-      b.add(new THREE.TorusGeometry(0.05, 0.013, 5, 10), M(0, -0.008, 0.385, 0, 0, 0, 1, 0.88, 1.5), vary('#8a4c2a', 0.05), { sway: 2 });
+      b.add(new THREE.LatheGeometry([[0, -0.19], [0.03, -0.19], [0.0335, -0.15], [0.037, -0.08], [0.045, 0.03], [0.05, 0.13], [0.05, 0.17], [0, 0.17]].map(q => new THREE.Vector2(q[0], q[1])), 16), M(0, -0.008, 0.215, Math.PI / 2, 0, 0, 1, 1, 0.84), skinAt);
+      b.add(new THREE.TorusGeometry(0.052, 0.016, 8, 16), M(0, -0.008, 0.36, 0, 0, 0, 1, 0.88, 1.5), vary('#a05a30', 0.02), { sway: 2 });
+      b.add(new THREE.TorusGeometry(0.05, 0.013, 8, 16), M(0, -0.008, 0.385, 0, 0, 0, 1, 0.88, 1.5), vary('#8a4c2a', 0.02), { sway: 2 });
     } else {
-      /* the coat sleeve: a turned-back cuff with a stitched edge and one horn button */
-      b.add(cyl(0.05, 0.062, 0.32, 10), M(0, -0.012, 0.235, Math.PI / 2, 0, 0, 1, 1, 0.9), shade2('#7a4226', '#a8603a', -0.07, 0.04), { sway: 2 });
-      b.add(cyl(0.06, 0.064, 0.05, 10), M(0, -0.012, 0.092, Math.PI / 2, 0, 0, 1, 1, 0.9), vary('#5c321f', 0.05), { sway: 2 });
-      b.add(new THREE.TorusGeometry(0.0605, 0.0035, 4, 12), M(0, -0.012, 0.068, 0, 0, 0, 1, 0.9, 1), vary('#c9a06a', 0.05), { sway: 2 });
-      b.add(cyl(0.0085, 0.0085, 0.005, 7), M(0.03, 0.041, 0.095, 0.5, 0, -0.5), vary('#e6d2a4', 0.04), { sway: 2 });
-      b.add(box(0.004, 0.002, 0.12), M(-0.02, 0.0405, 0.2, 0.03, 0.05, 0), vary('#5c321f', 0.04), { sway: 2 });                    /* a seam */
+      /* the coat sleeve: a turned-back cuff and one horn button */
+      b.add(cyl(0.05, 0.062, 0.32, 16), M(0, -0.012, 0.235, Math.PI / 2, 0, 0, 1, 1, 0.9), shade2('#7a4226', '#a8603a', -0.07, 0.04), { sway: 2 });
+      b.add(new THREE.TorusGeometry(0.061, 0.012, 8, 18), M(0, -0.012, 0.085, 0, 0, 0, 1, 0.9, 1.6), vary('#5c321f', 0.02), { sway: 2 });
+      b.add(SPH(), M(0.03, 0.041, 0.095, 0.5, 0, -0.5, 0.0085, 0.003, 0.0085), vary('#e6d2a4', 0.02), { sway: 2 });
     }
   };
   const make = (k, side) => {
     const g = new THREE.Group(); g.scale.x = side;
-    const sleeve = carved(b => fill(b, false), SKINK[k], SKINM[k]), bare = carved(b => fill(b, true), SKINK[k], SKINM[k]); bare.visible = false;
+    const mk = bare => { const b = new Builder(); fill(b, bare); const m = new THREE.Mesh(b.build(), SKINM[k]); m.frustumCulled = false; return m; };
+    const sleeve = mk(false), bare = mk(true); bare.visible = false;
     g.add(sleeve, bare); g.userData = { sleeve, bare }; inner[k] = g; return g;
   };
   handR.add(make('R', 1)); handL.add(make('L', -1)); hands.add(handR, handL);
@@ -199,8 +218,8 @@ export function handMarks(o) {
   const f = S.f || {};
   for (const k of ['R', 'L']) { const u = inner[k].userData; u.sleeve.visible = !o.sleeves; u.bare.visible = !!o.sleeves; }
   const sun = o.sun != null ? +o.sun : f.hands_sun ? 1 : clamp(((S.day || 1) - 1) / 5, 0, 1) * (o.sleeves ? 0.8 : 0.4);
-  MARKS.value.set(o.soil ? 1 : 0, o.ash ? 1 : 0, o.cracked || o.scratch || f.hands_scratch ? 1 : 0, o.clay ? 1 : 0);
-  MARKS2.value.set(sun, o.callus || f.hands_callus ? 1 : o.cracked ? 0.6 : 0, o.wet ? 1 : 0, 0);
+  /* the owner asked for hands that look like hands: no stamped soil, ash, scratches, clay or calluses. Only a faint sun-warmth, and a wet shine */
+  MARKS.value.set(0, 0, 0, 0); MARKS2.value.set(sun, 0, o.wet ? 1 : 0, 0);
 }
 /* a load for two hands (a log, a bucket, a hod of cob): give it a shape once, then hold it by name. The walk slows. */
 export function carry(name, fill, opt = {}) { if (name && fill && !held[name]) heldModel(name, fill, Object.assign({ two: true, pos: [-0.14, 0.03, -0.1], load: 1 }, opt)); }
@@ -407,10 +426,13 @@ export function poseHands(dt, t) {
   const mdR = kR && held[kR], mdL = kL && held[kL];
   const inR = mdR && !mdR.out ? ease(mdR.k) : 0, inL = mdL && !mdL.out ? ease(mdL.k) : 0;
   const under = mR && (mR.two || mR.load) && !kL ? 1 : 0;                 /* the other hand comes under a thing that wants two */
-  const cR = striking ? 0.95 : kR ? gripOf(kR) * inR * (1 - 0.55 * turnR) + 0.12 * (1 - inR) : warm > 0 ? 0.06 : 0.14 + 0.1 * rR;
-  const cL = kL ? gripOf(kL) * inL * (1 - 0.55 * turnL) + 0.12 * (1 - inL) : under ? 0.2 : warm > 0 ? 0.06 : 0.14 + 0.1 * rL;
+  /* a hand at rest is never flat: the fingers lie in a loose curl that settles a little, slowly, as I breathe; reaching
+     opens them, holding closes them round the thing */
+  const rest = 0.3 + (RM ? 0 : 0.035 * Math.sin(t * 0.55) + 0.02 * Math.sin(t * 1.3 + 1)), restL = 0.3 + (RM ? 0 : 0.035 * Math.sin(t * 0.5 + 2) + 0.02 * Math.sin(t * 1.1 + 4));
+  const cR = striking ? 0.95 : kR ? Math.max(gripOf(kR), 0.3) * inR * (1 - 0.55 * turnR) + rest * (1 - inR) : warm > 0 ? 0.2 : rest - 0.16 * rR;
+  const cL = kL ? Math.max(gripOf(kL), 0.3) * inL * (1 - 0.55 * turnL) + restL * (1 - inL) : under ? 0.28 : warm > 0 ? 0.2 : restL - 0.16 * rL;
   const uR = striking ? 0.5 : kR ? 0.25 + 0.75 * inR : flyR ? 1 : 0, uL = kL ? 0.25 + 0.75 * inL : (under || flyL) ? 1 : kT ? 0.5 : 0;
-  const rate = Math.min(1, dt * (RM ? 30 : 9));
+  const rate = Math.min(1, dt * (RM ? 30 : 7));
   ST.curlR += (cR - ST.curlR) * rate; ST.curlL += (cL - ST.curlL) * rate; ST.upR += (uR - ST.upR) * rate; ST.upL += (uL - ST.upL) * rate;
   CURL.R.value = ST.curlR; CURL.L.value = ST.curlL;
   inner.R.rotation.z = -(1 - ST.upR) * Math.PI; inner.L.rotation.z = (1 - ST.upL) * Math.PI;

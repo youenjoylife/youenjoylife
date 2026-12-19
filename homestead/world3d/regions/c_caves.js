@@ -213,7 +213,7 @@ const lit = (f, api) => ({ set: ['c_lit', 'hands_ash'], take: 'the dry tinder', 
     "A small fire, and the whole wet evening arranged round it. My hands are grey with ash to the wrist."] });
 const found = (f, api) => ({ set: ['c_found', 'clue_10', api.solved('c_hide') == 'pebble' ? 'c_hid_log' : 'c_hid_den'], sfx: [['c_tin_1', 0.3, 1], ['c_tin_1', 0.2, 1.2, 0.5]], ask: 'pim', do: a => { C.pim = a.pim([P.x - 7, Y(P.x - 7, P.z + 5) + 0.8, P.z + 5], 'laugh'); },
   say: [f.c_hid_log ? "Inside the hollow log, as far in as a small arm reaches, a tin." : "Under the roots, where a fox would sleep, a tin.",
-    "A blue feather. A snail shell. A bent spoon, polished. And a flat pebble with a figure painted on it: tall, in a long coat. She has given it very large feet.", "The paint is not dry. She has been watching me all day, and she paints fast.",
+    "A blue feather. A snail shell. A bent spoon, polished.", "And a flat pebble with a figure painted on it, very tall. She has given it very large feet.", "The paint is not dry. She has been watching me all day, and she paints fast.",
     { say: "You walked right past it. It was a good hiding place, then." }, "A child's voice, pleased, from nowhere I can point to. I put everything back the way it was. The lid goes on with a small tin cough."] });
 const wakeUp = extra => ({ set: ['c_dawn', 'c_dry', 'sense_dark'].concat(extra.set || []), say: extra.say });
 
@@ -317,7 +317,7 @@ region('c_caves', {
     c_jarT: { place: 'cave', p: [JAR[0], JAR[1] + 0.12, JAR[2] + 0.1], stand: [JAR[0], SHELF + 1.0], r: 0.45, puff: 'pale', wob: () => C.jar },
     c_wallT: { place: 'cave', p: [WALL[0], 1.4, WALL[1]], stand: [WALL[0] - 2.2, WALL[1] + 0.7], r: 1.4, puff: 'pale' },
     c_coat: { place: 'cave', p: [STORE[0] + 0.1, 1.3, 1.15], stand: [STORE[0] - 1.1, 0.5], r: 0.5, puff: 'dust', show: f => !!f.sleptStore,
-      look: { sfx: [['cloth_1', 0.2, 0.8]], say: "A coat on a peg by the store. Grey blue, long, worn pale at the cuffs. It could be the twin of mine." } }
+      look: { sfx: [['cloth_1', 0.2, 0.8]], say: "A coat on a peg by the store. Grey blue, long, worn pale at the cuffs. Whoever it belongs to is not cold tonight." } }
   },
   spots: [
     { id: 'c_logs', at: [FX, FZ + 2], r: 5, when: f => !f.c_inside, say: "The ring of logs. Six of them. The dew has found every one." },
@@ -372,10 +372,11 @@ region('c_caves', {
       enter: api => api.write("A stone, a lid, a hook. Three ways to tell a mouse no. {note:any one of them. she would do all three}"),
       hint: { after: 40, a: 'c_wedgeT', b: 'c_gapT', c: 'c_lidT', d: 'c_openT', e: 'c_baskT', g: 'c_hookT' }, done: stored },
     { id: 'c_jar', t: 'c_jarT', delay: D, label: 'Look at the jar on the low shelf.', need: ['look along her shelves', 'one of the labels is not in her hand'], set: 'clue_8', ask: 'plums', wait: 1, sfx: [['c_jar_1', 0.3, 1], ['c_glass_1', 0.2, 1.1, 0.5]], do: api => api.swell(0.06, 7, 2),
-      say: ["Every label on these shelves is hers, small and square. One is not.", "PLUMS, in tall leaning letters, the tail of the S too long. Somebody put up fruit here before she had the shelves to herself.", "I turn the jar so the label faces out, like the others. {note:who else was getting ready for winter}"] },
+      say: ["Every label on these shelves is hers, small and square. One is not.", "PLUMS, in tall leaning letters, the tail of the S too long. Somebody put up fruit here before she had the shelves to herself.", "I turn the jar so the label faces out, like the others. My thumb runs along the tail of the S.", "{note:who else was getting ready for winter}"] },
     /* ---- the talk */
     { id: 'c_ask', talk: { who: 'ilse', mood: 'ask', say: [
-        { say: "Three winters. Well. Two and a bit. I count again when I cannot sleep." }, { say: "It will not be enough. It is never. Tell me it will be enough." },
+        { say: "Three winters. Well. Two and a bit. I count again when I cannot sleep." }, { say: "I worked nights, before. You count things at night. Breaths, mostly." },
+        { say: "It will not be enough. It is never. Tell me it will be enough." },
         "She has stopped. Both hands flat on a shelf, as if the shelf might leave. She wants one word from me and she wants it to be yes."],
       answers: [
         ["Promise there will be enough", { set: 'c_promised', say: ["\"There will be enough.\"", { say: "Yes. Yes, there will. Thank you." }, "Her shoulders come down. Then her eyes go along the top shelf, and her lips move. Pears. Plums. Beans.",
@@ -415,9 +416,9 @@ region('c_caves', {
       choices: [
         ['Leave them where they are', { set: 'mushroomLeft', say: ["I leave them where they are. It is not fear. I just do not know their name, and they have not offered it.", "I step round the ring, not over it."] }],
         ['Ask Ilse', { set: ['mushroomAsked', 'mushroomLeft'], say: ["I go back and ask her. She does not even turn round.", { say: "Is it certain? Not nearly. Certain. Then it stays in the ground." },
-          { say: "Put it back if you cannot name it. I do not care how pretty. Especially if pretty. Do not eat anything in these woods you cannot name. I have seen the argument against that." },
+          { say: "Put it back if you cannot name it. I do not care how pretty. Especially if pretty." }, { say: "Do not eat anything in these woods you cannot name. I have seen the argument against that." },
           "It is the one thing she says without a just in case folded into it. I believe her. The ring stays a ring."] }],
-        ['Eat one', { set: 'mushroom', say: ["I know better. I have just been told better, by a slate, in chalk. I do it anyway, the way a tongue goes to a sore tooth.", "It tastes of nothing, and of the floor of the woods."], then: api => eat(api) }]] } },
+        ['Eat one', { set: 'mushroom', say: ["I know better. I have been told, plainly. I do it anyway, the way a tongue goes to a sore tooth.", "It tastes of nothing, and of the floor of the woods."], then: api => eat(api) }]] } },
     { id: 'c_vis', if: f => !!f.mushroom, auto: 1, when: f => !!f.c_dawn },
     /* ---- night */
     { id: 'c_back', if: f => !f.mushroom, t: 'c_mouthT', near: 7, delay: D, label: 'Go back to the cave.', set: 'c_night', phase: ['night', 20],

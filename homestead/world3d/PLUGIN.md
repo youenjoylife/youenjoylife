@@ -84,6 +84,7 @@ A thing is a spot that can be tapped.
 | `show(f)` | false hides it |
 | `look` | a rule (or a function of the flags giving one) for a curious tap when no step asks for it |
 | `puff`, `wob` | what puffs out when touched (`dust petal spark pale ash`), and a mesh to wobble |
+| `mat` | what it is made of, for the sound and the buzz of a tap: `wood stone cloth water leaf clay` (default: read from its id) |
 | `quiet` | never tapped directly (a place to walk to) |
 | `use` | a rule run when I tap it while a puzzle step is current (see puzzles). `label` is the words on its ring if it becomes the hint; `way` names the puzzle way it belongs to (for the tests) |
 
@@ -154,7 +155,7 @@ is the place `'out'`; it belongs to chapter one, has no bounds, and nobody else 
 
 ### What `api` gives
 
-`place enter sit rise lie veil goTo` · `hold drop has carry` · `f set read` · `run sync write finish` · `sfx sfxAt loop emit bed swell chime owl humTo voice pim` ·
+`place enter sit rise lie veil goTo` · `hold drop has carry turn touch squash` · `f set read` · `run sync write finish` · `sfx sfxAt loop emit bed swell chime owl humTo voice pim` ·
 `ringing memory bell` · `puff wobble wash buzz glowSlot light` · `eyesShut wakeEyes facing` · `setMood strike heldModel` ·
 `after(sec, fn)` · `S G P cam U` · `MAP ZONES PATHS FX FZ hgt pathX streamX zoneAt water grow` · `founder talk faces` ·
 `clock phase sleep vision drawnTrail` · `sense calm` · `solved zoneTest` · `rain hail starLine STARS` ·
@@ -184,6 +185,41 @@ another AudioContext. Keep files mono, small, and listed in `CREDITS.md`.
 
 `api.heldModel(name, fill, { pos, rot, ink, two })` gives a carried thing its shape in the hands; the name is the
 thing's own name ("the small stone").
+
+### Hands and objects (STORY.md 18)
+
+All of this is in `core/hands.js` and `core/feedback.js`; a region only names things and says what they are made of.
+
+- Up to three things are held: one in each hand and a third tucked against the left arm. `api.has(name)` is true for
+  any of the three; `S.held` is `{ R, L, T }`. A fourth thing taken sets the tucked one down.
+- `api.hold(name, { from: [x, y, z] })`: the hand reaches, the thing travels from where it lay into the hand (no
+  pop), the fingers close, and the hand dips under the weight and settles. `from` defaults to the thing just touched
+  (so a step with `give` needs nothing more); with neither, the thing comes up with the hand.
+- `api.drop(name, { at: [x, y, z], gone, into })`: the thing travels to where it is set. `at` defaults to the thing just
+  touched (a step with `take` on the cairn sets the stone on the cairn; the region's own mesh shows it from there on).
+  With no place at all it is eased to the ground in front of me and stays there (the last two things set down are
+  kept). `gone: true` is for a thing used up; `into: true` for a thing folded into what the hands hold next. In a rule,
+  `used: 1` beside `take` means `gone`; a rule with `take` and `give` and no thing touched, or a `hands` step, means `into`.
+- `api.heldModel(name, fill, opt)` also takes `grip` (0 an open palm .. 1 a closed fist; default 0.5, or 0.2 for a
+  thing that wants two hands) and `mat` (what it sounds like when turned over). Every form given to `fill` is
+  carved before it is painted: a `box` gets chamfered edges and a closed `cyl` a bevelled rim, the ink line is
+  drawn with an uneven hand, and the paint has scuffs, scratches and grime low down. Model the thing whole: a tap on
+  the hand turns it over (`api.turn('R' | 'L')`) so its other side is seen. A tap on the tucked thing brings it round
+  into the right hand. On a `hands` step a tap on either hand folds the two things together, as before.
+- Held things hang on a spring: they bob with each step, lag a turn of the head, and rise toward the eye when I look
+  down. Reduced motion stills all of it (the thing still travels, quickly).
+- A thing may say what it is made of: `mat: 'wood' | 'stone' | 'cloth' | 'water' | 'leaf' | 'clay'` in `things`.
+  Without it the thing's id is read for a likely word (`stone`, `twig`, `seep`, `tuft`, `jar` ...), else it is cloth.
+  Every tap on a thing is answered inside the tap itself, before I have walked a step: the thing gives a little
+  (its `wob` mesh is pressed, if it has one), a ring of light closes on it and lets go, it makes the sound of its
+  material, and the phone gives a small buzz that fits. `api.touch({ p, r, mat, mesh })` does the same from a
+  region's own code; `api.squash(mesh)` is only the press. A tap on bare ground leaves the ring, a breath of dust
+  and the sound of what is underfoot.
+- The hands show the body. `core/body.js` passes `sleeves cracked ash soil clay wet`; the plain flags `hands_sun`,
+  `hands_callus` and `hands_scratch` add sun-brown skin, pale calluses and scratches, and bare forearms brown by
+  themselves as the days pass. All of it is painted in the hands' own shader: no extra meshes, no draw calls.
+- Cost: each hand is one mesh and its ink (two draw calls, where it was four), each held thing two, the ring of
+  light one while it lasts. `window.__w3d.api.handsInfo()` and `api.FB` are for `tests/hands.js`.
 
 ## The shared systems (BUILD.md section 2)
 

@@ -108,6 +108,12 @@ function shot(n, v, rate, delay, pos, o) {
 }
 /* in my hands or under my feet */
 export function sfx(n, v = 0.3, rate = 1, delay = 0) { shot(n, v, rate, delay, null); }
+/* what a touched thing sounds like, by what it is made of: wood stone cloth water leaf clay (and the bare ground) */
+const TAPS = { wood: [['wood_knock_1', 0.8, 1.3], ['step_wood_2', 0.9, 1.15]], stone: [['step_stone_2', 1, 1.2], ['arc_stone_1', 0.6, 1.25], ['step_stone_3', 1, 1.1]], cloth: [['cloth_1', 0.6, 1.55], ['cloth_1', 0.55, 1.8]],
+  water: [['splash_1', 0.45, 1.6], ['splash_1', 0.4, 1.85]], leaf: [['step_grass_2', 0.9, 1.35], ['step_grass_4', 0.9, 1.5]], clay: [['mud_1', 0.8, 1.4], ['step_dirt_3', 0.9, 0.8]], ground: [['step_dirt_2', 0.5, 1.5], ['step_grass_1', 0.5, 1.6]] };
+let tapN = 0;
+sounds([].concat(...Object.values(TAPS)).map(a => a[0]));
+export function tapSound(mat = 'cloth', v = 1) { const l = TAPS[mat] || TAPS.cloth, a = l[tapN++ % l.length]; shot(a[0], 0.2 * a[1] * v, a[2], 0, null); return a[0]; }
 /* somewhere in the world: pos [x,y,z]; o: ref (how near it is at full strength), near (inside a room), dull (a lowpass, Hz) */
 export function sfxAt(n, pos, v = 0.3, rate = 1, delay = 0, o) { shot(n, v, rate, delay, pos, o); }
 

@@ -94,10 +94,10 @@ function stepOnce(dt) {
   } else if (walk.pts.length) {
     const [tx, tz] = walk.pts[0], dx = tx - P.x, dz = tz - P.z, d = Math.hypot(dx, dz);
     if (d < 0.12) { walk.pts.shift(); if (!walk.pts.length && walk.act) { const a = walk.act; walk.act = null; a(); } }
-    else { vx = dx / d; vz = dz / d; want = clamp(d / 0.6, 0.35, 1); }
+    else { vx = dx / d; vz = dz / d; want = walk.pts.length > 1 ? 1 : clamp(d / 1.15, 0.3, 1); }      /* only the last stretch slows: a walk eases out where it ends */
   }
   const target = want * 2.7 * (1 - 0.3 * P.load);
-  P.speed += (target - P.speed) * Math.min(1, dt * 7);
+  P.speed += (target - P.speed) * Math.min(1, dt * (target > P.speed ? 3.6 : 7));          /* and eases in: I lean into a step, I do not jump into it */
   P.pz = P.z; P.px = P.x; const ox = P.x, oz = P.z;
   if (want) {
     P.x += vx * P.speed * dt; P.z += vz * P.speed * dt;

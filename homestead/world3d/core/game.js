@@ -8,8 +8,8 @@ import { S, G, save, load, wipe, hasSave, blank } from './state.js';
 import { PLACES, place, here } from './places.js';
 import { P, walk, goTo, stopWalk } from './player.js';
 import { cam, firstPerson, refreshView } from './camera.js';
-import { handPop, heldModel, strike, carry } from './hands.js';
-import { buzz, bloom, puff, wobble, wash, glowSlot, eyesShut, wakeEyes } from './feedback.js';
+import { handPop, heldModel, strike, carry, reach, took, put, turn, cycle, hitHand, joinHands, pulseHeld, matOfHeld, handsInfo } from './hands.js';
+import { buzz, bloom, puff, wobble, wash, glowSlot, eyesShut, wakeEyes, touch, pat, squash, matOf, FB } from './feedback.js';
 import { showCues, ring, showMark, refreshGlyphs } from './cues.js';
 import { sfx, sfxAt, loop, emit, sounds, preload, humTo, swell, chime, owl, setRoom, ringing, memory, bell, voice, pimSound } from '../audio/audio.js';
 import { write, hush, SIGNS, journalBusy } from '../ui/journal.js';
@@ -41,7 +41,7 @@ export function region(id, def) { const r = Object.assign({ id, chapter: 1 }, de
 const lights = [], beds = {}, surfs = [], walls = [];
 export const api = {
   S, G, P, cam, U, place, PLACES, write, sfx, sfxAt, loop, emit, swell, chime, owl, puff, wobble, wash, buzz, glowSlot, setMood, heldModel, strike, humTo, ringing, memory, bell, eyesShut, wakeEyes, facing: p => facing(p),
-  f: k => !!S.f[k], set: (k, v = 1) => { S.f[k] = v; }, read: id => S.signs.includes(id), has: id => S.held.R == id || S.held.L == id,
+  f: k => !!S.f[k], set: (k, v = 1) => { S.f[k] = v; }, read: id => S.signs.includes(id), has: id => has(id), turn, touch, squash, handsInfo, FB,
   hold, drop, enter, sit, rise, lie, veil, run, sync, finish, goTo,
   after(sec, fn) { return setTimeout(fn, INSTANT ? Math.min(sec * 1000, 120) : sec * 1000 / G.speed); },
   /* the one land */
@@ -159,9 +159,25 @@ function standPoint(t, s) {
 }
 
 /* ---- hands */
-function chip() { const a = [S.held.R, S.held.L].filter(Boolean), el = $('hand'); el.textContent = a.length == 2 ? 'In my hands: ' + a[0] + ', and ' + a[1] : a.length ? 'In my hand: ' + a[0] : ''; el.classList.toggle('on', a.length > 0); }
-export function hold(id) { if (S.held.R == id || S.held.L == id) return; if (!S.held.R) S.held.R = id; else S.held.L = id; handPop(); buzz(8); sfx('cloth_1', 0.09, 1.45, 0.05); chip(); }
-export function drop(id) { if (id === true) S.held.R = S.held.L = null; else { if (S.held.L == id) S.held.L = null; if (S.held.R == id) { S.held.R = S.held.L; S.held.L = null; } } chip(); }
+/* up to three things: one in each hand, and a third tucked in the crook of the arm */
+const SLOTS = ['R', 'L', 'T'], has = id => S.held.R == id || S.held.L == id || S.held.T == id;
+function chip() { const a = SLOTS.map(k => S.held[k]).filter(Boolean), el = $('hand'); el.textContent = a.length == 3 ? 'In my hands: ' + a[0] + ', ' + a[1] + ', and ' + a[2] : a.length == 2 ? 'In my hands: ' + a[0] + ', and ' + a[1] : a.length ? 'In my hand: ' + a[0] : ''; el.classList.toggle('on', a.length > 0); }
+/* where the thing I last touched is, for a few moments after: a thing taken comes from there, a thing put down goes there */
+const touched = () => { const c = G.touched; return c && c.place == G.place && G.t - c.t < 3 ? c.p : null; };
+/* o: from [x,y,z] (where it was lying; default: the thing just touched) */
+export function hold(id, o) {
+  if (has(id)) return; const k = !S.held.R ? 'R' : !S.held.L ? 'L' : 'T';
+  if (S.held[k]) put(S.held[k], null);                      /* a fourth thing: the tucked one is set down */
+  S.held[k] = id; took(id, (o && o.from) || touched()); buzz(8); sfx('cloth_1', 0.09, 1.45, 0.05); chip();
+}
+/* o: at [x,y,z] (where to set it; default: on the thing just touched, else on the ground in front of me),
+   gone (it is used up: it does not stay in the world), into (it is folded into what the hands hold next) */
+export function drop(id, o) {
+  const ids = id === true ? SLOTS.map(k => S.held[k]).filter(Boolean) : has(id) ? [id] : [];
+  for (const d of ids) { const at = (o && o.at) || touched(); put(d, at || (o && (o.gone || o.into)) ? { at, gone: o && o.gone, into: o && o.into } : null); for (const k of SLOTS) if (S.held[k] == d) S.held[k] = null; }
+  const left = SLOTS.map(k => S.held[k]).filter(Boolean); SLOTS.forEach((k, i) => { S.held[k] = left[i] || null; });
+  chip();
+}
 
 /* ---- a rule: the few things an act can do. Any key may be left out.
    sfx, take, give, set, unset, mood, phase, sign, ask, say, talk, do(api), then(api) (after the words are written) */
@@ -169,7 +185,7 @@ export function run(r, after) {
   if (typeof r == 'function') r = r(api);
   if (!r) { if (after) after(); return; }
   arr(r.sfx).forEach(x => Array.isArray(x) ? sfx(...x) : sfx(x, 0.3));          /* 'name', or a list of names and [name, vol, rate, delay] */
-  if (r.take) arr(r.take).forEach(drop);
+  if (r.take) arr(r.take).forEach(id => drop(id, r.used ? { gone: true } : r.hands || (r.give && !touched()) ? { into: true } : null));
   if (r.give) arr(r.give).forEach(hold);
   if (r.set) arr(r.set).forEach(k => { S.f[k] = 1; });
   if (r.unset) arr(r.unset).forEach(k => { delete S.f[k]; });
@@ -251,15 +267,16 @@ export function goSleep(p, done) {
 }
 export function doStep() {
   const s = cur(); if (!s || G.doing || s.page || s.talk || s.sleep || s.solve) return; const i = G.si, t = THINGS[s.t];
-  if (t && !s.near && !s.look && !s.still && !t.far) { P.reach = 1; react(t); } else if (s.hands) { handPop(); buzz(10); }
+  if (t && !s.near && !s.look && !s.still && !t.far) { P.reach = 1; react(t); } else if (s.hands) { joinHands(); buzz(10); sfx('cloth_1', 0.1, 1.2); }
   if (s.teach) S.taught[s.id] = 1;
   if (s.wait || s.next) { G.doing = true; run(s, () => { G.doing = false; advance(i); }); }
   else { run(s); goStep(i + 1); }
 }
 export function react(t) {
-  if (t.wob) wobble(val(t.wob));
-  if (!t.far) { const p = tp(t); puff(p[0], p[1] + 0.1, p[2], t.puff || 'dust', 7); }
-  G.glint = { t, a: 0 }; sfx('cloth_1', 0.07, 1.7); buzz(12);
+  const p = tp(t), w = t.wob && val(t.wob);
+  if (w) wobble(w);
+  if (!t.far) { puff(p[0], p[1] + 0.1, p[2], t.puff || 'dust', 7); G.touched = { p: [p[0], p[1], p[2]], t: G.t, place: G.place }; reach(p); }
+  G.glint = { t, a: 0 }; touch({ id: t.id, mat: t.mat, p: [p[0], p[1], p[2]], r: t.r, far: t.far, mesh: w, v: 1, hard: true });
 }
 const plain = s => s && !s.look && !s.still && !s.page && !s.talk && !s.sleep && !s.solve;
 /* use a thing: walk to it, then do the step it belongs to, or (in a puzzle) use it, or just look at it */
@@ -316,13 +333,25 @@ function thingAt(x, y) {
 export function tap(x, y) {
   if (!G.started || G.ended || G.frozen || G.page || G.book || G.lying || G.vision) return;
   G.still = 0;
-  const t = thingAt(x, y); bloom(x, y, !!t); if (t) { buzz(6); useThing(t); return; }
+  const t = thingAt(x, y), s = cur(), mine = t && s && s.t == t.id, hk = mine ? null : hitHand(x, y);
+  if (hk) { bloom(x, y, true); return handTap(hk); }
+  bloom(x, y, !!t);
+  if (t) { const p = tp(t); touch({ id: t.id, mat: t.mat, p: [p[0], p[1], p[2]], r: t.r, far: t.far, mesh: t.wob && val(t.wob), v: 0.55 }); useThing(t); return; }
   if (G.sitting) { if (G.keepSeat) return; rise(); }
   ndc.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera);
   const o = ray.ray.origin, d = ray.ray.direction; if (d.y > -0.02) return;
   const fl = here().floor; let tt = -(o.y - fl(o.x, o.z)) / d.y; for (let i = 0; i < 3; i++) { const hx = o.x + d.x * tt, hz = o.z + d.z * tt; tt = (fl(hx, hz) - o.y) / d.y; }
   const max = firstPerson() ? 34 : 60; if (tt > max) tt = max;
-  const e = goTo(o.x + d.x * tt, o.z + d.z * tt); showMark(e[0], fl(e[0], e[1]), e[1]);
+  const e = goTo(o.x + d.x * tt, o.z + d.z * tt), ey = fl(e[0], e[1]); showMark(e[0], ey, e[1]);
+  pat(e[0], ey, e[1], (here().surf && here().surf(e[0], e[1])) || here().step);
+}
+/* a finger on my own hands: fold two things together when that is what is asked; else turn the thing over to see its
+   other side; the thing tucked in my arm comes round into my hand */
+function handTap(k) {
+  const s = cur(), id = S.held[k];
+  if (s && s.hands && !G.doing && !G.frozen) return useCurrent();
+  if (k == 'T') { if (cycle()) { chip(); sfx('cloth_1', 0.1, 1.3); buzz(8); } return; }
+  if (turn(k)) { pulseHeld(k); touch({ id, mat: matOfHeld(id), v: 0.7 }); }
 }
 
 /* ---- places */

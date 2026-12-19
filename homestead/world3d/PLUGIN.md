@@ -391,9 +391,19 @@ are slots in one pooled cloud of points (`api.glowSlot`), puffs are pooled, gras
 round the walker. Quality starts by device and steps down by itself when frames run slow. Reduced motion stills the
 sway, the bob and the handwriting.
 
+## Visits and paths (VISION.md)
+
+The main way in (no `?ch`, no `?story`) is a visit: `core/home.js` floats the choice of paths after "tap to begin" (at
+most three paths and the leaf for "let the land choose"), drops into the chosen path's place, and at the end shows the
+take-it-outside card (`#outside` in index.html) and the quiet close (`#rest`). A path is a region of `chapter: 0` with no
+zone (built at boot), whose steps all carry `if: () => G.home`, so the old chapters never meet them. The first path is
+`regions/p_fire.js`; its first step is `f_wonder` and its last `f_card` calls `G.homeCard()`. What a path leaves on the
+land is a flag on the save (`woodpile`), drawn by the path's `sync`. `?hour=N` pins the hour the home light follows.
+`?story` plays the old chapters from the start; `?ch=N` is still the debug start into them.
+
 ## Saving
 
-`core/state.js` keeps one object in this browser (`homestead.world3d.v3`): the chapter, the step, the flags, the signs
+`core/state.js` keeps one object in this browser (`homestead.world3d.home.v1` for visits, `homestead.world3d.v3` for `?story`): the chapter, the step, the flags, the signs
 read, the questions raised, what is held, the place, where I stand, the day and the phase. It is written at every step.
 The title card offers to go on; "Begin again" is there quietly, on the title card and at the foot of the book.
 `?nosave` keeps nothing, and neither does a debug start.
@@ -402,7 +412,8 @@ The title card offers to go on; "Begin again" is there quietly, on the title car
 
 ```
 export NODE_PATH=/path/to/node_modules
-node homestead/world3d/tests/play.js       # iPhone 13, touch: chapter one, waking in the woods to the empty gate
+node homestead/world3d/tests/home.js       # iPhone 13, touch: a visit, the choice, the fire path, the woodpile after a reload
+node homestead/world3d/tests/play.js       # iPhone 13, touch: chapter one (?story), waking in the woods to the empty gate
 node homestead/world3d/tests/desktop.js    # mouse look, W A S D, the book, the save
 node homestead/world3d/tests/sys.js        # every shared system, on tests/sys_region.js
 node homestead/world3d/tests/all.js        # every built chapter on one save

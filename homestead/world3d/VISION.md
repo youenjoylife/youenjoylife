@@ -1,6 +1,6 @@
 # Homestead: the intention, and the shape it gives the game
 
-A draft for the owner to react to. Nothing here is built yet.
+A draft for the owner to react to. Step 1 of "How we build it" is built: the choice of paths, the fire path, the take-it-outside card and the woodpile (core/home.js, regions/p_fire.js, tests/home.js).
 
 ## The intention (the owner, in their own words, lightly cleaned)
 
@@ -56,8 +56,8 @@ Permaculture principles run underneath every path (observe and interact, catch a
 1. One small pass to add the home, the path choice and the take-it-outside card, then refit the fire path from chapter 1 as the first complete example. The owner plays it and reacts.
 2. Then one path at a time, one developer each, each tested only on its own path.
 
-## Questions for the owner
+## Questions for the owner, and the owner's answers
 
-- Should a visit always start at the fire pit, or drop you straight into the path you chose?
-- How much story should a first-time visitor feel: almost none, or a hint of the mystery from the first minute?
-- Is the take-it-outside card welcome, or should the invitation stay wordless?
+- *Should a visit always start at the fire pit, or drop you straight into the path you chose?* **Straight into the path.** The choice comes as the visit opens, right after "tap to begin": a few things floating in a soft painted space (a bundle of kindling, a goat bell, a crock, a cup of stream water, and a leaf for "let the land choose"), at most three paths and the leaf at once. Choosing drops you into that path's place; the fire path begins in the woods, at the wood and the old fire pit. The fire pit is still where a path ends and where the land remembers (the woodpile). The very first visit has a short wake-up by the ring of stones before the choice.
+- *How much story should a first-time visitor feel?* **A hint of mystery from the first minute**: one small, deniable strangeness early (the open hand cut into a stone of the ring, a founder who seems thin at the edges), never explained.
+- *Is the take-it-outside card welcome?* **Yes, with words.** What you need, the first step, what to watch for, and keeping it safe.

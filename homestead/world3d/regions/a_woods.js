@@ -438,13 +438,14 @@ region('a_woods', {
     if (G.started && f.up && G.lying && !G.napping) G.lying = false;
     if (G.levelT > 0) { G.levelT -= dt; api.cam.lp += (0.03 - api.cam.lp) * Math.min(1, dt * 1.5); }
     /* the fire: it grows when lit, sinks to coals, sleeps under ash or goes out */
-    const want = !f.lit || f.dawn ? 0 : f.banked || f.out_ ? 0 : f.heart ? 0.25 : 1;
+    /* a path may hold the fire at its own level (G.fireWant, G.fireRate): the fire path feeds it woods that burn differently */
+    const want = !f.lit || f.dawn ? 0 : G.fireWant != null ? G.fireWant : f.banked || f.out_ ? 0 : f.heart ? 0.25 : 1;
     if (f.lit && G.litAt && G.t > G.litAt && !G.fireSnd) { G.fireSnd = true; api.wash(); api.buzz([18, 60, 30]); api.puff(FX, Y(FX, FZ) + 0.5, FZ, 'spark', 12); }
     if (f.lit && !G.litAt && !G.fireSnd && want > 0) { G.fireSnd = true; G.fireGrow = want; }
-    if (!G.litAt || G.t > G.litAt) G.fireGrow = (G.fireGrow || 0) + (want - (G.fireGrow || 0)) * Math.min(1, dt * (want > (G.fireGrow || 0) ? 0.45 : 0.3));
+    if (!G.litAt || G.t > G.litAt) G.fireGrow = (G.fireGrow || 0) + (want - (G.fireGrow || 0)) * Math.min(1, dt * (G.fireRate || (want > (G.fireGrow || 0) ? 0.45 : 0.3)));
     const flick = RM ? 1 : 0.86 + 0.09 * Math.sin(t * 11.3) + 0.05 * Math.sin(t * 23.7 + 1.3) + 0.04 * Math.sin(t * 5.1), fg = G.fireGrow || 0;
     fire.userData.set(fg, flick, t, camera);
-    smoke.visible = fg > 0.02 || (!!f.dawn && !!f.banked); smoke.material.uniforms.uA.value = f.dawn ? 0.35 : 0.3 + 0.5 * fg; smoke.material.uniforms.uPx.value = Q.px;
+    smoke.visible = fg > 0.02 || (G.smokeX || 0) > 0.02 || (!!f.dawn && !!f.banked); smoke.material.uniforms.uA.value = f.dawn ? 0.35 : 0.3 + 0.5 * Math.min(fg, 1.2) + (G.smokeX || 0); smoke.material.uniforms.uPx.value = Q.px;
     U.uWarm.value += ((f.lit && !f.night ? 1 : f.lit && !f.dawn ? 0.5 : 0) - U.uWarm.value) * Math.min(1, dt * 0.16);
     air(api, f, t);
     wonderGlow(A.wonder, WONDER, f, P, G.place, t, live && !f.night || live && !!f.dawn);

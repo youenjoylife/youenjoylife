@@ -34,14 +34,16 @@ exports.launch = () => require('playwright').chromium.launch({ args: ARGS });
 let shared = null;
 /* an iPhone 13 page with touch, the page loaded and waiting at its title card. query: the address flags, without the "?".
    Tests run with no handwriting and a faster clock unless the query says otherwise.
-   o: server (else one is started and shared), ctx (reuse a context, to keep its save), keep (true: do not add ?nosave) */
+   o: server (else one is started and shared), ctx (reuse a context, to keep its save), keep (true: do not add ?nosave),
+      home (true: the main way in, a visit and its paths; else ?story, the chapters from the start) */
 exports.open = async (browser, query = '', o = {}) => {
   const { devices } = require('playwright');
   const server = o.server || shared || (shared = await exports.serve());
   const ctx = o.ctx || await browser.newContext({ ...devices['iPhone 13'] }), page = await ctx.newPage();
   exports.watch(page); page.cdp = await ctx.newCDPSession(page); page.server = server; page.ctx = ctx;
   const q = new URLSearchParams(query); if (!q.has('instant')) q.set('instant', ''); if (!q.has('speed')) q.set('speed', process.env.W3D_SPEED || '3');
-  if (!q.has('q') && process.env.W3D_Q != 'auto') q.set('q', process.env.W3D_Q || '2'); if (!o.keep && !q.has('ch')) q.set('nosave', ''); if (process.env.W3D_RM) q.set('rm', '');
+  if (!q.has('q') && process.env.W3D_Q != 'auto') q.set('q', process.env.W3D_Q || '2'); if (!o.keep && !q.has('ch')) q.set('nosave', '');
+  if (!o.home && !q.has('ch')) q.set('story', '');          /* the old chapter flow from the start; o.home: the main way in (tests/home.js) */ if (process.env.W3D_RM) q.set('rm', '');
   await page.goto(server.url + '/index.html?' + q.toString().replace(/=(&|$)/g, '$1'));
   await page.waitForFunction(() => window.__w3d && document.getElementById('title').classList.contains('on'), null, { timeout: 90000 });
   return page;

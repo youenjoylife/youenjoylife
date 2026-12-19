@@ -10,7 +10,7 @@ const SHOTS = require('./lib.js').SHOTS + '/desktop';
 
 (async () => {
   require('fs').mkdirSync(SHOTS, { recursive: true });
-  const server = await serve(), url = `${server.url}/index.html?story&instant&speed=${process.env.W3D_SPEED || 3}&q=${process.env.W3D_Q || 2}`;
+  const server = await serve(), url = `${server.url}/index.html?instant&speed=${process.env.W3D_SPEED || 3}&q=${process.env.W3D_Q || 2}`;
   const browser = await chromium.launch({ args: require('./lib.js').ARGS });
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   const page = await ctx.newPage(), errors = watch(page);

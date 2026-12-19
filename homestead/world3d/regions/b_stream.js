@@ -1,4 +1,5 @@
-/* b_stream: chapter two. I go down the west slope to the water. Willows, a ford, a fish weir, and a man who has been
+/* b_stream: chapter two. It opens with the first person I meet (STORY.md 19): down the ridge, toward the bells and the
+   smoke I saw at first light, a woman who keeps goats is leaning on the gate of the pen. Then I go down the west slope to the water. Willows, a ford, a fish weir, and a man who has been
    saying one thing to the stream for a long time. I learn to read water (broken is shallow, smooth is deep, fish hold on
    the line between), to cross it three ways, to mend a weir, and to leave the old fish. A heron, a night, and in the
    morning I can see the bed of the stream. See STORY.md and BUILD.md (chapter 2). The words are new, in VOICE.md's ear. */
@@ -11,6 +12,7 @@ import { MAP, hgt, streamX } from '../world/map.js';
 import { M, box, cyl, ball, shade2, vary, paintMat, made, INKTHIN } from '../world/paint.js';
 import { makeFire } from '../world/fire.js';
 import { heron, fishFill, reeds, stone, wonderGlow } from './bc/forms.js';
+import { woods } from './a_woods.js';
 
 /* ---- where things are. North is -z and the stream runs north; the far bank is the west one (-x) */
 const sx = streamX, wy = z => hgt(sx(z), z) + 0.6, Y = hgt, D = 8;                  /* D: the ring waits this long for me to find my own way */
@@ -184,7 +186,7 @@ const R = {
   weave: { set: 'b_woven', take: 'the willow withies', sfx: [['cloth_1', 0.3, 0.7], ['cloth_1', 0.26, 0.8, 0.4], ['splash_1', 0.1, 1.4, 0.7]], say: "In front of one stake, behind the next. In front, behind. The water finds the weave and leans on it, and the weave leans back." },
   wall: { set: 'b_stoned', sfx: [['arc_stone_2', 0.3, 0.7], ['b_splash_2', 0.24, 1, 0.2], ['arc_stone_1', 0.22, 0.8, 0.8]], do: a => a.carry(null), say: "I set it in the gap, and another on it, and chink the corners with small ones. It is ugly. The water does not mind ugly." }
 };
-const QN = { house: 'Who built the round house, and who let it fall?', orrin: 'Why does the water not show him?', them: 'Who was I so sure about?',
+const QN = { her: 'Why does the morning come through her?', house: 'Who built the round house, and who let it fall?', orrin: 'Why does the water not show him?', them: 'Who was I so sure about?',
   bend: 'Why does a stream build one bank and eat the other?', drift: 'What hangs dead grass in a tree, with the stream so far below?', cases: 'What builds itself a house of sand, under a stone in a stream?', prints: 'What walks into the pool on feet like these, and does not walk out?' };
 const northP = () => HOUSE;
 const crossed = (f, api) => {
@@ -195,9 +197,9 @@ const crossed = (f, api) => {
 };
 
 region('b_stream', {
-  chapter: 2, title: 'The stream', zone: 'b', founders: ['orrin'],
+  chapter: 2, title: 'The stream', zone: 'b', founders: ['tamsin', 'orrin'],
   start: { place: 'out', x: GATE[0] - 2.4, z: GATE[1] + 0.2, yaw: 1.35, phase: 'afternoon' },
-  canon: ['b_seen', 'sleeves', 'b_drank', 'b_readWater', 'b_over', 'b_cross_ford', 'b_far', 'b_met', 'b_withy', 'b_woven', 'b_gap_withy', 'b_seamRead', 'b_seam_seam', 'b_asked', 'shed_grievance', 'b_lifted', 'b_fishDone', 'fishLeft', 'heronStay', 'b_night', 'sleptWillow', 'b_dawn', 'sense_water', 'hands_cracked', 'grow_bench', 'clue_4', 'clue_6'],
+  canon: ['goatsIn', 'latched', 'gone', 'b_seen', 'sleeves', 'b_drank', 'b_readWater', 'b_over', 'b_cross_ford', 'b_far', 'b_met', 'b_withy', 'b_woven', 'b_gap_withy', 'b_seamRead', 'b_seam_seam', 'b_asked', 'shed_grievance', 'b_lifted', 'b_fishDone', 'fishLeft', 'heronStay', 'b_night', 'sleptWillow', 'b_dawn', 'sense_water', 'hands_cracked', 'grow_bench', 'clue_4', 'clue_6'],
   glyphs: {
     riffle: '<path d="M5 13l4-3 4 3 4-3 4 3 4-3 4 3 4-3"/><path d="M7 22l4-3 4 3M21 22l4-3 4 3"/><path d="M9 31c3-2 6 2 9 0s6-2 9 0"/>',
     seam: '<path d="M7 7c4 8 4 18 0 26"/><path d="M14 7c4 8 4 18 0 26"/><path d="M23 5v30" stroke-dasharray="3 3"/><path d="M33 13a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0zM32 27a2 2 0 1 1-4 0a2 2 0 1 1 4 0z"/>',
@@ -292,6 +294,28 @@ region('b_stream', {
     { id: 'b_look', at: LOOK, r: 3, when: f => !!f.b_far, say: f => ["From this slab the whole valley runs north. The round house is at the end of it, the size of my thumbnail.", f.b_dawn ? "A bench by the door. From here it is one pale line." : "It is a long way to carry water. Somebody did."] }
   ],
   steps: [
+    /* ---- the first person: down the ridge, toward the bells and the smoke. She is at the gate, and the goats are loose */
+    { id: 'b_bells', t: 'keeper', near: 6.5, need: ['go down toward the smoke', 'bells, and a fire that is not mine'], label: 'Go down the ridge, toward the bells.',
+      enter: api => api.write(api.f('foxFed') ? "I go down. Behind me, at her own distance, the fox comes too." : "I go down. My feet are slower than they need to be."),
+      say: ["A round pen of old posts, grey as driftwood, and a low shed with grass growing on its roof. The smoke comes from a small fire by the shed.",
+        "And leaning on the gate, a woman in a straw hat, watching me come the way she would watch weather.", "Someone. My heart is going so hard I can hear it."] },
+    { id: 'b_tamsin', why: 'she is watching me come', page: { say: f => [{ say: "You came down the top way. Most things do." }, "Her voice is ordinary. It is the edges of her that are not. Where the morning comes round her, it comes a little way through.",
+        f.foxFed ? { say: "And you have a shadow. A red one. Do not feed her twice, or you will never be alone again." } : f.barefoot ? { say: "Bare feet, already. The ground will like that." } : { say: "Still in the boots, I see. That is all right. They come off when they come off." }],
+      choices: [
+        ['Ask who she is', { say: ["\"Who are you?\"", { say: "Tamsin. I keep the goats. Or they keep me, we never settled it." }, { say: "You do not have to know anything yet. It comes through the hands first." }] }],
+        ['Ask what happened', { say: ["\"What happened? Out there. Before the woods.\"", "She looks at the goats a while before she answers.", { say: "What happens to people who forget they are animals. It was loud, and it is over. Do not go looking for it." }] }],
+        ['Say nothing', { set: 'shed_control', say: ["I say nothing. I find I do not need her to explain. She nods, as if that were the right answer.", { say: "Good. Most want it all written down." }] }]] } },
+    { id: 'b_gate', t: 'gate', need: ['latch the gate', 'a goat goes through any gate that is not shut'], label: 'Latch the gate behind the goats.', delay: D, wait: 1, set: 'latched', ask: 'her',
+      enter: api => { api.set('goatsIn'); api.write(["She whistles once, low. The loose goats lift their heads off the slope and come trotting in, bells going, as if it had been their idea.", { say: "The gate, if you would. Shut it behind them, every time, that is the whole of keeping goats." }]); },
+      sfx: [['creak_2', 0.3, 0.9], ['latch_1', 0.4, 1, 0.9], ['latch_1', 0.3, 0.8, 1.7]], do: () => woods.latch(),
+      say: ["I swing the gate shut and drop the latch. She tips her chin at a second latch, low down, near the ground. I drop that one too.", { say: "Twice. One latch is a puzzle to a goat. Two is a wall." }, "The gate holds. A goat leans on it, to make sure."] },
+    { id: 'b_hook', need: ['go down to the water', 'the trail goes on, down into the valley'], page: { say: [{ say: "Go on down to the water. He is at the stream, where he always is. He will not say much." }, { say: "Do not let that fool you. And do not eat anything in these woods you cannot name." }, "She lifts her chin toward the valley."],
+      choices: [['Look where she points', {}]] } },
+    { id: 'b_see', t: 'stream', look: 0.3, label: '', set: 'gone', do: api => api.swell(0.07, 8, 2.5),
+      say: "Far down, where the valley folds, a thread of light. The stream. The sound I woke to has a shape now." },
+    { id: 'b_back', t: 'keeper', look: 0.34, label: 'Look back.', wait: 1, do: api => woods.ring(api),
+      say: f => ["When I turn back, the gate is latched and the goats are chewing, and no one is leaning on it. Her little fire is out.", "No footprints in the dew but mine. On the gatepost a small bell is still swinging, in no wind at all.",
+        f.shed_control ? "I do not call after her. The questions I did not ask weigh less than I thought they would." : "I nearly call after her. I do not know what name I would use."] },
     /* ---- down the west slope */
     { id: 'b_leave', auto: 2.2, wait: 1, need: ['go down to the water', 'he is at the stream, she said. where he always is'],
       say: ["West of the pen the ridge lets go, and a path worn by feet goes down through long grass toward the sound of water.", "I go down. It is easier than choosing."] },

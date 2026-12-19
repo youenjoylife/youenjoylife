@@ -2,9 +2,10 @@
    The save is version 3 (chapter, day and phase added). A version 2 save is read and carried forward; it is not deleted. */
 import { QS, INSTANT } from './base.js';
 
-/* HOME: the main way in (VISION.md): each visit opens on a choice of paths, drops into the one chosen, and ends at the
-   fire pit. ?story plays the old chapters from the start, with their own save; ?ch=N is the debug start into them. */
-export const HOME = !QS.has('ch') && !QS.has('story');
+/* HOME: the visit and its choice of paths (VISION.md), kept for later and reached only with ?paths (core/home.js,
+   regions/p_fire.js). The story is the main game again (STORY.md 19): tap to begin starts chapter one; ?ch=N is the
+   debug start into a chapter. */
+export const HOME = QS.has('paths') && !QS.has('ch');
 const KEY = HOME ? 'homestead.world3d.home.v1' : 'homestead.world3d.v3', KEY2 = HOME ? '' : 'homestead.world3d.v2';
 const fresh = () => ({ v: 3, ch: 1, step: null, f: {}, signs: [], asked: [], seen: {}, taught: {}, held: { R: null, L: null }, place: null, pos: null, day: 1, phase: 'afternoon' });
 export let S = fresh();

@@ -51,7 +51,7 @@ function begin(fresh) {
   if (G.started) return; if (fresh) { first = start(true, dbg); homeBoot(); }
   G.started = true; soundStart({ hrtf: Q.level >= 2 });
   $('title').classList.add('gone'); $('mute').style.display = 'block'; $('view').style.display = 'block';
-  if (HOME) setTimeout(homeBegin, G.instant ? 0 : 1200);          /* the main way in: a visit opens on the choice of paths (core/home.js) */
+  if (HOME) setTimeout(homeBegin, G.instant ? 0 : 1200);          /* ?paths: a visit opens on the choice of paths (core/home.js), kept for later */
   else setTimeout(() => goStep(first), G.instant ? 0 : 1500);
 }
 $('title').addEventListener('click', () => begin(false));
@@ -103,7 +103,7 @@ window.__w3d = {
   get ch() { return S.ch; }, get phase() { return S.phase; }, get day() { return S.day; }, get sense() { return sense(); }, get growth() { return grow.count(); },
   get founders() { return founderList(); }, solved, get vision() { return G.vision || null; }, get visionK() { return U.uVision.value; }, get loaded() { return loaded(); },
   get talk() { return G.talk ? G.talk.who : null; }, get quiet() { return !!(G.page && G.page.quiet); }, get body() { return { bare: !!P.bare, quiet: !!P.quiet, load: !!P.load }; },
-  get home() { return homeState(); }, use(k) { const th = THINGS[k]; if (th) useThing(th); },
+  get home() { return homeState(); }, get mind() { return G.mind ? G.mind.n : 0; }, get trail() { return G.trail || null; }, get card() { return !!G.card; }, use(k) { const th = THINGS[k]; if (th) useThing(th); },
   get cues() { return shownCues(); }, get weather() { return weather(); }, get lift() { return U.uLift.value; }, get steps() { return STEPS.map(s => s.id); },
   /* for the system tests only: the api a region is handed, a way to add a region, and a way to be somewhere at once */
   api, region, warp(x, z, place) { stopWalk(); if (place && place != G.place) enter(place, { x, z, veil: false }); else { P.x = x; P.z = z; } if (here().outdoor) { landNear(P.x, P.z); groundFollow(P.x, P.z, true); } regionsNear(true); refreshView(); },

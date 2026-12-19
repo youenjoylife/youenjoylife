@@ -1,4 +1,4 @@
-/* The main way in (VISION.md, "How we build it", step 1), by touch on an emulated iPhone 13:
+/* ?paths, the visit model kept for later (VISION.md, "How we build it", step 1), by touch on an emulated iPhone 13:
    a fresh visit wakes by the ring of stones, the choice of paths floats up (at most three and the leaf), a "not yet"
    path answers gently, the kindling drops me into the fire path, which is played to its take-it-outside card (the three
    woods tried one by one on the way), then home: the woodpile appears and the visit closes quietly. Then the page is

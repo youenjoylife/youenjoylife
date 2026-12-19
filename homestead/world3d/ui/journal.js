@@ -21,6 +21,15 @@ export function write(lines, then) {
 }
 export const journalBusy = () => J.busy;
 export function hush() { jbox.classList.remove('on'); }
+/* a thought, not a line: the loud mind (core/mind.js). Shown only while nothing is being written; it fades by itself,
+   and the next written line simply replaces it */
+export function think(text) {
+  if (J.busy || G.page || G.ended) return false;
+  clearTimeout(J.fade); jbox.classList.add('on');
+  const p = document.createElement('p'); p.className = 'mind'; p.textContent = text; jin.replaceChildren(p);
+  J.fade = setTimeout(() => { if (!J.busy && !G.page && !G.ended) { jbox.classList.remove('on'); } }, G.instant ? 3500 : 6500);
+  return true;
+}
 function nextLine() {
   const l = J.q.shift();
   if (l == null) { J.busy = G.busy = false; clearTimeout(J.fade); J.fade = setTimeout(() => { if (!J.busy && !G.ended && !G.page) jbox.classList.remove('on'); }, 9000); return; }

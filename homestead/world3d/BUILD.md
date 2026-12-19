@@ -156,9 +156,10 @@ Shared flags are unprefixed and listed here; everything else is private to its c
 
 | Flag(s) | Set by | Read by |
 |---|---|---|
-| `barefoot` `booted` `sharp` `sleptFire` `sleptPines` `foxStay` `foxHand` `banked` `out_` `cairnFixed` `hand` | ch 1 | all; `h` (boots by the ring, how the fire is laid); T3 visits |
+| `barefoot` `booted` `sharp` `sleptFire` `sleptPines` `foxStay` `foxHand` `foxFed` `banked` `out_` `pineNight` `smoky` `relit` `cairnFixed` `hand` | ch 1 | all; `h` (boots by the ring, how the fire is laid); T3 visits. `foxFed`: the fox follows at a distance in ch 2 (a_woods draws her) |
+| `latched` `goatsIn` `gone` | ch 2 opening (Tamsin at the pen, moved from ch 1 by STORY.md 19) | `e`, `g`, visits |
 | `ch1` .. `ch8` | engine | paths, landmarks, visits |
-| `shed_control` (Tamsin) | ch 1 (silence), T3 visit, or `g` | `g`, `h`, visits |
+| `shed_control` (Tamsin) | ch 2 opening (silence), T3 visit, or `g` | `g`, `h`, visits |
 | `shed_grievance` (Orrin) | `b` | `g`, `h`, visits |
 | `shed_fear` (Ilse) | `c` | `g`, `h`, visits |
 | `shed_harmony` (Fenn) | `d` | `g`, `h`, visits |

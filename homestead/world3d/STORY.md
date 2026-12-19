@@ -192,20 +192,27 @@ books: "Let go, and go in." The page turns. Begin again is offered, quietly.
 
 Where they went, and where I am going, is not said.
 
-## 11. What is in chapter 1 now (so later stages match it)
+## 11. What is in chapter 1 now (so later stages match it; reworked to section 19)
 
+- **No people.** I wake in a world gone dark, alone. The doe, small birds, the fox, loose goats far off. At first light
+  someone else's smoke goes up far down the ridge, and nobody comes. Tamsin is met at the start of chapter 2.
+- **The loud mind** (`core/mind.js`): twelve short thoughts of fear, shown dim and unsteady in the journal's place when
+  I am idle or sitting, quiet while my hands are busy, never the same twice in a row, fewer by morning.
 - **Verbs taught, once each:** look, walk, touch, pick up and carry, use a held thing, combine two held things,
   read a sign, sit still. After that the ring and its few words are trusted.
-- **Signs:** deer tracks, a broken twig, wind in the grass, dusk rising from the valley, smoke direction,
-  stillness, the sound of water. Two more only for sharper senses: lichen (after the first night), warm ground
-  (bare feet only).
-- **Seeds planted:** the open hand (tree, ring stone, gatepost), the child's cairn and painted pebble, the circle
-  of logs, the tools left under the stone, "I have slept here before", the mushroom ring, the gathering place not
-  yet seen, the stream as a thread of light, Tamsin's "he is at the stream".
-- **Flags later stages may read:** `barefoot` or `booted`, `sleptFire` or `sleptPines`, `foxStay` or `foxHand`,
-  `banked` or `out_`, `shed_control`, `sharp`.
+- **Signs:** deer tracks, a broken twig, wind in the grass, three woods (punky sulks, pine flares, apple holds), dusk
+  rising from the valley, smoke direction, stillness, the sound of water. Two more only for sharper senses: lichen,
+  warm ground (bare feet only).
+- **Choices seen later:** the night's wood (apple: a coal bed at dawn, `banked`; pine: a cold grey ring, `out_`
+  `pineNight`; punky: smoke all night and the fox stays out past it, `smoky`); the fox (`foxStay`, `foxHand`, or
+  `foxFed`: she follows at a distance into chapter 2 and Tamsin remarks on her); where I sleep (`sleptFire`, or
+  `sleptPines`: dry, and the doe crosses the meadow at first light).
+- **Seeds planted:** the open hand (tree, ring stone; the gatepost in chapter 2), my palm fitting it (the one
+  curiosity), the child's cairn and painted pebble, the tools left under the stone, the bread in my pocket, the
+  stream as a sound, someone else's smoke.
+- **The quiet end:** my own fire again, the loud thoughts gone quiet, and the take-it-outside card (dismissable).
 - **Open questions in the book:** what happened before the woods, who cut the hand, who stacked the cairn, why my
-  hands know, who sat round the fire, how she knows me.
+  hands know, who sat round the fire, whose fire that is down the ridge.
 
 ## 12. For stage 2
 

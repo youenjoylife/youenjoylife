@@ -1,23 +1,25 @@
-/* Plays all of chapter one by touch on an emulated iPhone 13, from the title card to the empty gate: wakes in the woods,
-   looks round with a finger drag, walks by tapping, touches the mark, carries a stone to the little cairn, folds two
-   held things together, reads the signs, makes the fire, sits still for the fox, chooses where to sleep, takes the boots
-   off (or not), and goes down to the bells. Fails on any console error, page error or failed request, on two prompts
-   shown at once, and on more than three choices. Screenshots go to SHOTS (outside the repo by default).
+/* Plays chapter one by touch on an emulated iPhone 13, from the title card into the first steps of chapter two: wakes in
+   a world gone dark, looks round with a finger drag, walks by tapping, touches the mark, carries a stone to the little
+   cairn, folds two held things together, reads the signs, makes the fire, learns three woods, gives the fire pine for
+   the night, sits still for the fox and shares the bread, sleeps under the pines, takes the boots off (or not), sees
+   loose goats and someone else's smoke far off, puts away the take-it-outside card, and goes on into chapter two, where
+   the first person is met at the gate. Fails on any console error, page error or failed request, on two prompts shown
+   at once, on more than three choices, on any founder seen in chapter one, if the loud mind never speaks, or if the fox
+   that was fed does not follow into chapter two. Screenshots go to SHOTS/ch1v2 (outside the repo).
      node homestead/world3d/tests/play.js
      W3D_Q=3            pin the quality level (0..3); W3D_Q=auto lets the page scale itself
-     W3D_PICK=0|1|2     which choice to take where there is one (the third falls back to the last). Default 0.
      W3D_SPEED=3        how fast the world's clock runs (software rendering is slow)
      W3D_RM=1           ask for reduced motion
      W3D_SHOTS=/dir     where to save screenshots
    The driver itself is play() in tests/lib.js, shared with every chapter's test. */
 const { launch, open, play, begin, shot, sleep, close, SHOTS } = require('./lib.js');
-const PICK = +(process.env.W3D_PICK || 0), DIR = SHOTS + '/play';
-const BUILT = require('fs').readFileSync(require('path').join(__dirname, '../regions/built.js'), 'utf8'), FILES = ['a_woods', 'b_stream', 'c_caves', 'd_terraces', 'e_gathering', 'f_meadow', 'g_shedding', 'h_end'];
-let LAST = 1; while (LAST < 8 && new RegExp(FILES[LAST] + ':\\s*1').test(BUILT)) LAST++;
+const DIR = SHOTS + '/ch1v2';
 /* the moments worth a picture: a step id, and how long to let it settle first */
-const PICS = { look: 2500, walk: 1500, carve: 1200, edge: 1500, stone: 3500, cairn: 1200, grass: 1500, fluff: 1200, fold: 1500, tracks: 2000, trail1: 2500, twig: 1500, trail2: 3000, layT: 4000, twigs: 1200, wood: 1500, flat: 1500, drill1: 1500, wind: 2500, drill2: 1500,
-  dusk: 7000, smoke: 6000, sit: 2000, still: 3000, fox: 6000, foxGo: 2500, heart: 4000, bed: 2500, dawn: 3500, boots: 4000, bells: 5000, meet: 2500, gate: 2500, hook: 3500, see: 1500, back: 2500, last: 1200 };
-
+const PICS = { look: 2500, carve: 1200, edge: 1500, stone: 3500, fold: 1500, tracks: 2000, twig: 1500, trail2: 3000, wood: 1500, drill1: 1500, wind: 2500, woods: 3000, dusk: 7000,
+  night: 3000, sit: 2000, still: 3000, fox: 6000, foxGo: 4000, bed: 2500, dawn: 3500, boots: 4000, goats: 3000, smokeFar: 3000, quiet: 3000, card: 1, last: 1200,
+  b_bells: 3000, b_tamsin: 2500, b_gate: 2500, b_back: 2500, b_leave: 2500 };
+/* the choices: pine for the night (a cold grey ring at dawn), share the bread (the fox follows), sleep under the pines (the doe at first light) */
+const CHOOSE = { night: 1, fox: 2, bed: 1, boots: 0, b_tamsin: 2 };
 (async () => {
   const browser = await launch(), page = await open(browser, ''), errors = page.errors;
   const fail = async msg => { await shot(page, 'zz_fail', DIR); throw new Error(msg + '\n' + errors.join('\n')); };
@@ -29,20 +31,30 @@ const PICS = { look: 2500, walk: 1500, carve: 1200, edge: 1500, stone: 3500, cai
   const snd = await page.evaluate(() => window.__w3d.audio); console.log('audio after the first tap:', snd);
   if (snd != 'running') await fail('the audio context is not running after the first tap: ' + snd);
 
-  const r = await play(page, { pick: PICK, pics: PICS, shots: DIR });
-  await sleep(3500); await shot(page, 'end', DIR);
-  const end = await page.evaluate(() => ({ quiet: document.getElementById('quiet').textContent, open: [...document.querySelectorAll('#open li')].map(l => l.textContent), signs: window.__w3d.signs, flags: window.__w3d.flags, founders: window.__w3d.founders, loaded: window.__w3d.loaded }));
+  const seenCh1 = new Set(), trail = []; let mind = 0;
+  const r = await play(page, { choose: CHOOSE, pics: PICS, shots: DIR, until: w => w.id == 'b_slope', each: w => {
+    if (w.ch == 1) { w.fv.forEach(id => seenCh1.add(id)); mind = Math.max(mind, w.mind); }
+    if (w.ch == 2 && w.trail && w.trail.on) trail.push(w.trail.d);
+  } });
+  await sleep(2500); await shot(page, 'ch2_slope', DIR);
+  const end = await page.evaluate(() => ({ asked: window.__w3d.asked, signs: window.__w3d.signs, flags: window.__w3d.flags, founders: window.__w3d.founders, mind: window.__w3d.mind, body: document.body.innerText }));
   console.log('order:', r.order.join(' '));
-  console.log('signs:', end.signs.join(' ')); console.log('questions:', end.open.join(' | ')); console.log('lowest fps (software rendering):', r.minFps.toFixed(1), ' most draw calls:', r.maxCalls);
-  for (const s of ['w_tracks', 'w_twig', 'w_wind', 'w_dusk', 'w_smoke', 'w_still', 'w_water']) if (!end.signs.includes(s)) throw new Error('sign not read: ' + s);
-  /* with only chapter one built the walk ends at its own card; with more built (regions/built.js) it runs on to the last of them */
-  if (LAST == 1) { if (end.open.length != 6) throw new Error('expected six open questions, got ' + end.open.length); if (!/Chapter One ends here/.test(end.quiet)) throw new Error('no end card'); }
-  else { if (end.open.length < 6) throw new Error('expected at least six open questions, got ' + end.open.length); if (!end.quiet.trim()) throw new Error('no end card'); for (let n = 2; n <= LAST; n++) if (!end.flags['ch' + n]) throw new Error('chapter ' + n + ' was not finished'); }
-  if (!end.flags.gone || !end.flags.latched || !(end.flags.sleptFire || end.flags.sleptPines)) throw new Error('the morning did not happen: ' + JSON.stringify(end.flags));
+  console.log('choices:', r.choices.map(c => c.join(': ')).join(' | '));
+  console.log('signs:', end.signs.join(' ')); console.log('questions:', end.asked.join(' ')); console.log('lowest fps (software rendering):', r.minFps.toFixed(1), ' most draw calls:', r.maxCalls);
+  console.log('loud mind, thoughts in chapter one:', mind, ' fox seen following in chapter two:', trail.length, 'times, at', trail.slice(0, 6).join(' '), 'm');
+  for (const s of ['w_tracks', 'w_twig', 'w_wind', 'w_woods', 'w_dusk', 'w_smoke', 'w_still', 'w_water']) if (!end.signs.includes(s)) throw new Error('sign not read: ' + s);
+  if (end.asked.length < 6) throw new Error('expected at least six questions asked, got ' + end.asked.join(' '));
+  if (seenCh1.size) throw new Error('a founder was seen in chapter one: ' + [...seenCh1].join(' '));
   if (!end.flags.ch1) throw new Error('the last step did not set ch1');
+  if (!end.flags.pineNight || !end.flags.out_ || !end.flags.foxFed || !end.flags.sleptPines || !end.flags.a_apple) throw new Error('the choices were not kept: ' + JSON.stringify(end.flags));
+  if (!end.flags.latched || !end.flags.gone || !end.flags.shed_control) throw new Error('Tamsin was not met at the start of chapter two: ' + JSON.stringify(end.flags));
+  const order = r.order.join(' ');
+  if (!/foxGo.*bed.*dawn.*boots.*goats.*smokeFar.*card.*last.*b_bells.*b_tamsin.*b_gate/.test(order)) throw new Error('chapter one did not run in its order: ' + order);
+  if (mind < 1) throw new Error('the loud mind never spoke in chapter one');
+  if (!trail.length) throw new Error('the fox that was fed did not follow into chapter two');
   if (!end.founders.some(f => f.id == 'tamsin')) throw new Error('Tamsin is not a founder');
-  if (/[\u2013\u2014]/.test(await page.evaluate(() => document.body.innerText))) throw new Error('a dash on the page');
+  if (/[\u2013\u2014]/.test(end.body)) throw new Error('a dash on the page');
   if (errors.length) throw new Error(errors.join('\n'));
   await browser.close(); close();
-  console.log('PASS: chapter one played by touch from waking in the woods to the empty gate, no console errors');
+  console.log('PASS: chapter one played by touch, alone, from waking to the card; the fed fox followed into chapter two, where Tamsin was met; no console errors');
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });

@@ -35,7 +35,7 @@ let shared = null;
 /* an iPhone 13 page with touch, the page loaded and waiting at its title card. query: the address flags, without the "?".
    Tests run with no handwriting and a faster clock unless the query says otherwise.
    o: server (else one is started and shared), ctx (reuse a context, to keep its save), keep (true: do not add ?nosave),
-      home (true: the main way in, a visit and its paths; else ?story, the chapters from the start) */
+      home (true: ?paths, the visit and its paths kept for later; else the story from chapter one, the main game) */
 exports.open = async (browser, query = '', o = {}) => {
   const { devices } = require('playwright');
   const server = o.server || shared || (shared = await exports.serve());
@@ -43,7 +43,7 @@ exports.open = async (browser, query = '', o = {}) => {
   exports.watch(page); page.cdp = await ctx.newCDPSession(page); page.server = server; page.ctx = ctx;
   const q = new URLSearchParams(query); if (!q.has('instant')) q.set('instant', ''); if (!q.has('speed')) q.set('speed', process.env.W3D_SPEED || '3');
   if (!q.has('q') && process.env.W3D_Q != 'auto') q.set('q', process.env.W3D_Q || '2'); if (!o.keep && !q.has('ch')) q.set('nosave', '');
-  if (!o.home && !q.has('ch')) q.set('story', '');          /* the old chapter flow from the start; o.home: the main way in (tests/home.js) */ if (process.env.W3D_RM) q.set('rm', '');
+  if (o.home) q.set('paths', '');          /* the visit and its paths (tests/home.js); without it, the story */ if (process.env.W3D_RM) q.set('rm', '');
   await page.goto(server.url + '/index.html?' + q.toString().replace(/=(&|$)/g, '$1'));
   await page.waitForFunction(() => window.__w3d && document.getElementById('title').classList.contains('on'), null, { timeout: 90000 });
   return page;
@@ -63,7 +63,9 @@ exports.shot = async (page, name, dir = SHOTS) => { fs.mkdirSync(dir, { recursiv
 /* what the page says of itself */
 const state = page => page.evaluate(() => {
   const w = window.__w3d, L = document.getElementById('label'), r = L.getBoundingClientRect(), T = document.getElementById('teach'), t = w.target();
-  return { id: w.stepId, ended: w.ended, started: w.started, t, busy: w.busy, walking: w.walking, moving: w.player.moving, page: w.page, quiet: w.quiet, place: w.place, ch: w.ch, phase: w.phase, vision: w.vision, talk: w.talk,
+  const C = document.getElementById('outside'), cb = document.getElementById('outback').getBoundingClientRect();
+  return { card: w.card && C.classList.contains('on') ? { x: cb.left + cb.width / 2, y: cb.top + cb.height / 2 } : null, fv: w.founders.filter(f => f.visible).map(f => f.id), trail: w.trail, mind: w.mind, flags: w.flags,
+    id: w.stepId, ended: w.ended, started: w.started, t, busy: w.busy, walking: w.walking, moving: w.player.moving, page: w.page, quiet: w.quiet, place: w.place, ch: w.ch, phase: w.phase, vision: w.vision, talk: w.talk,
     fps: w.fps, info: w.info, lying: w.lying, label: L.classList.contains('on') ? { x: r.left + r.width / 2, y: r.top + r.height / 2, text: L.textContent } : null, teach: T.classList.contains('on') ? T.textContent : '',
     buttons: [...document.querySelectorAll('#choices.on button')].map(b => { const q = b.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2, text: b.textContent }; }) };
 });
@@ -86,7 +88,7 @@ exports.begin = async (page, fresh) => {
 exports.play = async (page, o = {}) => {
   const errors = exports.watch(page), vp = page.viewportSize(), choose = o.choose || {}, ways = o.ways || {}, pics = o.pics || {}, say = o.log === false ? () => {} : console.log;
   const out = { order: [], minFps: 99, maxCalls: 0, choices: [] }, seen = {}; let last = '', since = Date.now(), tries = 0, turn = 0;
-  const fail = async msg => { try { await exports.shot(page, 'zz_fail'); say(JSON.stringify(await state(page))); } catch (e) {} throw new Error(msg + '\n' + errors.join('\n')); };
+  const fail = async msg => { try { await exports.shot(page, 'zz_fail', o.shots); say(JSON.stringify(await state(page))); } catch (e) {} throw new Error(msg + '\n' + errors.join('\n')); };
   await exports.begin(page);
   const ids = await page.evaluate(() => window.__w3d.steps), at = id => ids.indexOf(id), goal = typeof o.until == 'string' ? at(o.until) : -1;
   if (typeof o.until == 'string' && goal < 0) throw new Error('no such step: ' + o.until);
@@ -100,6 +102,8 @@ exports.play = async (page, o = {}) => {
     if (w.label && w.teach) await fail('two prompts at once: "' + w.label.text + '" and "' + w.teach + '"');
     if (w.label && w.buttons.length) await fail('two prompts at once: "' + w.label.text + '" and a page of choices');
     if (w.buttons.length > 3) await fail('more than three choices at ' + w.id);
+    if (o.each) o.each(w);
+    if (w.card) { await sleep(o.cardWait || 1500); if (o.pics && o.pics.card && !seen.card) { seen.card = 1; await exports.shot(page, 'card', o.shots); } await tap(page, w.card.x, w.card.y); await sleep(900); continue; }
     if (pics[w.id] && !seen[w.id]) { seen[w.id] = 1; await sleep(pics[w.id]); await exports.shot(page, w.id, o.shots); continue; }
     if (Date.now() - since > (o.stuck || 150000)) await fail('stuck at step ' + w.id);
     const t = w.t; if (!t) { await sleep(300); continue; }

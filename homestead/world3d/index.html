@@ -76,6 +76,9 @@ canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-a
 #choices button{font:20px/1.2 var(--hand);color:var(--cream);background:rgba(58,40,23,.62);border:1px solid rgba(255,213,138,.5);border-radius:22px;min-height:46px;padding:9px 18px;cursor:pointer;text-align:left}
 #choices button:active{background:rgba(120,70,30,.7)}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#jin p.mind{font-size:.8em;text-align:center;font-style:italic;letter-spacing:.03em;color:rgba(214,220,236,.7);text-shadow:0 1px 3px rgba(10,6,10,.9);animation:jfade 1.2s ease-out,mshake 2.6s ease-in-out 1.2s infinite}
+@keyframes mshake{0%,100%{transform:translate(0,0) rotate(0)}20%{transform:translate(.5px,-.4px) rotate(-.2deg)}45%{transform:translate(-.4px,.3px)}70%{transform:translate(.3px,.5px) rotate(.15deg)}}
+@media (prefers-reduced-motion:reduce){#jin p.mind{animation:none}}
 #jin p.say{color:#e4ebff;font-style:italic;text-shadow:0 0 14px rgba(200,210,255,.4),0 1px 4px rgba(20,12,20,.8)}
 #jin p.sign{color:var(--glow);font-style:italic;display:flex;align-items:center;gap:10px}
 .gly{width:1.7em;height:1.7em;flex:none}

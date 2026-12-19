@@ -318,3 +318,13 @@ The owner: "Because it's a game, it has to have a good story attached to it." Th
 - **Choices with consequences I can see:** at most 3 ways, each changes something visible later (the fire I built well keeps a bed of coals at dawn; the wood I wasted leaves me cold; the animal I fed follows me; the path I took leaves a different view).
 - **Fun and engaging:** something new every minute or two (a sound, an animal, a discovery, a choice); small surprises; nothing long without a reason to look.
 - Learning stays: the three woods burning differently, the wonder facts, the why, and an optional take-it-outside card at a chapter's quiet end.
+
+## 20. More magical, more mystical (owner direction)
+
+The owner: "more magical, mystical."
+
+- The world glows a little more than it should: light that pools and breathes, motes that drift toward what matters, a soft halo on things touched by attention, colours that deepen when I am still.
+- Small impossible moments, never explained and never threatening: the fire answers my breath; a ring of mushrooms hums when I stand in it; water runs uphill for one breath; leaves fall upward at dusk; the doe's tracks glow faintly before I have learned to read them; birdsong that seems to finish my thought.
+- Stillness is rewarded with wonder: sitting long enough makes the world shimmer and reveal one hidden thing.
+- Sound carries the magic: a held tone under the wind, chimes that are almost birds, the land's low hum when something is right.
+- Restraint: it stays felt and ambiguous; the game never says magic is real. One strong moment beats ten small ones.

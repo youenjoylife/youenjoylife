@@ -100,7 +100,7 @@ function reveal(kind, key, p, to, def) {
   stir(1); swell(0.03, 6, 3); birdChime([p[0], p[1] + 1.2, p[2]], 0.04);
   if (def && def.hum) warmHum(0.04, 3.5);
   /* my eyes go to it, gently, unless something else is holding them (and my own look always wins) */
-  if (kind != 'path' && !G.lookAt) { R.look = G.lookAt = { p: [p[0], p[1] + (kind == 'ring' ? 0.1 : 0), p[2]] }; R.lookT = 5; }
+  if (kind != 'path' && !G.lookAt) { R.look = G.lookAt = { p: [p[0], p[1] + (kind == 'ring' ? 0.1 : 0), p[2]] }; R.lookT = 9; }
   R.sign = def && def.sign && !S.signs.includes(def.sign) ? def.sign : null;
 }
 function pick() {

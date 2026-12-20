@@ -155,7 +155,7 @@ is the place `'out'`; it belongs to chapter one, has no bounds, and nobody else 
 
 ### What `api` gives
 
-`place enter sit rise lie veil goTo` · `hold drop has carry turn touch squash` · `f set read` · `run sync write finish` · `sfx sfxAt loop emit bed swell chime owl humTo voice pim` ·
+`place enter sit rise lie veil goTo` · `hold drop has carry turn touch squash` · `f set read` · `run sync write finish` · `sfx sfxAt loop emit bed swell chime owl humTo warmHum birdChime voice pim` ·
 `ringing memory bell` · `puff wobble wash buzz glowSlot light` · `eyesShut wakeEyes facing` · `setMood strike heldModel` ·
 `after(sec, fn)` · `S G P cam U` · `MAP ZONES PATHS FX FZ hgt pathX streamX zoneAt water grow` · `founder talk faces` ·
 `clock phase sleep vision drawnTrail` · `sense calm` · `solved zoneTest` · `rain hail starLine STARS` ·
@@ -174,6 +174,8 @@ Every source stands somewhere. The listener is the camera, so a sound can be tur
 - `api.loop(name, vol, fadeSec)`: a bed with no place (the wide wind).
 - `api.swell(peak, holdSec, riseSec)`: the low pad under a strange moment. Keep `peak` under 0.1.
 - `api.chime()` plays when a sign is learned (the engine does this). `api.owl([x, y, z])`. `api.bell([x, y, z], vol, hz)` is one small bell.
+- `api.warmHum(vol, holdSec)` is the land's low warm hum when something is right (a fire catching; the engine plays it when a puzzle is solved). `api.birdChime([x, y, z], vol)` is a chime that is almost a bird. The held tone under the wind is the engine's own (world/magic.js): it swells with stillness.
+- Magic (STORY.md 20, world/magic.js), imported directly: `hidden({ id, kind: 'ring' | 'glyph' | 'path', at: () => [x, y, z], to, reach, when, sign, hum })` names one thing stillness shows near here (about twelve seconds with no input, outdoors, once; elsewhere the land offers a ring or a path by itself). `wave(x, z, k, speed)` sends the shimmer out over the land from a spot, and `stir(k)` swells the held tone: for a chapter's one impossible moment. Keep it to one strong moment a chapter, never explained.
 - `api.ringing(vol, fadeSec)` is the ringing in my ears, and `api.memory(peak, holdSec, riseSec)` the low sound of what happened. Use both rarely.
 
 Indoors the engine muffles the world and adds a small room reverb; pass `near: true` for a sound that is in the room

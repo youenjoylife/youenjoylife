@@ -29,10 +29,10 @@ for (const k of K) sky.cur[k] = MOODS.woods[k].clone();
 export function setMood(name, secs = 6) { if (!MOODS[name]) return; sky.name = name; sky.secs = Math.max(0.01, secs); sky.ramp = secs > 0.5 ? 0 : 1; if (secs <= 0.02) updateSky(1e3, 0); }
 
 const dome = new THREE.Mesh(new THREE.SphereGeometry(480, 32, 20), new THREE.ShaderMaterial({
-  uniforms: { ...U, uTop: { value: C('#000') }, uMid: { value: C('#000') }, uLow: { value: C('#000') }, uMoon: { value: new THREE.Vector3(0.25, 0.4, -1).normalize() }, uMoonR: { value: 0.135 }, uMoonA: { value: 1 } },
+  uniforms: { ...U, uTop: { value: C('#000') }, uMid: { value: C('#000') }, uLow: { value: C('#000') }, uMoon: { value: new THREE.Vector3(0.25, 0.4, -1).normalize() }, uMoonR: { value: 0.135 }, uMoonA: { value: 1 }, uHaze: { value: 0 } },
   side: THREE.BackSide, depthWrite: false, depthTest: false,
   vertexShader: `varying vec3 vD;void main(){vD=position;vec4 p=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.);gl_Position=p.xyww;}`,
-  fragmentShader: `varying vec3 vD;uniform vec3 uTop,uMid,uLow,uMoon,uSunDir,uGlowCol;uniform float uTime,uWarm,uMoonR,uMoonA;
+  fragmentShader: `varying vec3 vD;uniform vec3 uTop,uMid,uLow,uMoon,uSunDir,uGlowCol;uniform float uTime,uWarm,uMoonR,uMoonA,uHaze,uBreath;
 ${NOISE}
 void main(){
   vec3 d=normalize(vD);
@@ -42,6 +42,10 @@ void main(){
   vec3 c=mix(uLow,uMid,smoothstep(-.02,.26,hs));c=mix(c,uTop,smoothstep(.2,.72,hs));
   float sd=max(dot(normalize(d.xz),normalize(uSunDir.xz)),0.);
   c+=uGlowCol*pow(sd,6.)*(1.-smoothstep(0.,.42,d.y))*.55;
+  /* at night a slow luminous river of haze across the sky, drifting, a little brighter on a still night */
+  if(uHaze>0.){float b=dot(d,vec3(.42,.3,-.86));float band=exp(-b*b*5.);
+    float hn=noise(d.xz*4.2+vec2(uTime*.006,0.))*.62+noise(d.xy*9.-vec2(0.,uTime*.004))*.38;
+    c+=mix(vec3(.5,.46,.82),vec3(.95,.82,.9),hn)*band*smoothstep(.35,.85,hn+band*.3)*smoothstep(-.02,.3,d.y)*uHaze*(.42+.08*uBreath*sin(uTime*.23));}
   /* the moon, far too big, with soft seas */
   float a=acos(clamp(dot(d,uMoon),-1.,1.));float R=uMoonR;
   vec3 mx=normalize(cross(uMoon,vec3(0.,1.,0.)));vec3 my=cross(mx,uMoon);vec2 q=vec2(dot(d,mx),dot(d,my))/R;
@@ -184,5 +188,6 @@ export function updateSky(dt, t) {
     if (L.gone && u.uA.value < 0.02) { outdoors.remove(L.m); L.m.geometry.dispose(); L.m.material.dispose(); lines.splice(i, 1); } }
   ridges.forEach(r => r.material.uniforms.uCol.value.copy(c[r.userData.mood]));
   clouds.children[0].material.uniforms.uCol.value.copy(c.cloud); clouds.rotation.y = t * 0.0018 * U.uWind.value;
+  su.uHaze.value = Math.max(0, Math.min(1, sky.star) - 0.4) * (1 + 0.5 * U.uCalm.value);
   su.uMoonR.value = 0.135 * (1 + 0.13 * U.uQuiet.value + 0.05 * U.uWarm.value);
 }

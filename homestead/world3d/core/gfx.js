@@ -8,19 +8,26 @@ export const U = {
   uFogK: { value: 0.0105 }, uFirePos: { value: new THREE.Vector3(0, 0.5, 0) }, uFire: { value: 0 }, uFireCol: { value: C('#ffb060') },
   uPlayer: { value: new THREE.Vector3() }, uFP: { value: 1 },
   uBow: { value: 0 }, uQuiet: { value: 0 }, uHead: { value: new THREE.Vector2(0, -1) },
-  uDeep: { value: 0 }, uVision: { value: 0 }, uVisPt: { value: new THREE.Vector3() }, uLift: { value: 0 }      /* colour deepened by a changed eye; a vision; where the trees lean to; the dark given shape */
+  uDeep: { value: 0 }, uVision: { value: 0 }, uVisPt: { value: new THREE.Vector3() }, uLift: { value: 0 },
+  uCalm: { value: 0 }, uPool: { value: 0 }, uBreath: { value: RM ? 0 : 1 }, uMagic: { value: 0 }, uMagicPt: { value: new THREE.Vector4(0, -99, 0, 0) }      /* world/magic.js: stillness, the light that pools, its breathing, the shimmer that runs out over the land */
+  /* colour deepened by a changed eye; a vision; where the trees lean to; the dark given shape */
 };
 /* shared GLSL: the uniforms, the fire's reach, and the pastel fog */
 export const COMMON = `
-uniform float uTime,uWarm,uWind,uFogK,uFire,uFP,uBow,uQuiet,uDeep,uVision,uLift;uniform vec2 uHead;
-uniform vec3 uSunDir,uShadow,uLight,uFogCol,uGlowCol,uFirePos,uFireCol,uPlayer,uVisPt;
+uniform float uTime,uWarm,uWind,uFogK,uFire,uFP,uBow,uQuiet,uDeep,uVision,uLift,uCalm,uPool,uBreath,uMagic;uniform vec2 uHead;
+uniform vec3 uSunDir,uShadow,uLight,uFogCol,uGlowCol,uFirePos,uFireCol,uPlayer,uVisPt;uniform vec4 uMagicPt;
 float fireAt(vec3 wp){vec3 L=uFirePos-wp;return uFire/(1.+dot(L,L)*.045);}
 vec3 applyFog(vec3 c,vec3 wp){
   vec3 v=wp-cameraPosition;float d=length(v);
   float f=1.-exp(-d*d*uFogK*uFogK);f*=mix(1.,.5,smoothstep(0.,45.,wp.y));
   float g=pow(max(dot(normalize(v.xz),normalize(uSunDir.xz)),0.),3.);
   float l=dot(c,vec3(.3,.55,.15));
-  c=mix(vec3(l),c,1.+.42*uDeep);c+=(vec3(.2,.21,.3)*(1.-smoothstep(0.,.5,l)))*uLift;
+  c=mix(vec3(l),c,1.+.42*uDeep+.34*uCalm);c*=1.+uCalm*.05;
+  /* light that pools on the land in soft warm patches, and breathes */
+  if(uPool>0.){float pl=sin(wp.x*.12+sin(wp.z*.071)*2.3)*sin(wp.z*.14+sin(wp.x*.053)*1.9);
+    pl=smoothstep(.2,.95,pl)*(1.-uBreath*.35+uBreath*.35*sin(uTime*.31+wp.x*.017+wp.z*.011));c+=c*uGlowCol*pl*uPool*.2;}
+  /* the shimmer that runs out over the land when it shows me something */
+  if(uMagic>0.){float md=length(wp.xz-uMagicPt.xz)-uMagicPt.w;float mw=exp(-md*md*.18);c+=(uGlowCol*.3+c*.3)*mw*uMagic;}c+=(vec3(.2,.21,.3)*(1.-smoothstep(0.,.5,l)))*uLift;
   if(uVision>0.){vec3 t=mix(vec3(.2,.26,.13),vec3(1.,.8,.42),smoothstep(.05,.75,l+.06*sin(wp.x*.35+wp.z*.27${RM ? '' : '+uTime*.5'})));c=mix(c,t,uVision*.62);}
   return max(mix(c,mix(uFogCol,uGlowCol,g*.5),clamp(f,0.,1.)),0.);}
 `;

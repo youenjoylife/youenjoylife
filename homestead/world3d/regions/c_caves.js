@@ -12,6 +12,7 @@ import { P } from '../core/player.js';
 import { MAP, hgt, streamX } from '../world/map.js';
 import { M, box, cyl, ball, shade2, vary, paintMat, made, INKTHIN } from '../world/paint.js';
 import { makeFire } from '../world/fire.js';
+import { hidden, stir } from '../world/magic.js';
 import { bats, stone, bluff, caveShell, daylight, paleRing, pebbleFill, mossOn, wonderGlow } from './bc/forms.js';
 
 /* ---- where things are. Outdoors: the cave mouth faces west, at the end of the east woods path */
@@ -30,7 +31,9 @@ const WHO = ['tamsin', 'orrin', 'ilse', 'fenn', 'marta', 'cade', 'sable', 'oona'
 const MOSS = [36.5, -2.4], ANTS = [27.2, -6.9], FIR = [58.8, -4.2], BREATH = [60.4, CV[1] - 1.6], KNOB = [299.8, 1.6];
 const WONDER = [{ p: [MOSS[0], Y(...MOSS) + 1.1, MOSS[1] - 0.5], seen: 'c_sawMoss' }, { p: [ANTS[0], Y(...ANTS) + 0.45, ANTS[1]], seen: 'c_sawAnts', when: f => !f.c_rain }, { p: [FIR[0] - 0.5, Y(...FIR) + 1.0, FIR[1] + 0.5], seen: 'c_sawFir', when: f => !f.c_rain },
   { p: [BREATH[0], Y(...BREATH) + 0.4, BREATH[1]], seen: 'c_sawBreath', when: f => f.c_dawn }, { p: [KNOB[0], 0.22, KNOB[1]], seen: 'c_sawKnob', place: 'cave', when: f => f.c_met }];
-const C = { ringOn: false, vs: -1, vt: 0, batT: -1 }, an = { pack: 0 };
+const C = { ringOn: false, vs: -1, vt: 0, batT: -1, warm: 0 }, an = { pack: 0 };
+/* what stillness shows here (world/magic.js): the pale ring, ringed again in small lights, and a low hum in it */
+hidden({ id: 'c_ring', kind: 'ring', at: () => [RING[0], Y(...RING), RING[1]], reach: 12, hum: true });
 let fire = null, vfire = null, lamp = null, day = null, bat = null;
 
 function build(api) {
@@ -143,7 +146,7 @@ function build(api) {
   api.bed('c', [['loop_wind_1', 0.16, 0.8]]); api.bed('cave', [['c_drips_1', 0.1, 0.7]]);
   api.heldModel('the dry tinder', b => { for (let i = 0; i < 5; i++) b.add(box(0.09, 0.006, 0.02), M(rr(-0.02, 0.02), 0.03 + i * 0.008, rr(-0.02, 0.02), 0, rnd() * 3, rr(-0.3, 0.3)), vary(i % 2 ? '#e6dcc4' : '#c9b47a', 0.06)); }, { pos: [0, 0.03, -0.04] });
   api.heldModel('the flat stone', b => b.add(ball(1, 1), M(0, 0.02, 0, 0, 0.4, 0, 0.09, 0.03, 0.075), vary('#a39a8c', 0.08), { round: true }), { two: true, pos: [-0.14, 0.04, -0.1] });
-  C.glow = [0, 1].map(i => api.glowSlot(...(i ? [1, 0.86, 0.6] : [0.9, 0.9, 0.82])));
+  C.glow = [0, 1].map(i => api.glowSlot(...(i ? [1, 0.86, 0.6] : [0.9, 0.9, 0.82]))); C.warmGlow = api.glowSlot(1, 0.66, 0.36);
 
   /* ---- things to look closer at, outdoors. All still, all baked into the region's two meshes. Made last, so nothing
      made before them moves */
@@ -434,7 +437,8 @@ region('c_caves', {
     { id: 'c_in2', if: () => G.place != 'cave', t: 'c_mouthT', delay: D, label: 'Go into the cave.', wait: 1, need: ['look into the dark', 'I can see further in than I could'], do: api => api.enter('cave', { x: DOOR[0] + 1.3, z: DOOR[1], yaw: -Math.PI / 2 }),
       say: "I go in. I do not stop in the mouth to let my eyes catch up. They are already there." },
     { id: 'c_shapeS', t: 'c_wallT', delay: D, label: 'Look at the far wall.', sign: 'c_shape', set: 'c_shape', wait: 1, need: ['look into the dark', 'I can see further in than I could'], do: api => api.swell(0.07, 8, 2.5),
-      say: ["The dark is not empty. It is just not showing off.", "On the far wall, beside the store, hands. Pressed in ochre and in ash, dozens, at every height. Large ones. One no bigger than a leaf.", "I do not put my hand on any of them. They are not asking. {note:the dark kept this the whole time. I only had to stop asking it for light}"] },
+      say: ["The dark is not empty. It is just not showing off.", "On the far wall, beside the store, hands. Pressed in ochre and in ash, dozens, at every height. Large ones. One no bigger than a leaf.", "I do not put my hand on any of them. They are not asking.", () => { C.warmAt = G.t; stir(1.5); },
+        "I hold my palm near the small one, not touching. The ochre is warm. The rock round it is cold.", "When I take my hand away it is only paint. {note:the dark kept this the whole time. I only had to stop asking it for light}"] },
     { id: 'c_bye', talk: { who: 'ilse', mood: 'low', say: f => [
         f.shed_fear ? { say: "Enough. I turned the word over all night. I did not count. Not once. I do not know what I did with the time." } : { say: "The pears were there all along. Behind the beans. I will sleep tonight. Well. I will lie down." },
         f.mushroom ? { say: "You have leaves in your hair, and your mouth is dry. I can hear it. I am not going to ask. Drink from the box." } : f.mushroomAsked ? { say: "You asked. Most do not ask. They are certain right up until they are not." } : { say: "The scraps go to Fenn. Fish heads, the outer leaves. She has a heap for it, and a great many feelings about it." },
@@ -478,6 +482,13 @@ region('c_caves', {
       if (C.batT > 1 && any && t > (C.flapAt || 0)) { C.flapAt = t + 0.3; api.sfxAt('cloth_1', [60 + Math.random() * 3, CY + 2, CV[1] + (Math.random() - 0.5) * 4], 0.16, 2.2 + Math.random() * 0.6, 0, { ref: 3 }); }
       if (!any && C.batT > 3) C.batT = -1; }
     wonderGlow(C.wonder, WONDER, f, P, G.place, t, on && here && !night && !(f.c_rain && !f.c_dry));
+    /* the one impossible thing in the cave: the ochre hands warm, and glow, while my palm is near them */
+    { const wd = Math.hypot(P.x - WALL[0], P.z - WALL[1]), near = inside && !!f.c_shape && wd < 3.2 && api.facing([WALL[0], 1.3, WALL[1]]) < 0.7;
+      const k = C.warmAt && G.t - C.warmAt < 12 && wd < 4.5 ? 1 : near ? 0.55 : 0;
+      if (C.warmAt && !C.hummed) { C.hummed = 1; api.warmHum(0.05, 3); api.swell(0.04, 5, 2); }
+      C.warm += (k - C.warm) * Math.min(1, dt * (k > C.warm ? 0.9 : 0.5));
+      C.marks.material.uniforms.uGlowAdd.value = 0.2 + 0.3 * C.warm * (RM ? 1 : 0.88 + 0.12 * Math.sin(t * 1.2));
+      C.warmGlow(WALL[0] - 0.25, 1.15, WALL[1] - 0.2, inside ? 0.32 * C.warm * (RM ? 1 : 0.85 + 0.15 * Math.sin(t * 1.2)) : 0, 520); }
     air(api, f, t, on, here, inside, night, dusk);
   }
 });

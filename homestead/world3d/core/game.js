@@ -11,7 +11,7 @@ import { cam, firstPerson, refreshView } from './camera.js';
 import { handPop, heldModel, strike, carry, reach, took, put, turn, cycle, hitHand, joinHands, pulseHeld, matOfHeld, handsInfo } from './hands.js';
 import { buzz, bloom, puff, wobble, wash, glowSlot, eyesShut, wakeEyes, touch, pat, squash, matOf, FB } from './feedback.js';
 import { showCues, ring, showMark, refreshGlyphs } from './cues.js';
-import { sfx, sfxAt, loop, emit, sounds, preload, humTo, swell, chime, owl, setRoom, ringing, memory, bell, voice, pimSound } from '../audio/audio.js';
+import { sfx, sfxAt, loop, emit, sounds, preload, humTo, swell, chime, owl, setRoom, ringing, memory, bell, voice, pimSound, warmHum, birdChime } from '../audio/audio.js';
 import { write, hush, SIGNS, journalBusy, placeJournal, skipLine } from '../ui/journal.js';
 import { setNeed, hideNeed } from '../ui/need.js';
 import { page } from '../ui/page.js';
@@ -40,7 +40,7 @@ export function region(id, def) { const r = Object.assign({ id, chapter: 1 }, de
 /* ---- what a region is handed. Each region gets its own copy with solid, leaf and group (see define) */
 const lights = [], beds = {}, surfs = [], walls = [];
 export const api = {
-  S, G, P, cam, U, place, PLACES, write, sfx, sfxAt, loop, emit, swell, chime, owl, puff, wobble, wash, buzz, glowSlot, setMood, heldModel, strike, humTo, ringing, memory, bell, eyesShut, wakeEyes, facing: p => facing(p),
+  S, G, P, cam, U, place, PLACES, write, sfx, sfxAt, loop, emit, swell, chime, owl, puff, wobble, wash, buzz, glowSlot, setMood, heldModel, strike, humTo, warmHum, birdChime, ringing, memory, bell, eyesShut, wakeEyes, facing: p => facing(p),
   f: k => !!S.f[k], set: (k, v = 1) => { S.f[k] = v; }, read: id => S.signs.includes(id), has: id => has(id), turn, touch, squash, handsInfo, FB,
   hold, drop, enter, sit, rise, lie, veil, run, sync, finish, goTo,
   after(sec, fn) { return setTimeout(fn, INSTANT ? Math.min(sec * 1000, 120) : sec * 1000 / G.speed); },
@@ -455,7 +455,7 @@ export function updateGame(dt, t) {
   if (G.started && !G.ended && s && !G.doing && !G.frozen && !G.vision) {
     const p = tg && tp(tg);
     if (s.solve) {
-      if (!busy && (G.solveCheck || t - (G.solveAt || 0) > 1)) { G.solveCheck = false; G.solveAt = t; const w = checkSolve(s, api); if (w) { const i = G.si; G.doing = true; G.hint = null; run(val(s.done, S.f, api), () => { G.doing = false; advance(i); }); } }
+      if (!busy && (G.solveCheck || t - (G.solveAt || 0) > 1)) { G.solveCheck = false; G.solveAt = t; const w = checkSolve(s, api); if (w) { const i = G.si; G.doing = true; G.hint = null; warmHum(0.045); run(val(s.done, S.f, api), () => { G.doing = false; advance(i); }); } }
       if (!G.doing && s.hint && !busy) { G.hintT = (G.hintT || 0) + dt; if (G.hintT > s.hint.after && !G.hint) G.hint = hintThing(s, THINGS, shown, P); if (G.hint && !shown(G.hint)) G.hint = null; }
     }
     else if (s.page || s.talk || s.sleep) {}

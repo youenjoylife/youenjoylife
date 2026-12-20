@@ -15,6 +15,7 @@ import { buildLandmarks, updateLandmarks } from './world/landmarks.js';
 import { updateWeather, weather } from './world/weather.js';
 import { grow } from './world/gathering.js';
 import { motes } from './world/motes.js';
+import { updateMagic, magicState } from './world/magic.js';
 import { bakeStatic } from './world/props.js';
 import { here, PLACES } from './core/places.js';
 import { P, walk, moveWalker, poseWalker, stopWalk } from './core/player.js';
@@ -80,7 +81,7 @@ function frame(now) {
   for (const r of REGIONS) if (r.built && r.update && (r.near || r.chapter == 1)) r.update(dt, t, r.api);
   if (pl.update) pl.update(dt, t, api);
   updateVision(dt, t, api); updateInk(dt); updateFounders(dt, t);
-  updateGame(dt, t); warmLight(t, flick); updateSky(dt, t); updateWater(dt, S.f); updateWeather(dt, t, out); updateLandmarks(dt, t, drawn, camera);
+  updateGame(dt, t); warmLight(t, flick); updateSky(dt, t); updateWater(dt, S.f); updateWeather(dt, t, out); updateLandmarks(dt, t, drawn, camera); updateMagic(dt, t);
   if (out) { const fx = -Math.sin(cam.yaw), fz = -Math.cos(cam.yaw); updateGrass(P.x, P.z, fx, fz); motes.material.uniforms.uCenter.value.set(P.x + fx * 9, P.z + fz * 9); }
   stepFeedback(dt); stepMark(dt); stepInput();
   { const e = pl.ear || ZERO; camera.getWorldDirection(fwd); listen(camera.position.x + e[0], camera.position.y, camera.position.z + e[1], fwd.x, fwd.y, fwd.z); }   /* my ears go where my eyes go */
@@ -103,7 +104,7 @@ window.__w3d = {
   get ch() { return S.ch; }, get phase() { return S.phase; }, get day() { return S.day; }, get sense() { return sense(); }, get growth() { return grow.count(); },
   get founders() { return founderList(); }, solved, get vision() { return G.vision || null; }, get visionK() { return U.uVision.value; }, get loaded() { return loaded(); },
   get talk() { return G.talk ? G.talk.who : null; }, get quiet() { return !!(G.page && G.page.quiet); }, get body() { return { bare: !!P.bare, quiet: !!P.quiet, load: !!P.load }; },
-  get home() { return homeState(); }, get mind() { return G.mind ? G.mind.n : 0; }, get trail() { return G.trail || null; }, get card() { return !!G.card; }, use(k) { const th = THINGS[k]; if (th) useThing(th); },
+  get home() { return homeState(); }, get magic() { return magicState(); }, get mind() { return G.mind ? G.mind.n : 0; }, get trail() { return G.trail || null; }, get card() { return !!G.card; }, use(k) { const th = THINGS[k]; if (th) useThing(th); },
   get cues() { return shownCues(); }, get weather() { return weather(); }, get lift() { return U.uLift.value; }, get steps() { return STEPS.map(s => s.id); },
   /* for the system tests only: the api a region is handed, a way to add a region, and a way to be somewhere at once */
   api, region, warp(x, z, place) { stopWalk(); if (place && place != G.place) enter(place, { x, z, veil: false }); else { P.x = x; P.z = z; } if (here().outdoor) { landNear(P.x, P.z); groundFollow(P.x, P.z, true); } regionsNear(true); refreshView(); },

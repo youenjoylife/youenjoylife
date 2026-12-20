@@ -18,6 +18,7 @@ import { outdoors } from '../world/sky.js';
 import { makeFire } from '../world/fire.js';
 import { motes } from '../world/motes.js';
 import { aim, mossOn, wonderGlow } from './bc/forms.js';
+import { hidden, wave, stir } from '../world/magic.js';
 
 /* ---- where things are. North is -z; the valley is to the west (-x); the trail is pathX(z) */
 const at = p => ({ x: p[0], z: p[1] });
@@ -26,6 +27,8 @@ const KID = { x: pathX(23.5) + 1.7, z: 23.5 }, STONE = { x: pathX(23.5) + 0.95, 
 const SEEP = at(MAP.seep), GTUFT = { x: pathX(19.5) + 1.4, z: 19.6 }, TRACKS = { x: pathX(13.6) - 0.5, z: 13.6 };
 const ROCK = at(MAP.rock), TWIG = { x: pathX(-2.5) + 1.0, z: -2.5 }, DEER = { x: pathX(-11.5) + 0.3, z: -11.5 };
 export { FX, FZ };
+/* what stillness shows here (world/magic.js): a ring of small lights round the pale mushrooms under the oldest trees */
+hidden({ id: 'a_ring', kind: 'ring', at: () => [-5.2, hgt(-5.2, 42.6), 42.6], reach: 13, sign: 'w_still' });
 const WIND = [0.8, 0.6];                                              /* the way the grass leans: away from the valley */
 const SEAT = { x: FX - WIND[0] * 2.7, z: FZ - WIND[1] * 2.7 }, UPWIND = [FX - WIND[0] * 2.05, FZ - WIND[1] * 2.05];
 const TUFT = { x: FX - 1.0, z: FZ + 3.0 }, DEADFALL = { x: FX + 3.6, z: FZ + 2.4 }, SNAG = { x: FX + 2.9, z: FZ - 3.6 }, FLAT = { x: FX + 1.25, z: FZ - 1.05 };
@@ -454,7 +457,7 @@ region('a_woods', {
       hint: { after: 6, a: 'tuft', b: 'a_flag2' }, clue: "{note:what does the wind lean on, all day, every day?}" },
     { id: 'drill2', t: 'ring', stand: UPWIND, why: 'grass leans away from the wind: kneel with your back to it', label: 'Spin it again, back to the wind.', sfx: [['cloth_1', 0.12, 2.2], ['cloth_1', 0.12, 2.3, 0.3], ['cloth_1', 0.12, 2.4, 0.6], ['blow_1', 0.2, 0.7, 1.4], ['fire_catch_1', 0.4, 1, 2.3]],
       take: ['the spindle', 'the hearth board'], set: 'lit', mood: ['ember', 9], do: () => { G.litAt = G.t + 2.2; },
-      say: ["I kneel with my back to the valley, my body between the wind and the notch.", "Smoke. More smoke. Then, in the black dust, a coal no bigger than a lentil.", "I tip it into the nest and breathe on it, long and slow. The nest thinks about it.", "Then it is fire.", "The twigs take it from the grass. Now it wants something to eat."] },
+      say: ["I kneel with my back to the valley, my body between the wind and the notch.", "Smoke. More smoke. Then, in the black dust, a coal no bigger than a lentil.", "I tip it into the nest and breathe on it, long and slow. The nest thinks about it.", "Then it is fire.", () => { G.breathAt = G.t; }, "It breathes back. Once. Warm, on my face.", "The twigs take it from the grass. Now it wants something to eat."] },
     /* ---- three woods, three fires (from the fire path, regions/p_fire.js): find the one that holds */
     { id: 'woods', label: '', need: ['feed the fire', 'three pieces of wood by the ring. they do not look alike'], solve: { apple: f => f.a_apple },
       enter: api => { G.lookAt = { p: [FX, Y(FX, FZ) + 0.3, FZ] }; api.write(["By the ring, three pieces of wood. Grey and crumbly. Pale and split. Dark and heavy.", "{note:weigh each one in my hand. knock it on a stone. listen}"]); },
@@ -543,7 +546,13 @@ region('a_woods', {
     if (f.lit && !G.litAt && !G.fireSnd && want > 0) { G.fireSnd = true; G.fireGrow = want; }
     if (!G.litAt || G.t > G.litAt) G.fireGrow = (G.fireGrow || 0) + (want - (G.fireGrow || 0)) * Math.min(1, dt * (G.fireRate || (want > (G.fireGrow || 0) ? 0.45 : 0.3)));
     const flick = RM ? 1 : 0.86 + 0.09 * Math.sin(t * 11.3) + 0.05 * Math.sin(t * 23.7 + 1.3) + 0.04 * Math.sin(t * 5.1), fg = G.fireGrow || 0;
-    fire.userData.set(fg, flick, t, camera);
+    /* the one impossible thing in these woods: the new fire breathes back at me, once. In, a little; then out, warm */
+    let br = 1;
+    if (G.breathAt && G.litAt) { const u = (G.t - Math.max(G.breathAt, G.litAt + 0.4)) / 2.6;
+      if (u >= 0 && !G.breathed) { G.breathed = 1; const k = 0.55; wave(FX, FZ, 1, 4.5); stir(1.4); api.warmHum(0.055, 2.4); api.swell(0.035, 3, 1.5);
+        for (const a of [0.3, 0.5, 0.7]) api.puff(FX + (P.x - FX) * a * k, Y(FX, FZ) + 0.7 + a * 0.5, FZ + (P.z - FZ) * a * k, 'spark', 4); }
+      if (u >= 0 && u < 1) br = u < 0.3 ? 1 - 0.4 * Math.sin(u / 0.3 * Math.PI) : 1 + (RM ? 0.3 : 0.75) * Math.sin((u - 0.3) / 0.7 * Math.PI); }
+    fire.userData.set(fg * br, flick * (0.6 + 0.4 * br), t, camera);
     smoke.visible = fg > 0.02 || (G.smokeX || 0) > 0.02 || (!!f.dawn && !!(f.banked || f.smoky || f.relit)); smoke.material.uniforms.uA.value = f.dawn ? (f.smoky && !f.relit ? 0.85 : 0.35) : 0.3 + 0.5 * Math.min(fg, 1.2) + (G.smokeX || 0); smoke.material.uniforms.uPx.value = Q.px;
     farSmoke.visible = !HOME && !!f.dawn && !f.gone && G.place == 'out'; farSmoke.material.uniforms.uA.value = 0.6;
     if (api.S.ch == 1 && !HOME) mindTick(MIND, f, { gap: f.dawn ? 30 : 16 });

@@ -170,6 +170,39 @@ export function chime(v = 0.055) {
     [[1, 1, 2.4], [2.004, 0.42, 1.7], [2.99, 0.2, 1.1], [1.5, 0.3, 2.0]].forEach(([m, a, d], i) => { const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = base * m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * a, t + 0.012 + i * 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g); g.connect(SND.near); o.start(t); o.stop(t + d + 0.1); });
   } catch (e) {}
 }
+/* ---- the land's own voices (STORY.md 20). All of them are very quiet, and none of them is ever sharp. */
+/* a held tone under the wind: three soft sines a fifth and an octave apart, each breathing at its own slow pace, behind a
+   closed filter. Set its level every frame or so; it eases there. It is meant to be felt more than heard. */
+export function held(v) {
+  const c = SND.ctx; if (!c) return;
+  try {
+    if (!SND.held) { if (v <= 0) return; const g = SND.held = c.createGain(); g.gain.value = 0; const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 700; f.Q.value = 0.5; f.connect(g); g.connect(SND.master); g.connect(SND.airWet);
+      [[146.83, 1], [220.4, 0.6], [293.9, 0.32], [440.6, 0.07]].forEach(([hz, a], i) => { const o = c.createOscillator(), og = c.createGain(); o.type = 'sine'; o.frequency.value = hz; og.gain.value = a; o.connect(og); og.connect(f); o.start();
+        const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = 0.037 + i * 0.023; lg.gain.value = a * 0.5; l.connect(lg); lg.connect(og.gain); l.start(); });
+      SND.heldV = 0; }
+    if (Math.abs(v - SND.heldV) > 0.0006) { SND.heldV = v; SND.held.gain.setTargetAtTime(v, c.currentTime, 1.4); }
+  } catch (e) {}
+}
+/* a chime that is almost a bird: two or three quick notes that slide like a song and then ring on like a small bowl.
+   From where it is, if pos is given. */
+export function birdChime(pos, v = 0.035) {
+  const c = SND.ctx; if (!c) return;
+  try { const out = c.createGain(); out.gain.value = 1; if (pos) { const p = panner(pos, 6, false); out.connect(p); p.connect(SND.world); } else out.connect(SND.near);
+    const t0 = c.currentTime + 0.03, base = 1568 * rnd(0.97, 1.05), n = Math.random() < 0.5 ? 2 : 3, up = Math.random() < 0.5;
+    for (let i = 0; i < n; i++) { const t = t0 + i * rnd(0.11, 0.16), hz = base * (up ? [1, 1.26, 1.5][i] : [1.5, 1.19, 1][i]), o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(), g2 = c.createGain();
+      o.type = 'sine'; o2.type = 'sine'; o.frequency.setValueAtTime(hz * 0.94, t); o.frequency.exponentialRampToValueAtTime(hz, t + 0.05); o2.frequency.value = hz * 2.76; g2.gain.value = 0.12;
+      const d = i == n - 1 ? 1.6 : 0.5; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * (i == n - 1 ? 1 : 0.7), t + 0.012); g.gain.setTargetAtTime(0, t + 0.04, d / 4);
+      o.connect(g); o2.connect(g2); g2.connect(g); g.connect(out); o.start(t); o2.start(t); o.stop(t + d + 0.5); o2.stop(t + d + 0.5); }
+  } catch (e) {}
+}
+/* the land's low warm hum when something is right: a fire catching, a thing worked out. It rises slowly, holds, and goes */
+export function warmHum(v = 0.05, hold = 1.6) {
+  const c = SND.ctx; if (!c) return;
+  try { const t = c.currentTime + 0.02, g = c.createGain(), f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 520; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 0.9); g.gain.setTargetAtTime(0, t + 0.9 + hold, 0.9);
+    f.connect(g); g.connect(SND.master); g.connect(SND.wet);
+    [[110, 1], [164.8, 0.5], [220.3, 0.28], [329.9, 0.08]].forEach(([hz, a]) => { const o = c.createOscillator(), og = c.createGain(); o.type = 'sine'; o.frequency.value = hz * rnd(0.998, 1.002); og.gain.value = a; o.connect(og); og.connect(f); o.start(t); o.stop(t + hold + 6); });
+  } catch (e) {}
+}
 /* an owl, far off: two short soft notes and a longer one, falling a little */
 export function owl(pos, v = 0.16) {
   const c = SND.ctx; if (!c) return;

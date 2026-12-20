@@ -13,6 +13,7 @@ import { M, box, cyl, ball, shade2, vary, paintMat, made, INKTHIN } from '../wor
 import { makeFire } from '../world/fire.js';
 import { heron, fishFill, reeds, stone, wonderGlow } from './bc/forms.js';
 import { woods } from './a_woods.js';
+import { hidden, wave, stir } from '../world/magic.js';
 
 /* ---- where things are. North is -z and the stream runs north; the far bank is the west one (-x) */
 const sx = streamX, wy = z => hgt(sx(z), z) + 0.6, Y = hgt, D = 8;                  /* D: the ring waits this long for me to find my own way */
@@ -37,6 +38,11 @@ const ZS = -68.5, SILT = [sx(ZS) + 3.2, ZS], ZB = -117.7, BAR = [sx(ZB) - 4.2, Z
 const WONDER = [{ p: [SILT[0], wy(ZS) + 0.25, ZS], seen: 'b_sawBend', when: f => f.b_drank && !f.b_far }, { p: [BAR[0], Y(...BAR) + 0.25, BAR[1]], seen: 'b_sawBend', when: f => f.b_far }, { p: [DRIFT[0], Y(...DRIFT) + 0.7, DRIFT[1] + 0.4], seen: 'b_sawDrift', when: f => f.sleeves },
   { p: [CASES[0], wy(CASES[1]) + 0.3, CASES[1]], seen: 'b_sawCases', when: f => f.b_far }, { p: [LINE[0], Y(...LINE) + 0.5, LINE[1]], seen: 'b_sawLine', when: f => f.b_far }, { p: [PRINTS[0] + 0.8, Y(PRINTS[0] + 0.8, PRINTS[1]) + 0.2, PRINTS[1]], seen: 'b_sawPrints', when: f => f.b_far }];
 const B = {}, an = { limb: 0, basket: 0 };
+/* what stillness shows here (world/magic.js): a ring of small lights in the wet grass under the willow */
+hidden({ id: 'b_willow', kind: 'ring', at: () => [WIL[0] - 1.2, Y(WIL[0] - 1.2, WIL[1] + 0.8), WIL[1] + 0.8], reach: 12 });
+/* the one impossible thing at the water: the weir is whole, and for one breath the stream runs back up through it */
+const uphill = api => () => { api.water('b').back(WEIR[0], WEIR[1] + 2, 10, 2.8); wave(WEIR[0], WEIR[1], 0.7, 3); stir(1.4); api.warmHum(0.045, 2); api.swell(0.04, 3, 1.5); };
+const UPHILL = ["For one breath the water at the weir runs the other way. Back up, toward the hills.", "Then down again, the way it always goes."];
 let her = null, herT = null, fire = null;
 
 function build(api) {
@@ -349,8 +355,8 @@ region('b_stream', {
     { id: 'b_gap', need: ['close the gap in the weir', 'one gap, and the whole stream goes through it'], label: '',
       enter: api => api.write([{ say: "There is a hole in the near arm. Fish are not stupid. Close it how you like." }, "A gap a stride wide, where the weave has let go. The water goes through it like people through a door."]),
       solve: { withy: f => f.b_woven, stone: f => f.b_stoned }, hint: { after: 40, a: 'b_withies', b: 'b_gapW', c: 'b_rocks', d: 'b_gapS' }, clue: "{note:willow bends and weaves. stone only has to sit there}",
-      done: (f, api) => ({ set: ['b_gapDone', 'clue_4'], say: f.b_woven ? ["I tie off the last withy round the stake. The knot is done before I look at it.", { say: "That will see out the summer." }]
-          : ["The gap is shut. Behind the stones the water climbs a finger and goes quiet.", "I chink the last corner with gravel and stand back.", { say: "Stone. That will be there after the willow has rotted. Heavy way to be right." }] }) },
+      done: (f, api) => ({ set: ['b_gapDone', 'clue_4'], say: (f.b_woven ? ["I tie off the last withy round the stake. The knot is done before I look at it.", { say: "That will see out the summer." }]
+          : ["The gap is shut. Behind the stones the water climbs a finger and goes quiet.", "I chink the last corner with gravel and stand back.", { say: "Stone. That will be there after the willow has rotted. Heavy way to be right." }]).concat([uphill(api)], UPHILL) }) },
     /* a small puzzle: find where the fish hold. Below the weir, as he says; or (for someone who looked at the bend) in the slack inside it */
     { id: 'b_seam', label: '', solve: { seam: f => f.b_seamRead, slack: f => f.b_slackRead }, hint: { after: 10, a: 'b_seam', b: 'b_slack' }, clue: "{note:a fish does not fight the fast water. it waits beside it}",
       enter: api => api.write([{ say: "Now stand still and look below it. Do not look for fish. Look for the line." }, api.f('b_sawBend') ? "{note:fast water beside slow. I have seen that once already today}" : null]),

@@ -7,6 +7,7 @@ import { hgt, streamX } from './land.js';
 import { outdoors } from './sky.js';
 
 let mesh = null, low = 0, lowWant = 0;
+const REV = { x: 0, z: 0, r: 0, t: 99, off: 0 };
 const W = {
   get mesh() { return mesh; },
   x: streamX,                                             /* the middle of the stream at a z */
@@ -15,7 +16,9 @@ const W = {
   half: z => 3.4 - low * 1.5,                             /* half its width at the surface */
   over: (x, z) => Math.abs(x - streamX(z)) < 3.4 - low * 1.5 && hgt(x, z) < hgt(streamX(z), z) + 0.6 - low * 0.35,     /* is this spot under water */
   depth: (x, z) => Math.max(0, hgt(streamX(z), z) + 0.6 - low * 0.35 - hgt(x, z)),
-  low(k) { lowWant = clamp(k, 0, 1); },                   /* the evening drop: 0 full, 1 low */
+  low(k) { lowWant = clamp(k, 0, 1); },
+  back(x, z, r = 9, secs = 2.6) { REV.x = x; REV.z = z; REV.r = r; REV.t = 0; REV.secs = secs; },     /* for one breath the water here runs the other way */
+  get backing() { return REV.t < (REV.secs || 0); },                   /* the evening drop: 0 full, 1 low */
   get clear() { return mesh ? mesh.material.uniforms.uClear.value : 0; }
 };
 export const water = () => W;
@@ -23,17 +26,18 @@ export function buildWater() {
   const pos = [], uv = [], idx = []; let k = 0;
   for (let z = 130; z >= -230; z -= 3) { const x = streamX(z), w = 4.6, y = hgt(x, z) + 0.6; pos.push(x - w, y, z, x + w, y, z); uv.push(-1, z, 1, z); if (k) idx.push(k * 2 - 2, k * 2 - 1, k * 2, k * 2, k * 2 - 1, k * 2 + 1); k++; }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
-  mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: { ...U, uClear: { value: 0 }, uLow: { value: 0 } }, side: THREE.DoubleSide, transparent: true, depthWrite: false,
+  mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: { ...U, uClear: { value: 0 }, uLow: { value: 0 }, uRev: { value: new THREE.Vector3(0, 0, 1) }, uRevOff: { value: 0 } }, side: THREE.DoubleSide, transparent: true, depthWrite: false,
     vertexShader: `varying vec3 vW;varying vec2 vU;uniform float uLow;void main(){vU=uv;vec3 p=position;p.y-=uLow*.35;vW=p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
-    fragmentShader: `varying vec3 vW;varying vec2 vU;uniform float uClear;${COMMON}${NOISE}
+    fragmentShader: `varying vec3 vW;varying vec2 vU;uniform float uClear,uRevOff;uniform vec3 uRev;${COMMON}${NOISE}
 void main(){
   float d=length(vW-cameraPosition);
   /* far off: a thread of light */
   float s=.82+.18*sin(vW.z*.9+uTime*1.6);
   vec3 farc=mix(vec3(.62,.76,.86),vec3(1.,.97,.9),.45)*uLight*s+uGlowCol*.2;
   /* near: moving water. Broken where it is shallow (the riffles), smooth and dark in the pools */
-  vec2 q=vec2(vW.x*1.3,vW.z*.6+uTime*.55);
-  float rip=noise(q*2.2)*.6+noise(q*5.+vec2(0.,uTime*.8))*.4;
+  float rk=uRevOff==0.?0.:smoothstep(uRev.z,uRev.z*.35,length(vW.xz-uRev.xy));
+  vec2 q=vec2(vW.x*1.3,vW.z*.6+uTime*.55-rk*uRevOff);
+  float rip=noise(q*2.2)*.6+noise(q*5.+vec2(0.,uTime*.8-rk*uRevOff*1.45))*.4;
   float riff=smoothstep(.35,.8,sin(vW.z*.39+1.2)*.5+.5);
   float glint=smoothstep(mix(.74,.56,riff),.9,rip);
   vec3 deep=mix(vec3(.2,.34,.36),vec3(.36,.52,.5),riff)*mix(uShadow,uLight,.6);
@@ -56,4 +60,8 @@ export function updateWater(dt, f) {
   if (!mesh) return; const u = mesh.material.uniforms;
   u.uClear.value += ((f.sense_water ? 1 : 0) - u.uClear.value) * Math.min(1, dt * 0.3);
   low += (lowWant - low) * Math.min(1, dt * 0.15); u.uLow.value = low;
+  /* the water runs back for a breath (rate -0.55 where it was +0.55), then quietly catches itself up again */
+  if (REV.t < 99) { REV.t += dt; const on = REV.t < REV.secs; REV.off += on ? dt * 1.1 * Math.min(1, REV.t * 2, (REV.secs - REV.t) * 2) : -dt * 0.2; if (!on && REV.off <= 0) { REV.off = 0; REV.t = 99; }
+    u.uRev.value.set(REV.x, REV.z, REV.r); }
+  u.uRevOff.value = REV.off;
 }

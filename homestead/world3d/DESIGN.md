@@ -1,0 +1,83 @@
+# Homestead: design pillars and beat chart
+
+The one page every decision is checked against. STORY.md holds the world and people; VOICE.md the words; this holds
+what the game is for, how it should feel minute by minute, and what gets cut.
+
+## Three pillars
+
+Every feature, scene and line must serve at least one. If it serves none, it is cut.
+
+1. **Wonder.** The land is more alive than it should be. Looking closely is always rewarded.
+2. **Hands.** I learn by doing, with my hands, before anyone explains. The why comes after the try.
+3. **Letting go.** Fear, control, the need to know, the name, the boots, and finally the game itself are put down.
+
+## The big idea: the game lets go as I do
+
+Shedding is not told; it is played. The interface and my kit thin out chapter by chapter, so by the end there is
+only me, the land and the fire.
+
+| Ch | What I still have | What goes, quietly, during this chapter |
+|---|---|---|
+| 1 | Compass, hints, need line, the ring of words, the loud mind, boots, coat, pack, full journal lines | Nothing yet. The mind is loudest here |
+| 2 | All of the above | The compass needle starts to drift, then fades at the chapter's end ("I know where the water is now") |
+| 3 | No compass | Hints on request only; the automatic glow stops |
+| 4 | No automatic hints | The mind's thoughts thin to one or two per chapter |
+| 5 | Quieter mind | The pack is left at the gathering place; I can hold only what my hands can |
+| 6 | Hands only for carrying | The need line shortens to a word or two, then a glyph |
+| 7 | A glyph for a need line | Boots, coat and name put down; the need line stops; journal lines shorten |
+| 8 | Nothing | No ring, no words on screen until the very end. I already know |
+
+## The loop that is the twist
+
+What I make late is what I found early. Nobody explains it; the player realizes.
+
+| Found in chapter 1 | Made by me in chapter 8 |
+|---|---|
+| The open hand carved into the tree, the size of my palm | I carve it, the last thing I do before I let go |
+| The child's cairn I set a stone back on | Pim's game; I stack the first stone of it |
+| The old fire pit and its ring of stones | The fire I leave for whoever comes next |
+| The hidden hand drill | I hide it where I will find it |
+| Someone else's smoke far off at dawn | My own fire, seen from the ridge |
+
+## Emotional beat chart (the whole game)
+
+| Ch | Place, who | The feeling I should leave with | The one moment that carries it |
+|---|---|---|---|
+| 1 | The woods, alone | Fear softening into the first peace | Sitting by a fire I made, and the mind going quiet |
+| 2 | The stream, Tamsin then Orrin | Not alone after all; strange, wary relief | A person at a gate, solid in the middle, thin at the edges |
+| 3 | The caves, Ilse, traces of Pim | Safety, and the ache of something lost | A child's painted pebble left exactly where I will look |
+| 4 | The terraces, Fenn | Grief allowed, then growth | Soil that steams in my hands after the hail |
+| 5 | The gathering place, Marta and Cade | Belonging; building with many hands | The round house standing whole for one evening of work |
+| 6 | The high meadow, Sable and Oona | Awe; night as readable as day | The stars as a calendar, and an arrow never found |
+| 7 | Shedding, all of them briefly | Gratitude and loosening | Giving each skill back by doing it once, alone |
+| 8 | The old fire pit | Peace, recognition, release | Carving the hand. Then "Let go, and go in." |
+
+## Chapter 1, cut to its strongest ten minutes
+
+Something new every minute or two. Anything without a reason to look is cut.
+
+| Min | Beat | Pillar | Feeling |
+|---|---|---|---|
+| 0 to 1 | Wake in the dark; ringing ears; light comes back; the carved hand fits my palm | Wonder | Dread, then a strange pull |
+| 1 to 2 | The child's cairn, a stone set back; the mind is loud | Letting go (not yet) | Fear, small comfort |
+| 2 to 3 | Grass and fluff into a tinder nest; birds lift | Hands | Absorbed |
+| 3 to 4 | Tracks, a snapped twig, the doe | Wonder | Held breath |
+| 4 to 6 | The meadow and the old fire pit; the hidden drill; reading the wind; the ember | Hands | Effort, then a catch of hope |
+| 6 to 7 | Three woods: sulks, flares, holds (the night-wood choice) | Hands, Wonder | Curiosity |
+| 7 to 8 | Sit. The mind goes quiet. "I have not thought anything for a while." | Letting go | The first peace |
+| 8 to 9 | Dusk, the fox, the fox choice, sleep | Wonder | Tender, a new fear |
+| 9 to 10 | First light shows what I chose; someone else's smoke far off; no one comes | Letting go | Relief, and a question that pulls me on |
+
+**Candidates to cut or fold from chapter 1** (decide after the first real playtest): the separate ridge walk, the
+long twig gathering, any line that explains a feeling after showing it, optional looks beyond three, the closing
+card (move to a menu).
+
+## The playtest that decides what is next
+
+Hand a phone to five people who have not seen the game. Say only "play this." Watch, say nothing, note:
+1. Where they hesitate for more than five seconds.
+2. Where they smile, lean in or go quiet.
+3. Where they look away or put it down.
+4. What they say when it ends, unprompted.
+
+Their hesitations are the fix list; their smiles are what to protect.

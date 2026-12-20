@@ -56,9 +56,8 @@ const SHOTS = require('./lib.js').SHOTS + '/desktop';
   for (;;) { w = await W(); if (w.id != 'carve') break; need(Date.now() - t1 < 40000, 'a click on the mark did nothing');
     if (w.t.front && w.t.x > 20 && w.t.x < 1260 && w.t.y > 20 && w.t.y < 700) { await page.mouse.click(w.t.x, w.t.y); await free(); mx = 640; my = 360; await page.mouse.move(mx, my); await sleep(1500); } else { await nudge((w.t.side || 1) * 50, 0); await sleep(150); } }
   need((await W()).flags.hand, 'the click on the mark did not read it'); await shot('04_mark');
-  /* out to the edge of the trees with W, then the mouse again for the far view */
-  await steer('edge', 'KeyW', 120000, 'W and the mouse did not walk me out of the trees'); await sleep(600);
-  await steer('far', null, 60000, 'never looked out over the valley'); await sleep(1500); await shot('05_valley');
+  /* out to the edge of the trees with W, and the valley opens */
+  await steer('edge', 'KeyW', 120000, 'W and the mouse did not walk me out of the trees'); await sleep(2500); await shot('05_valley');
   /* Enter uses whatever the ring is on: the stone, the cairn, the tinder, the tracks, and along the trail */
   const enterTo = async id => { const t1 = Date.now(); for (;;) { w = await W(); if (w.id == id) return; need(!errors.length, 'errors on the page'); need(Date.now() - t1 < 150000, 'stuck at ' + w.id + ' on the way to ' + id); if (!w.walking && !w.player.moving) await page.keyboard.press('Enter'); await sleep(700); } };
   await enterTo('grass'); await sleep(1200); await shot('06_cairn_mended');

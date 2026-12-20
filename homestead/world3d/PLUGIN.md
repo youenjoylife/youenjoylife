@@ -411,10 +411,28 @@ put away with "Back to my fire" (regions/a_woods.js).
 when I am idle (no tap for `idle` seconds, or sitting) and nothing is being written; never the same twice in a row.
 It is drawn by `think()` in ui/journal.js as a dim, small, unsteady line (`#jin p.mind`; it keeps still under reduced motion).
 
+## Shedding: the game lets go as I do
+
+`core/shed.js` (DESIGN.md's table). One level, `shedLevel()`, that only grows; each step takes one thing of the
+interface away with a fade, and nothing on screen says so.
+
+| Level | What goes | Set by |
+|---|---|---|
+| 0 | nothing: compass, the puzzle hint that glows by itself, need line, ring words, loud mind | chapter 1 |
+| 1 | the compass needle starts to wander, more as the chapter goes on (`SH.wander`; under reduced motion it only sits a little off true) | chapter 2 (`S.ch >= 2`) |
+| 2 | the compass fades out for good (3.5 s) | the step `b_needle` at chapter 2's end (`shed: 2`), or the flag `ch2` |
+| 3 | a puzzle's `hint.after` no longer lights a ring by itself; hints come only when asked (the need line tap, H) | chapter 3 (`S.ch >= 3`) |
+
+The level is the larger of the saved `S.shed` and what the chapter and its flags imply, so a save or a debug start
+(`?ch=N`) always has the right one, and it is written back to the save. A later chapter only sets it: `shed: n` on a
+step or any rule, or `api.shed(n)`; then reads it where its own thing is shown (`shedLevel() >= n`). Chapters 4 to 8
+add their levels after 3 (the mind thins, the pack, the need line shortens, then goes, no ring). `__w3d.shed` gives
+the tests `{ level, compass, wander, autoHints }` (the puzzle hints that lit by themselves, by chapter).
+
 ## Saving
 
 `core/state.js` keeps one object in this browser (`homestead.world3d.v3` for the story, `homestead.world3d.home.v1` for `?paths` visits): the chapter, the step, the flags, the signs
-read, the questions raised, what is held, the place, where I stand, the day and the phase. It is written at every step.
+read, the questions raised, what is held, the place, where I stand, the day, the phase and the shedding level (`shed`). It is written at every step.
 The title card offers to go on; "Begin again" is there quietly, on the title card and at the foot of the book.
 `?nosave` keeps nothing, and neither does a debug start.
 

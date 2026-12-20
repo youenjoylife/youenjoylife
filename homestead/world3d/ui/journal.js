@@ -56,6 +56,8 @@ function nextLine() {
   const parts = []; text.replace(/\{note:([^}]*)\}|([^{]+)/g, (m, n, t) => { parts.push(n != null ? { n } : { t }); });
   const spans = parts.map(x => { const s = document.createElement('span'); if (x.n != null) s.className = 'note'; p.appendChild(s); return [s, x.n != null ? x.n : x.t]; });
   let si = 0, ci = 0; const total = text.length;
+  /* what this line takes on a phone, the hand writing it and the reading after (the play test's measure of a chapter) */
+  G.readN = (G.readN || 0) + 1; G.readT = (G.readT || 0) + ([...text].reduce((m, c) => m + (c == '.' || c == ',' || c == ':' ? 0.15 : 0.026), 0) + clamp(total * 0.036, 1.6, 4.2));
   const hold = () => { J.finish = J.hold = null; J.timer = setTimeout(nextLine, G.instant ? 260 : clamp(total * 36, 1600, 4200)); };
   J.hold = hold;
   J.finish = () => { spans.forEach(([s, t]) => s.textContent = t); J.finish = null; };

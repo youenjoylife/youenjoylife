@@ -23,7 +23,8 @@ import { cam, V, setView, moveCamera, refreshView } from './core/camera.js';
 import { poseHands } from './core/hands.js';
 import { stepFeedback } from './core/feedback.js';
 import { buildCues, stepMark } from './core/cues.js';
-import { ptr, onKey, stepInput } from './core/input.js';
+import { ptr, onKey, stepInput, compassEl } from './core/input.js';
+import { SH } from './core/shed.js';
 import { REGIONS, THINGS, STEPS, api, region, boot, start, goStep, updateGame, warmLight, regionsNear, loaded, drawn, enter, target, tp, screenOf, cur, shownCues, useThing } from './core/game.js';
 import { loadUpTo } from './core/chapters.js';
 import { clock, updateClock } from './core/clock.js';
@@ -104,7 +105,7 @@ window.__w3d = {
   get ch() { return S.ch; }, get phase() { return S.phase; }, get day() { return S.day; }, get sense() { return sense(); }, get growth() { return grow.count(); },
   get founders() { return founderList(); }, solved, get vision() { return G.vision || null; }, get visionK() { return U.uVision.value; }, get loaded() { return loaded(); },
   get talk() { return G.talk ? G.talk.who : null; }, get quiet() { return !!(G.page && G.page.quiet); }, get body() { return { bare: !!P.bare, quiet: !!P.quiet, load: !!P.load }; },
-  get home() { return homeState(); }, get magic() { return magicState(); }, get mind() { return G.mind ? G.mind.n : 0; }, get trail() { return G.trail || null; }, get card() { return !!G.card; }, use(k) { const th = THINGS[k]; if (th) useThing(th); },
+  get home() { return homeState(); }, get magic() { return magicState(); }, get mind() { return G.mind ? G.mind.n : 0; }, get shed() { return { level: S.shed || 0, compass: +getComputedStyle(compassEl()).opacity, wander: +SH.wander.toFixed(1), autoHints: Object.assign({}, SH.autoHints) }; }, get clock() { return { t: G.t / SPEED, read: G.readT || 0, lines: G.readN || 0 }; }, get trail() { return G.trail || null; }, get card() { return !!G.card; }, use(k) { const th = THINGS[k]; if (th) useThing(th); },
   get cues() { return shownCues(); }, get weather() { return weather(); }, get lift() { return U.uLift.value; }, get steps() { return STEPS.map(s => s.id); },
   /* for the system tests only: the api a region is handed, a way to add a region, and a way to be somewhere at once */
   api, region, warp(x, z, place) { stopWalk(); if (place && place != G.place) enter(place, { x, z, veil: false }); else { P.x = x; P.z = z; } if (here().outdoor) { landNear(P.x, P.z); groundFollow(P.x, P.z, true); } regionsNear(true); refreshView(); },

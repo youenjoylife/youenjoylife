@@ -7,7 +7,7 @@ import { QS, INSTANT } from './base.js';
    debug start into a chapter. */
 export const HOME = QS.has('paths') && !QS.has('ch');
 const KEY = HOME ? 'homestead.world3d.home.v1' : 'homestead.world3d.v3', KEY2 = HOME ? '' : 'homestead.world3d.v2';
-const fresh = () => ({ v: 3, ch: 1, step: null, f: {}, signs: [], asked: [], seen: {}, taught: {}, held: { R: null, L: null }, place: null, pos: null, day: 1, phase: 'afternoon' });
+const fresh = () => ({ v: 3, ch: 1, step: null, f: {}, signs: [], asked: [], seen: {}, taught: {}, held: { R: null, L: null }, place: null, pos: null, day: 1, phase: 'afternoon', shed: 0 });
 export let S = fresh();
 export const G = { started: false, ended: false, t: 0, still: 0, sitting: false, page: null, busy: false, instant: INSTANT, place: null, focus: null, lookAt: null, lockLook: 0 };
 const mem = !QS.has('nosave') && !QS.has('ch');          /* a debug start (?ch=N) never touches what is stored */

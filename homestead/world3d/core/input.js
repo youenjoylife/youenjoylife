@@ -6,6 +6,7 @@ import { keys } from './player.js';
 import { cam, V, firstPerson, lookBy, setView } from './camera.js';
 import { bloom } from './feedback.js';
 import { tap, useCurrent, askHint } from './game.js';
+import { SH, SHED, shedLevel } from './shed.js';
 
 export const ptr = { id: null, x: 0, y: 0, sx: 0, sy: 0, t: 0, drag: false };
 /* desktop: moving the mouse turns the view, with no button held. A click locks the pointer where the browser allows it,
@@ -81,17 +82,19 @@ addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 /* a page of choices or the open book needs the cursor back */
 export function stepInput() { if ((G.page || G.book || G.ended) && locked()) free(); }
 
-/* a small hand-drawn compass that turns as I look around */
+/* a small hand-drawn compass that turns as I look around. In chapter 2 its needle starts to wander, and at that
+   chapter's end it fades away for good (core/shed.js) */
 let cneedle = null;
 const compass = document.createElement('div');
 compass.setAttribute('aria-hidden', 'true');
 compass.style.cssText = 'position:fixed;right:max(11px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 156px);width:46px;height:46px;z-index:4;pointer-events:none;opacity:0;transition:opacity .8s';
 compass.innerHTML = '<svg viewBox="0 0 46 46" width="46" height="46"><circle cx="23" cy="23" r="20" fill="rgba(58,40,23,.42)" stroke="#F3E7CC" stroke-opacity=".7" stroke-width="1.4"/><g id="cneedle"><path d="M23 6 L27 23 L23 21 L19 23 Z" fill="#E9A24E" stroke="#3A2817" stroke-width=".8"/><path d="M23 40 L19 23 L23 25 L27 23 Z" fill="#F3E7CC" fill-opacity=".75" stroke="#3A2817" stroke-width=".8"/><text x="23" y="5.2" text-anchor="middle" font-size="6.5" font-family="Fraunces,serif" fill="#FBF4E2">N</text></g></svg>';
 document.body.appendChild(compass);
+export const compassEl = () => compass;
 (function cloop() { requestAnimationFrame(cloop); compassTurn(); })();
 function compassTurn() {
   if (!cneedle) cneedle = compass.querySelector('#cneedle');
-  const show = G.started && !G.ended && !G.page && !G.book;
-  compass.style.opacity = show ? '0.9' : '0';
-  if (show && cneedle) cneedle.setAttribute('transform', 'rotate(' + (cam.yaw * 180 / Math.PI).toFixed(1) + ' 23 23)');
+  const keep = shedLevel() < SHED.NO_COMPASS, show = G.started && !G.ended && !G.page && !G.book && keep, op = show ? '0.9' : '0';
+  if (compass.style.opacity != op) { compass.style.transition = keep ? 'opacity .8s' : 'opacity 3.5s ease-in'; compass.style.opacity = op; }
+  if (cneedle && (show || +getComputedStyle(compass).opacity > 0)) cneedle.setAttribute('transform', 'rotate(' + (cam.yaw * 180 / Math.PI + SH.wander).toFixed(1) + ' 23 23)');
 }

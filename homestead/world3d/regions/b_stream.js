@@ -410,6 +410,8 @@ region('b_stream', {
       say: f => [f.shed_grievance ? "Upstream, on the far bank, a grey cap. He lifts one hand, the way you do to someone you will see at supper. Then there is only the bank." : "Upstream I can hear him, still telling it. The words do not carry. The stream takes them wherever it takes everything.",
         "Where he knelt at the weir, his withy is standing in the mud. It has leaves on it.",
         "And down the valley the round house has a bench by its door this morning. I did not see anyone carry it there."] },
+    /* the compass has been wandering all day; here it goes, for good (core/shed.js) */
+    { id: 'b_needle', auto: 1.5, wait: 1, shed: 2, say: "I know where the water is now." },
     { id: 'b_last', auto: 3, next: 1 }
   ],
 

@@ -26,7 +26,7 @@ const need = (ok, msg) => { if (!ok) throw new Error(msg); };
   page = await open(browser, 'ch=1&step=boots&phase=first&flags=up,hand,out,pit,lit,night,heart,bootsOff,sleptFire,dawn,sharp');
   await begin(page); w = await until(page, w => w.id == 'boots' && w.page == 2, 30000, 'the debug start did not open at the boots');
   need(w.ch == 1 && w.phase == 'first' && w.flags.dawn && !w.body.bare && w.sense == 1, 'the debug start set the wrong things: ' + JSON.stringify(w));
-  await play(page, { until: 'goats', choose: { boots: 0 } }); w = await W(page);
+  await play(page, { until: 'smokeFar', choose: { boots: 0 } }); w = await W(page);
   need(w.flags.barefoot && w.body.bare, 'the boots did not come off'); await sleep(800); await shot(page, 'boots_off', DIR);
   await page.ctx.close(); console.log('ok 1: debug start, boots off');
 

@@ -72,6 +72,15 @@ Something new every minute or two. Anything without a reason to look is cut.
 long twig gathering, any line that explains a feeling after showing it, optional looks beyond three, the closing
 card (move to a menu).
 
+**Cut and folded (first pass, before the playtest):** the look out to the west is part of arriving at the edge of the
+trees; the walk to the bare rock is gone (the tracks say where they stop, the twig is the next thing); the twigs and
+the dry wood come off the dead tree together and go on the fire in one laying; fewer words after waking, at the fire
+pit, at the ember, at dusk ("Night does not fall. It rises." is gone), at the bed and at first light; the sitting ends
+on "I have not thought anything for a while." instead of saying the peace; three optional looks remain (the moss, the
+combed pine, the rubbed sapling; the pen post, the dew line and a second valley view are cut). Every shared flag is
+still set. The closing card stays until there is a menu to move it to. `W3D_REAL=1 node tests/play.js` prints the
+chapter's length as a player who does not dawdle has it.
+
 ## The playtest that decides what is next
 
 Hand a phone to five people who have not seen the game. Say only "play this." Watch, say nothing, note:

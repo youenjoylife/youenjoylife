@@ -31,6 +31,7 @@ import { vision, drawnTrail } from './vision.js';
 import { sense, calm, syncBody, needWords } from './body.js';
 import { PUZ, solved, checkSolve, zoneTest, hintThing } from './puzzle.js';
 import { loadChapter, chapterOf, TITLES, WORDS } from './chapters.js';
+import { shed, shedTick, autoHintAllowed, autoHintShown } from './shed.js';
 
 export const REGIONS = [], THINGS = {}, STEPS = [], SPOTS = [];
 let booted = false;
@@ -41,7 +42,7 @@ export function region(id, def) { const r = Object.assign({ id, chapter: 1 }, de
 const lights = [], beds = {}, surfs = [], walls = [];
 export const api = {
   S, G, P, cam, U, place, PLACES, write, sfx, sfxAt, loop, emit, swell, chime, owl, puff, wobble, wash, buzz, glowSlot, setMood, heldModel, strike, humTo, warmHum, birdChime, ringing, memory, bell, eyesShut, wakeEyes, facing: p => facing(p),
-  f: k => !!S.f[k], set: (k, v = 1) => { S.f[k] = v; }, read: id => S.signs.includes(id), has: id => has(id), turn, touch, squash, handsInfo, FB,
+  f: k => !!S.f[k], set: (k, v = 1) => { S.f[k] = v; }, shed, read: id => S.signs.includes(id), has: id => has(id), turn, touch, squash, handsInfo, FB,
   hold, drop, enter, sit, rise, lie, veil, run, sync, finish, goTo,
   after(sec, fn) { return setTimeout(fn, INSTANT ? Math.min(sec * 1000, 120) : sec * 1000 / G.speed); },
   /* the one land */
@@ -206,7 +207,7 @@ export function drop(id, o) {
 }
 
 /* ---- a rule: the few things an act can do. Any key may be left out.
-   sfx, take, give, set, unset, mood, phase, sign, ask, say, talk, do(api), then(api) (after the words are written) */
+   sfx, take, give, set, unset, shed (a level, core/shed.js), mood, phase, sign, ask, say, talk, do(api), then(api) (after the words are written) */
 export function run(r, after) {
   if (typeof r == 'function') r = r(api);
   if (!r) { if (after) after(); return; }
@@ -215,6 +216,7 @@ export function run(r, after) {
   if (r.give) arr(r.give).forEach(hold);
   if (r.set) arr(r.set).forEach(k => { S.f[k] = 1; });
   if (r.unset) arr(r.unset).forEach(k => { delete S.f[k]; });
+  if (r.shed) shed(r.shed);
   if (r.mood) setMood(...arr(r.mood));
   if (r.phase) phase(...arr(r.phase));
   const lines = arr(val(r.say, S.f, api)).filter(Boolean).slice();
@@ -228,6 +230,13 @@ export function run(r, after) {
 }
 
 /* ---- steps */
+/* how far through its chapter the current step is, 0..1 (the shedding reads it: core/shed.js) */
+const span = {};
+function chapterProgress() {
+  const s = STEPS[G.si]; if (!s || G.ended) return 1; const c = s.ch || 1;
+  if (!span[c] || span[c][2] != STEPS.length) { let a = -1, b = -1; STEPS.forEach((x, i) => { if ((x.ch || 1) == c) { if (a < 0) a = i; b = i; } }); span[c] = [a, b, STEPS.length]; }
+  return span[c][1] > span[c][0] ? (G.si - span[c][0]) / (span[c][1] - span[c][0]) : 0;
+}
 export const cur = () => G.ended ? null : STEPS[G.si];
 const stepIndex = id => STEPS.findIndex(s => s.id == id);
 function showNeed() { if (!S.need) return; const w = needWords(S.need, S.f); if (w) setNeed(w[0], w[1], w[2]); else hideNeed(); }
@@ -307,11 +316,12 @@ export function react(t) {
 const plain = s => s && !s.look && !s.still && !s.page && !s.talk && !s.sleep && !s.solve;
 /* use a thing: walk to it, then do the step it belongs to, or (in a puzzle) use it, or just look at it */
 export function useThing(t) {
-  const s = cur(), mine = plain(s) && s.t == t.id, puz = s && s.solve && t.use;
+  const s = cur(), mine = plain(s) && s.t == t.id, puz = s && s.solve && t.use; let tries = 0;
   const act = () => {
     const now = cur(); if (!t.far) { const p = val(t.p, camera); P.h = Math.atan2(p[0] - P.x, p[2] - P.z); }
     if (mine && now === s && !G.doing) { if (!s.near) doStep(); }
     else if (puz && now === s && !G.doing && !journalBusy()) { P.reach = 1; react(t); G.hintT = 0; G.hint = null; run(val(t.use, S.f, api)); }
+    else if (puz && now === s && !G.doing) { if (++tries < 40) setTimeout(act, 250); }          /* the hand is still writing: the tap is kept, not lost */
     else if (t.look && !journalBusy() && !G.talk) { if (!t.far) { P.reach = 1; react(t); } run(val(t.look, S.f, api)); }
   };
   if (t.far) return act();
@@ -449,6 +459,7 @@ const shimmer = glowSlot(1, 0.86, 0.55);
 export function facing(p) { camera.getWorldDirection(fwd); tq.set(p[0] - camera.position.x, p[1] - camera.position.y, p[2] - camera.position.z).normalize(); return Math.acos(clamp(tq.dot(fwd), -1, 1)); }
 export function updateGame(dt, t) {
   if (SOFT.size) stepSoft(dt);
+  shedTick(dt, chapterProgress());
   const s = cur(), tg = s && THINGS[s.t], L = $('label'), T = $('teach'), busy = journalBusy();
   /* regions come and go as I walk; one small job a frame */
   if (jobs.length && !G.talk && !G.vision) jobs.shift()(); else if ((nearT -= dt) < 0) { nearT = 0.5; regionsNear(false); }
@@ -456,7 +467,7 @@ export function updateGame(dt, t) {
     const p = tg && tp(tg);
     if (s.solve) {
       if (!busy && (G.solveCheck || t - (G.solveAt || 0) > 1)) { G.solveCheck = false; G.solveAt = t; const w = checkSolve(s, api); if (w) { const i = G.si; G.doing = true; G.hint = null; warmHum(0.045); run(val(s.done, S.f, api), () => { G.doing = false; advance(i); }); } }
-      if (!G.doing && s.hint && !busy) { G.hintT = (G.hintT || 0) + dt; if (G.hintT > s.hint.after && !G.hint) G.hint = hintThing(s, THINGS, shown, P); if (G.hint && !shown(G.hint)) G.hint = null; }
+      if (!G.doing && s.hint && !busy) { G.hintT = (G.hintT || 0) + dt; if (G.hintT > s.hint.after && !G.hint && autoHintAllowed()) { G.hint = hintThing(s, THINGS, shown, P); if (G.hint) autoHintShown(); } if (G.hint && !shown(G.hint)) G.hint = null; }
     }
     else if (s.page || s.talk || s.sleep) {}
     else if (s.near && tg && tg.place == G.place && Math.hypot(P.x - p[0], P.z - p[2]) < s.near) doStep();

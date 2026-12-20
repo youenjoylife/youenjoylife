@@ -41,7 +41,9 @@ exports.open = async (browser, query = '', o = {}) => {
   const server = o.server || shared || (shared = await exports.serve());
   const ctx = o.ctx || await browser.newContext({ ...devices['iPhone 13'] }), page = await ctx.newPage();
   exports.watch(page); page.cdp = await ctx.newCDPSession(page); page.server = server; page.ctx = ctx;
-  const q = new URLSearchParams(query); if (!q.has('instant')) q.set('instant', ''); if (!q.has('speed')) q.set('speed', process.env.W3D_SPEED || '3');
+  /* W3D_REAL=1: the world's clock at its own speed (the hand still writes at once: software rendering slows its timers,
+     so the journal counts what each line would take on a phone instead, __w3d.clock) */
+  const q = new URLSearchParams(query); if (!q.has('instant')) q.set('instant', ''); if (!q.has('speed')) q.set('speed', process.env.W3D_REAL ? '1' : process.env.W3D_SPEED || '3');
   if (!q.has('q') && process.env.W3D_Q != 'auto') q.set('q', process.env.W3D_Q || '2'); if (!o.keep && !q.has('ch')) q.set('nosave', '');
   if (o.home) q.set('paths', '');          /* the visit and its paths (tests/home.js); without it, the story */ if (process.env.W3D_RM) q.set('rm', '');
   await page.goto(server.url + '/index.html?' + q.toString().replace(/=(&|$)/g, '$1'));
@@ -64,7 +66,7 @@ exports.shot = async (page, name, dir = SHOTS) => { fs.mkdirSync(dir, { recursiv
 const state = page => page.evaluate(() => {
   const w = window.__w3d, L = document.getElementById('label'), r = L.getBoundingClientRect(), T = document.getElementById('teach'), t = w.target();
   const C = document.getElementById('outside'), cb = document.getElementById('outback').getBoundingClientRect();
-  return { card: w.card && C.classList.contains('on') ? { x: cb.left + cb.width / 2, y: cb.top + cb.height / 2 } : null, fv: w.founders.filter(f => f.visible).map(f => f.id), trail: w.trail, mind: w.mind, flags: w.flags,
+  return { clock: w.clock, shed: w.shed, card: w.card && C.classList.contains('on') ? { x: cb.left + cb.width / 2, y: cb.top + cb.height / 2 } : null, fv: w.founders.filter(f => f.visible).map(f => f.id), trail: w.trail, mind: w.mind, flags: w.flags,
     id: w.stepId, ended: w.ended, started: w.started, t, busy: w.busy, walking: w.walking, moving: w.player.moving, page: w.page, quiet: w.quiet, place: w.place, ch: w.ch, phase: w.phase, vision: w.vision, talk: w.talk,
     fps: w.fps, info: w.info, lying: w.lying, label: L.classList.contains('on') ? { x: r.left + r.width / 2, y: r.top + r.height / 2, text: L.textContent } : null, teach: T.classList.contains('on') ? T.textContent : '',
     buttons: [...document.querySelectorAll('#choices.on button')].map(b => { const q = b.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2, text: b.textContent }; }) };

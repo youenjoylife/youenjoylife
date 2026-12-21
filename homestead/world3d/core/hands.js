@@ -4,11 +4,11 @@
    weight, lifts and settles. Held things sway on a spring with walking and turning. A thing put down travels to where it
    is set and stays there. The skin shows what the body has become: soil, ash, scratches, calluses, sun, clay, water. */
 import { THREE, RM, clamp, sm, wrap, rnd } from './base.js';
-import { U, COMMON, NOISE, camera, scene, onResize } from './gfx.js';
+import { U, COMMON, NOISE, camera, scene, onResize, Q } from './gfx.js';
 import { S, G } from './state.js';
 import { P } from './player.js';
 import { here } from './places.js';
-import { cam, firstPerson } from './camera.js';
+import { cam, firstPerson, breath } from './camera.js';
 import { Builder, M, box, cyl, ball, shade2, vary, MAT2, INKTHIN } from '../world/paint.js';
 
 /* ---- the paint: the same banded light and ink hull as world/paint.js, with a warm rim, a floor so the hands read at
@@ -247,7 +247,7 @@ let match, flameG;
     const m = new THREE.Mesh(new THREE.ShapeGeometry(sh, 6), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide, depthTest: false })); m.renderOrder = 30 + i; m.frustumCulled = false; flameG.add(m);
   });
 }
-export const HV = { d: 0.5, hw: 0.16, hh: 0.35, s: 1, show: 0, showL: 0, pop: 0, matchT: 0, out: 0, join: 0, live: false };
+export const HV = { d: 0.5, hw: 0.16, hh: 0.35, s: 1, show: 0, showL: 0, rest: 0, pop: 0, matchT: 0, out: 0, join: 0, live: false };
 export function strike(sec = 3.4, out = 0) { HV.matchT = sec; HV.out = out; }     /* out: the flame dies after this many seconds lit (wind) */
 export function handPop() { HV.pop = 1; }
 /* both hands come together over what they hold (folding two things into one) */
@@ -397,8 +397,10 @@ export function poseHands(dt, t) {
   let flyR = false, flyL = false, turnR = 0, turnL = 0;
   for (const id in held) { const md = held[id]; if (md.out || md.k < 1) { if (md.par === handR) flyR = true; else flyL = true; } if (md.turnT > 0 && !md.out) { const u = Math.sin(Math.min(1, md.turnT * 1.4) * Math.PI * 0.5); if (md.slot == 'R') turnR = u; else if (md.slot == 'L') turnL = u; } }
   const two = !!kL || !!kT || (mR && mR.two) || striking || warm > 0 || flyL || RC.L.t < 0.95;
-  HV.show += ((kR || striking || warm > 0 || RC.R.t < 0.95 || flyR ? 1 : 0) - HV.show) * Math.min(1, dt * 7);
-  HV.showL += ((two ? 1 : 0) - HV.showL) * Math.min(1, dt * 7);
+  /* empty hands are never quite gone: at rest they lie just in view at the bottom edge, lower while I walk */
+  HV.rest += ((G.page || G.talk || G.sitting ? 0.2 : (Q.portrait ? 0.6 : 0.7) - (P.moving ? 0.12 : 0)) - HV.rest) * Math.min(1, dt * 2);
+  HV.show += ((kR || striking || warm > 0 || RC.R.t < 0.95 || flyR ? 1 : HV.rest) - HV.show) * Math.min(1, dt * 7);
+  HV.showL += ((two ? 1 : HV.rest * 0.9) - HV.showL) * Math.min(1, dt * 7);
   /* the springs: walking bobs the hands, turning leaves them a little behind, a weight pulls them down */
   const w = clamp(P.speed / 2.6, 0, 1), heavy = 1 + 0.5 * load + (kR ? 0.25 : 0);
   if (!SW.set) { SW.yaw = cam.yaw; SW.lp = cam.lp; SW.set = true; }
@@ -413,13 +415,14 @@ export function poseHands(dt, t) {
   /* right */
   base.set(bx * (1 - 0.62 * j) - bx * 0.2 * turnR, by - (1 - HV.show) * HV.hh * 1.7 + HV.hh * (0.05 * j + 0.2 * turnR), -HV.d + 0.03 * turnR);
   aimOf(RC.R, 1, aim, dt); base.lerp(aim, rR * 0.72);
-  handR.position.set(base.x + SW.x, base.y + SW.y, base.z);
+  const bh = breath.v * 0.0055;                  /* the hands rise and fall with my breath */
+  handR.position.set(base.x + SW.x, base.y + SW.y + bh, base.z);
   handR.rotation.set(0.5 - 0.22 * rR + (striking ? 0.15 : 0) + 0.35 * warm + 0.16 * insp + 0.3 * turnR - SW.vy * 0.25, 0.32 + 0.18 * rR - 0.22 * j, -0.08 + SW.r + 0.25 * j);
   /* left */
   ST.hug += ((kT ? 1 : 0) - ST.hug) * Math.min(1, dt * 5);
   base.set(-bx * (1 - 0.62 * j) + bx * 0.2 * turnL + bx * 0.1 * ST.hug, by - (1 - HV.showL) * HV.hh * 1.7 + HV.hh * (0.05 * j + 0.2 * turnL + 0.05 * ST.hug), -HV.d + 0.03 * turnL);
   aimOf(RC.L, -1, aim, dt); base.lerp(aim, rL * 0.72);
-  handL.position.set(base.x + SW.x * 0.85, base.y + SW.y * 0.9, base.z);
+  handL.position.set(base.x + SW.x * 0.85, base.y + SW.y * 0.9 + bh * 0.9, base.z);
   handL.rotation.set(0.5 - 0.22 * rL + 0.35 * warm + 0.16 * insp + 0.3 * turnL - SW.vy * 0.22 + 0.1 * ST.hug, -0.32 - 0.18 * rL + 0.22 * j + 0.14 * ST.hug, 0.08 + SW.r * 0.9 - 0.25 * j);
   /* palms turn up to hold; a hand that only reaches goes out palm down. Fingers close on what they hold */
   const gripOf = id => { const m = id && meta[id]; return !m ? 0 : m.grip != null ? m.grip : m.two || m.load ? 0.2 : 0.5; };

@@ -1,7 +1,7 @@
 /* props: the things many places share. Everything still is baked into two meshes (solids, and leaves that sway), so the
    whole land is a few draw calls. Trees and cairns are here; a region adds its own forms to the same two builders. */
 import { THREE, C, clamp, sm, rnd, rr } from '../core/base.js';
-import { Builder, M, box, cyl, ball, shade2, vary, painted, paintMat, made, INK, INKLEAF, INKTHIN, MAT2 } from './paint.js';
+import { Builder, M, box, cyl, ball, shade2, vary, painted, paintMat, made, INK, INKLEAF, INKTHIN, MAT2, LEAFINK } from './paint.js';
 import { U, COMMON } from '../core/gfx.js';
 import { glowSlot } from '../core/feedback.js';
 import { hgt } from './land.js';
@@ -12,6 +12,12 @@ const SOLID0 = SOLID, LEAF0 = LEAF;
 export const colliders = [];                       /* outdoors: circles the walker slides round: [x,z,r] */
 const COLS = colliders, NONE = { add() {} };
 export const blockers = [];                        /* outdoors: spheres the third-person camera keeps out of: [x,y,z,r] */
+/* a form drawn finely near and plainly far: only the shared land builders keep both (Builder.chunks); a region's own builder
+   keeps the fine one. lo may be null (gone when far) */
+function pair(B, hi, lo, m, col, opt = {}) {
+  if (B === SOLID0 || B === LEAF0) { B.add(hi, m, col, { ...opt, lod: 1 }); if (lo) B.add(lo, m, col, { ...opt, lod: 2 }); }
+  else { B.add(hi, m, col, opt); if (lo) lo.dispose(); }
+}
 export const stoneC = vary('#b3a492', 0.12), wood = vary('#9a7850', 0.1), woodD = vary('#7c5e46', 0.1);
 
 /* a broadleaf tree. o: far (few forms, no bumping), fine (rounder leaves, for the ones I wake under) */
@@ -20,13 +26,13 @@ export function tree(x, z, sc = 1, o = {}) {
   const SOLID = bald ? NONE : (o.into && o.into.solid) || SOLID0, LEAF = bald ? NONE : (o.into && o.into.leaf) || LEAF0, colliders = (o.into && o.into.cols) ? { push: c => { COLS.push(c); o.into.cols.push(c); } } : COLS;
   const far = !!o.far, y = hgt(x, z), lean = o.straight ? 0 : rr(-0.12, 0.12), th = rr(2.6, 3.8) * sc, tr = o.tr || rr(0.2, 0.3) * sc, ry = rnd() * 6.28;
   const tc = shade2('#4a2f2a', '#8A4E1E', y, y + th);
-  SOLID.add(cyl(tr * 0.62, tr * 1.25, th, far ? 5 : 7), M(x, y + th / 2 - 0.15, z, lean, ry, lean * 0.6), tc);
-  if (!far) SOLID.add(cyl(tr * 0.3, tr * 0.5, th * 0.6, 5), M(x + Math.cos(ry) * 0.6 * sc, y + th * 0.95, z + Math.sin(ry) * 0.6 * sc, 0.2, ry, -0.75), tc);
+  pair(SOLID, cyl(tr * 0.62, tr * 1.25, th, far ? 5 : 7), cyl(tr * 0.62 * 0.78, tr * 1.25 * 0.78, th * 0.98, 4, true), M(x, y + th / 2 - 0.15, z, lean, ry, lean * 0.6), tc);
+  if (!far) pair(SOLID, cyl(tr * 0.3, tr * 0.5, th * 0.6, 5), null, M(x + Math.cos(ry) * 0.6 * sc, y + th * 0.95, z + Math.sin(ry) * 0.6 * sc, 0.2, ry, -0.75), tc);
   const top = y + th, n = far ? 3 : 6, cs = ['#4C6A33', '#6F8A4E', '#5b7a3e', '#86964a', '#3f5c34', '#6F8A4E', '#9a9a48'];
   for (let i = 0; i < n; i++) {
     const a = i / n * 6.283 + rnd(), d = (i == 0 ? 0 : rr(0.7, 1.5)) * sc, r = (i == 0 ? rr(1.5, 1.9) : rr(0.95, 1.45)) * sc * (far ? 1.25 : 1), by = top + (i == 0 ? rr(0.7, 1.1) : rr(-0.2, 1.3)) * sc;
     const base = C(cs[(i + (x > 0 ? 2 : 0)) % cs.length]), dk = base.clone().multiplyScalar(0.72), t = new THREE.Color(), cy = by;
-    LEAF.add(ball(r, o.fine ? 2 : 1), M(x + Math.cos(a) * d, by, z + Math.sin(a) * d, rnd(), rnd() * 6, rnd(), 1, rr(0.72, 0.86), rr(0.9, 1.05)),
+    pair(LEAF, ball(r, o.fine ? 2 : 1), ball(r, 0), M(x + Math.cos(a) * d, by, z + Math.sin(a) * d, rnd(), rnd() * 6, rnd(), 1, rr(0.72, 0.86), rr(0.9, 1.05)),
       v => { const k = sm(cy - r * 0.6, cy + r * 0.7, v.y) * 0.8 + 0.2 * Math.sin(v.x * 3.1 + v.z * 2.7); return t.copy(dk).lerp(base, clamp(Math.round(k * 3) / 3, 0, 1)); },
       { round: true, sway: v => clamp((v.y - top + sc) / (3 * sc), 0.15, 1) });
   }
@@ -37,11 +43,11 @@ export function pine(x, z, sc = 1, o = {}) {
   const bald = !!o.far && hgt(x, z) > 22;                /* the high meadow is bare above the tree line */
   const SOLID = bald ? NONE : (o.into && o.into.solid) || SOLID0, LEAF = bald ? NONE : (o.into && o.into.leaf) || LEAF0, colliders = (o.into && o.into.cols) ? { push: c => { COLS.push(c); o.into.cols.push(c); } } : COLS;
   const far = !!o.far, y = hgt(x, z), th = rr(5.2, 7.4) * sc, tr = rr(0.16, 0.24) * sc, n = far ? 2 : 4, lean = rr(-0.04, 0.04);
-  SOLID.add(cyl(tr * 0.4, tr * 1.2, th * 0.72, 6), M(x, y + th * 0.36 - 0.15, z, lean, 0, lean), shade2('#3e2a26', '#7a4a2a', y, y + th * 0.7));
+  pair(SOLID, cyl(tr * 0.4, tr * 1.2, th * 0.72, 6), cyl(tr * 0.4 * 0.78, tr * 1.2 * 0.78, th * 0.71, 4, true), M(x, y + th * 0.36 - 0.15, z, lean, 0, lean), shade2('#3e2a26', '#7a4a2a', y, y + th * 0.7));
   const base = C(rnd() < 0.5 ? '#3f5c34' : '#4a6a3a'), dk = base.clone().multiplyScalar(0.66), t = new THREE.Color();
   for (let i = 0; i < n; i++) {
     const k = i / n, r = (1.75 - 1.15 * k) * sc * (far ? 1.2 : 1), h = (far ? 3.6 : 2.3) * sc, cy = y + th * (0.36 + 0.62 * k) + h * 0.2;
-    LEAF.add(new THREE.ConeGeometry(r, h, far ? 6 : 8), M(x + rr(-0.06, 0.06), cy, z + rr(-0.06, 0.06), lean, rnd() * 6, lean),
+    pair(LEAF, new THREE.ConeGeometry(r, h, far ? 6 : 8), new THREE.ConeGeometry(r * 0.85, h * 0.97, 5, 1, true), M(x + rr(-0.06, 0.06), cy, z + rr(-0.06, 0.06), lean, rnd() * 6, lean),
       v => t.copy(dk).lerp(base, clamp(Math.round(sm(cy - h * 0.5, cy + h * 0.4, v.y) * 3) / 3, 0, 1)), { sway: v => clamp((v.y - y) / (9 * sc), 0.05, 0.6) });
   }
   if (!far) colliders.push([x, z, 0.28 + tr]);
@@ -139,8 +145,33 @@ export function lamp(x, y, z) {
   g.userData = { p, set(level, t = 0) { p[0] = g.position.x; p[1] = g.position.y + 0.08; p[2] = g.position.z; slot(p[0], p[1], p[2], g.visible ? level * (0.8 + 0.1 * Math.sin(t * 9.1) + 0.06 * Math.sin(t * 17.3)) : 0, 150); } };
   return g;
 }
-/* call once, after every region has added its forms */
+/* call once, after every region has added its forms. The leaves join the solids (their wider ink rides in aOut). Then
+   the land is cut two ways: big cells (90 m) hold everything plain (the props, and each tree's far form, which has no
+   ink), and small cells (30 m) hold each tree's fine form and its ink, drawn only near me. A far form sits just inside
+   its fine one, so where both are drawn only the fine one shows. A cell out of sight is skipped (cullStatic) */
+const BIG = 90, SMALL = 30, O = [-17, 29], cells = [];      /* laid so the places I linger (waking, the fire) sit in a small cell's middle */
 export function bakeStatic() {
-  outdoors.add(painted(SOLID.build(), INK));
-  outdoors.add(painted(LEAF.build(), INKLEAF));
+  const A = SOLID0, B = LEAF0;
+  for (let i = 0; i < B.o.length; i++) B.o[i] *= LEAFINK;
+  for (const k of ['p', 'n', 'c', 'o', 's', 'l']) { const a = A[k], b = B[k]; for (let i = 0; i < b.length; i++) a.push(b[i]); b.length = 0; }
+  const add = (ch, fine) => {
+    const m = painted(ch.geom, fine ? INK : null); m.userData.cell = true; outdoors.add(m);
+    if (!fine && ch.inked) { const g = new THREE.BufferGeometry(); for (const k in ch.geom.attributes) g.setAttribute(k, ch.geom.attributes[k]);       /* the ink of the props only */
+      g.boundingSphere = ch.geom.boundingSphere; g.setDrawRange(0, ch.inked * 3); const o = new THREE.Mesh(g, INK); m.add(o); m.userData.ink = o; }
+    cells.push({ m, ink: m.userData.ink, rect: ch.rect, fine });
+  };
+  A.chunks(BIG, O[0] - SMALL, O[1] - SMALL, l => l != 1, l => l == 2).forEach(ch => add(ch, false));
+  A.chunks(SMALL, O[0], O[1], l => l == 1).forEach(ch => add(ch, true));
+  for (const k of ['p', 'n', 'c', 'o', 's', 'l']) A[k].length = 0;
 }
+/* near: how far (m, from me to a cell's edge) the fine forms reach; the plain cells keep their ink a little further.
+   Beyond FAR nothing shows through the fog. In a vision the trees lean, so then everything is drawn */
+const FAR = 200;
+export function cullStatic(cx, cz, near, vision) {
+  for (const c of cells) {
+    const r = c.rect, d = Math.hypot(Math.max(r[0] - cx, 0, cx - r[2]), Math.max(r[1] - cz, 0, cz - r[3]));
+    c.m.visible = vision || (c.fine ? d < near : d < FAR); if (c.ink) c.ink.visible = vision || d < (c.fine ? near : near + 20);
+    c.m.frustumCulled = !vision; if (c.ink) c.ink.frustumCulled = !vision;
+  }
+}
+

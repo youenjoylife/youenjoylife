@@ -2,6 +2,7 @@
    small flame behind the stove door. The flame always turns to face the eye. */
 import { THREE, RM, rnd, clamp } from '../core/base.js';
 import { U, onResize } from '../core/gfx.js';
+import { buzz, FB } from '../core/feedback.js';
 
 export function makeFire(opt = {}) {
   const fire = new THREE.Group(), s = opt.scale || 1;
@@ -60,6 +61,8 @@ halo.position.y = 0.9; halo.renderOrder = 4; fire.add(halo);
       if (gs.g < 0 || RM) { gs.g = grow; gs.v = 0; }
       else { const w = grow > gs.g ? 9 : 6; for (let left = dt; left > 1e-5; left -= 0.02) { const h = Math.min(0.02, left); gs.v += (-(w * w) * (gs.g - grow) - 2 * w * gs.v) * h; gs.g += gs.v * h; } }
       grow = Math.max(0, gs.g); if (grow < 0.0015 && gs.v <= 0) grow = 0; }
+    /* the moment it catches, the phone feels it (unless something else just buzzed for it) */
+    if (grow > 0.12 && !gs.caught) { gs.caught = true; if (gs.t > 1 && !(FB.lastBuzzT > performance.now() - 2500)) buzz('catch'); } else if (grow < 0.02) gs.caught = false;
     flame.visible = halo.visible = grow > 0.001; sparks.visible = grow > 0.001 && sparks.geometry.attributes.position.count > 0;
     flame.material.uniforms.uT.value = RM ? t * 0.35 : t; flame.material.uniforms.uGrow.value = grow;
     flame.rotation.y = halo.rotation.y = Math.atan2(cam.position.x - fire.position.x, cam.position.z - fire.position.z) - fire.rotation.y;

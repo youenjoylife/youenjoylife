@@ -47,14 +47,18 @@ renderer.setClearColor('#0b0a10');
 export const scene = new THREE.Scene();
 export const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 520); scene.add(camera);
 
-/* quality: starts by device, steps down by itself if frames run slow. ?q=0..3 pins it. */
+/* quality: starts by device, then follows the frames: it steps down when they run slow and back up when there is room.
+   ?q=0..3 pins it. ?fps shows a small readout (frames a second, draw calls, triangles, level, pixel ratio) to report.
+   dpr: the pixel ratio cap; near/far/flow: blades of grass and flowers; motes; mist bands; rays: shafts of light;
+   lod: how far (m) trees keep their fine forms and their ink (world/props.js); reach: how far small things and their ink
+   are drawn (world/paint.js cullPainted) */
 export const QL = [
-  { dpr: 1, near: 9000, far: 3000, flow: 500, motes: 40, mist: false },
-  { dpr: 1.25, near: 16000, far: 5000, flow: 900, motes: 70, mist: true },
-  { dpr: 1.5, near: 26000, far: 7000, flow: 1300, motes: 100, mist: true },
-  { dpr: 1.5, near: 38000, far: 9000, flow: 1700, motes: 130, mist: true }];
+  { dpr: 1, near: 4500, far: 2000, flow: 400, motes: 36, mist: false, rays: 3, lod: 0, reach: 0.6 },
+  { dpr: 1.25, near: 8000, far: 3000, flow: 650, motes: 64, mist: true, rays: 5, lod: 6, reach: 0.8 },
+  { dpr: 1.5, near: 13000, far: 4000, flow: 950, motes: 96, mist: true, rays: 7, lod: 14, reach: 1 },
+  { dpr: 1.75, near: 18000, far: 5600, flow: 1300, motes: 130, mist: true, rays: 9, lod: 26, reach: 1.3 }];
 export const QPIN = QS.has('q') ? clamp(+QS.get('q') | 0, 0, 3) : -1;
-export const Q = { level: QPIN >= 0 ? QPIN : (COARSE ? 2 : 3), fps: 60, px: 1, portrait: true, fov: () => 60 };
+export const Q = { level: QPIN >= 0 ? QPIN : (COARSE ? 2 : 3), fps: 60, ms: 16.7, px: 1, portrait: true, fov: () => 60 };
 export const MAXN = QL[3];
 const resizers = [], qualities = [];
 export const onResize = f => resizers.push(f), onQuality = f => qualities.push(f);
@@ -67,8 +71,27 @@ export function resize() {
 }
 export function applyQuality() { qualities.forEach(f => f(QL[Q.level])); resize(); }
 addEventListener('resize', resize);
-let fAcc = 0, fN = 0, slow = 0;
+/* the frame watcher. Windows of about a second (shorter for the first few seconds, so a slow phone settles quickly). Slow:
+   under 45 a second, two windows running (one in the first seconds): a level down. Room to spare: 57 or more for five
+   windows running: a level up, unless that level was already found too slow in the last minute. A hidden page, or a
+   frame over half a second (a stall, a tab coming back), is never counted */
+const FW = { acc: 0, n: 0, worst: 0, slow: 0, good: 0, t: 0, failed: [0, 0, 0, 0], ups: 0 };
 export function watchFrames(raw, running) {
-  if (raw < 0.5) { fAcc += raw; fN++; }
-  if (fAcc > 1.5) { Q.fps = fN / fAcc; fAcc = 0; fN = 0; if (QPIN < 0 && running && Q.fps < 45 && Q.level > 0) { if (++slow >= 2) { Q.level--; slow = 0; applyQuality(); } } else slow = 0; }
+  if (raw >= 0.5 || document.hidden) return;
+  FW.acc += raw; FW.n++; FW.t += raw;
+  const win = FW.t < 6 ? 0.8 : 1.2;
+  if (FW.acc < win) return;
+  Q.fps = FW.n / FW.acc; Q.ms = 1000 * FW.acc / FW.n; FW.acc = 0; FW.n = 0;
+  if (QPIN >= 0 || !running) { FW.slow = FW.good = 0; return; }
+  if (Q.fps < 45) { FW.good = 0; if (++FW.slow >= (FW.t < 8 ? 1 : 2) && Q.level > 0) { FW.failed[Q.level] = FW.t; Q.level--; FW.slow = 0; applyQuality(); } }
+  else if (Q.fps >= 57) { FW.slow = 0; if (++FW.good >= 5 && Q.level < 3 && FW.t - FW.failed[Q.level + 1] > 60) { Q.level++; FW.good = 0; FW.ups++; applyQuality(); } }
+  else FW.slow = FW.good = 0;
 }
+/* ?fps: the readout, for reporting what a real phone does */
+export const FPS = QS.has('fps') ? (() => {
+  const el = document.createElement('div');
+  el.style.cssText = 'position:fixed;left:max(6px,env(safe-area-inset-left));bottom:max(6px,env(safe-area-inset-bottom));z-index:50;font:11px/1.3 ui-monospace,monospace;color:#fff;background:rgba(0,0,0,.55);padding:3px 6px;border-radius:4px;pointer-events:none;white-space:pre';
+  document.body.appendChild(el); let t = 0, calls = 0, tris = 0;
+  return { frame(now) { calls = renderer.info.render.calls; tris = renderer.info.render.triangles; if (now - t < 500) return; t = now;
+    el.textContent = `${Q.fps.toFixed(0)} fps  ${Q.ms.toFixed(1)} ms\n${calls} calls  ${(tris / 1000).toFixed(0)}k tris\nq${Q.level}${QPIN >= 0 ? ' pinned' : ''}  dpr ${(Q.dpr || 1).toFixed(2)}`; } };
+})() : null;

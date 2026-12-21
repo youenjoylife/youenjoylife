@@ -12,7 +12,7 @@
    Phones first: one extra draw (the shafts); the hidden lights ride in the motes' pool, the halo in the glows' pool, the
    edge shimmer is a page layer. Reduced motion: nothing breathes and nothing shimmers; the hidden thing still shows. */
 import { THREE, RM, clamp, sm } from '../core/base.js';
-import { U, COMMON, camera } from '../core/gfx.js';
+import { U, COMMON, camera, onQuality } from '../core/gfx.js';
 import { G, S } from '../core/state.js';
 import { P } from '../core/player.js';
 import { here } from '../core/places.js';
@@ -49,6 +49,7 @@ void main(){
   }));
   m.frustumCulled = false; m.renderOrder = 6; outdoors.add(m); return m;
 })();
+onQuality(q => rays.geometry.setDrawRange(0, Math.min(RAYS, q.rays) * 6));
 
 /* ---- the edge of my eyes at dusk and first light: a page layer, so it costs no draw */
 const shim = (() => {

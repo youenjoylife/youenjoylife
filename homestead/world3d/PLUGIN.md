@@ -316,7 +316,8 @@ region's `start` or at `step`. It never reads or writes the stored save. `?mod=t
 `?instant`, `?speed=N`, `?nosave`, `?q=0..3`, `?rm`, `?view=tp` are as before.
 
 `window.__w3d` for tests: `stepId started ended restored view audio place asked signs flags holding fps q busy page sitting lying still player walking info target() thing(id) ground(x, z) cam`,
-and now `ch phase day sense growth founders solved(id) vision visionK loaded talk quiet body cues weather lift steps api region(id, def) warp(x, z, place)`.
+and now `ch phase day sense growth founders solved(id) vision visionK loaded talk quiet body cues weather lift steps api region(id, def) warp(x, z, place)`,
+`gfx` (`{ scene, renderer, camera }`), `tilt` (`{ on, can, events, invite, button }`) and `feel` (`{ breath, rate, ex, buzzes, last, blinks, heart }`).
 
 ### The gathering place grows (2.9)
 
@@ -374,6 +375,14 @@ calls and move nothing that was scattered before them. `wonderGlow(slot, list, f
 - `api.carry(name, fill, { pos })` puts a two-handed load in my arms (the walk slows); `api.carry(null)` sets it down.
 - `api.rain(on, strength)` and `api.hail(on)`: pooled, one draw call each, with their sound.
 - `api.STARS` are the bright stars; `api.starLine([i, j, k])` draws a line through them and returns `{ clear() }`.
+- `api.buzz(p)`: the phone's small buzz (Android; iPhones cannot, and reduced motion turns it off). `p` is milliseconds,
+  a pattern `[on, off, on, ...]`, or a name from `BUZZES` in `core/feedback.js`: `'tap'` 8, `'soft'` 5, `'catch'` (the
+  fire catching, a swell of small pulses), `'wood'` and `'stone'` (a footstep, barely there), `'heart'` (one soft double
+  beat), `'hush'`. Footsteps on boards and rock and a fire catching (`world/fire.js`) already buzz by themselves; a fire
+  that a region lights with its own `api.buzz` inside 2.5 s is not buzzed twice.
+- The heartbeat: in the dark away from any fire (outdoors at night, or a `dark` room, with `uFire` low) a slow double
+  pulse beats in the hand, eight beats and then a long rest. A region can ask for it anywhere with
+  `heartbeat(true/false)` from `core/feedback.js`. `blink()` there closes the lids softly for a moment.
 
 ## The land, the light, the gone
 
@@ -390,8 +399,35 @@ changes a journal line, a body detail, or what a founder says. `BUILD.md` sectio
 Still forms go into `api.solid` and `api.leaf` (chapter one uses the two shared builders in `world/props.js`); they bake
 into two meshes a region. A thing that moves is its own small mesh (`made(fill)`), added to `api.group` or to a room group. Lights
 are slots in one pooled cloud of points (`api.glowSlot`), puffs are pooled, grass and flowers are instanced and wrap
-round the walker. Quality starts by device and steps down by itself when frames run slow. Reduced motion stills the
-sway, the bob and the handwriting.
+round the walker. Reduced motion stills the sway, the bob, the breath and the handwriting.
+
+What the frame does to stay light on a phone (aim: under 40 draw calls and well under 150k triangles outdoors):
+- The shared still land (chapter one's `SOLID` and `LEAF`) is cut into cells (`world/props.js`): big 90 m cells hold the
+  props and every tree's plain far form (no ink), small 30 m cells hold each tree's fine form and its ink and are drawn
+  only near me. `tree` and `pine` add both forms by themselves; a cell out of sight is skipped.
+- Every painted thing (`painted`, `made`) is skipped with its ink when out of sight; small ones far off are not drawn at
+  all and lose their ink sooner (`cullPainted`, by layers: `visible` stays yours).
+- Small painted things in `MAT` or `MAT2` that have stood still near me are drawn together, one draw a paint
+  (`batchStill`). Moving, hiding or changing one takes it out of the batch the same frame; nothing to do in a region.
+  Give a thing its own material (`paintMat({...})`) if it must never join.
+- Grass blades out of the eye's wedge cost no work, and the wide far blades give way to the near ones close by; the three mist bands, the three
+  ridges, and empty light and puff pools are one draw or none.
+- Quality (`QL` in `core/gfx.js`, levels 0 to 3: pixel ratio, grass, flowers, motes, mist, light shafts, how near trees
+  keep their fine form, how far small things are drawn) starts at 2 on a phone and 3 on a computer, and follows the
+  frames: under 45 a second it steps down (fast in the first seconds), at 57 or more for about six seconds it steps back
+  up, unless that level was found too slow in the last minute. `?q=0..3` pins it. `?fps` shows a small readout in the
+  corner (frames a second and milliseconds, draw calls, triangles, level, pixel ratio) for reporting a real phone.
+
+The body (first person): my breath lifts the eye and the hands a few millimetres, slow when I have been still and
+quicker after walking (`breath` in `core/camera.js`); empty hands rest just in view at the bottom edge; the lids blink
+softly once after waking and on a very fast turn of the head.
+
+Looking by moving the phone (`core/input.js`): on a touch device that can tell how it is held, a small card offers it
+once a few seconds into the walk ("Look around by moving your phone?"). Yes asks the phone's permission inside that tap
+(iPhones need that), and the choice is kept (`homestead.tilt`); a button under the compass turns it off and on. The phone
+is then a window: its turn and tip are filtered (a one-euro filter: steady under a resting hand, quick when it really
+turns) and only their changes turn the view, so a drag still works and adds to it, and the guide waits while the phone
+moves. Portrait, landscape and turning the screen are followed without a jump. A desktop never sees any of it.
 
 ## Visits and paths (VISION.md), kept for later
 
@@ -445,6 +481,7 @@ node homestead/world3d/tests/play.js       # iPhone 13, touch: chapter one, alon
 node homestead/world3d/tests/desktop.js    # mouse look, W A S D, the book, the save
 node homestead/world3d/tests/sys.js        # every shared system, on tests/sys_region.js
 node homestead/world3d/tests/all.js        # every built chapter on one save
+node homestead/world3d/tests/tilt.js       # iPhone 13: the invitation, then simulated deviceorientation: hold, turn, tip, drag, landscape, off
 ```
 
 All fail on any console error. A chapter's own test uses `tests/lib.js`:

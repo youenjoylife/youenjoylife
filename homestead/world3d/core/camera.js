@@ -7,6 +7,29 @@ import { here, floorAt } from './places.js';
 import { P, walk, keys, who, input } from './player.js';
 import { blockers } from '../world/props.js';
 import { QS } from './base.js';
+import { blink } from './feedback.js';
+
+/* my breath: a slow rise and fall of the eye and the hands, slower when I have been still, quicker and a little deeper
+   after walking (exertion climbs while I walk and settles over half a minute). Off under reduced motion */
+export const breath = { ph: 0, v: 0, ex: 0, rate: 0.2 };
+function breathe(dt) {
+  if (RM) { breath.v = 0; return; }
+  const walking = P.moving ? clamp(P.speed / 2.6, 0, 1) : 0;
+  breath.ex = clamp(breath.ex + (walking ? walking * dt / 14 : -dt / 30), 0, 1);
+  const want = 0.19 + 0.17 * breath.ex; breath.rate += (want - breath.rate) * Math.min(1, dt * 0.5);     /* the rate itself eases, so the rhythm never skips */
+  breath.ph += dt * breath.rate * Math.PI * 2;
+  const s = Math.sin(breath.ph); breath.v = (s > 0 ? s : s * 0.8) * (0.7 + 0.5 * breath.ex);              /* in a little longer than out */
+}
+/* the phone held up as a window (core/input.js): a turn of the phone turns my head by the same angle. My own look, but
+   gentle hand tremor does not count as moving (stillness is not broken by it) */
+export function lookTilt(dy, dp) {
+  if (!G.started || G.ended || G.frozen || G.lying) return;
+  const sp = Math.hypot(dy, dp) / Math.max(cam.dt, 1 / 120);
+  if (sp > 0.12) { cam.vy = cam.vp = 0; cam.auto = Math.max(cam.auto, 2.5); }
+  if (sp > 0.8) G.still = 0;
+  if (firstPerson()) { cam.yaw += dy; cam.lp = clamp(cam.lp + dp, -1.05, 0.85); }
+  else { cam.yaw += dy; cam.pitch = clamp(cam.pitch - dp * 0.6, 0.04, 0.75); }
+}
 
 export const cam = { yaw: 0, pitch: 0.2, lp: -0.03, auto: 0, intro: 0, idle: 0, sitT: 0, started: false, pos: new THREE.Vector3(), look: new THREE.Vector3(),
   vy: 0, vp: 0, off: new THREE.Vector3(), offV: new THREE.Vector3(), last: new THREE.Vector3(), dt: 0, t: 0 };
@@ -44,7 +67,12 @@ function settle(dt, x, y, z) {
     cam.offV.addScaledVector(cam.off, -w * w * s).multiplyScalar(Math.max(0, 1 - 2 * w * s)); cam.off.addScaledVector(cam.offV, s); }
   if (cam.off.lengthSq() < 1e-8) { cam.off.set(0, 0, 0); cam.offV.set(0, 0, 0); }
 }
+const TURN = { yaw: 0, rate: 0 };
 export function moveCamera(dt, t) {
+  breathe(dt);
+  /* a very fast turn of the head: a soft blink (as eyes do) */
+  if (dt > 0) { const r = Math.abs(wrap(cam.yaw - TURN.yaw)) / dt; TURN.rate += (r - TURN.rate) * Math.min(1, dt * 12); if (TURN.rate > 6.5 && G.started && firstPerson() && blink()) TURN.rate = 0; }
+  TURN.yaw = cam.yaw;
   cam.auto -= dt; cam.idle = P.moving ? 0 : cam.idle + dt; cam.dt = dt; cam.t += dt;
   const yaw0 = cam.yaw, lp0 = cam.lp;
   if (firstPerson()) { eyeCamera(dt, t, yaw0, lp0); return; }
@@ -99,6 +127,8 @@ function eyeCamera(dt, t, yaw0, lp0) {
   /* a gentle head bob: a soft rise and fall with each step, gone as I slow */
   const w = clamp(P.speed / 2.6, 0, 1), bob = RM ? 0 : (1 - Math.cos(P.ph * 2)) * 0.011 * w * w, intro = 1 - sm(0, 1, cam.intro);
   settle(dt, P.x, eyeY, P.z);
-  cam.started = true; cam.pos.set(P.x + cam.off.x, eyeY + bob + cam.off.y, P.z + cam.off.z); camera.position.copy(cam.pos);
-  camera.rotation.set(cam.lp + intro * 0.5 * (here().outdoor ? 1 : 0), cam.yaw, (RM ? 0 : Math.sin(P.ph) * 0.004 * w) + lie * 0.5, 'YXZ');
+  /* and my breath: the eye rises a few millimetres and the head tips back a hair on the in-breath */
+  const br = breath.v * (1 - 0.6 * lie);
+  cam.started = true; cam.pos.set(P.x + cam.off.x, eyeY + bob + cam.off.y + br * 0.0065, P.z + cam.off.z); camera.position.copy(cam.pos);
+  camera.rotation.set(cam.lp + intro * 0.5 * (here().outdoor ? 1 : 0) + br * 0.0035, cam.yaw, (RM ? 0 : Math.sin(P.ph) * 0.004 * w) + lie * 0.5, 'YXZ');
 }

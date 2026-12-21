@@ -89,7 +89,7 @@ float pathMask(vec2 p){
 /* the ground: small cells near its middle, big ones far off. The middle follows the walker (groundFollow), a few
    thousand points a frame, so every zone has small cells underfoot and no frame pays for the whole sheet. */
 export let ground = null;
-const GN = 170, wp = u => Math.sign(u) * Math.pow(Math.abs(u), 1.6) * 380;
+const GN = 100, wp = u => Math.sign(u) * Math.pow(Math.abs(u), 1.6) * 380;
 const G0 = { cx: 0, cz: -5, job: null };
 export function buildGround() {
   const g = new THREE.PlaneGeometry(2, 2, GN, GN); g.rotateX(-Math.PI / 2);

@@ -1,22 +1,28 @@
 /* grass: blades and wildflowers, instanced, wrapped round the walker so a small patch covers the whole land. They lean with
    the wind (always up out of the valley), ripple toward whoever walks, part round the feet, and thin out on dirt. */
 import { THREE, rnd, rr } from '../core/base.js';
-import { U, COMMON, MAXN, onQuality } from '../core/gfx.js';
+import { U, COMMON, MAXN, onQuality, camera } from '../core/gfx.js';
 import { LAND } from './land.js';
 import { outdoors } from './sky.js';
 
 const GRASS_V = `
 attribute vec3 aOff;attribute vec4 aData;
-uniform float uTile,uWide;uniform vec2 uCenter;
+uniform float uTile,uWide;uniform vec2 uCenter;uniform vec4 uCull;
 varying vec3 vC;
 ${COMMON}${LAND}
 void main(){
   vec2 c=uCenter;
   vec2 p=mod(aOff.xz-c+uTile*.5,uTile)-uTile*.5+c;
+  /* a blade out of sight costs nothing more: outside the wedge the eye sees, it is put beyond the far plane at once */
+  vec2 tc=p-cameraPosition.xz;float tl=length(tc)+.001;
+  if(tl>uCull.w&&dot(tc/tl,uCull.xy)<uCull.z){vC=vec3(0.);gl_Position=vec4(0.,0.,2.,1.);return;}
   float y=position.y;
   float edge=1.-smoothstep(uTile*.4,uTile*.5,length(p-c));
   float hs=aData.y*edge*(1.-smoothstep(.15,.6,pathMask(p)))*mix(1.,WOODK,woodsAt(p));
   hs*=mix(1.,mix(.28,.92,smoothstep(.5,4.5,length(p-cameraPosition.xz))),uFP);
+  #ifdef PLAIN
+  hs*=smoothstep(6.,11.,tl);          /* the far blades are wide: close by they give way to the near ones */
+  #endif
   float ca=cos(aData.x),sa=sin(aData.x);
   float lx=position.x*aData.z*uWide*(1.-y*.8);
   vec3 wp=vec3(p.x+lx*ca,hgt(p),p.y+lx*sa);
@@ -54,7 +60,8 @@ void main(){
   vC=applyFog(col,wp);
   gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);
 }`;
-function grassLayer(count, tile, wide, hMin, hMax, flower) {
+const CULL = { value: new THREE.Vector4(0, -1, -2, 3) };          /* the eye's level forward (x, z), the cosine of half the wedge, and a ring always kept */
+function grassLayer(count, tile, wide, hMin, hMax, flower, plain) {
   const g = new THREE.InstancedBufferGeometry();
   if (flower) {
     /* a stem and a six-petal disc tilted to the sky */
@@ -73,21 +80,28 @@ function grassLayer(count, tile, wide, hMin, hMax, flower) {
   g.setAttribute('aOff', new THREE.InstancedBufferAttribute(off, 3)); g.setAttribute('aData', new THREE.InstancedBufferAttribute(dat, 4));
   g.instanceCount = count;
   const m = new THREE.Mesh(g, new THREE.ShaderMaterial({
-    uniforms: { ...U, uTile: { value: tile }, uWide: { value: wide }, uCenter: { value: new THREE.Vector2() } }, side: THREE.DoubleSide,
-    defines: flower ? { FLOWER: 1, WOODK: '0.12' } : { WOODK: '0.5' }, vertexShader: GRASS_V, fragmentShader: `varying vec3 vC;void main(){gl_FragColor=vec4(vC,1.);}`
+    uniforms: { ...U, uTile: { value: tile }, uWide: { value: wide }, uCenter: { value: new THREE.Vector2() }, uCull: CULL }, side: THREE.DoubleSide,
+    defines: flower ? { FLOWER: 1, WOODK: '0.12' } : plain ? { WOODK: '0.5', PLAIN: 1 } : { WOODK: '0.5' }, vertexShader: GRASS_V, fragmentShader: `varying vec3 vC;void main(){gl_FragColor=vec4(vC,1.);}`
   }));
   m.frustumCulled = false; outdoors.add(m); return m;
 }
 export const WIND_DIR = [0.8, 0.6];                 /* the way the grass leans: away from the valley */
 let near, far, flowers;
 export function buildGrass() {
-  near = grassLayer(MAXN.near, 30, 1, 0.42, 0.78);
-  far = grassLayer(MAXN.far, 84, 3.4, 0.5, 0.95);
-  flowers = grassLayer(MAXN.flow, 44, 1, 0.5, 0.95, true);
+  /* each patch sits ahead of where I look (updateGrass), so few blades lie behind me */
+  near = grassLayer(MAXN.near, 20, 1, 0.42, 0.78);
+  far = grassLayer(MAXN.far, 72, 3.4, 0.5, 0.95, false, true);
+  flowers = grassLayer(MAXN.flow, 40, 1, 0.5, 0.95, true);
   onQuality(q => { near.geometry.instanceCount = q.near; far.geometry.instanceCount = q.far; flowers.geometry.instanceCount = q.flow; });
 }
+const fw = new THREE.Vector3();
 export function updateGrass(px, pz, fx, fz) {
-  near.material.uniforms.uCenter.value.set(px + fx * 3.5, pz + fz * 3.5);
-  far.material.uniforms.uCenter.value.set(px + fx * 26, pz + fz * 26);
-  flowers.material.uniforms.uCenter.value.set(px + fx * 13, pz + fz * 13);
+  const ahead = U.uFP.value ? 5.5 : 2.5;           /* from behind the walker the camera stands back: keep grass under it */
+  near.material.uniforms.uCenter.value.set(px + fx * ahead, pz + fz * ahead);
+  far.material.uniforms.uCenter.value.set(px + fx * 28, pz + fz * 28);
+  flowers.material.uniforms.uCenter.value.set(px + fx * 14, pz + fz * 14);
+  /* the wedge the eye sees: half the level field of view, widened as the eye looks down, and a margin for the blades' lean */
+  camera.getWorldDirection(fw); const h = Math.hypot(fw.x, fw.z), pitch = Math.asin(Math.max(-1, Math.min(1, fw.y)));
+  const half = Math.atan(Math.tan(camera.fov * Math.PI / 360) * camera.aspect) + 0.35 + 0.7 * Math.abs(pitch);
+  if (h < 0.2 || half >= Math.PI) CULL.value.set(0, -1, -2, 3); else CULL.value.set(fw.x / h, fw.z / h, Math.cos(half), 3);
 }

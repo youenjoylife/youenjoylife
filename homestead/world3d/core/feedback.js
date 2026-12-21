@@ -6,13 +6,42 @@ import { THREE, RM, $, clamp } from './base.js';
 import { scene, camera, canvas, onResize } from './gfx.js';
 import { tapSound } from '../audio/audio.js';
 
-export const buzz = p => { FB.buzzes = (FB.buzzes || 0) + 1; try { if (navigator.vibrate && !RM) navigator.vibrate(p); } catch (e) {} };
+/* the phone's small buzz. buzz(ms), buzz([on, off, on, ...]) or buzz('name') for one of these. Phones that cannot
+   (iPhones) simply do nothing; reduced motion turns it off. Every buzz is counted (FB.buzzes, FB.lastBuzz) for the tests */
+export const BUZZES = {
+  tap: 8, soft: 5,
+  catch: [12, 70, 18, 60, 28, 50, 40],          /* the fire catching: a swell of small pulses */
+  wood: 5, stone: 4,                            /* a footstep on boards or on rock: barely there */
+  heart: [14, 130, 22],                         /* one soft double beat (heartbeat() keeps it going in the dark) */
+  hush: [6, 90, 6]
+};
+export const buzz = p => { if (typeof p == 'string') p = BUZZES[p]; if (p == null) return; FB.buzzes = (FB.buzzes || 0) + 1; FB.lastBuzz = p; FB.lastBuzzT = performance.now();
+  try { if (navigator.vibrate && !RM) navigator.vibrate(p); } catch (e) {} };
+/* a slow heartbeat felt in the hand, for the dark moments: on(true) starts it (a beat about every 1.1 s, a run of eight
+   then a long rest, so it never nags), on(false) lets it fade. The game turns it on by itself in the dark away from a
+   fire (stepHeart); a region can ask with api.heartbeat(true/false) */
+const HB = { want: false, t: 0, n: 0, rest: 0, auto: false };
+export function heartbeat(on) { HB.want = !!on; }
+export function stepHeart(dt, dark) {
+  const on = HB.want || dark; FB.heart = on;
+  if (!on) { HB.t = 0; HB.n = 0; HB.rest = Math.max(0, HB.rest - dt); return; }
+  if (HB.rest > 0) { HB.rest -= dt; return; }
+  HB.t -= dt; if (HB.t > 0) return;
+  buzz('heart'); HB.n++; HB.t = 1.05 + Math.random() * 0.12;
+  if (HB.n >= 8) { HB.n = 0; HB.rest = 24; }
+}
+/* a soft blink: the lids close and open in about a quarter of a second (never while they are already shut or opening) */
+let blinkAt = -1e9;
+export function blink() {
+  const l = $('lids'), now = performance.now(); if (RM || !l || l.classList.contains('shut') || l.classList.contains('open') || now - blinkAt < 2500) return false;
+  blinkAt = now; FB.blinks = (FB.blinks || 0) + 1; l.classList.remove('blink'); void l.offsetWidth; l.classList.add('blink'); setTimeout(() => l.classList.remove('blink'), 420); return true;
+}
 const blooms = [0, 1, 2].map(() => { const d = document.createElement('i'); d.className = 'bloom'; document.body.appendChild(d); return d; }); let bloomI = 0;
 export function bloom(x, y, warm) { const d = blooms[bloomI++ % 3]; d.style.left = x + 'px'; d.style.top = y + 'px'; d.classList.toggle('warm', !!warm); d.classList.remove('go'); void d.offsetWidth; d.classList.add('go'); }
 /* waking: my lids are shut; then they open, close once, and open, and the world swims into focus */
 let blurT = 0, blurD = 1;
 export function eyesShut() { const l = $('lids'); l.classList.remove('open'); l.classList.add('shut'); }
-export function wakeEyes(sec = 9) { const l = $('lids'); l.classList.remove('shut'); l.classList.add('open'); blurD = RM ? 1 : sec; blurT = 0.0001; setTimeout(() => l.classList.remove('open'), 6000); }
+export function wakeEyes(sec = 9) { const l = $('lids'); l.classList.remove('shut'); l.classList.add('open'); blurD = RM ? 1 : sec; blurT = 0.0001; setTimeout(() => { l.classList.remove('open'); setTimeout(blink, 900); }, 6000); }   /* and once awake, one soft blink */
 function stepEyes(dt) {
   if (blurT <= 0) return; blurT += dt; const k = clamp(blurT / blurD, 0, 1), e = (1 - k) * (1 - k);
   canvas.style.filter = k >= 1 ? '' : `blur(${(e * (RM ? 5 : 13) * (RM ? 1 : 0.78 + 0.22 * Math.sin(blurT * 2.3))).toFixed(1)}px) brightness(${(1 + e * 0.3).toFixed(2)})`;
@@ -39,7 +68,8 @@ export function glowSlot(r = 1, g = 0.86, b = 0.55) {
   const i = glowN++ % GLN, ga = glows.geometry.attributes; ga.aC.setXYZ(i, r, g, b); ga.aC.needsUpdate = true;
   return (x, y, z, a, sz) => { ga.position.setXYZ(i, x, y, z); ga.aA.setX(i, a); ga.aSz.setX(i, sz); };
 }
-export function flushGlows() { const ga = glows.geometry.attributes; ga.position.needsUpdate = ga.aA.needsUpdate = ga.aSz.needsUpdate = true; }
+export function flushGlows() { const ga = glows.geometry.attributes, a = ga.aA.array; ga.position.needsUpdate = ga.aA.needsUpdate = ga.aSz.needsUpdate = true;
+  let on = false; for (let i = 0; i < glowN && i < GLN; i++) if (a[i] > 0.002) { on = true; break; } glows.visible = on; }      /* no lit slot, no draw */
 
 /* dust, petals and sparks that puff out of a touched thing: one small pool */
 const PN = 44, puffs = (() => {

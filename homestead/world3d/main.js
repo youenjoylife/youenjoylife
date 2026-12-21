@@ -4,7 +4,7 @@
    ?nosave keeps nothing, and for tests ?instant (no handwriting) and ?speed=N (a faster clock).
    The debug start is ?ch=N&flags=a,b&step=id&phase=night (see PLUGIN.md); it never touches the save. */
 import { THREE, RM, COARSE, SPEED, QS, $, clamp } from './core/base.js';
-import { U, renderer, scene, camera, Q, applyQuality, watchFrames } from './core/gfx.js';
+import { U, renderer, scene, camera, Q, QL, applyQuality, watchFrames, FPS } from './core/gfx.js';
 import { S, G, hasSave, load, wipe } from './core/state.js';
 import './world/map.js';
 import { buildGround, landNear, groundFollow } from './world/land.js';
@@ -16,14 +16,15 @@ import { updateWeather, weather } from './world/weather.js';
 import { grow } from './world/gathering.js';
 import { motes } from './world/motes.js';
 import { updateMagic, magicState } from './world/magic.js';
-import { bakeStatic } from './world/props.js';
+import { bakeStatic, cullStatic } from './world/props.js';
+import { cullPainted, batchStill } from './world/paint.js';
 import { here, PLACES } from './core/places.js';
 import { P, walk, moveWalker, poseWalker, stopWalk } from './core/player.js';
-import { cam, V, setView, moveCamera, refreshView } from './core/camera.js';
+import { cam, V, setView, moveCamera, refreshView, breath } from './core/camera.js';
 import { poseHands } from './core/hands.js';
-import { stepFeedback } from './core/feedback.js';
+import { stepFeedback, stepHeart, FB } from './core/feedback.js';
 import { buildCues, stepMark } from './core/cues.js';
-import { ptr, onKey, stepInput, compassEl } from './core/input.js';
+import { ptr, onKey, stepInput, compassEl, tiltState } from './core/input.js';
 import { SH } from './core/shed.js';
 import { REGIONS, THINGS, STEPS, api, region, boot, start, goStep, updateGame, warmLight, regionsNear, loaded, drawn, enter, target, tp, screenOf, cur, shownCues, useThing } from './core/game.js';
 import { loadUpTo } from './core/chapters.js';
@@ -83,11 +84,15 @@ function frame(now) {
   if (pl.update) pl.update(dt, t, api);
   updateVision(dt, t, api); updateInk(dt); updateFounders(dt, t);
   updateGame(dt, t); warmLight(t, flick); updateSky(dt, t); updateWater(dt, S.f); updateWeather(dt, t, out); updateLandmarks(dt, t, drawn, camera); updateMagic(dt, t);
-  if (out) { const fx = -Math.sin(cam.yaw), fz = -Math.cos(cam.yaw); updateGrass(P.x, P.z, fx, fz); motes.material.uniforms.uCenter.value.set(P.x + fx * 9, P.z + fz * 9); }
-  stepFeedback(dt); stepMark(dt); stepInput();
+  if (out) { const fx = -Math.sin(cam.yaw), fz = -Math.cos(cam.yaw); updateGrass(P.x, P.z, fx, fz); cullStatic(camera.position.x, camera.position.z, QL[Q.level].lod, U.uVision.value > 0); motes.material.uniforms.uCenter.value.set(P.x + fx * 9, P.z + fz * 9); }
+  stepFeedback(dt); stepMark(dt); stepInput(Math.min(raw, 0.1));
+  /* the dark away from any fire: a slow heartbeat in the hand (core/feedback.js) */
+  stepHeart(Math.min(raw, 0.1), G.started && !G.ended && !G.page && (out ? S.phase == 'night' : !!pl.dark) && U.uFire.value < 0.12);
   { const e = pl.ear || ZERO; camera.getWorldDirection(fwd); listen(camera.position.x + e[0], camera.position.y, camera.position.z + e[1], fwd.x, fwd.y, fwd.z); }   /* my ears go where my eyes go */
-  renderer.render(scene, camera);
+  cullPainted(scene, camera.position, QL[Q.level].reach); scene.updateMatrixWorld(); batchStill(scene, camera);
+  renderer.render(scene, camera); if (FPS) FPS.frame(now);
 }
+scene.matrixWorldAutoUpdate = false;               /* the frame updates it once, itself, just before the render (batchStill needs it) */
 setView(V.view); applyQuality();
 moveCamera(0, 0); poseWalker(0, 0);
 requestAnimationFrame(t => { last = t; frame(t); requestAnimationFrame(() => $('title').classList.add('on')); });
@@ -111,5 +116,7 @@ window.__w3d = {
   api, region, warp(x, z, place) { stopWalk(); if (place && place != G.place) enter(place, { x, z, veil: false }); else { P.x = x; P.z = z; } if (here().outdoor) { landNear(P.x, P.z); groundFollow(P.x, P.z, true); } regionsNear(true); refreshView(); },
   target, thing(k) { const th = THINGS[k]; if (!th) return null; const p = tp(th); screenOf(p, so); return { x: so.x, y: so.y, front: so.z < 1, here: th.place == G.place }; },
   ground(x, z) { screenOf([x, here().floor(x, z), z], so); return { x: so.x, y: so.y, front: so.z < 1 }; },
-  cam
+  cam, gfx: { scene, renderer, camera },
+  /* the phone held as a window, and the body (breath, buzzes, blinks, the heartbeat in the dark) */
+  get tilt() { return tiltState(); }, get feel() { return { breath: breath.v, rate: breath.rate, ex: breath.ex, buzzes: FB.buzzes || 0, last: FB.lastBuzz, blinks: FB.blinks || 0, heart: !!FB.heart }; }
 };

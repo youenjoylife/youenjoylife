@@ -105,27 +105,33 @@ export function starLine(list) {
   const L = { m, k: RM ? 1 : 0, gone: false, clear() { L.gone = true; } }; lines.push(L); return L;
 }
 
-/* far mountain, middle hills, near hills: flat painted layers that go pastel with distance */
-const ridges = [];
-function ridge(radius, base, hf, moodKey, haze, yoff) {
-  const seg = 180, pos = [], aB = [];
-  for (let i = 0; i <= seg; i++) { const a = i / seg * Math.PI * 2, x = Math.sin(a) * radius, z = -Math.cos(a) * radius, h = hf(a); pos.push(x, yoff, z, x, base + h, z); aB.push(1, 0); }
-  const idx = []; for (let i = 0; i < seg; i++) { const k = i * 2; idx.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aB', new THREE.Float32BufferAttribute(aB, 1)); g.setIndex(idx);
+/* far mountain, middle hills, near hills: flat painted layers that go pastel with distance. All three in one draw: each
+   vertex knows its ridge (aR), and the colours, haze and snow line come per ridge */
+const RIDGE = { pos: [], aB: [], aR: [], idx: [], cols: [C('#000'), C('#000'), C('#000')], keys: [] };
+function ridge(radius, base, hf, moodKey, haze, yoff, snow = 1e6) {
+  const seg = 180, R = RIDGE, r = R.keys.length, o = R.pos.length / 3; R.keys.push([moodKey, haze, snow]);
+  for (let i = 0; i <= seg; i++) { const a = i / seg * Math.PI * 2, x = Math.sin(a) * radius, z = -Math.cos(a) * radius, h = hf(a); R.pos.push(x, yoff, z, x, base + h, z); R.aB.push(1, 0); R.aR.push(r, r); }
+  for (let i = 0; i < seg; i++) { const k = o + i * 2; R.idx.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); }
+}
+const peak = (a, a0, w, h) => { let d = Math.abs(a - a0); d = Math.min(d, Math.PI * 2 - d); return h * Math.pow(Math.max(0, 1 - d / w), 1.6); };
+ridge(170, 2, a => 9 + 4 * Math.sin(a * 5 + 2.2) + 2.2 * Math.sin(a * 11 + 0.3) + 1.2 * Math.sin(a * 29), 'near', 0.2, -12);
+ridge(300, 8, a => 20 + 9 * Math.sin(a * 4 + 0.6) + 5 * Math.sin(a * 9 + 1.7) + 2.5 * Math.sin(a * 23), 'mid', 0.34, -20);
+ridge(430, 18, a => 26 + 12 * Math.sin(a * 3 + 1) + 7 * Math.sin(a * 7 + 2) + 4 * Math.sin(a * 17) + peak(a, 6.14, 0.42, 150) + peak(a, 0.36, 0.2, 46) + peak(a, 5.7, 0.26, 60) + 3 * Math.sin(a * 41), 'far', 0.5, -20, 118);
+const ridges = [(() => {
+  const R = RIDGE, g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(R.pos, 3)); g.setAttribute('aB', new THREE.Float32BufferAttribute(R.aB, 1));
+  g.setAttribute('aR', new THREE.Float32BufferAttribute(R.aR, 1)); g.setIndex(R.idx);
   const m = new THREE.Mesh(g, new THREE.ShaderMaterial({
-    uniforms: { uCol: { value: C('#000') }, uFogCol: U.uFogCol, uGlowCol: U.uGlowCol, uSunDir: U.uSunDir, uHaze: { value: haze }, uSnow: { value: 1e6 } }, side: THREE.DoubleSide,
-    vertexShader: `attribute float aB;varying float vB;varying vec3 vP;void main(){vB=aB;vP=position;gl_Position=projectionMatrix*viewMatrix*vec4(position.x+cameraPosition.x,position.y,position.z+cameraPosition.z,1.);}`,
-    fragmentShader: `varying float vB;varying vec3 vP;uniform vec3 uCol,uFogCol,uGlowCol,uSunDir;uniform float uHaze,uSnow;
-      void main(){float g=pow(max(dot(normalize(vP.xz),normalize(uSunDir.xz)),0.),3.);vec3 f=mix(uFogCol,uGlowCol,g*.6);
+    uniforms: { uCols: { value: R.cols }, uFogCol: U.uFogCol, uGlowCol: U.uGlowCol, uSunDir: U.uSunDir, uHazes: { value: new THREE.Vector3(...R.keys.map(k => k[1])) }, uSnows: { value: new THREE.Vector3(...R.keys.map(k => k[2])) } }, side: THREE.DoubleSide,
+    vertexShader: `attribute float aB,aR;uniform vec3 uCols[3];uniform vec3 uHazes,uSnows;varying float vB;varying vec3 vP;varying vec3 vCol;varying vec2 vHS;
+      void main(){vB=aB;vP=position;int r=int(aR+.5);vCol=r==0?uCols[0]:r==1?uCols[1]:uCols[2];vHS=r==0?vec2(uHazes.x,uSnows.x):r==1?vec2(uHazes.y,uSnows.y):vec2(uHazes.z,uSnows.z);
+      gl_Position=projectionMatrix*viewMatrix*vec4(position.x+cameraPosition.x,position.y,position.z+cameraPosition.z,1.);}`,
+    fragmentShader: `varying float vB;varying vec3 vP;varying vec3 vCol;varying vec2 vHS;uniform vec3 uFogCol,uGlowCol,uSunDir;
+      void main(){float uHaze=vHS.x,uSnow=vHS.y;vec3 uCol=vCol;float g=pow(max(dot(normalize(vP.xz),normalize(uSunDir.xz)),0.),3.);vec3 f=mix(uFogCol,uGlowCol,g*.6);
       float b=smoothstep(0.,1.,vB);float a=atan(vP.x,-vP.z);float sn=step(uSnow+9.*sin(a*31.)+6.*sin(a*67.+1.)+14.*abs(sin(a*13.)),vP.y);
       vec3 base=mix(uCol,mix(uGlowCol,vec3(1.,.93,.86),.55),sn*.5);float lit=smoothstep(-.02,.02,sin(a*9.+vP.y*.035))*.07;base+=lit*uGlowCol;vec3 c=mix(base,f,uHaze+(1.-uHaze)*b*b*.9);gl_FragColor=vec4(c,1.);}`
   }));
-  m.frustumCulled = false; m.userData.mood = moodKey; ridges.push(m); return m;
-}
-const peak = (a, a0, w, h) => { let d = Math.abs(a - a0); d = Math.min(d, Math.PI * 2 - d); return h * Math.pow(Math.max(0, 1 - d / w), 1.6); };
-ridge(430, 18, a => 26 + 12 * Math.sin(a * 3 + 1) + 7 * Math.sin(a * 7 + 2) + 4 * Math.sin(a * 17) + peak(a, 6.14, 0.42, 150) + peak(a, 0.36, 0.2, 46) + peak(a, 5.7, 0.26, 60) + 3 * Math.sin(a * 41), 'far', 0.5, -20).material.uniforms.uSnow.value = 118;
-ridge(300, 8, a => 20 + 9 * Math.sin(a * 4 + 0.6) + 5 * Math.sin(a * 9 + 1.7) + 2.5 * Math.sin(a * 23), 'mid', 0.34, -20).renderOrder = -7;
-ridge(170, 2, a => 9 + 4 * Math.sin(a * 5 + 2.2) + 2.2 * Math.sin(a * 11 + 0.3) + 1.2 * Math.sin(a * 29), 'near', 0.2, -12).renderOrder = -6;
+  m.frustumCulled = false; m.renderOrder = -6; return m;
+})()];
 
 /* clouds: flat round shapes in drifting clumps */
 const clouds = new THREE.Group();
@@ -154,18 +160,25 @@ const clouds = new THREE.Group();
 /* layered mist that turns the far shapes pastel */
 const mists = [];
 export function buildMist() {
-  /* the mist lies in the valley, in long bands seen from the ridge */
-  [[-58, 260, 8, 0.3], [-92, 380, 13, 0.42], [-140, 520, 20, 0.5]].forEach(([x, w, h, a], i) => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h).translate(0, h / 2 - 0.6, 0), new THREE.ShaderMaterial({
-      uniforms: { uFogCol: U.uFogCol, uGlowCol: U.uGlowCol, uTime: U.uTime, uA: { value: a }, uK: { value: i * 3.1 } }, transparent: true, depthWrite: false, side: THREE.DoubleSide,
-      vertexShader: `varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      fragmentShader: `varying vec2 vU;uniform vec3 uFogCol,uGlowCol;uniform float uTime,uA,uK;void main(){
-        float w=.5+.5*sin(vU.x*9.+uK+uTime*.05)*sin(vU.x*23.-uTime*.03+uK*2.);
-        float a=smoothstep(1.,.0,vU.y+w*.35)*smoothstep(0.,.12,vU.x)*smoothstep(1.,.88,vU.x)*smoothstep(0.,.08,vU.y);
-        gl_FragColor=vec4(mix(uFogCol,uGlowCol,.25)*1.06,a*uA);}`
-    }));
-    m.position.set(x, hgt(x, -20) - 0.5, -20); m.rotation.y = Math.PI / 2; m.renderOrder = 3; outdoors.add(m); mists.push(m);
+  /* the mist lies in the valley, in long bands seen from the ridge: three bands, one draw */
+  const pos = [], uv = [], ak = [], idx = [];
+  [[-58, 260, 8, 0.3, 0], [-92, 380, 13, 0.42, 1], [-140, 520, 20, 0.5, 2]].reverse().forEach(([x, w, h, a, i]) => {      /* far first: seen from the ridge they lie back to front */
+    const g = new THREE.PlaneGeometry(w, h).translate(0, h / 2 - 0.6, 0).rotateY(Math.PI / 2).translate(x, hgt(x, -20) - 0.5, -20);
+    const P = g.attributes.position, T = g.attributes.uv, o = pos.length / 3;
+    for (let k = 0; k < P.count; k++) { pos.push(P.getX(k), P.getY(k), P.getZ(k)); uv.push(T.getX(k), T.getY(k)); ak.push(a, i * 3.1); }
+    for (let k = 0; k < g.index.count; k++) idx.push(o + g.index.getX(k)); g.dispose();
   });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setAttribute('aK', new THREE.Float32BufferAttribute(ak, 2)); g.setIndex(idx);
+  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({
+    uniforms: { uFogCol: U.uFogCol, uGlowCol: U.uGlowCol, uTime: U.uTime }, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    vertexShader: `attribute vec2 aK;varying vec2 vU;varying vec2 vK;void main(){vU=uv;vK=aK;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader: `varying vec2 vU;varying vec2 vK;uniform vec3 uFogCol,uGlowCol;uniform float uTime;void main(){float uA=vK.x,uK=vK.y;
+      float w=.5+.5*sin(vU.x*9.+uK+uTime*.05)*sin(vU.x*23.-uTime*.03+uK*2.);
+      float a=smoothstep(1.,.0,vU.y+w*.35)*smoothstep(0.,.12,vU.x)*smoothstep(1.,.88,vU.x)*smoothstep(0.,.08,vU.y);
+      gl_FragColor=vec4(mix(uFogCol,uGlowCol,.25)*1.06,a*uA);}`
+  }));
+  m.renderOrder = 3; outdoors.add(m); mists.push(m);
 }
 /* everything that is only there under the open sky hangs on this one group, so a room can switch it all off at once */
 export const outdoors = new THREE.Group(); scene.add(outdoors);
@@ -186,7 +199,7 @@ export function updateSky(dt, t) {
   stars.material.uniforms.uA.value = sky.star; bright.material.uniforms.uA.value = Math.min(1, sky.star) * (0.8 + 0.3 * U.uLift.value);
   for (let i = lines.length - 1; i >= 0; i--) { const L = lines[i], u = L.m.material.uniforms; L.k = Math.min(1, L.k + dt / 2); u.uK.value = L.k; u.uA.value += ((L.gone ? 0 : Math.min(1, sky.star)) - u.uA.value) * Math.min(1, dt * 2);
     if (L.gone && u.uA.value < 0.02) { outdoors.remove(L.m); L.m.geometry.dispose(); L.m.material.dispose(); lines.splice(i, 1); } }
-  ridges.forEach(r => r.material.uniforms.uCol.value.copy(c[r.userData.mood]));
+  RIDGE.keys.forEach((k, i) => RIDGE.cols[i].copy(c[k[0]]));
   clouds.children[0].material.uniforms.uCol.value.copy(c.cloud); clouds.rotation.y = t * 0.0018 * U.uWind.value;
   su.uHaze.value = Math.max(0, Math.min(1, sky.star) - 0.4) * (1 + 0.5 * U.uCalm.value);
   su.uMoonR.value = 0.135 * (1 + 0.13 * U.uQuiet.value + 0.05 * U.uWarm.value);

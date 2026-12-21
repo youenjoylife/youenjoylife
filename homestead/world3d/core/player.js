@@ -6,6 +6,7 @@ import { G } from './state.js';
 import { here, floorAt } from './places.js';
 import { Builder, M, box, cyl, ball, shade2, vary, painted, INKTHIN } from '../world/paint.js';
 import { sfx } from '../audio/audio.js';
+import { buzz } from './feedback.js';
 
 export const P = { x: 0, z: 0, h: Math.PI, ph: 0, speed: 0, acc: 0, sv: 0, lv: 0, sit: 0, lie: 0, reach: 0, moving: false, pz: 0, bare: false, quiet: false, load: 0 };
 export const walk = { pts: [], act: null, stuck: 0 };
@@ -122,6 +123,7 @@ function stepOnce(dt) {
     if (Math.floor(P.ph / Math.PI) != before) {
       const pl = here(), kind = (pl.surf && pl.surf(P.x, P.z)) || (pl.step == 'wood' ? 'wood' : pl.dirt && pl.dirt(P.x, P.z) ? 'dirt' : pl.step);   /* the sound of a step is the ground it lands on */
       const q = P.bare ? 0.55 : 1, lo = P.bare ? 0.84 : 1;          /* bare feet are quieter */
+      if (kind == 'wood' || kind == 'stone' || kind == 'scree') buzz(kind == 'wood' ? 'wood' : 'stone');      /* boards and rock answer the foot, very lightly */
       if (kind == 'wood') sfx('step_wood_' + (1 + (stepSide++ % 3)), 0.14 * q, 0.9 + Math.random() * 0.16);
       else if (kind == 'water') { sfx('mud_1', 0.2, 1.5 + Math.random() * 0.3); sfx('splash_1', 0.07, 1.3 + Math.random() * 0.3, 0.03); stepSide++; }
       else if (kind == 'mud') sfx('mud_1', 0.26 * q, 0.95 + Math.random() * 0.2);

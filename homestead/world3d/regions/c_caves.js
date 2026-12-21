@@ -323,33 +323,28 @@ region('c_caves', {
       look: { sfx: [['cloth_1', 0.2, 0.8]], say: "A coat on a peg by the store. Grey blue, long, worn pale at the cuffs. Whoever it belongs to is not cold tonight." } }
   },
   spots: [
-    { id: 'c_logs', at: [FX, FZ + 2], r: 5, when: f => !f.c_inside, say: "The ring of logs. Six of them. The dew has found every one." },
     { id: 'c_hush', at: [40, -3], r: 5, when: f => !f.c_inside, do: api => { C.pim = api.pim([46, Y(46, 4) + 0.8, 4], 'hum'); }, say: "The east woods are older than the first woods, and closer together. Someone small is humming, off to the right. When I turn, it is off to the left." },
     { id: 'c_ringSee', at: RING, r: 4.5, when: f => !f.c_bats, say: ["Pale caps in the leaf litter, in a ring as round as a plate. The ring from the first woods. It cannot be the same ring.", "I do not know them. I leave them where they are."] }
   ],
   steps: [
     /* ---- the climb back, the ridge, the east woods */
     { id: 'c_wake', auto: 2.2, wait: 1, need: ['take the fish to Ilse', 'under the east hill, he said, where it is cold'],
-      say: ["The fish are cold against my ribs, wrapped in their dock leaves. Fish do not keep. That is the whole trouble with fish.", "East, then. Back up the slope, along the ridge, and into the trees on the other side."] },
-    { id: 'c_climb', t: 'c_gate', near: 6, via: 'slope', delay: D, label: 'Climb back to the gate.', set: 'c_up',
-      say: "The slope is longer going up. At the gate both latches are down, and nobody is leaning on it." },
+      say: ["The fish are cold against my ribs, wrapped in their dock leaves. Fish do not keep. That is the whole trouble with fish."] },
+    { id: 'c_climb', t: 'c_gate', near: 6, via: 'slope', delay: D, label: 'Climb back to the gate.', set: 'c_up' },
     { id: 'c_ridge', t: 'c_pit', near: 6, via: 'trail', delay: D, label: 'Go along the ridge, to the old fire.', set: 'c_ridge',
       say: ["My fire from the other night is a grey flower in the ring. Somebody has banked it properly since. A path I did not see before leaves the ring to the east."] },
-    { id: 'c_east', t: 'c_peb', near: 4.5, via: 'eastwoods', delay: D, label: 'Take the east path, into the trees.', set: 'c_pebSeen',
-      say: "On a stump beside the path, where nobody could miss it, one pebble painted blue." },
+    { id: 'c_east', t: 'c_peb', near: 4.5, via: 'eastwoods', delay: D, label: 'Take the east path, into the trees.', set: 'c_pebSeen' },
     { id: 'c_pebble', t: 'c_peb', delay: D, label: 'Pick up the blue pebble.', sfx: [['arc_stone_2', 0.14, 1.5]], do: api => { C.pim = api.pim([PEB[0] + 8, Y(PEB[0] + 8, PEB[1] + 4) + 0.8, PEB[1] + 4], 'laugh'); },
-      say: ["Still tacky on one side. There is a blue thumbprint on it the size of a bean.", "Ahead, in the trees, a laugh, quickly swallowed. I put the pebble back exactly where it was."] },
-    { id: 'c_short', t: 'c_cairn', near: 4.5, via: 'eastwoods', delay: D, label: 'Go on, deeper in.',
-      say: "Where the path forks, a small cairn, one stone short. The last stone is lying in the moss beside it." },
+      say: ["Still tacky on one side. There is a blue thumbprint on it the size of a bean.", "I put the pebble back exactly where it was."] },
+    { id: 'c_short', t: 'c_cairn', near: 4.5, via: 'eastwoods', delay: D, label: 'Go on, deeper in.' },
     { id: 'c_set', t: 'c_cairn', delay: D, label: 'Set the last stone on.', set: 'c_cairnSet', sfx: [['arc_stone_2', 0.2, 1.1]], do: api => api.after(1.6, () => api.voice('pim', 'laugh', [SHORT[0] + 6, Y(SHORT[0] + 6, SHORT[1] - 5) + 0.8, SHORT[1] - 5])),
-      say: ["I set it on top. It sits, a little crooked.", { say: "You put it on the wrong way. It is fine. It likes it." }, "A small voice, from behind a tree or from behind several. By the time I look there is only the tree."] },
+      say: [{ say: "You put it on the wrong way. It is fine. It likes it." }, "A small voice, from behind a tree or from behind several. By the time I look there is only the tree."] },
     /* ---- the mouth */
-    { id: 'c_mouth', t: 'c_mouthT', near: 9, via: 'eastwoods', delay: D, label: 'Follow the path to the hill.', set: 'c_seen', need: ['find the cold cave', 'pale rock through the trees'], do: api => { api.swell(0.05, 7, 2.5); G.lookAt = { p: [INNER[0], CY + 1.6, INNER[1]] }; api.after(5, () => { if (G.lookAt && !G.sitting) G.lookAt = null; }); },
-      say: ["The trees stop at a hill of pale rock. In the rock, a door with no door in it. Only dark, the shape of an egg stood on end."] },
+    { id: 'c_mouth', t: 'c_mouthT', near: 9, via: 'eastwoods', delay: D, label: 'Follow the path to the hill.', set: 'c_seen', need: ['find the cold cave', 'pale rock through the trees'], do: api => { api.swell(0.05, 7, 2.5); G.lookAt = { p: [INNER[0], CY + 1.6, INNER[1]] }; api.after(5, () => { if (G.lookAt && !G.sitting) G.lookAt = null; }); } },
     { id: 'c_cold', t: 'c_mouthT', delay: D, label: 'Stand in the mouth.', sign: 'c_cold', set: 'c_coldFelt', sfx: [['blow_1', 0.16, 0.6]], why: 'the ferns in front of it all lean one way',
       say: ["Cold comes out of it along the ground and over my bare feet like water. The ferns have grown leaning away from it.", "Up at my face the air is warm. The cold is lying down. It is heavy, and it runs downhill like anything heavy."] },
     { id: 'c_enter', t: 'c_mouthT', delay: D, label: 'Go in.', set: 'c_inside', wait: 1, do: api => api.enter('cave', { x: DOOR[0] + 1.3, z: DOOR[1], yaw: -Math.PI / 2 }),
-      say: ["Dark, and then not quite dark. One small lamp on a shelf, and a woman with her back to me, touching jars.", { say: "Pears. Plums. Beans, beans, beans. No. Did I count the pears?" }, "Somewhere water is dripping into water, and the whole cave is listening to it."] },
+      say: ["Dark, and then not quite dark. One small lamp on a shelf, and a woman with her back to me, touching jars.", { say: "Pears. Plums. Beans, beans, beans. No. Did I count the pears?" }] },
     { id: 'c_meet', t: 'c_ilse', near: 3.4, delay: D, label: 'Go to her.', set: 'c_met', need: ['give her the fish', 'one lamp, and a woman counting jars'] },
     { id: 'c_first', talk: { who: 'ilse', mood: 'ask', say: f => [
         { say: "Oh. You came by the ridge. Everyone says the other way is quicker, and everyone comes by the ridge." },
@@ -361,12 +356,12 @@ region('c_caves', {
       say: ["I hold my palms to her lamp. The flame is the colour of honey and stands up without a flicker.", "There is no heat in it. None. My fingers come away as cold as they went. {note:she has not noticed. I do not say}"] },
     /* ---- cold, salt, a weight, a lid */
     { id: 'c_spring', t: 'c_boxT', delay: D, label: 'Put the fish in the spring box.', sign: 'c_drip', set: 'c_boxed', take: 'the fish in dock leaves', sfx: [['splash_1', 0.16, 1.2], ['c_drip_2', 0.3, 1, 0.5]], need: ['keep the fish', 'cold first, she says. then salt'],
-      say: ["A dark line runs down the rock where water has come the same way for longer than the hill has had a name. At its foot, a box of stone with a board over it.", "The water in it is cold enough to hurt. I lay the fish in, leaves and all. Cold does not keep a thing. It only makes the spoiling walk instead of run."] },
+      say: ["The water in it is cold enough to hurt. I lay the fish in, leaves and all. Cold does not keep a thing. It only makes the spoiling walk instead of run."] },
     { id: 'c_salt', t: 'c_saltT', delay: D, label: 'Take a handful of salt.', set: ['c_salted', 'hands_ash'], sfx: [['crumble_1', 0.26, 1.3], ['cloth_1', 0.14, 1.6, 0.4]],
       enter: api => api.write({ say: "Now the salt. A layer of salt, a layer of fish. Do not be mean with it. I am never mean with it." }),
-      say: ["Grey salt, coarse as gravel, in a wooden bowl. It finds every crack in my knuckles at once.", "Salt pulls the water out of a thing, and nothing that rots can live without water. That is all the trick there is."] },
+      say: ["Salt pulls the water out of a thing, and nothing that rots can live without water. That is all the trick there is."] },
     { id: 'c_pack', t: 'c_crockT', delay: D, label: 'Pack the crock, and weight it.', set: ['c_packed', 'clue_4'], wait: 1, sfx: [['crumble_1', 0.2, 1.1], ['c_lid_1', 0.34, 0.9, 0.7], ['c_stone_1', 0.3, 1, 1.2]], do: () => { an.pack = 0.001; },
-      say: ["Salt, fish, salt, fish. The brine is rising by the time I reach the top. A plate on that, and a clean stone on the plate, so that everything stays under.", "I tie a cloth over the mouth and pull the knot down hard.",
+      say: ["Salt, fish, salt, fish. The brine is rising by the time I reach the top. A plate on that, and a clean stone on the plate, so that everything stays under.",
         { say: "Salt, cold, a lid that fits. That is all it is. That, and not sleeping." }] },
     { id: 'c_mouse', t: 'c_gnaw', delay: D, label: 'Look at the store door.', sign: 'c_mouse', set: 'c_mouseSeen', need: ['keep the mice out of the grain', 'a pale gnawed corner, low on the store door'],
       enter: api => api.write({ say: "And the store. Something has been at the store. I heard it. I have been hearing it for nights." }),
@@ -375,7 +370,7 @@ region('c_caves', {
       enter: api => api.write("A stone, a lid, a hook. Three ways to tell a mouse no. {note:any one of them. she would do all three}"),
       hint: { after: 40, a: 'c_wedgeT', b: 'c_gapT', c: 'c_lidT', d: 'c_openT', e: 'c_baskT', g: 'c_hookT' }, done: stored },
     { id: 'c_jar', t: 'c_jarT', delay: D, label: 'Look at the jar on the low shelf.', need: ['look along her shelves', 'one of the labels is not in her hand'], set: 'clue_8', ask: 'plums', wait: 1, sfx: [['c_jar_1', 0.3, 1], ['c_glass_1', 0.2, 1.1, 0.5]], do: api => api.swell(0.06, 7, 2),
-      say: ["Every label on these shelves is hers, small and square. One is not.", "PLUMS, in tall leaning letters, the tail of the S too long. Somebody put up fruit here before she had the shelves to herself.", "I turn the jar so the label faces out, like the others. My thumb runs along the tail of the S.", "{note:who else was getting ready for winter}"] },
+      say: ["Every label on these shelves is hers, small and square. One is not.", "PLUMS, in tall leaning letters, the tail of the S too long. Somebody put up fruit here before she had the shelves to herself.", "{note:who else was getting ready for winter}"] },
     /* ---- the talk */
     { id: 'c_ask', talk: { who: 'ilse', mood: 'ask', say: [
         { say: "Three winters. Well. Two and a bit. I count again when I cannot sleep." }, { say: "I worked nights, before. You count things at night. Breaths, mostly." },
@@ -394,28 +389,27 @@ region('c_caves', {
     /* ---- rain, and a fire from what stayed dry */
     { id: 'c_out', t: 'c_door', delay: D, label: 'Go out to the mouth.', set: 'c_rain', wait: 1, phase: ['dusk', 30], sfx: [['c_thunder_1', 0.5, 1]], need: ['light a fire in the rain', 'everything out here is wet. nearly everything'],
       do: api => { api.enter('out', { x: MOUTH[0], z: MOUTH[1], yaw: Math.PI / 2 }); api.rain(true, 0.75); },
-      say: ["Thunder walks along the hill and the rain comes down all at once, like a sack split open.", "The woods go dark and loud. Every stick on the ground is drinking. I want a fire, and I want it more than is sensible."] },
+      say: ["Every stick on the ground is drinking. I want a fire, and I want it more than is sensible."] },
     { id: 'c_fire', label: '', solve: { shelf: f => f.c_lit && f.c_tin_shelf, snag: f => f.c_lit && f.c_tin_snag, fir: f => f.c_lit && f.c_tin_fir }, clue: "{note:rain falls straight down. whatever has had a roof over it is still dry}",
       enter: api => api.write("What stays dry in a rain like this? Whatever is under a roof. Whatever is standing up. {note:look at the rock. look at the trees}"),
       hint: { after: 45, a: 'c_niche', b: 'c_hearthA', c: 'c_snag', d: 'c_hearthB', e: 'c_firU', g: 'c_hearthC' },
-      done: () => ({ set: 'c_dry', do: api => api.rain(false), say: ["The rain eases to a drip from every leaf. The fire does not care either way now."] }) },
-    { id: 'c_sit', t: 'c_seat', delay: D, label: 'Sit by the fire.', wait: 1, phase: ['dusk', 12], do: api => api.sit(FSEAT[0], FSEAT[1], INNER[0], INNER[1] - 0.5), need: ['sit, and watch the dark come', 'the cave mouth is the last thing still dark blue'],
-      say: "I sit with my back to the wet woods and my face to the cave. Steam comes off my sleeves. The mouth of the cave is a darker dark than the evening." },
+      done: () => ({ set: 'c_dry', do: api => api.rain(false) }) },
+    { id: 'c_sit', t: 'c_seat', delay: D, label: 'Sit by the fire.', wait: 1, phase: ['dusk', 12], do: api => api.sit(FSEAT[0], FSEAT[1], INNER[0], INNER[1] - 0.5), need: ['sit, and watch the dark come', 'the cave mouth is the last thing still dark blue'] },
     { id: 'c_still', resume: 'c_sit', still: 7, wait: 1, sign: 'c_bat', set: 'c_bats', do: api => { C.batT = 0; api.swell(0.05, 8, 3); },
-      say: ["One fleck comes out of the mouth, quick as a thrown glove. Then three. Then the cave breathes out all of them at once.", "Bats. They do not make a sound I can hear, and the air is full of the sound they are not making."] },
+      say: ["Bats. They do not make a sound I can hear, and the air is full of the sound they are not making."] },
     { id: 'c_bat', resume: 'c_sit', why: 'they are all round me', page: { say: ["They pour past on both sides, close enough to stir my hair."],
       choices: [
         ['Stay still', { set: 'batStay', say: ["I stay as I am. They part round me like a stream round a stone, and not one touches.", "They can see me perfectly. They are doing it with their ears. I shut my eyes, to be polite, and find I still know where the cave is."] }],
-        ['Duck', { set: 'c_ducked', do: api => api.rise(), say: ["I duck, with both arms over my head. Nothing hits me. Nothing was ever going to.", "They have been missing things in the dark since before there was anybody to duck. {note:next time, sit}"] }]] } },
+        ['Duck', { set: 'c_ducked', do: api => api.rise(), say: ["They have been missing things in the dark since before there was anybody to duck. {note:next time, sit}"] }]] } },
     /* ---- the child's hiding place */
     { id: 'c_hide', label: '', need: ['find what the child has hidden', 'she laughed from two places at once'],
-      enter: api => { api.rise(); C.pim = api.pim([HC[0] - 2, Y(...HC) + 0.8, HC[1] - 3], 'laugh'); api.write(["A laugh, from down among the trees. Then small feet, running, in two directions.", "She has hidden something, and she has left me a way to it. I think she has left me two. {note:stones. and colours}"]); },
+      enter: api => { api.rise(); C.pim = api.pim([HC[0] - 2, Y(...HC) + 0.8, HC[1] - 3], 'laugh'); api.write(["She has hidden something, and she has left me a way to it. I think she has left me two. {note:stones. and colours}"]); },
       clue: "{note:stones that point. colours in a row. a child hides things where a child would look}",
       solve: { cairn: f => f.c_trailC && f.c_at_den, pebble: f => f.c_trailP && f.c_at_log }, hint: { after: 45, a: 'c_hc', b: 'c_den', c: 'c_hp', d: 'c_log' }, done: found },
     /* ---- the ring, there again */
     { id: 'c_ringGo', t: 'c_ringT', near: 3.4, delay: D, label: 'Go back through the trees.', set: 'c_ring', phase: ['dusk', 6], need: ['go back to the cave', 'it is nearly dark'],
-      say: ["Going back I walk straight into it. The ring. Pale caps, glowing a little in the last light, or seeming to.", "I do not know them. I did not know them in the first woods either."] },
-    { id: 'c_ringQ', why: 'a ring of pale mushrooms. I cannot name them', page: { say: ["They are very still. Everything else in the woods is dripping.", "{note:do not eat anything in these woods you cannot name}"],
+      say: ["I do not know them. I did not know them in the first woods either."] },
+    { id: 'c_ringQ', why: 'a ring of pale mushrooms. I cannot name them', page: { say: ["{note:do not eat anything in these woods you cannot name}"],
       choices: [
         ['Leave them where they are', { set: 'mushroomLeft', say: ["I leave them where they are. It is not fear. I just do not know their name, and they have not offered it.", "I step round the ring, not over it."] }],
         ['Ask Ilse', { set: ['mushroomAsked', 'mushroomLeft'], say: ["I go back and ask her. She does not even turn round.", { say: "Is it certain? Not nearly. Certain. Then it stays in the ground." },
@@ -424,8 +418,7 @@ region('c_caves', {
         ['Eat one', { set: 'mushroom', say: ["I know better. I have been told, plainly. I do it anyway, the way a tongue goes to a sore tooth.", "It tastes of nothing, and of the floor of the woods."], then: api => eat(api) }]] } },
     { id: 'c_vis', if: f => !!f.mushroom, auto: 1, when: f => !!f.c_dawn },
     /* ---- night */
-    { id: 'c_back', if: f => !f.mushroom, t: 'c_mouthT', near: 7, delay: D, label: 'Go back to the cave.', set: 'c_night', phase: ['night', 20],
-      say: f => [f.lampTaken ? "Her lamp lights a small room of woods round me as I go, and warms nothing in it." : "It is full dark under the trees. My feet find the path. They are getting good at that.", "The fire under the rock has burned down to an orange eye."] },
+    { id: 'c_back', if: f => !f.mushroom, t: 'c_mouthT', near: 7, delay: D, label: 'Go back to the cave.', set: 'c_night', phase: ['night', 20] },
     { id: 'c_sleep', if: f => !f.mushroom, why: 'the rain has stopped, and so have I', need: ['find a place to sleep', 'three places, and none of them a bed'], sleep: { say: ["Where do I lie down?"], places: [
       { id: 'Mouth', words: "In the cave mouth, by the fire", at: MBED, dream: ["{note:a dream} Shelves, going back into the hill further than the hill goes. A jar for everything.", "{note:a dream} Every jar has a name on it. Not what is in them. Names. One of them I cannot read."], wake: { yaw: 1.2 },
         notice: wakeUp({ say: ["{note:first light} I wake with one side warm and one side cold, on the line where the cave's breath meets the morning.", "I look into the mouth, and for the first time the dark looks back as a place. There is a floor in it. There are walls."] }) },
@@ -446,7 +439,7 @@ region('c_caves', {
         "When I look back from the mouth the lamp is burning and nobody is standing in its light. On the shelf by it there is a jar that was not there. The label is turned to the wall."] },
       enter: api => api.set('grow_store') },
     { id: 'c_leave', t: 'c_door', delay: D, label: 'Go out, into the morning.', set: 'c_gone', wait: 1, do: api => api.enter('out', { x: MOUTH[0], z: MOUTH[1], yaw: Math.PI / 2 }), need: ['go down the hill foot', 'south, where the hill has been cut into steps'],
-      say: ["Outside, the woods are washed and loud with birds. I stand in the mouth with the cold on my heels and the sun on my face.", "South, below the hill, the land has been cut into steps. Somebody is moving on them, slowly, not stepping on anything."] },
+      say: ["South, below the hill, the land has been cut into steps. Somebody is moving on them, slowly, not stepping on anything."] },
     { id: 'c_last', auto: 3, next: 1 }
   ],
 

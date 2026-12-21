@@ -8,7 +8,7 @@ import { THREE, RM, clamp, sm, rr, rnd, wrap, $, QS } from '../core/base.js';
 import { U, camera, Q } from '../core/gfx.js';
 import { region, sit, goStep } from '../core/game.js';
 import { mindTick } from '../core/mind.js';
-import { G, HOME } from '../core/state.js';
+import { G, HOME, S } from '../core/state.js';
 import { P } from '../core/player.js';
 import { hgt, onDirt, pathX, woodsAt } from '../world/land.js';
 import { MAP, FX, FZ, streamX } from '../world/map.js';
@@ -19,6 +19,18 @@ import { makeFire } from '../world/fire.js';
 import { motes } from '../world/motes.js';
 import { aim, mossOn, wonderGlow } from './bc/forms.js';
 import { hidden, wave, stir } from '../world/magic.js';
+import { feel } from '../audio/audio.js';
+import { here } from '../core/places.js';
+
+/* how my body is, for the sound of it (audio/audio.js): the ground under my feet, bare or booted, sitting or lying,
+   the loud mind just now, the dark, and the fearful part of the first night (the eyes past the light, the snapped stick) */
+feel(() => {
+  const pl = here(), f = S.f, ch1 = S.ch == 1 && !HOME, night1 = ch1 && !!f.night && !f.dawn, mind = G.t - (G.mind ? G.mind.at : -99);
+  return { on: G.started && !G.ended && !G.vision, moving: !!P.moving, bare: !!P.bare, quiet: !!P.quiet,
+    kind: (pl.surf && pl.surf(P.x, P.z)) || (pl.step == 'wood' ? 'wood' : pl.dirt && pl.dirt(P.x, P.z) ? 'dirt' : pl.step),
+    sit: !!G.sitting, lie: !!(G.lying || G.napping), mind, dark: ch1 ? night1 : S.phase == 'night' || S.phase == 'dusk',
+    fear: night1 && !G.napping && (S.step == 'still' || S.step == 'bed' || mind < 9) };
+});
 
 /* ---- where things are. North is -z; the valley is to the west (-x); the trail is pathX(z) */
 const at = p => ({ x: p[0], z: p[1] });
@@ -280,6 +292,10 @@ function sync(f, api) {
 /* the loud mind of chapter one (core/mind.js): short, real, afraid. They come when I am idle, and they move with the
    day: loud in the woods, thinner while the hands work, nearly gone by the fire, back with the dark, light by morning */
 const woke = f => !f.out, ridge = f => !!f.out && !f.pit, laying = f => !!f.pit && !f.lit, warm = f => !!f.lit && !f.night, dark = f => !!f.night && !f.dawn;
+/* the long silences of the chapter: the deer trail into the dusk, and the valley filling with blue while the new fire
+   burns. Nothing is written and the loud mind keeps still; the light, the wind and the fire carry it. (By the fire at
+   night, before the fox, the mind may still speak: that is the fearful part, and the heart is heard under it.) */
+const SILENT = ['trail2', 'dusk'];
 const MIND = [
   { s: 'What if no one is left.', when: woke }, { s: 'Did I do something.', when: woke }, { s: 'My name is right there. I cannot reach it.', when: woke },
   { s: 'That sound, before I woke. What was it.', when: woke }, { s: 'Is anyone looking for me.', when: f => woke(f) || ridge(f) },
@@ -387,39 +403,36 @@ region('a_woods', {
         "It takes its time to catch. Then it just burns, low and steady, and keeps on burning."] } }
   },
   spots: [
-    { id: 'deer', at: [pathX(-5), -5], r: 2.2, when: f => f.twig, say: "Ahead on the trail a doe lifts her head, all ears. Then the place where she stood is only grass, moving." },
-    { id: 'birds', at: [pathX(9), 9], r: 3, when: f => f.nest && !f.pit, do: api => { for (let i = 0; i < 3; i++) api.sfxAt('bird_small_' + (1 + i), [pathX(9) + 4 + i, Y(pathX(9), 9) + 3, 7 - i * 2], 0.7, 1 + i * 0.1, i * 0.25, { ref: 6 }); },
-      say: "A handful of small birds goes up out of the grass all at once, and settles again further on. They do not mind me. They do not seem to know about anything." },
+    { id: 'birds', at: [pathX(9), 9], r: 3, when: f => f.nest && !f.pit, do: api => { for (let i = 0; i < 3; i++) api.sfxAt('bird_small_' + (1 + i), [pathX(9) + 4 + i, Y(pathX(9), 9) + 3, 7 - i * 2], 0.7, 1 + i * 0.1, i * 0.25, { ref: 6 }); } },
     { id: 'down', at: [pathX(-31), -31], r: 4, when: f => f.bells, say: "The trail tips downhill toward the bells. I stop. Not yet." }
   ],
   steps: [
     /* ---- waking: the world has gone dark, and I do not know why */
     { id: 'lying', auto: 2.5, wait: 1, need: ['find out where I am', 'I do not know these woods, or how I came to be lying in them'], ask: 'before',
       enter: api => { api.eyesShut(); setTimeout(() => api.wakeEyes(9), 500); api.memory(0.34, 5, 1.2); G.lying = true;
-        api.write(["Leaves, very close. Light coming down through them in pieces, too dim for the hour.", "I am on my back on the ground. My ears are ringing.", "Far off, something very large is finishing. I feel it in my teeth more than I hear it.", "Then nothing. Then one bird, trying a note, as if to see whether it is allowed."]); },
+        api.write(["I am on my back on the ground.", "Far off, something very large is finishing. I feel it in my teeth more than I hear it."]); },
       do: api => { api.rise(); api.set('up'); G.levelT = 3; api.sfx('cloth_1', 0.2, 0.7); api.sfx('crumble_1', 0.12, 0.9, 0.2); },
-      say: ["I sit up. Then I stand, slowly, holding on to nothing. My mouth tastes of metal.", "I do not know what happened. I do not know how I came to be here. I do not know my name."] },
+      say: ["I do not know what happened. I do not know how I came to be here. I do not know my name."] },
     { id: 'look', resume: 'lying', t: 'gap', look: 0.42, label: '', teach: { touch: 'Drag to look around.', mouse: 'Move the mouse to look around.' },
       say: "There. Between the trunks, a brighter place, where the trees stop." },
     /* ---- walk, and touch. The one curiosity of this chapter: my palm fits the carved hand */
-    { id: 'walk', t: 'carve', near: 2.6, label: 'Walk to where the trees thin.', teach: { touch: 'Tap the ground to walk.', mouse: 'W A S D to walk, or click the ground.' }, why: 'there is more sky that way',
-      say: "Something is cut into the bark of this tree, at the height of my hand." },
+    { id: 'walk', t: 'carve', near: 2.6, label: 'Walk to where the trees thin.', teach: { touch: 'Tap the ground to walk.', mouse: 'W A S D to walk, or click the ground.' }, why: 'there is more sky that way' },
     { id: 'carve', t: 'carve', label: 'Touch the mark.', teach: 'Tap the glowing mark.', sfx: [['wood_knock_1', 0.07, 0.6]], set: 'hand', ask: 'hand', do: api => api.swell(0.05, 6),
-      say: ["An open hand, cut into the bark a long time ago. The bark has grown back round it like a lip.", "I lay my palm on it. It fits, finger for finger.", "{note:plenty of hands are this size} I take mine back."] },
+      say: ["I lay my palm on it. It fits, finger for finger.", "{note:plenty of hands are this size} I take mine back."] },
     /* ---- the edge of the trees: pick up, and use a held thing */
     { id: 'edge', t: 'cairn', near: 5.5, label: 'Go on, to the edge of the trees.', set: 'out', mood: ['ridge', 7], wait: 1,
-      say: ["The trees stop, and the world is suddenly very large. A valley, blue with distance. No roofs. No smoke. No road.", "On the wind, for one breath, something burnt. Not wood. Then only grass again.", "By my feet, a small stack of stones, knee high. One has fallen off."] },
+      say: ["No roofs. No smoke. No road.", "On the wind, for one breath, something burnt. Not wood. Then only grass again."] },
     { id: 'stone', t: 'stone', need: ['put the stone back', 'someone small stacked this, and it mattered to them'], label: 'Pick up the stone.', teach: 'Tap the fallen stone to pick it up.', sfx: [['arc_stone_1', 0.16, 1.3]], give: 'the small stone', set: 'stoneUp',
       say: "I pick it up. Warm on the side the sun had. Cold on the side the ground had." },
     { id: 'cairn', t: 'cairn', label: 'Set it back on the little cairn.', teach: 'Now tap the cairn.', sfx: [['arc_stone_2', 0.2, 1.1]], take: 'the small stone', set: 'cairnFixed', ask: 'cairn',
-      say: ["I set it on top. It rocks once, and sits.", "Someone small built this. There is nobody here to show it to."] },
+      say: ["Someone small built this. There is nobody here to show it to."] },
     /* ---- combine two held things */
     { id: 'grass', t: 'gtuft', need: ['gather what a fire will want', 'the sun is past the top of the sky. up here the night will be cold'], label: 'Pull a twist of dry grass.', sfx: [['cloth_1', 0.3]], give: 'the dry grass',
       say: "Last year's grass, bleached the colour of straw. It snaps instead of bending. It would take a spark." },
     { id: 'fluff', t: 'cattail', label: 'Take the cattail fluff.', sfx: [['mud_1', 0.4], ['cloth_1', 0.24, 1.2, 0.5]], give: 'the cattail fluff', set: 'wet',
-      say: ["Cattails, where a seep wets the ground. Their brown heads have burst into fluff.", "The mud takes my boots to the ankle. Cold water comes in over the tops."] },
+      say: ["The mud takes my boots to the ankle. Cold water comes in over the tops."] },
     { id: 'fold', hands: 1, label: 'Fold the fluff into the grass', teach: 'Tap your hands to put them together.', sfx: [['cloth_1', 0.3, 0.9]], take: ['the dry grass', 'the cattail fluff'], set: 'nest', ask: 'hands',
-      say: ["I fold the fluff into the grass. A nest, with a soft heart.", "I put it inside my shirt, against my skin, where the wet cannot get it."] },
+      say: ["I put it inside my shirt, against my skin, where the wet cannot get it."] },
     /* ---- read a sign in the land */
     { id: 'tracks', t: 'tracks', label: 'Look at the marks in the mud.', teach: 'The land leaves signs. Tap one to read it.', sign: 'w_tracks', need: ['follow the deer trail', 'a deer goes where the going is easy'], set: 'rock',
       say: ["In the mud by the seep, prints. Two toes, split like a heart, pressed deepest at the tip.", "A deer, walking, not running. The prints go north along the ridge, and stop where the trail crosses bare rock."] },
@@ -427,30 +440,29 @@ region('a_woods', {
       say: ["Past the rock, a twig snapped at the height of my knee. The break is pale, and still wet inside.", "She went this way, and not long ago."] },
     /* ---- the meadow and the old fire pit: I am drawn to it */
     { id: 'trail2', t: 'ring', near: 5.2, why: 'a deer goes where the going is easy', label: 'Follow the deer trail.', set: 'pit', mood: ['dusk', 16], ask: 'hearth', give: 'the tinder nest', need: [NEED_FIRE, 'the light is going, and my feet are wet'],
-      say: ["The trail opens into a small meadow. In the middle of it, a ring of blackened stones, cold a long time.", "I do not decide to go to it. My feet do. Round it, six logs to sit on. Nobody on any of them.", "I take the nest out of my shirt. Still dry. Warm from me."] },
-    { id: 'layT', t: 'ring', label: 'Lay the nest in the ring.', sfx: [['cloth_1', 0.2, 0.8]], take: 'the tinder nest', set: 'laidT', say: "I set the nest in the middle of the ring, soft heart up." },
+      say: ["I do not decide to go to it. My feet do. Round it, six logs to sit on. Nobody on any of them."] },
+    { id: 'layT', t: 'ring', label: 'Lay the nest in the ring.', sfx: [['cloth_1', 0.2, 0.8]], take: 'the tinder nest', set: 'laidT' },
     { id: 'wood', t: 'snag', label: 'Break dry wood off the dead tree.', sfx: [['wood_knock_1', 0.3], ['wood_knock_1', 0.22, 1.2, 0.35]], give: 'the dry wood',
-      say: ["A dead tree, still standing, grey and barkless. Wood that dies on its feet stays dry.", "Twigs as thin as straws, and branches that crack off clean with a sound like a knuckle."] },
+      say: ["A dead tree, still standing, grey and barkless. Wood that dies on its feet stays dry."] },
     { id: 'layS', t: 'ring', label: 'Lay the wood on.', sfx: [['wood_knock_1', 0.1, 1.6], ['wood_knock_1', 0.3, 0.85, 0.4]], take: 'the dry wood', set: ['laidW', 'laidS'], need: ['find a way to light it', 'no matches. my pockets are empty, or nearly'],
-      say: ["Twigs over the nest, a small roof with gaps for air. Thicker pieces over those.", "It is a good fire. It is not a fire yet. I have nothing to light it with."] },
+      say: ["It is a good fire. It is not a fire yet. I have nothing to light it with."] },
     { id: 'flat', t: 'flat', label: 'Lift the flat stone by the ring.', clue: "{note:somebody sat here often. where did they keep what they lit it with?}", sfx: [['arc_stone_1', 0.2, 0.8], ['arc_page', 0.14, 0.8, 0.7]], give: ['the spindle', 'the hearth board'], set: 'kit', do: () => { anim.flat = 0.001; },
       say: ["One stone by the ring is too flat to be an accident. Under it, dry, wrapped in a scrap of oiled cloth:", "a straight stalk as long as my forearm, and a small board with a black notch burned into its edge.", "{note:left for whoever came next. that is me, now}"] },
     { id: 'drill1', t: 'ring', need: ['spin an ember', 'a stalk, a notched board, and my two palms'], label: 'Spin the stalk on the board.', set: 'gust', do: api => { G.gustT = 4; api.sfx('blow_1', 0.28, 1, 1.6); api.sfx('cloth_1', 0.12, 2.2); api.sfx('cloth_1', 0.12, 2.3, 0.3); api.sfx('cloth_1', 0.12, 2.4, 0.6); api.puff(FX - 1.6, Y(FX, FZ) + 0.2, FZ - 1.2, 'pale', 5); },
-      say: ["I kneel on the board to hold it and set the stalk in the notch. Palms flat. Down the stalk, up, down.", "It is clumsy. Then it is less clumsy. My palms burn.", "Smoke, a thread of it. Then a breath of wind comes in under my arm, and the thread is gone. {note:which way is the wind?}"] },
+      say: ["It is clumsy. Then it is less clumsy. My palms burn.", "Smoke, a thread of it. Then a breath of wind comes in under my arm, and the thread is gone. {note:which way is the wind?}"] },
     /* a small puzzle, and two answers: the grass, or the combed pine (the one on the shoulder asked the question) */
     { id: 'wind', label: '', why: 'the wind took my smoke. something here must show which way it comes', solve: { grass: f => f.a_windGrass, tree: f => f.a_windTree },
       hint: { after: 6, a: 'tuft', b: 'a_flag2' }, clue: "{note:what does the wind lean on, all day, every day?}" },
     { id: 'drill2', t: 'ring', stand: UPWIND, why: 'grass leans away from the wind: kneel with your back to it', label: 'Spin it again, back to the wind.', sfx: [['cloth_1', 0.12, 2.2], ['cloth_1', 0.12, 2.3, 0.3], ['cloth_1', 0.12, 2.4, 0.6], ['blow_1', 0.2, 0.7, 1.4], ['fire_catch_1', 0.4, 1, 2.3]],
       take: ['the spindle', 'the hearth board'], set: 'lit', mood: ['ember', 9], wait: 1, do: () => { G.litAt = G.t + 2.2; },
-      say: ["I kneel with my back to the valley, my body between the wind and the notch.", "Smoke. Then, in the black dust, a coal no bigger than a lentil. I tip it into the nest and breathe on it, long and slow.", "Then it is fire.", () => { G.breathAt = G.t; }, "It breathes back. Once. Warm, on my face."] },
+      say: ["Smoke. Then, in the black dust, a coal no bigger than a lentil. I tip it into the nest and breathe on it, long and slow.", "Then it is fire.", () => { G.breathAt = G.t; }, "It breathes back. Once. Warm, on my face."] },
     /* ---- three woods, three fires (from the fire path, regions/p_fire.js): find the one that holds */
     { id: 'woods', label: '', need: ['feed the fire', 'three pieces of wood by the ring. they do not look alike'], solve: { apple: f => f.a_apple },
       enter: api => { G.lookAt = { p: [FX, Y(FX, FZ) + 0.3, FZ] }; api.write(["The fire wants something to eat. By the ring, three pieces of wood: grey and crumbly, pale and split, dark and heavy.", "{note:weigh each one in my hand. knock it on a stone. listen}"]); },
       hint: { after: 14, a: 'a_apple' }, clue: "{note:which one will still be burning when it is dark?}", answer: "The heavy one that rings.",
       done: f => ({ sign: 'w_woods', do: () => { G.lookAt = null; }, say: f.a_punky && f.a_pine ? "Three pieces, three fires. One sulked, one shouted, one stays." : "The heavy one holds. {note:the other two are still by the ring. I could try them}" }) },
     /* ---- dusk */
-    { id: 'dusk', t: 'west', delay: 5, need: ['watch the night come', 'the sun is on the far ridge'], label: 'Watch the valley.', sign: 'w_dusk', set: 'night', mood: ['night', 22], wait: 1,
-      say: ["The sun goes behind the far ridge. The valley fills with blue from the bottom, like water filling a bowl.", "Up here the light holds on a while longer. Then one star."] },
+    { id: 'dusk', t: 'west', delay: 5, need: ['watch the night come', 'the sun is on the far ridge'], label: 'Watch the valley.', sign: 'w_dusk', set: 'night', mood: ['night', 22], wait: 1 },
     /* ---- a choice I will see in the morning: what the fire gets for the night */
     { id: 'night', why: 'the dark is coming up out of the valley', need: ['keep the fire tonight', 'the deadfall has more of all three woods'], page: { say: ["The dark has come right up to the stones. The fire will want feeding all night.", "What do I give it?"],
       choices: [
@@ -460,35 +472,33 @@ region('a_woods', {
     /* ---- sit still, so things come to me */
     { id: 'sit', t: 'seat', need: ['sit down', 'my legs have stopped holding me'], label: 'Sit where the smoke is not going.', sign: 'w_smoke', wait: 1, set: 'bread',
       do: () => { sit(SEAT.x + WIND[0] * 0.1, SEAT.z + WIND[1] * 0.1, FX, FZ); G.warmHands = true; },
-      say: ["The smoke leans away from the valley and lies down along the ground. I sit on the clean side of it.", "In my coat pocket, deeper than I looked, a heel of bread in a cloth. I do not remember it. I eat half, slowly.",
-        "Heat on my shins. The fire ticking.", "I have not thought anything for a while."] },
+      say: ["In my coat pocket, deeper than I looked, a heel of bread in a cloth. I do not remember it. I eat half, slowly.",
+        "I have not thought anything for a while."] },
     { id: 'still', resume: 'sit', still: 7, teach: 'Sit a while. When you are still, things come close.', wait: 1, sign: 'w_still', need: ['stay still', 'something is moving, out past the edge of the light'],
       do: api => { G.foxFar = !!api.f('smoky'); foxT = { ph: 'eyes', t: 0 }; api.swell(0.06, 9, 3); },
-      say: f => f.smoky ? ["Two green sparks, low down, out past the smoke. My heart goes hard against my ribs.", "They go round the meadow, slow, and stop where the smoke lies down.", "A fox. She sneezes, offended, and sits out there in the dark. She will come no closer."]
-        : ["Two green sparks, low down, at the edge of the light. My heart goes hard against my ribs.", "They go out. They come back, closer.", "A fox. She walks into the last of the firelight as if she had an appointment here, and sits."] },
+      say: f => f.smoky ? ["Two green sparks, low down, out past the smoke. My heart goes hard against my ribs.", "A fox. She sneezes, offended, and sits out there in the dark. She will come no closer."]
+        : ["Two green sparks, low down, at the edge of the light. My heart goes hard against my ribs.", "A fox. She walks into the last of the firelight as if she had an appointment here, and sits."] },
     { id: 'fox', if: f => !f.smoky, resume: 'sit', why: 'she is watching me', page: { say: ["She looks at the fire. She looks at me. She is not afraid, and she is not tame."],
       choices: [
         ['Stay still', { set: 'foxStay', do: () => foxTo('lie'), say: ["I keep my hands where they are. She yawns, all teeth, and lies down with her chin on her paws.", "For a while there are two of us at this fire."] }],
         ['Hold out a hand', { set: 'foxHand', do: () => foxTo('sniff'), say: ["I hold out my hand, slowly, palm up. She stretches her neck and reads the air above it.", "Whatever she finds there, it does not trouble her."] }],
         ['Share the bread', { set: 'foxFed', do: () => foxTo('eat'), say: ["I break off what is left of the bread and toss it, gently, short of her.", "She looks at it a long time. Then it is gone, and she is a little closer than she was.", "{note:I do not know if that was wise. I do not mind}"] }]] } },
     { id: 'foxGo', resume: 'sit', auto: 3.5, wait: 1, sfx: [['step_grass_1', 0.08, 1.5, 0.5], ['step_grass_3', 0.06, 1.6, 0.8]], do: () => foxTo('out'),
-      say: f => f.foxFed ? ["Then she stands, shakes herself, and trots off to the edge of the trees. There she turns round once, and lies down.", "She has not gone. She is only further away."]
-        : ["Then she stands, shakes herself, and trots away north, down the ridge, without looking back.", "She goes the way the deer trail goes."] },
+      say: f => f.foxFed ? ["She has not gone. She is only further away."]
+        : ["She goes the way the deer trail goes."] },
     /* ---- where I sleep: what I see at first light */
     { id: 'bed', resume: 'sit', why: 'my eyes are closing', need: ['find a place to sleep', 'my eyes are closing'], enter: api => { api.set('heart'); api.set('bootsOff'); G.lookAt = null; },
       page: { say: ["I unlace my wet boots and stand them by the stones. Out past the light, something snaps a stick, and stops.", "Where do I lie down?"],
       choices: [
-        ['By the fire, under the open sky', { set: 'sleptFire', do: api => { G.napping = true; api.lie(); }, then: api => nightOver(api, BED.x, BED.z, 0.9), say: ["I lie down on the warm side of the ring, with the whole sky over me.", "The ground has kept some of the day. So have I."] }],
-        ['Back under the pines', { set: 'sleptPines', do: api => { G.napping = true; api.lie(); }, then: api => nightOver(api, NAP.x, NAP.z, 1.9), say: ["I carry my boots to the edge of the trees and lie down on the needles, where the dew will not find me.", "The ground under the pines is soft, and it smells of resin, and of rain that fell a long time ago."] }]] } },
+        ['By the fire, under the open sky', { set: 'sleptFire', do: api => { G.napping = true; api.lie(); }, then: api => nightOver(api, BED.x, BED.z, 0.9), say: ["The ground has kept some of the day. So have I."] }],
+        ['Back under the pines', { set: 'sleptPines', do: api => { G.napping = true; api.lie(); }, then: api => nightOver(api, NAP.x, NAP.z, 1.9), say: ["I carry my boots to the edge of the trees and lie down on the needles, where the dew will not find me."] }]] } },
     /* ---- first light: the fire I chose, the place I chose, and a sense comes back */
     { id: 'dawn', auto: 2.2, when: f => f.dawn, wait: 1, need: ['see what the night left', 'first light'], enter: api => { if (!api.f('dawn') && !G.napping) nightOver(api, api.f('sleptPines') ? NAP.x : BED.x, api.f('sleptPines') ? NAP.z : BED.z, 0.9); },
       do: api => { if (api.f('sleptPines')) deerT = { ph: 'cross', t: 0 }; }, sign: 'w_water', set: 'sharp', sfx: [['bird_robin_1', 0.1], ['bird_blackbird_2', 0.08, 1, 0.7], ['bird_small_1', 0.08, 1, 1.5]],
       say: f => ["{note:a dream} A great noise, and then a great quiet. I am walking through it, calling a name I cannot hear.",
         f.sleptPines ? "I wake under the pines, dry. Out in the meadow every blade is grey with dew." : f.out_ ? "I wake shaking with cold. The ring is grey to the bottom. The pine gave me all its heat at once, and then none." : f.smoky ? "I wake with my eyes stinging. Smoke still crawls out of the ring, low along the ground." : "I wake on the warm side of the ring. The ash is grey, but under it the coals are still breathing.",
-        f.sleptPines ? "The doe crosses the meadow in the first light, close enough to hear her breathe. Under the boughs, she never sees me." : null,
         f.sleptPines ? (f.out_ ? "The ring is cold. The pine is all gone." : f.smoky ? "The ring is still smoking." : "By the ring a thin smoke stands up out of the ash. The coals kept.") : null,
         f.foxFed ? "At the edge of the trees, a red shape curled nose to tail. One eye opens. She is still here." : null,
-        "{note:first light} Birds, more than I can count. The ringing in my ears is gone, and under the birds there is room for a hush I could not hear yesterday.", "Water, running, far down in the valley.",
         "{note:You're not getting rewarded, you're getting rewilded.}"] },
     { id: 'boots', page: { say: f => [(f.out_ && f.sleptFire ? "My boots have dried stiff, and so have I." : "My boots have dried stiff.") + " I stand up in my bare feet. Every blade is a separate thing."],
       choices: [
@@ -496,9 +506,8 @@ region('a_woods', {
         ['Put the boots back on', { set: 'booted', sfx: [['cloth_1', 0.3, 0.7]], say: ["I lace them on again. They are stiff, and smaller than I remember.", "Not yet. Soon, maybe."] }]] } },
     /* ---- goats far off, and someone else's smoke. Nobody comes closer */
     { id: 'smokeFar', t: 'smokeFar', look: 0.3, label: 'Look north, down the ridge.', set: 'bells', ask: 'whose', wait: 1, need: ['listen', 'small bells, down the ridge to the north'], do: api => api.swell(0.06, 7, 2.5),
-      enter: api => api.write("Down the ridge to the north, a bell. Then another, lower."),
       say: f => ["Small pale shapes on the slope, far down. Goats, loose. Goats are kept. Somebody kept these.", f.foxFed ? "The fox has come out of the trees behind me. When I stop, she stops." : null,
-        "Past them, by a low roof I had not seen, a thread of smoke goes straight up into the still air.", "Not mine. Someone else is awake.", "I wait for a figure. Nobody comes. The smoke just goes up."] },
+        "Not mine. Someone else is awake.", "I wait for a figure. Nobody comes. The smoke just goes up."] },
     { id: 'quiet', auto: 2.5, wait: 1, need: ['stay a while', 'my own fire, first'], do: api => { if (api.f('banked') || api.f('smoky')) api.set('relit'); api.sfx('fire_catch_1', 0.2, 1.2, 0.6); },
       say: f => [f.out_ ? "My own ring is cold. I would have to start again from nothing. My hands know how now." : f.smoky ? "I pull the rotten wood off my ring. Under it, a few coals. I give them pine, and the fire comes back." : "I feed my coals a little apple wood. The fire comes back, as if it had only been resting.",
         "For a while the loud thoughts are quiet. I did not make them stop."] },
@@ -537,7 +546,7 @@ region('a_woods', {
     fire.userData.set(fg * br, flick * (0.6 + 0.4 * br), t, camera);
     smoke.visible = fg > 0.02 || (G.smokeX || 0) > 0.02 || (!!f.dawn && !!(f.banked || f.smoky || f.relit)); smoke.material.uniforms.uA.value = f.dawn ? (f.smoky && !f.relit ? 0.85 : 0.35) : 0.3 + 0.5 * Math.min(fg, 1.2) + (G.smokeX || 0); smoke.material.uniforms.uPx.value = Q.px;
     farSmoke.visible = !HOME && !!f.dawn && !f.gone && G.place == 'out'; farSmoke.material.uniforms.uA.value = 0.6;
-    if (api.S.ch == 1 && !HOME) mindTick(MIND, f, { gap: f.dawn ? 30 : 16 });
+    if (api.S.ch == 1 && !HOME) mindTick(MIND, f, { gap: f.dawn ? 30 : 16, hush: () => SILENT.includes(api.S.step) });
     U.uWarm.value += ((f.lit && !f.night ? 1 : f.lit && !f.dawn ? 0.5 : 0) - U.uWarm.value) * Math.min(1, dt * 0.16);
     air(api, f, t);
     wonderGlow(A.wonder, WONDER, f, P, G.place, t, live && !f.night || live && !!f.dawn);
@@ -640,7 +649,7 @@ function air(api, f, t) {
   api.emit('crk_a', 'loop_crickets_1', [FX + 5, 0.2, FZ + 8], ck, 5, { ref: 3.5 }); api.emit('crk_b', 'loop_crickets_1', [FX - 7, 0.2, FZ - 2], ck, 5, { ref: 3.5, rate: 1.07 }); api.emit('crk_c', 'loop_crickets_1', [FX + 2, 0.2, FZ - 10], ck, 5, { ref: 3.5, rate: 0.94 });
   const fg = G.fireGrow || 0; api.emit('fire', 'loop_fire_1', [FX, 0.4, FZ], on * (fg > 0.02 ? 0.25 + 0.75 * fg : 0), 2.5, { ref: 2.4 });
   /* the stream: there all along, heard only once the ringing has gone */
-  api.emit('stream', 'loop_creek_1', [P.x - 38, -8, P.z - 22], on * (f.sharp ? 0.55 : 0), 7, { ref: 12, rate: 0.9 });
+  { const sx = streamX(P.z); api.emit('stream', 'loop_creek_1', [sx, hgt(sx, P.z), P.z], on * (f.sharp ? 0.55 : 0), 7, { ref: 20, rate: 0.9 }); }          /* from where it really runs, down in the valley to the west */
   if (!on || G.ended) return;
   /* birds: many in the woods by day, a few at dusk, none at night, a chorus at first light */
   if (t > (G.birdAt || 4)) { G.birdAt = t + (dawn ? 1.2 + Math.random() * 2.6 : f.pit ? 10 + Math.random() * 12 : 4 + Math.random() * 7);

@@ -70,7 +70,10 @@ but is kept here. Nothing was downloaded for this version.
 
 The ringing in the ears, the low memory of what happened, the goat bells, the low pads under the strange moments,
 the chime when a sign is learned, the owl, the short wordless tone of each founder, the child's laugh and hum, and the
-long answer of the cave are made in the page with Web Audio. No file, nothing to credit.
+long answer of the cave are made in the page with Web Audio. So are the sounds of my own body (`audio/audio.js`): my
+breathing, the heartbeat under the first night, the brush of grass and shallow water at each step, and the pops of
+every fire; the footsteps on leaf litter, stone, the cave floor and the stream are layered from the files above. No
+file, nothing to credit.
 
 The steps on wood, the splash, the rain, the drip and the hail were added with the shared systems (wading, weather, the
 cave). Sounds added by the later chapters are listed by the track that added them:

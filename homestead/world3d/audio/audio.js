@@ -1,7 +1,8 @@
 /* audio: the sound of the place. Recorded one-shots and loops (see CREDITS.md) and a few voices made live (a low pad, the
    chime of a sign learned, a far owl, a ringing in the ears, the low memory of something ending, a goat's bell).
    Every source in the world has a position: it is heard from where it is, turns as I turn, fades and dulls with
-   distance. Indoors the outside world is muffled and the room answers with a small reverb.
+   distance. Indoors the outside world is muffled and the room answers with a small reverb. My own body is heard close:
+   footsteps by the ground under them, breathing that follows how I am, and a heartbeat under the fearful night (feel()).
      world bus : positioned sources under the sky  -> a lowpass that closes indoors -> master
      near bus  : my own hands and feet, and sources inside a room               -> master, and a send to the reverb
    Starts on the first touch, plays through a phone's silent switch, wakes again on the next touch if the phone put it
@@ -68,6 +69,17 @@ export function soundStart(opt = {}) {
     soundWake(); setRoom(SND.room, 0.01, SND.roomKind);
     SND.want.forEach(fetchOne);
   } catch (e) { SND.ctx = null; }
+  invite();
+  try { if (window.__w3d && !('sound' in window.__w3d)) Object.defineProperty(window.__w3d, 'sound', { get: bodyState }); } catch (e) {}          /* for the play tests */
+}
+/* once, at the very start: a quiet word that the place is best heard with headphones. It comes, stays a moment, and goes */
+function invite() {
+  try { if (localStorage.getItem('homestead.world3d.phones')) return; localStorage.setItem('homestead.world3d.phones', '1'); } catch (e) {}
+  try { const d = document.createElement('div'); d.id = 'phones'; d.setAttribute('aria-live', 'polite');
+    d.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="vertical-align:-3px;margin-right:8px"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>best with headphones';
+    d.style.cssText = 'position:fixed;left:50%;top:calc(max(14px, env(safe-area-inset-top)) + 46px);transform:translateX(-50%);z-index:3;pointer-events:none;font:17px "Patrick Hand",cursive;letter-spacing:.02em;color:rgba(251,244,226,.82);text-shadow:0 1px 6px rgba(0,0,0,.45);opacity:0;transition:opacity 1.6s ease;white-space:nowrap';
+    document.body.appendChild(d); requestAnimationFrame(() => requestAnimationFrame(() => { d.style.opacity = '1'; }));
+    setTimeout(() => { d.style.opacity = '0'; }, 4200); setTimeout(() => d.remove(), 6200); } catch (e) {}
 }
 /* 0 under the sky, 1 in a room: the outside is muffled and the room answers. kind 'cave': a long stone answer. */
 export function setRoom(k, sec = 1.2, kind) {
@@ -88,6 +100,23 @@ export function listen(x, y, z, fx, fy, fz) {
   } catch (e) {}
   /* far things lose their brightness */
   for (const id in SND.loops) { const l = SND.loops[id]; if (!l.tone || !l.pos) continue; const d = Math.hypot(l.pos[0] - x, l.pos[1] - y, l.pos[2] - z), f = clamp(11000 / (1 + d * d / (l.ref * l.ref * 14)), 700, 11000); if (Math.abs(f - l.f) > l.f * 0.08) { l.f = f; try { l.tone.frequency.setTargetAtTime(f, c.currentTime, 0.2); } catch (e) {} } }
+  if (c.state != 'running') return;
+  const t = c.currentTime;
+  /* the wind that is everywhere comes from somewhere: a slow-turning quarter of the sky, heard against which way I face */
+  const wa = t * 0.045 + 0.9 * Math.sin(t * 0.11), fl = Math.hypot(fx, fz) || 1, pan = clamp((Math.cos(wa) * -fz + Math.sin(wa) * fx) / fl, -1, 1) * 0.65;
+  if (t > (SND.windT || 0)) { SND.windT = t + 0.25; SND.windPan = pan; for (const id in SND.loops) { const l = SND.loops[id]; if (l.sp) try { l.sp.pan.setTargetAtTime(pan, t, 0.8); } catch (e) {} } }
+  /* fires crackle where they are: small dry pops over the loop, more when the fire is high */
+  for (const id in SND.loops) { const l = SND.loops[id]; if (l.n != 'loop_fire_1' || !l.pos || l.v < 0.03) continue; const d = Math.hypot(l.pos[0] - x, l.pos[2] - z); if (d > 18) continue;
+    if (!l.pop || t > l.pop) { l.pop = t + rnd(0.12, 0.9) / Math.min(1.4, l.v + 0.4); if (l.pop - t < 0.5 || Math.random() < 0.5) crackle(l.pos, l.v, l.ref); } }
+  bodyTick(t);
+}
+/* one pop of a fire: a tiny bright click and a warm tick under it, from where the fire is */
+function crackle(pos, v, ref) {
+  const c = SND.ctx;
+  try { const p = panner([pos[0] + rnd(-0.3, 0.3), pos[1] + rnd(0, 0.3), pos[2] + rnd(-0.3, 0.3)], ref || 2.4, false), t = c.currentTime + 0.01, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), hz = rnd(1800, 4200);
+    s.buffer = noiseBuf(); f.type = 'bandpass'; f.frequency.value = hz; f.Q.value = 2.5; const a = 0.06 * Math.min(1, v) * rnd(0.4, 1.2), len = rnd(0.008, 0.03);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0005, t + len + 0.03); s.connect(f); f.connect(g); g.connect(p); p.connect(SND.world); s.start(t, Math.random() * 1.8); s.stop(t + 0.1);
+    SND.crackN = (SND.crackN || 0) + 1; } catch (e) {}
 }
 function panner(pos, ref = 3, hrtf) {
   const c = SND.ctx, p = c.createPanner(); p.panningModel = hrtf && SND.hrtf ? 'HRTF' : 'equalpower'; p.distanceModel = 'inverse'; p.refDistance = ref; p.rolloffFactor = 1.15; p.maxDistance = 400;
@@ -106,8 +135,94 @@ function shot(n, v, rate, delay, pos, o) {
     s.start(c.currentTime + delay);
   } catch (e) {}
 }
-/* in my hands or under my feet */
-export function sfx(n, v = 0.3, rate = 1, delay = 0) { shot(n, v, rate, delay, null); }
+/* in my hands or under my feet. A step the walker asks for while I am walking is heard as a footstep: see below */
+export function sfx(n, v = 0.3, rate = 1, delay = 0) { if (FOOT.test(n) && footstep()) return; shot(n, v, rate, delay, null); }
+
+/* ---- my own body, close: footsteps by what is underfoot, my breathing, and under the fearful night my heart.
+   A region hands feel() a function that says how I am: { on, moving, bare, kind, sit, lie, mind (seconds since the
+   loud mind spoke), dark, fear }. The walker's own step sounds come through sfx(); while I am walking they are taken
+   as the beat of a step and replaced here by the ground's own layers, a little different every time. */
+const FOOT = /^(step_|mud_1$|splash_1$|crumble_1$)/, BODY = { probe: null, at: -1, side: 0, log: [], kinds: {}, br: 0, ht: 0, mode: '' };
+export function feel(fn) { BODY.probe = fn; }
+const state = () => { try { return BODY.probe ? BODY.probe() : null; } catch (e) { return null; } };
+const rn = k => 1 + (Math.random() * k | 0);
+/* each ground: [file, volume, rate] layers; a number for the file is a soft brush of noise at that band (Hz) */
+const GROUND = {
+  grass: () => [['step_grass_' + rn(4), 0.2, 1], [2600, 0.012, 0.09]],
+  dirt: () => [['step_dirt_' + rn(5), 0.16, 1]],
+  leaf: () => [['step_grass_' + rn(4), 0.14, 0.8], ['crumble_1', 0.05, 1.9], ['step_dirt_' + rn(5), 0.05, 0.8]],
+  stone: () => [['step_stone_' + rn(3), 0.13, 1]],
+  wood: () => [['step_wood_' + rn(3), 0.14, 1]],
+  water: () => [['splash_1', 0.07, 1.4], ['mud_1', 0.13, 1.6], [900, 0.02, 0.22]],
+  mud: () => [['mud_1', 0.24, 1]],
+  cob: () => [['step_dirt_' + rn(5), 0.13, 0.76]],
+  scree: () => [['step_stone_' + rn(3), 0.12, 0.88], ['crumble_1', 0.05, 1.6]],
+  cave: () => [['step_stone_' + rn(3), 0.11, 0.8], ['crumble_1', 0.02, 2.3]]
+};
+function footstep() {
+  const s = state(); if (!s || !s.moving) return false;
+  const now = performance.now() / 1000; if (now - BODY.at < 0.14) return true;          /* the second layer of the same step: already heard */
+  BODY.at = now; const cave = SND.room && SND.roomKind == 'cave';
+  const kind = cave && s.kind != 'water' ? 'cave' : GROUND[s.kind] ? s.kind : 'grass';
+  if (s.quiet && (kind == 'grass' || kind == 'leaf')) return true;
+  const layers = GROUND[kind](), bare = !!s.bare && kind != 'water' && kind != 'mud';
+  BODY.side ^= 1; const pan = (BODY.side ? 0.1 : -0.1) * rnd(0.6, 1.2), late = rnd(0, 0.035);          /* left, right, never quite on the beat */
+  for (const [n, v, r] of layers) {
+    if (typeof n == 'number') brush(n, v * (bare ? 0.6 : 1), r, late, pan);
+    else footShot(n, v * (bare ? 0.55 : 1), r * (bare ? 0.86 : 1) * rnd(0.94, 1.06), late + (n == 'crumble_1' ? 0.03 : 0), bare ? 1500 : kind == 'cave' ? 2600 : 0, pan);
+  }
+  BODY.log.push(kind + ':' + layers.filter(l => typeof l[0] == 'string').map(l => l[0].replace(/_\d+$/, '')).join('+') + (bare ? ':bare' : '')); if (BODY.log.length > 24) BODY.log.shift();
+  BODY.kinds[kind] = (BODY.kinds[kind] || 0) + 1;
+  return true;
+}
+function footShot(n, v, rate, delay, lp, pan) {
+  const c = SND.ctx; if (!c) return; const b = SND.buf[n]; if (!b) { if (!SND.want.has(n)) sounds([n]); return; }
+  try { const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; s.playbackRate.value = rate; g.gain.value = v * rnd(0.85, 1.1); s.connect(g); let o = g;
+    if (lp) { const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp; o.connect(f); o = f; }
+    if (c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = pan; o.connect(p); o = p; }
+    o.connect(SND.near); s.start(c.currentTime + delay); } catch (e) {}
+}
+/* a soft brush of air or water: a short breath of noise through a band */
+function noiseBuf() {
+  const c = SND.ctx; if (SND.noise) return SND.noise; const n = c.sampleRate * 2, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); let p = 0;
+  for (let i = 0; i < n; i++) { p = p * 0.6 + (Math.random() * 2 - 1) * 0.4; d[i] = p * 1.6; }
+  for (let i = 0; i < 2000; i++) { const k = i / 2000; d[i] = d[i] * k + d[n - 2000 + i] * (1 - k); }
+  return SND.noise = b;
+}
+function brush(hz, v, len, delay, pan) {
+  const c = SND.ctx; if (!c) return;
+  try { const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), t = c.currentTime + delay; s.buffer = noiseBuf(); f.type = 'bandpass'; f.frequency.value = hz * rnd(0.85, 1.15); f.Q.value = 0.9;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + len * 0.3); g.gain.linearRampToValueAtTime(0, t + len); s.connect(f); f.connect(g); let o = g;
+    if (c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = pan; g.connect(p); o = p; }
+    o.connect(SND.near); s.start(t, Math.random() * 1.5); s.stop(t + len + 0.05); } catch (e) {}
+}
+/* breathing: noise through a band that opens on the breath in and closes on the breath out, very quiet, by my ears.
+   calm: slow and even. quick: shorter and shallower (the loud mind, the dark). deep: slow and long (sitting by the fire) */
+const BREATH = { calm: [4.6, 1.5, 2.1, 0.03, 1], walk: [3.3, 1.1, 1.6, 0.026, 1.1], quick: [2.3, 0.7, 1.0, 0.022, 1.2], deep: [6.8, 2.4, 3.4, 0.04, 0.8], sleep: [6.2, 2.2, 3.2, 0.018, 0.7] };
+function breathe(mode, t) {
+  const c = SND.ctx, [per, tin, tout, v, hz] = BREATH[mode], k = rnd(0.9, 1.1);
+  try { if (!SND.breath) { const s = c.createBufferSource(); s.buffer = noiseBuf(); s.loop = true; const f = SND.breathF = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 0.7; f.frequency.value = 900;
+      const g = SND.breath = c.createGain(); g.gain.value = 0; const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400; s.connect(f); f.connect(g); g.connect(lp); lp.connect(SND.near); s.start(); }
+    const g = SND.breath.gain, f = SND.breathF.frequency, a = t + 0.05, b = a + tin * k, e = b + 0.25 + tout * k;
+    g.cancelScheduledValues(a); g.setValueAtTime(0.0001, a); g.linearRampToValueAtTime(v * 0.8 * rnd(0.85, 1.1), b); g.linearRampToValueAtTime(v * 0.35, b + 0.2); g.linearRampToValueAtTime(v, b + 0.45); g.linearRampToValueAtTime(0.0001, e);
+    f.cancelScheduledValues(a); f.setValueAtTime(1250 * hz, a); f.linearRampToValueAtTime(1500 * hz, b); f.linearRampToValueAtTime(720 * hz, b + 0.3); f.linearRampToValueAtTime(560 * hz, e);
+  } catch (e) {}
+  return per * k;
+}
+/* the heart, felt more than heard: lub, dub, low and soft, pitched where a phone can still carry it */
+function thump(t, v) {
+  const c = SND.ctx;
+  try { [[0, 1], [0.24, 0.62]].forEach(([at, a]) => { const o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter(), s = t + at; f.type = 'lowpass'; f.frequency.value = 240;
+    o.type = 'sine'; o.frequency.setValueAtTime(92, s); o.frequency.exponentialRampToValueAtTime(58, s + 0.14); o2.type = 'triangle'; o2.frequency.setValueAtTime(140, s); o2.frequency.exponentialRampToValueAtTime(90, s + 0.1);
+    g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(v * a, s + 0.018); g.gain.setTargetAtTime(0, s + 0.04, 0.05); o.connect(g); o2.connect(f); f.connect(g); g.connect(SND.near); o.start(s); o2.start(s); o.stop(s + 0.4); o2.stop(s + 0.4); }); } catch (e) {}
+}
+function bodyTick(t) {
+  const s = state(); if (!s || !s.on) { BODY.mode = ''; return; }
+  const mode = s.lie ? 'sleep' : s.sit && !s.fear ? 'deep' : s.mind < 7 || s.fear || s.dark && !s.sit ? 'quick' : s.moving ? 'walk' : 'calm'; BODY.mode = mode;
+  if (t >= BODY.br) BODY.br = t + breathe(mode, t);
+  if (s.fear && !s.lie) { if (t >= BODY.ht) { BODY.ht = t + rnd(0.74, 0.8); thump(t + 0.05, 0.09); } BODY.heart = 1; } else BODY.heart = 0;
+}
+export const bodyState = () => ({ mode: BODY.mode, heart: BODY.heart, feet: BODY.log.slice(), kinds: Object.assign({}, BODY.kinds), wind: SND.windPan || 0, crackles: SND.crackN || 0, state: audioState() });
 /* what a touched thing sounds like, by what it is made of: wood stone cloth water leaf clay (and the bare ground) */
 const TAPS = { wood: [['wood_knock_1', 0.8, 1.3], ['step_wood_2', 0.9, 1.15]], stone: [['step_stone_2', 1, 1.2], ['arc_stone_1', 0.6, 1.25], ['step_stone_3', 1, 1.1]], cloth: [['cloth_1', 0.6, 1.55], ['cloth_1', 0.55, 1.8]],
   water: [['splash_1', 0.45, 1.6], ['splash_1', 0.4, 1.85]], leaf: [['step_grass_2', 0.9, 1.35], ['step_grass_4', 0.9, 1.5]], clay: [['mud_1', 0.8, 1.4], ['step_dirt_3', 0.9, 0.8]], ground: [['step_dirt_2', 0.5, 1.5], ['step_grass_1', 0.5, 1.6]] };
@@ -123,7 +238,10 @@ function startLoop(id) {
   try {
     L.src = c.createBufferSource(); L.src.buffer = b; L.src.loop = true; L.src.playbackRate.value = L.rate || 1; L.gain = c.createGain(); L.gain.gain.value = 0; L.src.connect(L.gain);
     const bus = L.near ? SND.near : SND.world;
-    if (L.pos) { L.pan = panner(L.pos, L.ref, true); L.tone = c.createBiquadFilter(); L.tone.type = 'lowpass'; L.tone.frequency.value = L.f = 11000; L.gain.connect(L.tone); L.tone.connect(L.pan); L.pan.connect(bus); }
+    if (L.pos) { L.pan = panner(L.pos, L.ref, true); L.tone = c.createBiquadFilter(); L.tone.type = 'lowpass'; L.tone.frequency.value = L.f = 11000; L.gain.connect(L.tone);
+      if (L.n == 'loop_fire_1') { const w = c.createBiquadFilter(); w.type = 'lowshelf'; w.frequency.value = 280; w.gain.value = 5; L.tone.connect(w); w.connect(L.pan); }          /* a fire sounds warm */
+      else L.tone.connect(L.pan); L.pan.connect(bus); }
+    else if (L.n == 'loop_wind_1' && c.createStereoPanner) { L.sp = c.createStereoPanner(); L.sp.pan.value = SND.windPan || 0; L.gain.connect(L.sp); L.sp.connect(bus); }          /* the wind all round me still comes from one side */
     else L.gain.connect(bus);
     L.src.start(0, Math.random() * b.duration); loopVol(id, L.v, L.sec || 2.5);
   } catch (e) {}

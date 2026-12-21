@@ -9,9 +9,11 @@ import { think, journalBusy } from '../ui/journal.js';
 const M = G.mind = { n: 0, last: -1, at: -99, tap: 0, hush: 0, seen: {} };
 const touched = () => { M.tap = G.t; };
 addEventListener('pointerdown', touched, true); addEventListener('keydown', touched, true);
-/* o.gap: the least time between two thoughts (on the world's clock); o.idle: how long without a tap before one comes */
+/* o.gap: the least time between two thoughts (on the world's clock); o.idle: how long without a tap before one comes;
+   o.hush(f): true through a stretch the chapter keeps silent (no words at all: the world is doing the talking) */
 export function mindTick(list, f, o = {}) {
   if (!G.started || G.ended) return;
+  if (o.hush && o.hush(f)) { M.hush = G.t + 8; return; }
   if (journalBusy() || G.page || G.talk || G.vision || G.book || G.napping || G.lying) { M.hush = G.t + 4; return; }
   if (P.moving || (G.doing && !G.sitting)) { M.tap = Math.max(M.tap, G.t - 4); return; }          /* hands and feet busy: the mind waits */
   const idle = G.t - M.tap;

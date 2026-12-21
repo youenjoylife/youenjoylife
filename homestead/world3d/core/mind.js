@@ -17,7 +17,7 @@ export function mindTick(list, f, o = {}) {
   if (journalBusy() || G.page || G.talk || G.vision || G.book || G.napping || G.lying) { M.hush = G.t + 4; return; }
   if (P.moving || (G.doing && !G.sitting)) { M.tap = Math.max(M.tap, G.t - 4); return; }          /* hands and feet busy: the mind waits */
   const idle = G.t - M.tap;
-  if (G.t < M.at + (o.gap || 16) || G.t < M.hush || idle < (G.sitting ? 5 : o.idle || 11)) return;
+  if (G.t < M.at + (o.gap || 16) || G.t < M.hush || idle < (M.n == 0 ? 3 : G.sitting ? 5 : o.idle || 11)) return;   /* the first thought comes early: the mind is loudest on waking */
   let ok = list.map((m, i) => i).filter(i => i != M.last && (!list[i].when || list[i].when(f)));
   const fresh = ok.filter(i => !M.seen[i]); if (fresh.length) ok = fresh;
   if (!ok.length) return;

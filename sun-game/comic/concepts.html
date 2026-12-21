@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comic concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Caveat:wght@700&family=Comic+Neue:wght@700&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#222;display:flex;flex-direction:column;align-items:center;gap:30px;padding:30px 0}
+svg{width:min(1200px,96vw);height:auto;display:block;background:#efe6d0}
+</style>
+</head>
+<body>
+<svg id="cover" viewBox="0 0 1200 1800"></svg>
+<svg id="couch" viewBox="0 0 1200 1800"></svg>
+<svg id="fail" viewBox="0 0 1200 1800"></svg>
+<script>
+{
+const INK='#141014';
+const C={paper:'#efe6d0',mustard:'#e3b23c',purple:'#5b3f78',green:'#6f8f3a',orange:'#d0682a',teal:'#3f7f86',blue:'#a9cde3',red:'#a8322a',cream:'#f3ead6',brown:'#7a4a2a'};
+const DEFS=`<defs>
+<pattern id="ht" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4.5" cy="4.5" r="2.1" fill="${INK}" opacity=".55"/></pattern>
+<pattern id="htl" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4.5" cy="4.5" r="1.3" fill="${INK}" opacity=".35"/></pattern>
+<pattern id="htw" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="5" cy="5" r="2" fill="#fff" opacity=".5"/></pattern>
+<radialGradient id="glow"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#eaf6ff" stop-opacity=".9"/><stop offset="1" stop-color="#bfe0ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="prana"><stop offset="0" stop-color="#fffbe0"/><stop offset=".5" stop-color="#ffd25a" stop-opacity=".85"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
+</defs>`;
+const st=(w=5)=>`stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+/* limb: ink outline then colour on top */
+function limb(pts,w,col){const d='M'+pts.map(p=>p.join(' ')).join(' L');return `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w+10}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`}
+function hand(x,y,r,skin){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${skin}" ${st(5)}/>`}
+
+/* ---------- close-up face (head ~ 300 tall, centred at 0,0) ---------- */
+function face(o){
+  const {skin='#e2b08f',shade='#b9805e',hair='#3a2418',hs='short',eyes='open',iris='#4a3020',mouth='closed',beard=null,brow='flat',glow=false,pale=false}=o;
+  const sk=pale?'#f4f1ea':skin,sh=pale?'#d8d4cc':shade;
+  let g='';
+  // neck + shoulders
+  g+=`<path d="M-55 120 L-60 230 L-220 300 L-240 420 L240 420 L220 300 L60 230 L55 120Z" fill="${o.top||'#2f3a4a'}" ${st(6)}/>`;
+  g+=`<path d="M-55 110 L-58 240 Q0 270 58 240 L55 110Z" fill="${sk}" ${st(6)}/>`;
+  if(hs==='long'||hs==='bob'||hs==='curls')g+=`<path d="M-135 -40 Q-150 -210 0 -215 Q150 -210 135 -40 L${hs==='bob'?140:160} ${hs==='bob'?90:260} Q0 ${hs==='bob'?110:290} ${hs==='bob'?-140:-160} ${hs==='bob'?90:260}Z" fill="${hair}" ${st(6)}/>`;
+  if(hs==='wild')g+=`<path d="M-150 60 L-190 -20 L-160 -60 L-220 -110 L-150 -140 L-170 -220 L-90 -190 L-60 -270 L0 -210 L60 -280 L90 -190 L170 -230 L150 -140 L225 -110 L160 -60 L195 -10 L150 60Z" fill="${hair}" ${st(6)}/>`;
+  // ears
+  g+=`<ellipse cx="-118" cy="-10" rx="18" ry="32" fill="${sk}" ${st(5)}/><ellipse cx="118" cy="-10" rx="18" ry="32" fill="${sh}" ${st(5)}/>`;
+  // head
+  const head='M-115 -40 C-118 -190 118 -190 115 -40 C115 60 62 150 0 156 C-62 150 -115 60 -115 -40Z';
+  g+=`<path d="${head}" fill="${sk}" ${st(6)}/>`;
+  g+=`<clipPath id="hc${o.id}"><path d="${head}"/></clipPath><g clip-path="url(#hc${o.id})"><path d="M30 -200 C110 -150 120 20 60 170 L200 200 L200 -200Z" fill="${sh}"/><path d="M30 -200 C110 -150 120 20 60 170 L200 200 L200 -200Z" fill="url(#ht)" opacity=".6"/></g>`;
+  // eyes
+  const eye=x=>{
+    if(eyes==='closed')return `<path d="M${x-30} -28 Q${x} -12 ${x+30} -28" fill="none" ${st(6)}/><path d="M${x-22} -20 l-6 8 M${x} -16 l0 9 M${x+22} -20 l6 8" ${st(3)}/>`;
+    if(eyes==='white')return `<path d="M${x-32} -28 Q${x} -50 ${x+32} -28 Q${x} -8 ${x-32} -28Z" fill="#fff" ${st(5)}/><circle cx="${x}" cy="-28" r="26" fill="url(#glow)"/>`;
+    if(eyes==='squint')return `<path d="M${x-30} -26 Q${x} -38 ${x+30} -26" fill="none" ${st(7)}/><path d="M${x-28} -18 Q${x} -8 ${x+28} -18" fill="none" ${st(3)}/>`;
+    const big=eyes==='wide'?1.25:1;
+    return `<path d="M${x-32*big} -28 Q${x} ${-28-24*big} ${x+32*big} -28 Q${x} ${-28+18*big} ${x-32*big} -28Z" fill="#fff" ${st(5)}/><circle cx="${x+3}" cy="-28" r="${11*big}" fill="${iris}" ${st(3)}/><circle cx="${x+3}" cy="-28" r="${4.5*big}" fill="${INK}"/><circle cx="${x-1}" cy="-32" r="3" fill="#fff"/><path d="M${x-34*big} -30 Q${x} ${-30-27*big} ${x+34*big} -30" fill="none" ${st(7)}/>`};
+  g+=eye(-48)+eye(48);
+  // brows
+  const by=brow==='up'?-92:brow==='down'?-62:-72,inner=brow==='down'?12:brow==='up'?-10:0;
+  g+=`<path d="M-82 ${by+6} Q-50 ${by-10} -18 ${by+inner}" fill="none" ${st(9)}/><path d="M82 ${by+6} Q50 ${by-10} 18 ${by+inner}" fill="none" ${st(9)}/>`;
+  // nose
+  g+=`<path d="M-4 -10 Q-8 30 -20 48 Q-2 60 18 50" fill="none" ${st(5)}/>`;
+  // mouth
+  if(mouth==='closed')g+=`<path d="M-40 92 Q0 100 40 90" fill="none" ${st(6)}/>`;
+  if(mouth==='smile')g+=`<path d="M-46 84 Q0 118 46 84" fill="none" ${st(6)}/>`;
+  if(mouth==='talk')g+=`<path d="M-36 86 Q0 80 36 86 Q0 122 -36 86Z" fill="#5a1a1a" ${st(5)}/>`;
+  if(mouth==='agape')g+=`<ellipse cx="0" cy="102" rx="26" ry="34" fill="#3a0e0e" ${st(6)}/>`;
+  if(mouth==='laugh')g+=`<path d="M-60 76 Q0 70 60 76 Q50 150 0 150 Q-50 150 -60 76Z" fill="#5a1a1a" ${st(6)}/><path d="M-54 80 Q0 76 54 80 L50 94 Q0 90 -50 94Z" fill="#fff"/>`;
+  if(mouth==='shout')g+=`<path d="M-50 80 Q0 64 50 80 Q40 150 0 150 Q-40 150 -50 80Z" fill="#3a0e0e" ${st(6)}/><path d="M-44 84 Q0 74 44 84 L42 96 Q0 88 -42 96Z" fill="#fff"/>`;
+  if(beard)g+=`<path d="M-118 0 Q-120 120 -60 200 Q0 260 60 200 Q120 120 118 0 Q100 60 60 64 Q30 66 20 60 Q0 74 -20 60 Q-30 66 -60 64 Q-100 60 -118 0Z" fill="${beard}" ${st(6)}/>${mouth==='laugh'||mouth==='shout'||mouth==='talk'?`<path d="M-50 80 Q0 64 50 80 Q40 140 0 140 Q-40 140 -50 80Z" fill="#3a0e0e" ${st(5)}/>`:`<path d="M-34 96 Q0 104 34 96" fill="none" ${st(5)}/>`}<path d="M-60 120 l10 30 M-20 140 l4 30 M20 140 l-4 30 M60 120 l-10 30" ${st(2.5)} opacity=".6"/>`;
+  // hair front
+  if(hs==='curly'){let c='';for(let a=180;a<=360;a+=16){const r=a*Math.PI/180;c+=`<circle cx="${(Math.cos(r)*112).toFixed(1)}" cy="${(-40+Math.sin(r)*125).toFixed(1)}" r="38" fill="${hair}" ${st(5)}/>`}g+=c+`<circle cx="-40" cy="-160" r="40" fill="${hair}" ${st(5)}/><circle cx="30" cy="-168" r="42" fill="${hair}" ${st(5)}/>`}
+  if(hs==='long'||hs==='curls')g+=`<path d="M-125 -20 Q-130 -190 0 -196 Q130 -190 125 -20 Q110 -110 40 -130 Q-10 -100 -70 -120 Q-110 -100 -125 -20Z" fill="${hair}" ${st(6)}/><path d="M-60 -170 Q-80 -120 -100 -60 M40 -175 Q80 -130 100 -60" fill="none" ${st(3)} opacity=".6"/>`;
+  if(hs==='bob')g+=`<path d="M-128 10 Q-130 -190 0 -196 Q130 -190 128 10 Q120 -90 60 -110 L-100 -110 Q-124 -80 -128 10Z" fill="${hair}" ${st(6)}/>`;
+  if(hs==='part')g+=`<path d="M-122 -20 Q-132 -205 10 -206 Q132 -200 122 -30 Q112 -120 70 -150 Q-20 -120 -40 -170 Q-80 -130 -122 -20Z" fill="${hair}" ${st(6)}/><path d="M-40 -170 Q-10 -200 40 -196" fill="none" ${st(3)} opacity=".6"/>`;
+  if(hs==='short')g+=`<path d="M-118 -40 Q-125 -200 0 -200 Q125 -200 118 -40 Q100 -130 0 -140 Q-100 -130 -118 -40Z" fill="${hair}" ${st(6)}/>`;
+  if(o.glasses)g+=`<g fill="none" ${st(7)}><rect x="-92" y="-62" width="78" height="62" rx="14"/><rect x="14" y="-62" width="78" height="62" rx="14"/><path d="M-14 -40 Q0 -50 14 -40 M-92 -40 L-118 -46 M92 -40 L118 -46"/></g><rect x="18" y="-58" width="70" height="54" rx="12" fill="#fff" opacity=".18"/>`;
+  if(glow)g+=`<circle cx="0" cy="-20" r="${glow}" fill="url(#glow)"/>`;
+  return g;
+}
+
+/* ---------- full figure: feet at 0, ~820 tall at s=1 ---------- */
+function fig(o){
+  const {x=0,y=0,s=1,skin='#e2b08f',shade='#b9805e',hair='#3a2418',hs='short',top='#2f3a4a',legs='#1e2230',garment='suit',bare=false,arms='down',hold=null,beard=null,eyes='open',iris='#3a2a1a',mouth='closed',flip=1,extra=''}=o;
+  let g=`<ellipse cx="0" cy="6" rx="120" ry="16" fill="${INK}" opacity=".25"/>`;
+  // legs
+  const legCol=bare?skin:legs;
+  if(garment!=='dress'){g+=limb([[-42,-400],[-48,-210],[-50,-40]],54,legCol)+limb([[42,-400],[48,-210],[50,-40]],54,legCol)}
+  else g+=limb([[-30,-300],[-34,-40]],34,skin)+limb([[30,-300],[34,-40]],34,skin);
+  // feet
+  g+=o.barefoot?`<path d="M-80 -2 Q-82 -36 -56 -44 Q-24 -40 -22 -6Z M80 -2 Q82 -36 56 -44 Q24 -40 22 -6Z" fill="${skin}" ${st(5)}/>`:`<path d="M-92 0 Q-92 -40 -56 -46 Q-22 -44 -20 0Z M92 0 Q92 -40 56 -46 Q22 -44 20 0Z" fill="#1a1416" ${st(5)}/>`;
+  // garment body
+  const torso='M-108 -680 Q-124 -560 -84 -460 L-80 -390 L80 -390 L84 -460 Q124 -560 108 -680 Q0 -708 -108 -680Z';
+  if(garment==='robe'||garment==='dress'||garment==='coat'){
+    const hem=garment==='dress'?-260:garment==='coat'?-170:-70;
+    const fl=garment==='dress'?150:garment==='coat'?150:150;
+    g+=`<path d="M-108 -680 Q-130 -500 -118 -380 L-${fl} ${hem} Q0 ${hem+20} ${fl} ${hem} L118 -380 Q130 -500 108 -680 Q0 -708 -108 -680Z" fill="${top}" ${st(6)}/>`;
+    g+=`<path d="M30 -690 Q100 -560 90 -380 L${fl-20} ${hem}" fill="none" ${st(3)} opacity=".5"/><path d="M40 -680 Q120 -520 108 -380 L${fl} ${hem} L${fl-60} ${hem+8} Q70 -500 40 -680Z" fill="url(#ht)" opacity=".7"/>`;
+    if(garment==='coat')g+=`<path d="M-10 -690 L0 -400 L-8 ${hem+6}" fill="none" ${st(4)}/><path d="M-110 -470 Q0 -450 110 -470" fill="none" ${st(10)}/>`;
+    if(o.spots)for(let i=0;i<16;i++)g+=`<circle cx="${-90+(i*47)%180}" cy="${-640+(i*83)%560}" r="9" fill="${o.spots}" opacity=".85"/>`;
+  } else if(garment==='bare'){
+    g+=`<path d="${torso}" fill="${skin}" ${st(6)}/><path d="M-60 -600 Q-30 -580 -10 -600 M60 -600 Q30 -580 10 -600 M0 -560 L0 -470" fill="none" ${st(3)} opacity=".6"/><path d="M40 -690 Q120 -560 84 -420 L84 -390 L40 -390Z" fill="${shade}" opacity=".7"/>`;
+    g+=`<path d="M-84 -420 L84 -420 L90 -330 Q0 -300 -90 -330Z" fill="${o.cloth||'#d8c7a0'}" ${st(5)}/>`;
+  } else {
+    g+=`<path d="${torso}" fill="${top}" ${st(6)}/><path d="M50 -690 Q120 -560 84 -460 L80 -390 L40 -390 Q70 -520 50 -690Z" fill="url(#ht)" opacity=".7"/>`;
+    if(garment==='suit')g+=`<path d="M-40 -692 L0 -560 L40 -692" fill="#e9e4d8" ${st(4)}/><path d="M-50 -690 L-10 -520 L-60 -600Z M50 -690 L10 -520 L60 -600Z" fill="${top}" ${st(4)}/><path d="M0 -560 L0 -392" ${st(3)}/>`;
+    if(garment==='hoodie')g+=`<path d="M-80 -700 Q0 -640 80 -700 Q60 -660 0 -650 Q-60 -660 -80 -700Z" fill="${top}" ${st(5)}/><path d="M-60 -470 L60 -470 L52 -410 L-52 -410Z" fill="none" ${st(4)}/><path d="M-14 -650 L-18 -580 M14 -650 L18 -580" ${st(3)}/>`;
+    g+=`<path d="M-80 -390 L80 -390" ${st(6)}/>`;
+  }
+  // arms
+  const sleeve=garment==='bare'?skin:top;
+  const A={down:[[[-108,-660],[-128,-520],[-124,-400]],[[108,-660],[128,-520],[124,-400]]],
+    book:[[[-108,-660],[-130,-540],[-112,-460]],[[108,-660],[130,-540],[112,-460]]],
+    crossed:[[[-108,-660],[-110,-540],[60,-560]],[[108,-660],[110,-540],[-60,-575]]],
+    phone:[[[-108,-660],[-124,-520],[-120,-400]],[[108,-660],[130,-560],[60,-660]]],
+    hips:[[[-108,-660],[-170,-540],[-96,-440]],[[108,-660],[170,-540],[96,-440]]],
+    pray:[[[-108,-660],[-100,-560],[-6,-600]],[[108,-660],[100,-560],[6,-600]]]}[arms];
+  g+=limb(A[0],50,sleeve)+limb(A[1],50,sleeve);
+  // hold items behind hands
+  if(hold==='book')g+=`<g transform="translate(0 -520)"><path d="M-110 -40 L0 -20 L110 -40 L110 70 L0 90 L-110 70Z" fill="#6b2a1e" ${st(5)}/><path d="M-100 -32 L0 -14 L0 80 L-100 62Z" fill="#f3ead6" ${st(3)}/><path d="M100 -32 L0 -14 L0 80 L100 62Z" fill="#efe2c8" ${st(3)}/><text x="-50" y="18" font-family="Anton" font-size="14" text-anchor="middle" fill="${INK}" transform="rotate(9 -50 18)">THE GREATEST</text><text x="-50" y="36" font-family="Anton" font-size="14" text-anchor="middle" fill="${INK}" transform="rotate(9 -50 36)">STORY NEVER</text><text x="-50" y="54" font-family="Anton" font-size="14" text-anchor="middle" fill="${INK}" transform="rotate(9 -50 54)">TOLD</text>${[0,1,2,3].map(i=>`<path d="M14 ${0+i*16} L86 ${-14+i*16}" ${st(2)} opacity=".5"/>`).join('')}</g>`;
+  if(hold==='phone')g+=`<rect x="34" y="-720" width="46" height="84" rx="8" fill="#111" ${st(4)}/><rect x="40" y="-712" width="34" height="66" rx="4" fill="#bfe9ff"/><circle cx="57" cy="-680" r="70" fill="url(#glow)" opacity=".6"/>`;
+  const H=A[0][2],H2=A[1][2];g+=hand(H[0],H[1],26,skin)+hand(H2[0],H2[1],26,skin);
+  // neck + head
+  g+=`<path d="M-24 -720 L-26 -676 Q0 -664 26 -676 L24 -720Z" fill="${skin}" ${st(5)}/>`;
+  g+=`<g transform="translate(0 -790) scale(.42)">${face({id:o.id||Math.random().toString(36).slice(2,7),skin,shade,hair,hs,eyes,iris,mouth,beard,brow:o.brow||'flat',glasses:o.glasses,top:'none'}).replace(/<path d="M-55 120 L-60 230[^>]*\/>/,'').replace(/<path d="M-55 110 L-58 240[^>]*\/>/,'')}</g>`;
+  if(o.hat)g+=o.hat;
+  return `<g transform="translate(${x} ${y}) scale(${s*flip} ${s})">${g}${extra}</g>`;
+}
+
+/* ---------- lettering ---------- */
+function wrap(t,n){const w=t.split(' '),L=[];let c='';for(const x of w){if((c+' '+x).trim().length>n){L.push(c.trim());c=x}else c+=' '+x}if(c.trim())L.push(c.trim());return L}
+function balloon(x,y,text,o={}){
+  const {n=18,fs=26,tail=null,kind='speech',w:W=null}=o;
+  const L=wrap(text.toUpperCase(),n),lh=fs*1.18;
+  const w=W||Math.max(...L.map(l=>l.length))*fs*.6+50,h=L.length*lh+34;
+  const font=kind==='klaudz'?'Courier Prime':'Comic Neue';
+  const fill=kind==='klaudz'?'#dcecff':kind==='thought'?'#fff':'#fff';
+  const strokeC=kind==='klaudz'?'#2c4f7c':INK;
+  let g='';
+  if(tail){const [tx,ty]=tail;g+=`<path d="M${x-14} ${y+h/2-12} L${tx} ${ty} L${x+16} ${y+h/2-8}Z" fill="${fill}" stroke="${strokeC}" stroke-width="4" stroke-linejoin="round"/>`}
+  if(kind==='klaudz'){g+=`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2.4}" fill="${fill}" stroke="${strokeC}" stroke-width="4" stroke-dasharray="14 6"/>`}
+  else if(kind==='shout'){let p='';const N=18;for(let i=0;i<N;i++){const a=i/N*Math.PI*2,r=(i%2?1:1.22);p+=`${i?'L':'M'}${(x+Math.cos(a)*w/1.7*r).toFixed(1)} ${(y+Math.sin(a)*h/1.4*r).toFixed(1)} `}g+=`<path d="${p}Z" fill="#fff" ${st(5)}/>`}
+  else g+=`<ellipse cx="${x}" cy="${y}" rx="${w/2+18}" ry="${h/2+8}" fill="${fill}" ${st(4)}/>`;
+  if(tail&&kind!=='klaudz')g+=`<path d="M${x-12} ${y+h/2-2} L${x+14} ${y+h/2-2}" stroke="#fff" stroke-width="8"/>`;
+  L.forEach((l,i)=>g+=`<text x="${x}" y="${y-h/2+17+fs*.95+i*lh}" font-family="${kind==='shout'?'Bangers':font}" font-weight="700" font-size="${fs}" text-anchor="middle" fill="${kind==='klaudz'?'#1c3a64':INK}" letter-spacing="${kind==='shout'?3:0}">${l}</text>`);
+  return g;
+}
+function caption(x,y,w,text,o={}){const {fs=22,n=Math.floor(w/(fs*.58)),col='#f2d16b'}=o;const L=wrap(text.toUpperCase(),n);const h=L.length*fs*1.2+22;return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${col}" ${st(4)}/>`+L.map((l,i)=>`<text x="${x+12}" y="${y+12+fs*.95+i*fs*1.2}" font-family="Comic Neue" font-weight="700" font-size="${fs}" fill="${INK}">${l}</text>`).join('')}
+let PID=0;
+function panel(x,y,w,h,content){const id='pc'+(PID++);return `<g transform="translate(${x} ${y})"><clipPath id="${id}"><rect width="${w}" height="${h}"/></clipPath><g clip-path="url(#${id})">${content}</g><rect width="${w}" height="${h}" fill="none" ${st(6)}/></g>`}
+function grid(){const out=[];const W=360,H=520,gx=30,gy=30,ox=45,oy=110;for(let r=0;r<3;r++)for(let c=0;c<3;c++)out.push([ox+c*(W+gx),oy+r*(H+gy),W,H]);return out}
+function cloudBits(cx,cy,s,col=C.blue,edge=true){const pts=[[-70,10,46],[-20,-20,58],[40,-6,50],[80,18,36],[0,22,44],[-50,30,34],[50,30,34]];let a='',b='';pts.forEach(([x,y,r])=>{a+=`<circle cx="${cx+x*s}" cy="${cy+y*s}" r="${r*s+5}" fill="${INK}"/>`;b+=`<circle cx="${cx+x*s}" cy="${cy+y*s}" r="${r*s}" fill="${col}"/>`});return (edge?a:'')+b+`<path d="M${cx-60*s} ${cy+30*s} Q${cx} ${cy+50*s} ${cx+70*s} ${cy+28*s}" fill="none" stroke="${INK}" stroke-width="3" opacity=".25"/>`}
+function moonFace(cx,cy,r,o={}){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#f5d33a" ${st(o.w||7)}/><circle cx="${cx-r*.45}" cy="${cy-r*.45}" r="${r*.12}" fill="#e2bd2a"/><circle cx="${cx+r*.5}" cy="${cy+r*.45}" r="${r*.16}" fill="#e2bd2a"/><path d="M${cx-r*.5} ${cy-r*.05} q${r*.16} ${r*.14} ${r*.32} 0 M${cx+r*.18} ${cy-r*.05} q${r*.16} ${r*.14} ${r*.32} 0" fill="none" ${st(Math.max(4,r*.05))}/><path d="M${cx-r*.25} ${cy+r*.3} q${r*.25} ${r*.2} ${r*.5} 0" fill="none" ${st(Math.max(4,r*.05))}/>${o.halftone!==false?`<path d="M${cx+r*.2} ${cy-r*.95} A${r} ${r} 0 0 1 ${cx+r*.2} ${cy+r*.95} A${r*.8} ${r} 0 0 0 ${cx+r*.2} ${cy-r*.95}Z" fill="url(#ht)" opacity=".5"/>`:''}`}
+
+/* ================= COVER ================= */
+function cover(){
+  let g=DEFS+`<rect width="1200" height="1800" fill="#0c0a0e"/>`;
+  // moon
+  g+=moonFace(250,290,200);
+  g+=cloudBits(210,470,1.15,'#c9dff0')+cloudBits(400,430,.7,'#c9dff0');
+  // Klaudž colossus
+  let a='',b='';const body=[[600,330,150],[520,420,130],[690,420,130],[600,520,190],[460,560,140],[750,560,140],[600,700,220],[420,720,150],[790,720,150],[600,900,250],[380,900,170],[820,900,170],[600,1100,260],[380,1100,170],[830,1100,170],[600,1250,240]];
+  body.forEach(([x,y,r])=>{a+=`<circle cx="${x}" cy="${y}" r="${r+7}" fill="${INK}"/>`;b+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${C.blue}"/>`});
+  g+=a+b;
+  g+=`<path d="M640 260 C720 330 760 600 720 1300 L900 1300 L900 200Z" fill="url(#ht)" opacity=".45"/>`;
+  // the Klaudž face: calm, closed
+  g+=`<path d="M545 330 q22 16 44 0 M615 330 q22 16 44 0" fill="none" ${st(8)}/><path d="M575 395 q27 14 54 0" fill="none" ${st(6)}/>`;
+  g+=`<text x="1150" y="190" font-family="Anton" font-size="170" fill="#f3ead6" text-anchor="end" stroke="${INK}" stroke-width="6" paint-order="stroke">SUN</text>`;
+  g+=`<text x="1150" y="262" font-family="Anton" font-size="52" fill="#f5d33a" text-anchor="end" letter-spacing="2">AND THE SEARCH</text><text x="1150" y="320" font-family="Anton" font-size="52" fill="#f5d33a" text-anchor="end" letter-spacing="2">FOR SOMETHING</text>`;
+  // floor
+  g+=`<path d="M0 1380 Q600 1350 1200 1380 V1800 H0Z" fill="#f3efe6"/>`;
+  // lineup (back to front)
+  g+=fig({id:'jue',x:930,y:1600,s:.98,skin:'#b98a63',shade:'#8a5e40',hair:'#141014',hs:'long',garment:'robe',top:'#eef0e6',spots:C.green,arms:'hips',mouth:'smile',eyes:'open'});
+  g+=fig({id:'bee',x:430,y:1580,s:.9,skin:'#e8bd9a',shade:'#c08f6c',hair:'#5a3018',hs:'bob',garment:'hoodie',top:C.green,legs:'#3a3f5c',arms:'down',mouth:'closed'});
+  g+=fig({id:'sam',x:150,y:1640,s:.92,skin:'#a0704e',shade:'#7a5038',hair:'#241612',hs:'wild',garment:'bare',barefoot:true,bare:true,arms:'crossed',beard:'#e4ddd0',iris:'#1d8fd6',mouth:'closed'});
+  g+=fig({id:'benj',x:300,y:1690,s:.98,skin:'#e2b08f',hair:'#2e1e14',hs:'part',glasses:true,garment:'suit',top:'#2f3a4a',arms:'down',mouth:'closed',brow:'up'});
+  g+=fig({id:'moon',x:790,y:1660,s:.86,skin:'#d9a982',shade:'#b08060',hair:'#141014',hs:'bob',garment:'coat',top:'#e9dfc6',legs:'#3d4a6b',arms:'phone',hold:'phone',mouth:'closed'});
+  g+=fig({id:'iyel',x:1080,y:1700,s:.72,skin:'#f1d3bf',shade:'#d8b09a',hair:'#ffe28a',hs:'long',garment:'dress',top:'#ffffff',iris:'#2a8fd6',arms:'pray',barefoot:true,mouth:'smile'});
+  g+=fig({id:'bri',x:600,y:1760,s:1.08,skin:'#e0b496',shade:'#b98a6a',hair:'#8a5a32',hs:'curls',garment:'coat',top:C.orange,legs:'#5b4a3a',arms:'book',hold:'book',barefoot:true,beard:'#8a5a32',iris:'#2fa39a',mouth:'closed'});
+  g+=`<text x="60" y="1760" font-family="Caveat" font-size="44" fill="${INK}" transform="rotate(-6 60 1760)">Yoshua Greenfield</text>`;
+  g+=`<g transform="translate(1110 1740)"><circle r="44" fill="none" stroke="${INK}" stroke-width="4"/><text y="-6" font-family="Anton" font-size="15" text-anchor="middle" fill="${INK}">YOU ENJOY</text><text y="14" font-family="Anton" font-size="15" text-anchor="middle" fill="${INK}">LIFE</text></g>`;
+  g+=`<rect x="6" y="6" width="1188" height="1788" fill="none" stroke="${INK}" stroke-width="12"/>`;
+  return g;
+}
+
+/* ================= PAGE: THE COUCH ================= */
+function office(){return `<rect width="360" height="520" fill="${C.teal}"/><rect x="200" y="40" width="190" height="170" fill="#bcd9e6" ${st(5)}/><path d="M210 210 V120 h30 V90 h40 V210 M290 210 V140 h50 V210" fill="#7d9aac" ${st(3)}/>${cloudBits(300,80,.45,'#fff')}<rect y="380" width="360" height="140" fill="#4a3226"/><rect width="360" height="520" fill="url(#htl)" opacity=".5"/>`}
+function couchPage(){
+  let g=DEFS+`<rect width="1200" height="1800" fill="${C.paper}"/>`;
+  g+=`<text x="45" y="80" font-family="Anton" font-size="40" fill="${INK}">CHATTER I</text><text x="1155" y="80" font-family="Anton" font-size="40" fill="${C.red}" text-anchor="end">THE COUCH</text>`;
+  const P=grid();
+  const eli=o=>face(Object.assign({id:'e'+Math.random().toString(36).slice(2,6),skin:'#e8c4a4',shade:'#c49a7a',hair:'#6a4a32',hs:'curly',top:'#7a8a9a'},o));
+  const benjF=o=>face(Object.assign({id:'b'+Math.random().toString(36).slice(2,6),skin:'#e2b08f',shade:'#b9805e',hair:'#2e1e14',hs:'part',top:'#2f3a4a',iris:'#5a3a22',glasses:true},o));
+  const recorder=(broken)=>`<rect width="360" height="520" fill="#3a2a22"/><rect y="300" width="360" height="220" fill="#5b3a26" ${st(5)}/><rect x="30" y="150" width="300" height="190" rx="14" fill="#2b2b33" ${st(6)}/>${[110,250].map(x=>`<circle cx="${x}" cy="240" r="62" fill="#555" ${st(5)}/><circle cx="${x}" cy="240" r="16" fill="#ccc" ${st(4)}/>${[0,60,120].map(a=>`<path d="M${x} 240 L${x+Math.cos(a*Math.PI/180)*56} ${240+Math.sin(a*Math.PI/180)*56}" ${st(4)}/>`).join('')}`).join('')}<circle cx="180" cy="180" r="8" fill="${broken?'#555':'#ff3a3a'}" ${st(3)}/><rect y="0" width="360" height="520" fill="url(#htl)" opacity=".6"/>${broken?`<path d="M110 240 C60 330 200 280 150 380 C120 440 260 400 230 300 C210 250 300 260 250 240" fill="none" stroke="#6b3a1a" stroke-width="6"/>`:''}`;
+  // 1 establishing
+  g+=panel(...P[0],office()+`<path d="M20 420 Q180 370 340 420 L340 470 L20 470Z" fill="${C.brown}" ${st(5)}/><g transform="translate(120 430) rotate(-90) scale(.32)">${fig({id:'eL2',skin:'#e8c4a4',hair:'#6a4a32',hs:'curly',top:'#7a8a9a',legs:'#3a3a4a',eyes:'closed'})}</g><g transform="translate(300 520) scale(.36)">${fig({id:'bF',skin:'#e2b08f',hair:'#2e1e14',hs:'part',glasses:true,top:'#2f3a4a',arms:'down'})}</g>`+caption(14,14,250,'YuNork City. Loctor Benjammin Fosterman, in session.')+balloon(150,250,'I want you to imagine that you are in your mother’s womb.',{n:16,fs:21,tail:[290,330]}));
+  // 2 recorder
+  g+=panel(...P[1],recorder(false)+caption(14,14,330,'The tape recorder was still running.'));
+  // 3 Eliyle eyes closed
+  g+=panel(...P[2],`<rect width="360" height="520" fill="${C.purple}"/><rect width="360" height="520" fill="url(#htl)"/><g transform="translate(180 330) scale(1.05)">${eli({eyes:'closed',mouth:'smile'})}</g>`+balloon(180,80,'I’m warm. I can’t see anything, but I feel a presence.',{n:16,fs:21,tail:[200,190]}));
+  // 4 Eliyle, light rising
+  g+=panel(...P[3],`<rect width="360" height="520" fill="#8f7fb0"/><circle cx="180" cy="300" r="260" fill="url(#glow)" opacity=".6"/><g transform="translate(180 330) scale(1.05)">${eli({eyes:'white',mouth:'talk',glow:120})}</g>`+balloon(180,80,'And to you, a good day, life liver.',{n:16,fs:21,kind:'klaudz',tail:[190,200]}));
+  // 5 Benj agape
+  g+=panel(...P[4],`<rect width="360" height="520" fill="${C.mustard}"/><rect width="360" height="520" fill="url(#htl)"/><g transform="translate(180 330) scale(1.05)">${benjF({eyes:'wide',mouth:'agape',brow:'up'})}</g>`+`<g><ellipse cx="180" cy="72" rx="150" ry="50" fill="#fff" ${st(4)}/><circle cx="210" cy="140" r="12" fill="#fff" ${st(3)}/><circle cx="196" cy="166" r="7" fill="#fff" ${st(3)}/><text x="180" y="66" text-anchor="middle" font-family="Comic Neue" font-weight="700" font-size="21">HOOLY SPIT, HOOLY SPIT,</text><text x="180" y="92" text-anchor="middle" font-family="Comic Neue" font-weight="700" font-size="21">HOLY HOLY HOLY…</text></g>`);
+  // 6 Eliyle full white
+  g+=panel(...P[5],`<rect width="360" height="520" fill="#dfe9f5"/><circle cx="180" cy="300" r="300" fill="url(#glow)"/><g transform="translate(180 330) scale(1.05)" opacity=".85">${eli({eyes:'white',mouth:'talk',glow:220,pale:true})}</g>`+balloon(180,92,'I have no name; none of us do, but for the sake of communication, you may call me Klaudž.',{n:20,fs:20,kind:'klaudz',tail:[190,210]}));
+  // 7 window cloud face
+  g+=panel(...P[6],`<rect width="360" height="520" fill="#bcd9e6"/><path d="M0 520 V330 h60 V260 h70 V520 M150 520 V300 h80 V520 M250 520 V240 h110 V520" fill="#7d9aac" ${st(4)}/>${cloudBits(180,200,1.5,'#fff')}<path d="M140 190 q14 10 28 0 M192 190 q14 10 28 0 M160 225 q20 12 40 0" fill="none" ${st(5)}/>${moonFace(300,60,34,{w:4,halftone:false})}<rect x="0" y="0" width="360" height="520" fill="none" stroke="#e9e2cf" stroke-width="24"/><line x1="180" y1="0" x2="180" y2="520" stroke="#e9e2cf" stroke-width="12" opacity="0"/>`+balloon(150,420,'When you see someone pointing at the moon, best be sure not to get caught up in the peerson pointing.',{n:19,fs:19,kind:'klaudz'}));
+  // 8 Benj
+  g+=panel(...P[7],`<rect width="360" height="520" fill="${C.green}"/><rect width="360" height="520" fill="url(#htl)"/><g transform="translate(180 330) scale(1.05)">${benjF({eyes:'open',mouth:'talk',brow:'down'})}</g>`+balloon(170,80,'Pointing at the wha—?',{n:14,fs:24,tail:[190,190]}));
+  // 9 recorder broken
+  g+=panel(...P[8],recorder(true)+caption(14,14,330,'And just like that, the voice was gone.')+`<text x="180" y="470" text-anchor="middle" font-family="Bangers" font-size="74" fill="#f5d33a" stroke="${INK}" stroke-width="6" paint-order="stroke" transform="rotate(-8 180 470)" letter-spacing="2">SKREEEEK!</text>`);
+  return g;
+}
+
+/* ================= PAGE: FAIL! ================= */
+function failPage(){
+  let g=DEFS+`<rect width="1200" height="1800" fill="${C.paper}"/>`;
+  g+=`<text x="45" y="80" font-family="Anton" font-size="40" fill="${INK}">CHATTER V</text><text x="1155" y="80" font-family="Anton" font-size="40" fill="${C.red}" text-anchor="end">FAIL!</text>`;
+  const P=grid();
+  const sam=o=>face(Object.assign({id:'s'+Math.random().toString(36).slice(2,6),skin:'#a0704e',shade:'#7a5038',hair:'#241612',hs:'wild',beard:'#e4ddd0',iris:'#1d8fd6',top:'#a0704e'},o));
+  const bri=o=>face(Object.assign({id:'r'+Math.random().toString(36).slice(2,6),skin:'#e0b496',shade:'#b98a6a',hair:'#8a5a32',hs:'curls',beard:'#8a5a32',iris:'#2fa39a',top:C.orange},o));
+  const dawn=(sun=1)=>`<rect width="360" height="520" fill="#f0a070"/><rect width="360" height="260" fill="#e07a5a"/><rect width="360" height="520" fill="url(#htl)" opacity=".6"/><circle cx="180" cy="300" r="${130*sun}" fill="#ffe08a" ${st(5)}/>`;
+  // 1 wide
+  g+=panel(...P[0],dawn()+`<path d="M0 340 Q120 300 240 340 T360 330 V520 H0Z" fill="#d99a5a" ${st(5)}/><path d="M0 420 Q180 390 360 420 V520 H0Z" fill="#c27d45" ${st(5)}/><g transform="translate(110 440) scale(.32)">${fig({id:'sw',skin:'#3a2418',shade:'#241612',hair:'#141014',hs:'wild',garment:'bare',bare:true,barefoot:true,arms:'crossed',beard:'#3a2418',top:'#3a2418',legs:'#3a2418',cloth:'#3a2418'})}</g><g transform="translate(270 470) scale(.3)">${fig({id:'bw',skin:'#3a2418',shade:'#241612',hair:'#141014',hs:'curls',garment:'coat',top:'#3a2418',legs:'#3a2418',barefoot:true,beard:'#3a2418',arms:'down'})}</g>`+caption(14,14,330,'The Ruwindian desert. Samesh stared into the rising sun, never once taking his eyes off of it.',{fs:20}));
+  // 2 Samesh speaks
+  g+=panel(...P[1],dawn(1.6)+`<g transform="translate(180 340) scale(1.05)">${sam({eyes:'open',mouth:'talk'})}</g>`+balloon(180,80,'Yes, first thing you must a do is forget everything you is know.',{n:17,fs:21,tail:[200,190]}));
+  // 3 Brighton nods
+  g+=panel(...P[2],`<rect width="360" height="520" fill="${C.teal}"/><rect width="360" height="520" fill="url(#htl)"/><g transform="translate(180 350) scale(1.05) rotate(6)">${bri({eyes:'open',mouth:'closed',brow:'flat'})}</g>`+caption(14,14,200,'Brighton nodded.'));
+  // 4 Samesh asks
+  g+=panel(...P[3],dawn(1.6)+`<g transform="translate(180 340) scale(1.05)">${sam({eyes:'squint',mouth:'talk',brow:'down'})}</g>`+balloon(180,90,'Now. Who are a you?',{n:12,fs:26,tail:[200,190]}));
+  // 5 Brighton answers
+  g+=panel(...P[4],`<rect width="360" height="520" fill="${C.teal}"/><rect width="360" height="520" fill="url(#htl)"/><g transform="translate(180 350) scale(1.05)">${bri({eyes:'open',mouth:'talk',brow:'up'})}</g>`+balloon(180,80,'My name is Brighton.',{n:12,fs:26,tail:[190,190]}));
+  // 6 FAIL!
+  g+=panel(...P[5],`<rect width="360" height="520" fill="${C.red}"/>${[...Array(24)].map((_,i)=>{const a=i*15*Math.PI/180;return `<path d="M180 330 L${180+Math.cos(a)*600} ${330+Math.sin(a)*600} L${180+Math.cos(a+.13)*600} ${330+Math.sin(a+.13)*600}Z" fill="#c8483a"/>`}).join('')}<g transform="translate(180 360) scale(1.2)">${sam({eyes:'wide',mouth:'shout',brow:'down'})}</g>`+balloon(180,90,'FAIL!',{n:8,fs:70,kind:'shout',w:190}));
+  // 7 face went white
+  g+=panel(...P[6],`<rect width="360" height="520" fill="#9fb8c0"/><rect width="360" height="520" fill="url(#htl)"/><g transform="translate(180 350) scale(1.05)">${bri({eyes:'wide',mouth:'closed',brow:'up',pale:true,hair:'#8a5a32'})}</g>`+caption(14,14,330,'Brighton’s face went white.'));
+  // 8 laughing
+  g+=panel(...P[7],dawn(1.6)+`<g transform="translate(180 340) scale(1.05) rotate(-8)">${sam({eyes:'closed',mouth:'laugh',brow:'up'})}</g>`+`<text x="30" y="80" font-family="Bangers" font-size="52" fill="#fff" stroke="${INK}" stroke-width="5" paint-order="stroke" transform="rotate(-10 30 80)">HAHAHAHA</text><text x="120" y="150" font-family="Bangers" font-size="40" fill="#fff" stroke="${INK}" stroke-width="5" paint-order="stroke" transform="rotate(6 120 150)">HAHAHA!</text>`+caption(14,440,330,'Samesh started laughing hysterically.'));
+  // 9 prana hands
+  g+=panel(...P[8],`<rect width="360" height="520" fill="#3a2a4a"/><rect width="360" height="520" fill="url(#htw)" opacity=".25"/><circle cx="180" cy="300" r="120" fill="url(#prana)"/><circle cx="180" cy="300" r="40" fill="#fff6c8" ${st(3)} opacity=".95"/>${limb([[-40,250],[40,290],[95,300]],60,'#e0b496')}${limb([[400,250],[320,290],[265,300]],60,'#e0b496')}<path d="M90 270 Q130 262 134 300 Q130 336 90 330Z" fill="#e0b496" ${st(5)}/><path d="M270 270 Q230 262 226 300 Q230 336 270 330Z" fill="#e0b496" ${st(5)}/>`+balloon(180,90,'What do it taste a like?',{n:14,fs:24})+caption(14,440,330,'Prana. No food, no a drink, no water, no thing.',{fs:20}));
+  return g;
+}
+
+document.getElementById('cover').innerHTML=cover();
+document.getElementById('couch').innerHTML=couchPage();
+document.getElementById('fail').innerHTML=failPage();
+document.title='Comic concepts';
+window.__ready=true;
+}
+</script>
+</body>
+</html>

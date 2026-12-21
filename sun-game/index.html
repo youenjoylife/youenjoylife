@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sun and the Search</title>
+<meta name="claude:search" content="An interactive bedtime-story game adapted from the novel Sun and The Search for Something. The Moon tells her child the Sun the tale of The Bright One across eight short illustrated chapters: a hypnotherapy session, a yellow farmhouse, a ward with a doorless door, a phone feed and a sunset beach, a desert sage, a fire dance, a closet of dresses, and a walk through the jungle. Played with dialogue choices and small mini-games, like a point-and-click narrative adventure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--deep:#0b0f2a;--night:#161c48;--moon:#f4ecd6;--sun:#ffb02e;--coral:#ff6b4a;--ink:#f7f3ea;--sky:#9fc9ff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--deep);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none}
+#art{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fade{position:absolute;inset:0;background:#05061a;opacity:0;pointer-events:none;transition:opacity .45s;z-index:3}
+#fade.on{opacity:1}
+#white{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity 1.2s;z-index:2}
+#top{position:absolute;top:0;left:0;right:0;display:flex;gap:8px;align-items:center;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));z-index:7;background:linear-gradient(#0b0f2acc,#0b0f2a00)}
+#chap{font-family:Caprasimo,Georgia,serif;font-size:18px;flex:1;line-height:1.15;text-shadow:0 2px 6px #000a}
+#chap small{display:block;font:600 13px Nunito,sans-serif;opacity:.8;text-shadow:none}
+button{font:800 15px Nunito,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.btn{min-height:44px;padding:0 18px;border-radius:22px;border:2px solid #f4ecd655;background:#0b0f2acc;transition:background .2s,transform .1s}
+.btn:hover{background:#262d6b}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--sun);color:#2a1600;border-color:var(--sun)}
+.btn.main:hover{background:#ffc35a}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#art [tabindex]{outline:none}
+#art [tabindex]:focus-visible .hl{opacity:1}
+.ic{width:44px;padding:0;display:grid;place-items:center}
+.ic svg{width:20px;height:20px}
+#box{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(780px,calc(100% - 24px));background:#0a0d26e8;border:2px solid #f4ecd640;border-radius:18px;padding:14px 20px 16px;z-index:6;display:none;box-shadow:0 10px 30px #0008}
+#box.show{display:block}
+#who{font-family:Caprasimo,Georgia,serif;color:var(--sun);font-size:18px;line-height:1.2;margin-bottom:2px}
+#box.k #who{color:#bfe0ff}
+#box.k #txt{font-family:ui-monospace,Menlo,monospace;letter-spacing:.04em;color:#dbecff;font-size:16px}
+#box.n #who{color:#d7c9ff}
+#box.n #txt{font-style:italic}
+#txt{min-height:2.6em;white-space:pre-line}
+#more{position:absolute;right:16px;bottom:6px;font-size:13px;opacity:0;transition:opacity .3s}
+#more.on{opacity:.7;animation:bob 1.2s infinite}
+@keyframes bob{50%{transform:translateY(3px)}}
+#opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#opts .btn{text-align:left;line-height:1.25;padding:8px 16px}
+#form{display:none;gap:8px;margin-top:10px}
+#form.on{display:flex}
+#ans{flex:1;min-height:44px;font:16px Nunito,sans-serif;border-radius:12px;border:2px solid #f4ecd655;background:#151a44;color:var(--ink);padding:0 12px}
+#hint{position:absolute;top:66px;left:50%;transform:translateX(-50%);z-index:5;background:#0b0f2acc;border-radius:20px;padding:6px 16px;font-size:14px;font-weight:700;pointer-events:none;opacity:0;transition:opacity .4s;text-align:center;max-width:calc(100% - 32px)}
+#hint.on{opacity:1}
+#bag{position:absolute;left:max(12px,env(safe-area-inset-left));top:64px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;z-index:5;max-width:44%}
+#bag .lbl{background:var(--moon);color:#1d1b33;border-radius:6px;padding:4px 10px;font-weight:800;font-size:13px;box-shadow:0 3px 0 #0006;border:0;min-height:0;text-align:left}
+#bag .lbl:nth-child(odd){transform:rotate(-2deg)}
+#bag .lbl:nth-child(even){transform:rotate(1.5deg)}
+#bag .lbl.new{animation:pop .5s}
+#bag.burn .lbl{cursor:grab;min-height:40px;font-size:15px;background:#ffe3a6;box-shadow:0 0 0 3px var(--coral),0 3px 0 #0006}
+#bag.burn .lbl.gone{animation:burnup .9s forwards}
+@keyframes pop{0%{transform:scale(0) rotate(-20deg)}70%{transform:scale(1.15)}}
+@keyframes burnup{to{transform:translate(40vw,10vh) scale(.2) rotate(30deg);opacity:0;background:var(--coral)}}
+#bag:empty{display:none}
+#ov{position:absolute;inset:0;z-index:4;pointer-events:none}
+#ov>*{pointer-events:auto}
+.panel{position:absolute;inset:0;display:grid;place-items:center;overflow:auto;padding:70px 16px 24px;background:radial-gradient(ellipse at 50% 30%,#232a70e6,#0b0f2af2 70%);z-index:8}
+.card{width:min(620px,100%);text-align:center}
+.card h1{font-family:Caprasimo,Georgia,serif;font-weight:400;font-size:clamp(34px,7vw,52px);line-height:1.05;margin:8px 0 10px;color:var(--moon)}
+.card h2{font-family:Caprasimo,Georgia,serif;font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1.05;margin:0 0 10px;color:var(--moon)}
+.card p{margin:8px auto;max-width:60ch}
+.card blockquote{margin:18px auto;padding:12px 16px;border-radius:14px;background:#ffffff10;font-style:italic;max-width:52ch}
+.card blockquote span{display:block;font-style:normal;font-size:14px;opacity:.75;margin-top:4px}
+.card .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.card label{display:block;font-weight:800;margin-top:16px}
+.card input{width:min(320px,100%);min-height:46px;font:17px Nunito,sans-serif;text-align:center;border-radius:14px;border:2px solid #f4ecd666;background:#0b0f2a;color:var(--ink);margin-top:6px}
+.small{font-size:14px;opacity:.75}
+#toc ol{list-style:none;padding:0;margin:14px 0;text-align:left}
+#toc li button{width:100%;display:flex;gap:12px;align-items:baseline;min-height:48px;padding:8px 14px;border-radius:12px;border:0;background:#ffffff0d;margin-bottom:6px;text-align:left}
+#toc li button:hover{background:#ffffff1f}
+#toc li button[disabled]{opacity:.35;cursor:default}
+#toc .n{font-family:Caprasimo,Georgia,serif;color:var(--sun);min-width:2.2em}
+#toc .t{flex:1}
+#toc .p{font-size:14px;opacity:.75}
+.phone{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%) rotate(-2deg);width:min(330px,84vw);height:min(560px,70vh);background:#111;border-radius:38px;padding:14px;box-shadow:0 20px 60px #000c,inset 0 0 0 3px #444;transition:transform .5s}
+.phone.swat{transform:translate(-20%,-40%) rotate(24deg)}
+.phone .scr{height:100%;border-radius:26px;background:#fafafa;color:#222;overflow:hidden;display:flex;flex-direction:column}
+.phone .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-weight:800;font-size:14px;background:#fff;border-bottom:1px solid #eee}
+.phone .pts{color:#d6127e}
+.phone .feed{flex:1;overflow:hidden;position:relative}
+.post{padding:10px 12px;border-bottom:1px solid #eee;animation:slidein .35s}
+@keyframes slidein{from{transform:translateY(40px);opacity:0}}
+.post b{font-size:14px}
+.post .pic{height:120px;border-radius:12px;margin:6px 0;display:grid;place-items:center;font-family:Caprasimo,Georgia,serif;font-size:20px;color:#fff;text-align:center;padding:8px;text-shadow:0 2px 4px #0006}
+.post p{margin:0;font-size:14px;line-height:1.35}
+.phone .pwr{position:absolute;right:-8px;top:120px;width:8px;height:64px;border-radius:0 6px 6px 0;background:linear-gradient(90deg,#ccc,#fff,#aaa);border:0;padding:0;cursor:pointer}
+.phone .pwr.glow{box-shadow:0 0 0 4px var(--sun),0 0 22px var(--sun)}
+.phone .scroll{position:absolute;left:50%;bottom:-62px;transform:translateX(-50%)}
+.hold{position:relative;overflow:hidden}
+.hold i{position:absolute;left:0;top:0;bottom:0;width:0;background:#ffffff40;pointer-events:none}
+.center{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:calc(100% - 32px)}
+#drum{width:132px;height:132px;border-radius:50%;border:4px solid #ffd27a;background:radial-gradient(circle at 40% 35%,#a8643a,#5a2c16);color:#ffe6b3;font-family:Caprasimo,Georgia,serif;font-size:20px;box-shadow:0 0 0 0 #ffb02e80;transition:box-shadow .12s}
+#drum.beat{box-shadow:0 0 0 18px #ffb02e33}
+#drum.hit{background:radial-gradient(circle at 40% 35%,#ffcf6a,#c9692a)}
+.meter{height:10px;border-radius:5px;background:#ffffff22;overflow:hidden;width:min(320px,80vw);margin:8px auto 0}
+.meter i{display:block;height:100%;width:0;background:var(--sun);transition:width .2s}
+.hot{cursor:pointer}
+.hot:hover .hl,.hot:focus .hl{opacity:1}
+.hl{opacity:0;transition:opacity .2s}
+.spark{animation:spark 2s infinite;pointer-events:none}
+@keyframes spark{50%{opacity:.25}}
+.drift{animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-80px)}to{transform:translateX(80px)}}
+.spin{animation:spin 3s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flick{animation:flick .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flick{to{transform:scale(1.06,.92)}}
+.sway{animation:sway 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.rays{animation:spin 40s linear infinite;transform-box:fill-box;transform-origin:center}
+.fadein{animation:fi 1.2s both}
+@keyframes fi{from{opacity:0}}
+#mute.off svg .w{display:none}
+@media(max-width:560px){#chap{font-size:16px}#box{padding:12px 14px 16px}#txt{font-size:16px}#bag{max-width:52%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="art" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div id="white"></div>
+  <div id="ov"></div>
+  <div id="fade"></div>
+  <div id="top">
+    <div id="chap">Sun and the Search<small>an interactive bedtime story</small></div>
+    <button class="btn ic" id="mute" aria-label="Sound on or off" title="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+    <button class="btn" id="tocb">Chatters</button>
+  </div>
+  <div id="hint"></div>
+  <div id="bag" aria-label="What you carry"></div>
+  <div id="box" role="dialog" aria-live="polite">
+    <div id="who"></div>
+    <div id="txt"></div>
+    <div id="opts"></div>
+    <form id="form"><input id="ans" autocomplete="off" aria-label="Your answer"><button class="btn main" type="submit">Say it</button></form>
+    <div id="more">tap to continue</div>
+  </div>
+  <div id="title" class="panel">
+    <div class="card">
+      <p class="small">You Enjoy Life Publishing presents</p>
+      <h1>Sun and The Search for Something</h1>
+      <p>An interactive bedtime story, adapted from the novel by Yoshua Greenfield. The Moon tells her child the Sun the tale of The Bright One. The pages have blown into the clouds. Help her put them back.</p>
+      <blockquote>“I’d give it a 11/10 if I could, but I can’t, so I’ll give it a 1/10.”<span>The dreamers dream</span></blockquote>
+      <label for="editor">Edit by YOU (a few mistakes to follow)</label>
+      <input id="editor" placeholder="your name" maxlength="24">
+      <div class="row">
+        <button class="btn main" id="begin">Begin the story</button>
+        <button class="btn" id="resume" hidden>Continue</button>
+      </div>
+      <p class="small">About 25 minutes. Sound helps. Tap or press Space to continue.</p>
+    </div>
+  </div>
+  <div id="toc" class="panel" hidden>
+    <div class="card">
+      <h2>Chatters</h2>
+      <ol id="toclist"></ol>
+      <div class="row"><button class="btn" id="tocx">Back to the story</button></div>
+    </div>
+  </div>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const art=$('#art'),box=$('#box'),who=$('#who'),txt=$('#txt'),opts=$('#opts'),more=$('#more'),form=$('#form'),ans=$('#ans'),ov=$('#ov'),bag=$('#bag'),hint=$('#hint');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S={ch:0,seen:0,labels:[],name:'',burned:[],cup:null,deds:null};
+let token=0,advance=null,advT=0;
+
+/* ---------- save ---------- */
+function save(){try{localStorage.setItem('sun-search-v1',JSON.stringify(S))}catch(e){}}
+function load(d){try{const o=d&&d.ch!=null?d:JSON.parse(localStorage.getItem('sun-search-v1')||'null');if(o)Object.assign(S,o)}catch(e){}}
+window.claude?.hot?.snapshot?.(()=>JSON.parse(JSON.stringify(S)));
+
+/* ---------- flow helpers ---------- */
+const wait=ms=>{const my=token;return new Promise((r,j)=>setTimeout(()=>my===token?r():j('abort'),ms))};
+const chk=my=>{if(my!==token)throw 'abort'};
+const you=()=>S.name||'you';
+function fill(t){return t.replace(/\{you\}/g,you())}
+function showBox(name,cls){box.className='show '+(cls||'');who.textContent=name||'';opts.innerHTML='';form.classList.remove('on');more.classList.remove('on')}
+function hideBox(){box.className='';advance=null}
+function type(t){
+  return new Promise(res=>{
+    const full=fill(t);
+    if(RM){txt.textContent=full;res();return}
+    let i=0,done=false;txt.textContent='';
+    const iv=setInterval(()=>{i+=2;txt.textContent=full.slice(0,i);if(i>=full.length)fin()},16);
+    function fin(){if(done)return;done=true;clearInterval(iv);txt.textContent=full;advance=null;res()}
+    advance=fin;advT=performance.now();
+  });
+}
+async function say(name,t,cls){
+  const my=token;showBox(name,cls);await type(t);chk(my);
+  more.classList.add('on');
+  return new Promise(res=>{advance=()=>{advance=null;more.classList.remove('on');res()};advT=performance.now()});
+}
+const nar=t=>say('',t,'n');
+const kl=t=>say('Klaudž',t,'k');
+async function choose(name,t,list,cls){
+  const my=token;showBox(name,cls);await type(t);chk(my);
+  return new Promise(res=>{
+    opts.innerHTML='';
+    list.forEach((o,i)=>{const b=document.createElement('button');b.className='btn';b.type='button';b.textContent=fill(o);b.onclick=e=>{e.stopPropagation();blip(520+i*80);opts.innerHTML='';res(i)};opts.appendChild(b)});
+    opts.firstChild&&opts.firstChild.focus({preventScroll:true});
+  });
+}
+async function ask(name,t,ph,cls){
+  const my=token;showBox(name,cls);await type(t);chk(my);
+  return new Promise(res=>{
+    form.classList.add('on');ans.value='';ans.placeholder=ph||'';ans.focus({preventScroll:true});
+    form.onsubmit=e=>{e.preventDefault();form.classList.remove('on');blip(600);res(ans.value.trim())};
+  });
+}
+function setHint(t){hint.textContent=t||'';hint.classList.toggle('on',!!t)}
+async function scene(svg,filter){
+  const f=$('#fade');f.classList.add('on');await wait(RM?10:460);
+  art.innerHTML=DEFS+svg;art.style.filter=filter||'';
+  f.classList.remove('on');await wait(RM?10:300);
+}
+function el(id){return art.querySelector('#'+id)}
+function explore(handlers,hintText){
+  const my=token;
+  return new Promise(res=>{
+    let busy=false;hideBox();setHint(hintText);
+    const bind=()=>art.querySelectorAll('[data-h]').forEach(g=>{
+      if(g._b)return;g._b=1;g.classList.add('hot');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',g.dataset.l||g.dataset.h);
+      const go=async e=>{e.stopPropagation();if(busy||my!==token)return;const h=handlers[g.dataset.h];if(!h)return;busy=true;setHint('');blip(700);
+        let end=false;try{end=await h(g)}catch(x){return}
+        if(my!==token)return;hideBox();busy=false;bind();if(end){setHint('');res()}else setHint(hintText)};
+      g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}});
+    });
+    bind();
+  });
+}
+function holdButton(label,ms,host){
+  return new Promise(res=>{
+    const b=document.createElement('button');b.className='btn main hold';b.type='button';b.innerHTML=label+'<i></i>';host.appendChild(b);
+    const bar=b.querySelector('i');let t0=0,raf=0;
+    const step=()=>{const p=Math.min(1,(performance.now()-t0)/ms);bar.style.width=p*100+'%';if(p>=1){stop();b.remove();res()}else raf=requestAnimationFrame(step)};
+    const start=e=>{e.preventDefault();e.stopPropagation();t0=performance.now();raf=requestAnimationFrame(step)};
+    const stop=()=>{cancelAnimationFrame(raf);bar.style.width='0'};
+    b.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(x=>b.addEventListener(x,stop));
+    b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)start(e)});b.addEventListener('keyup',stop);
+    b.addEventListener('click',e=>e.stopPropagation());
+    b.focus({preventScroll:true});
+  });
+}
+function ovAdd(html){const d=document.createElement('div');d.innerHTML=html;const n=d.firstElementChild;ov.appendChild(n);return n}
+
+/* ---------- labels ---------- */
+function renderBag(){bag.innerHTML=S.labels.map(l=>`<button class="lbl" type="button" data-l="${l}">${l}</button>`).join('')}
+function addLabel(l){if(S.labels.includes(l))return;S.labels.push(l);renderBag();const b=bag.lastElementChild;b&&b.classList.add('new');chime();save()}
+
+/* ---------- audio ---------- */
+const A={c:null,m:null,muted:false,amb:[],loops:[]};
+function ac(){
+  if(!A.c){try{A.c=new(window.AudioContext||window.webkitAudioContext)();A.m=A.c.createGain();A.m.gain.value=A.muted?0:.55;A.m.connect(A.c.destination)}catch(e){return null}}
+  if(A.c.state==='suspended')A.c.resume().catch(()=>{});return A.c;
+}
+function tone(f,d=.4,ty='sine',v=.15,dl=0,sl=0,pan=0){const c=ac();if(!c)return;const t=c.currentTime+dl,o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);if(sl)o.frequency.exponentialRampToValueAtTime(sl,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);let n=o.connect(g);if(pan&&c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=pan;n=n.connect(p)}n.connect(A.m);o.start(t);o.stop(t+d+.05)}
+let NB=null;function nbuf(){const c=ac();if(!NB){NB=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return NB}
+function hiss(d=.3,v=.1,fr=2000,dl=0,q=1,pan=0){const c=ac();if(!c)return;const t=c.currentTime+dl,s=c.createBufferSource();s.buffer=nbuf();const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=fr;f.Q.value=q;const g=c.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);let n=s.connect(f).connect(g);if(pan&&c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=pan;n=n.connect(p)}n.connect(A.m);s.start(t,Math.random());s.stop(t+d+.05)}
+const blip=f=>tone(f||600,.12,'triangle',.06);
+const chime=()=>{tone(880,.5,'sine',.08);tone(1320,.6,'sine',.05,.08)};
+const drum=(dl=0,f=110,pan=0,v=.5)=>{tone(f,.32,'sine',v,dl,f*.45,pan);hiss(.06,.06*v*2,2500,dl,1,pan)};
+function pad(fs,v=.025){const c=ac();if(!c)return;const g=c.createGain();g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(v,c.currentTime+2);g.connect(A.m);const os=[];fs.forEach(f=>[0,3].forEach(dt=>{const o=c.createOscillator();o.type='sine';o.frequency.value=f+dt*.5;o.connect(g);o.start();os.push(o)}));A.amb.push({stop(){const t=c.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.exponentialRampToValueAtTime(.0001,t+1.2);os.forEach(o=>o.stop(t+1.3))}})}
+function bed(fr,v,q=.7){const c=ac();if(!c)return;const s=c.createBufferSource();s.buffer=nbuf();s.loop=true;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=fr;f.Q.value=q;const g=c.createGain();g.gain.value=v;s.connect(f).connect(g).connect(A.m);s.start();A.amb.push({stop(){const t=c.currentTime;g.gain.setValueAtTime(g.gain.value,t);g.gain.exponentialRampToValueAtTime(.0001,t+1);s.stop(t+1.1)}})}
+function loop(fn,ms){fn();A.loops.push(setInterval(fn,ms))}
+function stopAmb(){A.amb.forEach(a=>{try{a.stop()}catch(e){}});A.amb=[];A.loops.forEach(clearInterval);A.loops=[]}
+function amb(k){
+  stopAmb();if(!ac())return;
+  const R=Math.random;
+  if(k==='sky'){pad([196,247,294,392],.018);loop(()=>R()<.5&&tone(1568+R()*800,1.6,'sine',.02),1700)}
+  if(k==='office'){pad([110,165],.012);loop(()=>hiss(.04,.02,4000),2200)}
+  if(k==='farm'){bed(500,.02);loop(()=>{if(R()<.6){const f=2200+R()*900;tone(f,.09,'sine',.04);tone(f*1.2,.08,'sine',.035,.12)}},1300)}
+  if(k==='record'){loop(()=>hiss(.03,.04,3000),180);const mel=[262,311,349,392,349,311,262,233];let i=0;loop(()=>{tone(mel[i%8],.5,'sawtooth',.035);i++},520)}
+  if(k==='ward'){pad([120,240],.008);loop(()=>R()<.3&&hiss(.2,.02,900),2500)}
+  if(k==='city'){pad([220,277,330],.012);bed(300,.02)}
+  if(k==='beach'){bed(700,.05);pad([262,330,392,494],.014)}
+  if(k==='desert'){bed(400,.035);pad([147,220],.012)}
+  if(k==='fire'){bed(250,.03);loop(()=>{for(let i=0;i<4;i++)if(R()<.6)hiss(.03,.05,1500+R()*3000,R()*.4)},400)}
+  if(k==='room'){pad([174,220,261],.014);loop(()=>hiss(.03,.02,3000),400)}
+  if(k==='jungle'){bed(900,.03);loop(()=>{tone(4200+R()*800,.05,'sine',.02,0);tone(4200+R()*800,.05,'sine',.02,.08);if(R()<.15)tone(500,.6,'triangle',.05,0,900)},700)}
+  if(k==='dark'){pad([98,147],.01)}
+}
+function screech(){tone(1800,.9,'sawtooth',.08,0,300);hiss(.9,.08,3000,0,2)}
+
+/* ---------- art ---------- */
+const DEFS=`<defs>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0f2a"/><stop offset=".7" stop-color="#262c6e"/><stop offset="1" stop-color="#47408a"/></linearGradient>
+<radialGradient id="gMoon" cx=".4" cy=".35"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#e9dcb8"/></radialGradient>
+<radialGradient id="gSun" cx=".4" cy=".35"><stop offset="0" stop-color="#fff2a6"/><stop offset="1" stop-color="#ffa21e"/></radialGradient>
+<radialGradient id="gGlow"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<radialGradient id="gFire"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".9"/><stop offset=".4" stop-color="#ff9a3c" stop-opacity=".45"/><stop offset="1" stop-color="#ff6b4a" stop-opacity="0"/></radialGradient>
+<linearGradient id="gDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb7ff"/><stop offset="1" stop-color="#dff2ff"/></linearGradient>
+<linearGradient id="gSet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b6fd6"/><stop offset=".55" stop-color="#f59ac0"/><stop offset="1" stop-color="#ffc27a"/></linearGradient>
+<linearGradient id="gDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5fae"/><stop offset=".5" stop-color="#f29b7c"/><stop offset="1" stop-color="#ffd38a"/></linearGradient>
+<linearGradient id="gSilver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f6"/><stop offset="1" stop-color="#8b97a5"/></linearGradient>
+<linearGradient id="gNightV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0718"/><stop offset="1" stop-color="#3b1a2c"/></linearGradient>
+<linearGradient id="gJung" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e88a5a"/><stop offset=".5" stop-color="#6b4a7a"/><stop offset="1" stop-color="#1c3a2c"/></linearGradient>
+</defs>`;
+function rng(seed){let r=seed;return()=>(r=(r*9301+49297)%233280)/233280}
+function stars(n,seed=3,h=430){const R=rng(seed);let s='';for(let i=0;i<n;i++)s+=`<circle cx="${(R()*1000).toFixed(0)}" cy="${(R()*h).toFixed(0)}" r="${(R()*1.5+.4).toFixed(1)}" fill="#fff" opacity="${(R()*.6+.3).toFixed(2)}"/>`;return s}
+function cloud(x,y,s=1,o=.92,cls='',extra=''){return `<g class="${cls}" ${extra} style="animation-duration:${18+((x*7)%14)}s;animation-direction:alternate"><g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="20" rx="86" ry="22" fill="#e9e6ff" opacity="${o}"/><circle cx="-40" cy="6" r="30" fill="#f6f4ff" opacity="${o}"/><circle cx="2" cy="-6" r="40" fill="#fbfaff" opacity="${o}"/><circle cx="44" cy="8" r="28" fill="#f2f0ff" opacity="${o}"/></g></g>`}
+function face(r,closed,col='#6b5a3a'){const e=closed?`<path d="M${-r*.42} ${-r*.05} q${r*.14} ${r*.12} ${r*.28} 0 M${r*.14} ${-r*.05} q${r*.14} ${r*.12} ${r*.28} 0" stroke="${col}" stroke-width="${r*.05}" fill="none" stroke-linecap="round"/>`:`<circle cx="${-r*.28}" cy="${-r*.06}" r="${r*.07}" fill="${col}"/><circle cx="${r*.28}" cy="${-r*.06}" r="${r*.07}" fill="${col}"/>`;return e+`<path d="M${-r*.22} ${r*.25} q${r*.22} ${r*.18} ${r*.44} 0" stroke="${col}" stroke-width="${r*.05}" fill="none" stroke-linecap="round"/><circle cx="${-r*.5}" cy="${r*.18}" r="${r*.1}" fill="#ff9aa2" opacity=".35"/><circle cx="${r*.5}" cy="${r*.18}" r="${r*.1}" fill="#ff9aa2" opacity=".35"/>`}
+function moon(x,y,r,closed){return `<g transform="translate(${x} ${y})"><circle r="${r*1.7}" fill="url(#gGlow)" opacity=".35"/><circle r="${r}" fill="url(#gMoon)"/><circle cx="${-r*.45}" cy="${-r*.48}" r="${r*.13}" fill="#e3d5ae"/><circle cx="${r*.48}" cy="${r*.5}" r="${r*.16}" fill="#e3d5ae"/><circle cx="${r*.58}" cy="${-r*.3}" r="${r*.07}" fill="#e3d5ae"/>${face(r,closed)}</g>`}
+function sunKid(x,y,r,closed){let rays='';for(let i=0;i<12;i++){const a=i*30;rays+=`<path d="M0 ${-r*1.18} L${r*.16} ${-r*1.5} L${-r*.16} ${-r*1.5}Z" transform="rotate(${a})" fill="#ffc14a"/>`}return `<g transform="translate(${x} ${y})"><circle r="${r*2}" fill="url(#gFire)" opacity=".5"/><g class="rays">${rays}</g><circle r="${r*1.1}" fill="#ffcf5a"/><circle r="${r}" fill="url(#gSun)"/>${face(r,closed,'#8a4a00')}</g>`}
+/* person: origin at feet, ~200 tall */
+function person(o){
+  const {x=0,y=0,s=1,skin='#c68c6a',hair='#3b2618',hs='short',top='#41658a',legs='#2b2d42',dress=null,eyes='#1b1b1b',closed=false,arms='down',pose='stand',flip=1,extra='',id='',beard=null,cap=null,mouth='smile',cls=''}=o;
+  let g=`<ellipse cx="0" cy="0" rx="40" ry="7" fill="#000" opacity=".22"/>`;
+  const sit=pose==='sit';
+  if(sit)g+=`<path d="M-50 -4 Q-30 -34 0 -30 Q30 -34 50 -4 Q0 6 -50 -4Z" fill="${legs}"/>`;
+  else if(!dress)g+=`<rect x="-17" y="-80" width="14" height="80" rx="6" fill="${legs}"/><rect x="3" y="-80" width="14" height="80" rx="6" fill="${legs}"/><ellipse cx="-12" cy="-2" rx="11" ry="5" fill="${skin}"/><ellipse cx="12" cy="-2" rx="11" ry="5" fill="${skin}"/>`;
+  else g+=`<rect x="-12" y="-40" width="9" height="40" rx="4" fill="${skin}"/><rect x="3" y="-40" width="9" height="40" rx="4" fill="${skin}"/>`;
+  const by=sit?-22:-72,ty=by-78,hy=ty-26;
+  const arm=sd=>{const sx=sd*22,st=`stroke="${skin}" stroke-width="11" stroke-linecap="round" fill="none"`;
+    if(arms==='up')return `<path d="M${sx} ${ty+10} Q${sd*40} ${ty-20} ${sd*44} ${ty-58}" ${st}/>`;
+    if(arms==='out')return `<path d="M${sx} ${ty+10} Q${sd*48} ${ty+14} ${sd*66} ${ty-4}" ${st}/>`;
+    if(arms==='front')return `<path d="M${sx} ${ty+10} Q${sd*36} ${ty+46} ${sd*10} ${ty+52}" ${st}/>`;
+    if(arms==='pray')return `<path d="M${sx} ${ty+10} Q${sd*34} ${ty+40} ${sd*4} ${ty+30}" ${st}/>`;
+    if(arms==='knee')return `<path d="M${sx} ${ty+10} Q${sd*34} ${ty+50} ${sd*40} ${by+12}" ${st}/>`;
+    return `<path d="M${sx} ${ty+10} Q${sd*32} ${ty+44} ${sd*27} ${ty+74}" ${st}/>`};
+  if(dress)g+=`<path d="M-20 ${ty} L20 ${ty} L${sit?44:46} ${sit?-6:-36} Q0 ${sit?2:-28} ${sit?-44:-46} ${sit?-6:-36}Z" fill="${dress}"/>`;
+  else g+=`<rect x="-24" y="${ty}" width="48" height="${by-ty+8}" rx="15" fill="${top}"/>`;
+  g+=arm(-1)+arm(1);
+  g+=`<rect x="-6" y="${ty-10}" width="12" height="14" fill="${skin}"/>`;
+  if(hs==='long')g+=`<path d="M-28 ${hy+2} Q-30 ${hy-34} 0 ${hy-34} Q30 ${hy-34} 28 ${hy+2} L32 ${hy+62} Q0 ${hy+70} -32 ${hy+62}Z" fill="${hair}"/>`;
+  if(hs==='bob')g+=`<path d="M-30 ${hy-2} Q-30 ${hy-34} 0 ${hy-34} Q30 ${hy-34} 30 ${hy-2} L30 ${hy+20} L-30 ${hy+20}Z" fill="${hair}"/>`;
+  if(hs==='wild')g+=`<path d="M-44 ${hy+20} L-38 ${hy-6} L-50 ${hy-22} L-30 ${hy-30} L-34 ${hy-50} L-10 ${hy-40} L0 ${hy-60} L12 ${hy-40} L36 ${hy-52} L32 ${hy-28} L52 ${hy-20} L38 ${hy-4} L46 ${hy+20}Z" fill="${hair}"/>`;
+  if(hs==='curls')g+=`<path d="M-32 ${hy+4} Q-34 ${hy-36} 0 ${hy-36} Q34 ${hy-36} 32 ${hy+4} L36 ${hy+44} Q0 ${hy+50} -36 ${hy+44}Z" fill="${hair}"/>`;
+  g+=`<circle cx="0" cy="${hy}" r="24" fill="${skin}"/>`;
+  g+=closed?`<path d="M-12 ${hy} q4 3 8 0 M4 ${hy} q4 3 8 0" stroke="${eyes}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`:`<circle cx="-8" cy="${hy-1}" r="2.8" fill="${eyes}"/><circle cx="8" cy="${hy-1}" r="2.8" fill="${eyes}"/>`;
+  if(mouth==='smile')g+=`<path d="M-7 ${hy+9} Q0 ${hy+14} 7 ${hy+9}" stroke="#5a2a20" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  if(mouth==='o')g+=`<ellipse cx="0" cy="${hy+11}" rx="4" ry="5" fill="#5a2a20"/>`;
+  if(mouth==='flat')g+=`<path d="M-6 ${hy+11} L6 ${hy+11}" stroke="#5a2a20" stroke-width="2" stroke-linecap="round"/>`;
+  if(beard)g+=`<path d="M-22 ${hy+4} Q-20 ${hy+44} 0 ${hy+52} Q20 ${hy+44} 22 ${hy+4} Q12 ${hy+16} 0 ${hy+16} Q-12 ${hy+16} -22 ${hy+4}Z" fill="${beard}"/>`;
+  if(hs==='short')g+=`<path d="M-25 ${hy-2} Q-26 ${hy-32} 0 ${hy-32} Q26 ${hy-32} 25 ${hy-2} Q16 ${hy-18} -25 ${hy-4}Z" fill="${hair}"/>`;
+  if(hs==='curly'){for(let a=190;a<=350;a+=20){const r=a*Math.PI/180;g+=`<circle cx="${(Math.cos(r)*22).toFixed(1)}" cy="${(hy+Math.sin(r)*22).toFixed(1)}" r="10" fill="${hair}"/>`}}
+  if(hs==='long'||hs==='bob'||hs==='curls')g+=`<path d="M-24 ${hy-6} Q-22 ${hy-30} 0 ${hy-30} Q22 ${hy-30} 24 ${hy-6} Q10 ${hy-20} -24 ${hy-8}Z" fill="${hair}"/>`;
+  if(hs==='bun')g+=`<path d="M-25 ${hy-2} Q-26 ${hy-32} 0 ${hy-32} Q26 ${hy-32} 25 ${hy-2} Q0 ${hy-22} -25 ${hy-2}Z" fill="${hair}"/><circle cx="0" cy="${hy-34}" r="11" fill="${hair}"/>`;
+  if(cap)g+=`<path d="M-26 ${hy-6} Q-24 ${hy-34} 0 ${hy-34} Q24 ${hy-34} 26 ${hy-6}Z" fill="${cap}"/><path d="M14 ${hy-8} L44 ${hy-4} L24 ${hy-14}Z" fill="${cap}"/>`;
+  return `<g ${id?`id="${id}"`:''} class="${cls}" transform="translate(${x} ${y})"><g transform="scale(${s*flip} ${s})">${g}${extra}</g></g>`;
+}
+const SK={benj:{skin:'#e2b08f',hair:'#5a3a22',hs:'curly',top:'#2f3a4a',legs:'#20242e'},
+  beeya:{skin:'#e8bd9a',hair:'#6b3f22',hs:'bob',top:'#2f6b46',legs:'#3a3f5c'},
+  jue:{skin:'#b98a63',hair:'#141014',hs:'long',dress:'#eef0e6'},
+  iyel:{skin:'#f1d3bf',hair:'#ffe28a',hs:'long',dress:'#f6f6ff',eyes:'#2a8fd6'},
+  jayne:{skin:'#efcfb6',hair:'#c9a35e',hs:'bun',top:'#f2f4f7',legs:'#4a5568'},
+  moon:{skin:'#d9a982',hair:'#1a1210',hs:'bob',top:'#e9e2cf',legs:'#4b5d7a'},
+  bright:{skin:'#e0b496',hair:'#8a5a32',hs:'curls',top:'#c96a3a',legs:'#5b4a3a',eyes:'#2fa39a'},
+  samesh:{skin:'#a0704e',hair:'#2a1a14',hs:'wild',top:'#8a5e40',legs:'#8a5e40',eyes:'#1d8fd6',beard:'#d8d2c8'},
+  maya:{skin:'#e6b892',hair:'#8a3b1e',hs:'curls',top:'#6c7a3a',legs:'#3d4a6b'}};
+const P=(k,o)=>person(Object.assign({},SK[k],o));
+
+function skyArt(extra='',closedMoon=false,closedSun=false){return `<rect width="1000" height="620" fill="url(#gSky)"/>${stars(130)}${moon(640,250,118,closedMoon)}${sunKid(372,330,54,closedSun)}${extra}<path d="M0 560 Q250 520 500 548 T1000 540 V620 H0Z" fill="#141a44"/>`}
+function officeArt(){return `<rect width="1000" height="620" fill="#23484c"/><rect x="0" y="470" width="1000" height="150" fill="#3a2a22"/><rect x="0" y="466" width="1000" height="8" fill="#2a1d17"/>
+<g><rect x="640" y="70" width="270" height="230" fill="#9fd0ea"/><rect x="660" y="160" width="40" height="140" fill="#6e93ab"/><rect x="705" y="120" width="55" height="180" fill="#5f84a0"/><rect x="765" y="180" width="40" height="120" fill="#7aa0b8"/><rect x="810" y="140" width="80" height="160" fill="#5a7d97"/><rect x="636" y="66" width="278" height="238" fill="none" stroke="#e9e2cf" stroke-width="8"/><line x1="775" y1="66" x2="775" y2="304" stroke="#e9e2cf" stroke-width="6"/></g>
+<g><rect x="50" y="110" width="190" height="360" fill="#5b3a26"/>${[0,1,2,3].map(r=>[...Array(8)].map((_,i)=>`<rect x="${62+i*21}" y="${124+r*86}" width="17" height="${60+(i*13+r*7)%18}" fill="${['#d9573f','#e9c46a','#2a9d8f','#f4ecd6','#7a8cc9','#c97aa8'][(i+r)%6]}"/>`).join('')+`<rect x="50" y="${190+r*86}" width="190" height="8" fill="#3e2617"/>`).join('')}</g>
+<g><rect x="300" y="300" width="380" height="80" rx="30" fill="#6b3e26"/><rect x="290" y="360" width="400" height="90" rx="22" fill="#7d4a2e"/><circle cx="300" cy="380" r="40" fill="#6b3e26"/><circle cx="680" cy="380" r="40" fill="#6b3e26"/><rect x="310" y="446" width="14" height="26" fill="#2a1d17"/><rect x="656" y="446" width="14" height="26" fill="#2a1d17"/></g>
+<g transform="translate(640 372) rotate(-90)">${person({skin:'#e8c4a4',hair:'#6a4a32',hs:'curly',top:'#7a8a9a',legs:'#3a3a4a',closed:true,arms:'front',id:'eliyle'})}</g>
+<circle id="kglow" cx="452" cy="372" r="150" fill="url(#gGlow)" opacity="0"/>
+<g><rect x="760" y="378" width="140" height="96" rx="20" fill="#8a5a36"/>${P('benj',{x:830,y:470,arms:'front',id:'benj'})}<rect x="752" y="420" width="156" height="60" rx="18" fill="#9a6640"/></g>
+<g><rect x="190" y="440" width="90" height="34" fill="#5b3a26"/><rect x="200" y="404" width="72" height="38" rx="5" fill="#2b2b33"/><g class="spin"><circle cx="220" cy="422" r="11" fill="#555"/><path d="M220 412 V432 M210 422 H230" stroke="#999" stroke-width="2"/></g><g class="spin"><circle cx="252" cy="422" r="11" fill="#555"/><path d="M252 412 V432 M242 422 H262" stroke="#999" stroke-width="2"/></g><circle cx="236" cy="410" r="3" fill="#ff4a4a"/></g>`}
+function farmOut(){return `<rect width="1000" height="620" fill="url(#gDay)"/>${cloud(200,90,.8,.95,'drift')}${cloud(780,70,.6,.95,'drift')}
+<path d="M0 330 L120 200 L210 280 L330 150 L460 290 L560 190 L700 300 L820 170 L1000 320 V420 H0Z" fill="#a7bfd9"/><path d="M330 150 L300 182 L320 178 L340 190 L358 176Z M820 170 L792 200 L812 196 L830 206 L846 194Z" fill="#fff"/>
+<path d="M0 380 L160 270 L300 350 L440 260 L600 360 L760 270 L1000 370 V440 H0Z" fill="#7d9cbe"/>
+<rect x="0" y="400" width="1000" height="220" fill="#9fd36b"/><path d="M0 420 Q250 400 500 420 T1000 412 V620 H0Z" fill="#8cc75c"/>
+${[...Array(40)].map((_,i)=>`<path d="M${i*26+5} ${560+(i%3)*14} q4 -18 8 0" stroke="#6aa846" stroke-width="3" fill="none"/>`).join('')}
+<g data-h="trailer" data-l="Silver trailer"><rect x="90" y="360" width="230" height="100" rx="46" fill="url(#gSilver)"/><rect x="120" y="380" width="44" height="30" rx="8" fill="#5f7c96"/><rect x="180" y="380" width="44" height="30" rx="8" fill="#5f7c96"/><ellipse cx="140" cy="462" rx="26" ry="9" fill="#222"/><ellipse cx="270" cy="462" rx="26" ry="9" fill="#222"/><rect x="86" y="356" width="238" height="108" rx="50" fill="none" stroke="#ffb02e" stroke-width="5" class="hl"/></g>
+<g><rect x="400" y="250" width="320" height="220" fill="#ffd84d"/><path d="M376 262 L560 128 L744 262Z" fill="#d9573f"/><path d="M560 160 L460 236 H660Z" fill="#ffe680"/><circle cx="560" cy="210" r="18" fill="#9fd0ea" stroke="#fff" stroke-width="5"/>
+<rect x="430" y="300" width="70" height="60" fill="#9fd0ea" stroke="#fff" stroke-width="6"/><rect x="620" y="300" width="70" height="60" fill="#9fd0ea" stroke="#fff" stroke-width="6"/>
+<g data-h="door" data-l="Bright blue door"><rect x="528" y="340" width="64" height="130" rx="4" fill="#1f6fff"/><circle cx="580" cy="410" r="5" fill="#e9c46a"/><rect x="514" y="300" width="92" height="30" rx="4" fill="#fff8e6" stroke="#d9573f" stroke-width="2"/><text x="560" y="312" font-size="8.5" text-anchor="middle" fill="#7a3a20" font-family="Nunito" font-weight="800">Welcome friends,</text><text x="560" y="324" font-size="8.5" text-anchor="middle" fill="#7a3a20" font-family="Nunito" font-weight="800">come on in!</text><rect x="508" y="294" width="104" height="182" fill="none" stroke="#ffb02e" stroke-width="5" class="hl"/></g></g>
+<g class="spark"><circle cx="620" cy="300" r="5" fill="#fff"/><circle cx="330" cy="352" r="4" fill="#fff"/></g>`}
+function farmIn(){return `<rect width="1000" height="620" fill="#241a33"/>${stars(30,9,200)}
+<path d="M120 300 L500 40 L880 300Z" fill="#f2c94c"/><path d="M160 300 L500 70 L840 300Z" fill="#f6e3b0"/>
+<rect x="120" y="300" width="760" height="300" fill="#f6e3b0"/><rect x="120" y="296" width="760" height="14" fill="#8a5a36"/><rect x="110" y="596" width="780" height="24" fill="#8a5a36"/>
+<g data-h="books" data-l="Walls of books"><rect x="140" y="330" width="150" height="250" fill="#6b4430"/>${[0,1,2].map(r=>[...Array(7)].map((_,i)=>`<rect x="${148+i*20}" y="${342+r*80}" width="16" height="${56+(i*7+r*5)%16}" fill="${['#d9573f','#2a9d8f','#e9c46a','#7a8cc9','#f4ecd6','#c97aa8','#5a9a5a'][(i+r*2)%7]}"/>`).join('')+`<rect x="140" y="${404+r*80}" width="150" height="6" fill="#4a2c1c"/>`).join('')}<rect x="136" y="326" width="158" height="258" fill="none" stroke="#ffb02e" stroke-width="5" class="hl"/></g>
+<g data-h="table" data-l="Walnut table"><ellipse cx="400" cy="520" rx="90" ry="26" fill="#5a3a22"/><rect x="390" y="530" width="20" height="60" fill="#4a2e1a"/><ellipse cx="400" cy="512" rx="90" ry="24" fill="#6e4a2c"/><circle cx="380" cy="500" r="8" fill="#b9a2e0"/><path d="M380 500 v-18" stroke="#6aa846" stroke-width="3"/><ellipse cx="400" cy="508" rx="96" ry="32" fill="none" stroke="#ffb02e" stroke-width="5" class="hl"/></g>
+<g data-h="kitchen" data-l="Green kitchen"><rect x="690" y="430" width="170" height="160" fill="#5fae73"/><rect x="690" y="380" width="170" height="40" fill="#7cc68e"/><rect x="760" y="470" width="70" height="80" rx="6" fill="#2a2a2a"/><rect x="770" y="480" width="50" height="30" rx="4" fill="#ff8a3c" opacity=".7"/><rect x="686" y="376" width="178" height="218" fill="none" stroke="#ffb02e" stroke-width="5" class="hl"/></g>
+<g>${[...Array(9)].map((_,i)=>`<rect x="${560+(i%2?14:-14)}" y="${580-i*32}" width="70" height="10" rx="4" fill="#8a5a36"/>`).join('')}<rect x="592" y="310" width="8" height="282" fill="#5a3a22"/></g>
+<g data-h="postits" data-l="Post-it notes"><rect x="230" y="150" width="210" height="130" fill="#efe3c6"/>${[...Array(18)].map((_,i)=>`<rect x="${238+(i%6)*33}" y="${158+Math.floor(i/6)*40}" width="26" height="26" fill="${['#fff176','#ff9ec7','#9fd8ff','#c5ff9f'][i%4]}" transform="rotate(${(i*37)%13-6} ${251+(i%6)*33} ${171+Math.floor(i/6)*40})"/>`).join('')}<rect x="226" y="146" width="218" height="138" fill="none" stroke="#ffb02e" stroke-width="5" class="hl"/></g>
+<rect x="250" y="250" width="160" height="14" fill="#6e4a2c"/><rect x="262" y="264" width="10" height="32" fill="#4a2e1a"/><rect x="388" y="264" width="10" height="32" fill="#4a2e1a"/>
+<g id="chair" data-h="chair" data-l="Rolling chair"><rect x="300" y="220" width="56" height="48" rx="10" fill="#c0392b"/><rect x="296" y="262" width="64" height="12" rx="5" fill="#a83224"/><rect x="324" y="274" width="8" height="16" fill="#333"/><path d="M304 292 H352" stroke="#333" stroke-width="5" stroke-linecap="round"/><rect x="292" y="214" width="72" height="84" fill="none" stroke="#ffb02e" stroke-width="5" class="hl"/></g>
+<g id="env" data-h="env" data-l="Manila envelope" style="display:none" transform="translate(40 0)"><rect x="300" y="284" width="70" height="44" rx="3" fill="#e0b46a" transform="rotate(-8 335 306)"/><path d="M302 286 L335 304 L368 280" stroke="#a07a3a" stroke-width="2" fill="none" transform="rotate(-8 335 306)"/><circle cx="335" cy="306" r="44" fill="none" stroke="#ffb02e" stroke-width="5" class="hl"/><circle cx="335" cy="306" r="40" fill="#ffb02e" opacity=".15" class="spark"/></g>
+<g data-h="record" data-l="Record player"><rect x="650" y="230" width="140" height="60" rx="6" fill="#7a4e2e"/><rect x="660" y="214" width="120" height="20" rx="4" fill="#3a2a22"/><ellipse cx="720" cy="222" rx="38" ry="11" fill="#151515"/><ellipse cx="720" cy="222" rx="10" ry="3" fill="#d9573f"/><path d="M770 212 L748 224" stroke="#ccc" stroke-width="3"/><rect x="644" y="196" width="152" height="100" fill="none" stroke="#ffb02e" stroke-width="5" class="hl"/></g>
+${P('benj',{x:500,y:296,s:.62,arms:'down',id:'benj'})}`}
+function bedroomArt(){return `<rect width="1000" height="620" fill="#1c2233"/><rect x="0" y="480" width="1000" height="140" fill="#2a2e3e"/>
+<g><rect x="90" y="90" width="200" height="220" fill="#9fb3c8"/>${stars(40,5,0).replace(/cy="0"/g,'cy="200"')}${[...Array(30)].map((_,i)=>`<circle cx="${100+(i*53)%180}" cy="${100+(i*31)%200}" r="${2+i%3}" fill="#fff" opacity=".7"/>`).join('')}<rect x="86" y="86" width="208" height="228" fill="none" stroke="#e9e2cf" stroke-width="8"/><line x1="190" y1="86" x2="190" y2="314" stroke="#e9e2cf" stroke-width="6"/></g>
+<g><rect x="640" y="380" width="320" height="110" rx="10" fill="#6b4430"/>${[...Array(8)].map((_,i)=>`<rect x="${650+i*38}" y="360" width="38" height="70" fill="${['#c0392b','#e9c46a','#2a9d8f','#7a8cc9'][i%4]}"/>`).join('')}<rect x="650" y="340" width="80" height="30" rx="12" fill="#e9e2cf"/></g>
+<g><ellipse cx="460" cy="250" rx="110" ry="160" fill="#c9a86a"/><ellipse cx="460" cy="250" rx="94" ry="144" fill="#3a4a63"/><clipPath id="mir"><ellipse cx="460" cy="250" rx="94" ry="144"/></clipPath><g clip-path="url(#mir)" opacity=".8">${P('beeya',{x:460,y:430,s:1.05,mouth:'flat'})}</g></g>
+${P('beeya',{x:330,y:540,s:1.05,mouth:'flat',flip:-1,id:'bee'})}
+<g data-h="shake" data-l="Hayberry shake"><rect x="560" y="470" width="90" height="10" fill="#5a3a22"/><rect x="590" y="420" width="30" height="50" rx="4" fill="#f0b8c8" opacity=".9"/><rect x="590" y="420" width="30" height="10" fill="#fff" opacity=".6"/><rect x="580" y="410" width="50" height="66" fill="none" stroke="#ffb02e" stroke-width="4" class="hl"/></g>`}
+function wardArt(){return `<rect width="1000" height="620" fill="#b8c4b0"/><rect x="0" y="470" width="1000" height="150" fill="#8d8f86"/>${[...Array(12)].map((_,i)=>`<line x1="${i*90}" y1="470" x2="${i*90-60}" y2="620" stroke="#7a7c74" stroke-width="2"/>`).join('')}
+${[200,500,800].map(x=>`<rect x="${x-70}" y="20" width="140" height="12" rx="6" fill="#f4fbff"/><rect x="${x-90}" y="16" width="180" height="22" rx="10" fill="#fff" opacity=".2"/>`).join('')}
+<g><rect x="380" y="90" width="240" height="190" fill="#bfe3ff"/><path d="M380 230 Q500 200 620 230 V280 H380Z" fill="#8cc75c"/><rect x="455" y="190" width="20" height="60" fill="#6b4430"/><circle cx="465" cy="170" r="50" fill="#5a9a5a"/><rect x="510" y="240" width="60" height="8" fill="#8a5a36"/><rect x="514" y="248" width="6" height="14" fill="#6b4430"/><rect x="560" y="248" width="6" height="14" fill="#6b4430"/>${[...Array(7)].map((_,i)=>`<rect x="${392+i*34}" y="90" width="6" height="190" fill="#556"/>`).join('')}<rect x="376" y="86" width="248" height="198" fill="none" stroke="#dde3d8" stroke-width="8"/></g>
+${P('jayne',{x:500,y:520,arms:'front',mouth:'smile',id:'jayne'})}
+${P('jue',{x:250,y:560,s:1.05,id:'jue'})}${P('beeya',{x:740,y:570,s:1.05,mouth:'flat',flip:-1,id:'bee'})}${P('iyel',{x:880,y:560,s:.78})}
+<g opacity=".7">${person({x:120,y:540,s:.9,skin:'#d9a982',hs:'short',hair:'#222',dress:'#eef0e6',mouth:'o'})}</g>`}
+function hallArt(){return `<rect width="1000" height="620" fill="#aab8a8"/><rect x="0" y="470" width="1000" height="150" fill="#82857b"/>
+${[160,500,840].map(x=>`<rect x="${x-70}" y="20" width="140" height="12" rx="6" fill="#f4fbff"/>`).join('')}
+<g id="night" opacity="0"><rect width="1000" height="620" fill="url(#gSky)"/>${stars(120,11)}${moon(780,140,60)}<rect x="0" y="470" width="1000" height="150" fill="#1d2a22"/></g>
+<g id="walls">${[['STAFF ONLY',150],['EXIT',380],['LR. JAYNE',610],['LAUNDRY',840]].map(([t,x],i)=>`<g data-h="d${i}" data-l="Door: ${t}"><rect x="${x-70}" y="250" width="140" height="222" rx="4" fill="#5d7a8c"/><rect x="${x-56}" y="266" width="112" height="70" fill="#a9c4d4"/>${[0,1,2,3].map(k=>`<line x1="${x-56+k*37}" y1="266" x2="${x-56+k*37}" y2="336" stroke="#5d7a8c" stroke-width="3"/>`).join('')}<circle cx="${x+48}" cy="380" r="7" fill="#d9d9d9"/><rect x="${x-50}" y="226" width="100" height="22" rx="3" fill="${i==1?'#c0392b':'#f4f4f4'}"/><text x="${x}" y="242" text-anchor="middle" font-size="13" font-weight="800" font-family="Nunito" fill="${i==1?'#fff':'#333'}">${t}</text><rect x="${x-76}" y="220" width="152" height="258" fill="none" stroke="#ffb02e" stroke-width="5" class="hl"/></g>`).join('')}</g>
+<g id="bars" opacity="0">${[...Array(26)].map((_,i)=>`<rect x="${i*40+8}" y="0" width="6" height="620" fill="#e8f0ff" opacity=".5"/>`).join('')}</g>
+${P('beeya',{x:470,y:590,s:1.1,id:'bee'})}${P('iyel',{x:640,y:590,s:.82,id:'iyel'})}`}
+function pentArt(){return `<rect width="1000" height="620" fill="#0d1030"/>${stars(60,4,300)}
+<g>${[...Array(30)].map((_,i)=>`<rect x="${i*36}" y="${300-((i*53)%140)}" width="30" height="${200+((i*53)%140)}" fill="#1b2050"/>`).join('')}${[...Array(120)].map((_,i)=>`<rect x="${(i*37)%1000}" y="${200+(i*71)%200}" width="4" height="4" fill="#ffd27a" opacity=".7"/>`).join('')}<rect x="0" y="380" width="1000" height="80" fill="#0e3a2a"/></g>
+${[0,250,500,750].map(x=>`<rect x="${x}" y="0" width="6" height="460" fill="#2a2f60"/>`).join('')}
+<rect x="0" y="460" width="1000" height="160" fill="#2a2440"/><rect x="0" y="456" width="1000" height="6" fill="#111"/>
+<g><rect x="560" y="440" width="360" height="90" rx="30" fill="#efe9dd"/><rect x="560" y="490" width="360" height="60" rx="18" fill="#e2d9c8"/></g>
+${P('moon',{x:690,y:540,pose:'sit',arms:'front',mouth:'flat',id:'mo'})}
+<g id="dada" transform="translate(840 486)"><ellipse cx="0" cy="0" rx="40" ry="26" fill="#fff"/><circle cx="-34" cy="-18" r="20" fill="#fff"/><path d="M-48 -34 L-44 -50 L-36 -36Z M-30 -36 L-22 -50 L-18 -34Z" fill="#fff"/><circle cx="-40" cy="-20" r="2.5" fill="#3a8fd6"/><circle cx="-28" cy="-20" r="2.5" fill="#3a8fd6"/><path d="M36 0 Q60 -10 54 -34" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/></g>
+<g>${[120,190,260].map((x,i)=>`<rect x="${x}" y="${470}" width="40" height="8" fill="#ffd27a"/><path d="M${x+20} 470 l-10 -40 h20z" fill="#ffcf5a" opacity="${.6+i*.1}"/>`).join('')}</g>`}
+function coveArt(){return `<rect width="1000" height="620" fill="url(#gSet)"/>${cloud(700,120,.7,.7,'drift')}<circle cx="760" cy="380" r="60" fill="#ffe39a" opacity=".9"/>
+<rect x="0" y="380" width="1000" height="100" fill="#3a6ea5"/>${[...Array(10)].map((_,i)=>`<path d="M${i*110} ${400+(i%3)*22} q30 -8 60 0" stroke="#bfe3ff" stroke-width="3" fill="none" opacity=".6"/>`).join('')}
+<path d="M0 480 Q500 440 1000 470 V620 H0Z" fill="#f1d6b8"/><path d="M0 470 Q500 432 1000 462" stroke="#fff" stroke-width="5" fill="none" opacity=".6"/>
+<path d="M0 260 L60 200 L110 290 L170 220 L210 330 L260 300 L300 480 H0Z" fill="#26232e"/><path d="M20 360 q30 -20 60 4 q20 30 -10 50 q-40 8 -50 -54Z M150 300 q20 -10 40 10 q0 30 -30 30Z M220 400 q30 -10 50 20 q-10 30 -40 20Z" fill="#b6ff3b"/><path d="M80 420 q24 -6 30 20 q-20 14 -30 -20Z M180 360 q10 10 0 20Z" fill="#f2ff5a"/>
+<g id="runner">${P('moon',{x:330,y:540,s:.9,cap:'#2a3a2a',arms:'out'})}</g><g id="trail"></g>`}
+function desertArt(sunY=430){return `<rect width="1000" height="620" fill="url(#gDawn)"/><circle cx="560" cy="${sunY}" r="90" fill="#fff1b0"/><circle cx="560" cy="${sunY}" r="150" fill="url(#gFire)" opacity=".5"/>
+<path d="M0 420 Q200 380 420 420 T1000 400 V620 H0Z" fill="#e9b871"/><path d="M0 470 Q300 430 600 470 T1000 460 V620 H0Z" fill="#d99a5a"/><path d="M0 530 Q250 500 520 540 T1000 520 V620 H0Z" fill="#c27d45"/>
+${P('samesh',{x:430,y:560,pose:'sit',arms:'knee',id:'sam'})}${P('bright',{x:690,y:580,s:.98,pose:'sit',arms:'knee',flip:-1,id:'bri'})}`}
+function hotelArt(){return `<rect width="1000" height="620" fill="#5a2f3a"/><rect x="0" y="480" width="1000" height="140" fill="#3a1e26"/>
+<g><rect x="340" y="110" width="320" height="380" fill="#ffd9a0"/><rect x="330" y="100" width="340" height="12" fill="#8a5a36"/><rect x="330" y="100" width="12" height="390" fill="#8a5a36"/><rect x="658" y="100" width="12" height="390" fill="#8a5a36"/><circle cx="500" cy="200" r="70" fill="#fff6e0" opacity=".6"/></g>
+<g id="hug">${P('moon',{x:478,y:520,arms:'out',closed:true})}${P('bright',{x:528,y:520,flip:-1,arms:'out',closed:true,top:'#8a6a52',legs:'#5a4a3a'})}</g>`}
+function villageArt(){return `<rect width="1000" height="620" fill="url(#gNightV)"/>${stars(140,21,360)}
+${[[110,420],[300,400],[700,400],[890,420]].map(([x,y])=>`<g><rect x="${x-60}" y="${y-60}" width="120" height="90" fill="#7a4a2e"/><path d="M${x-80} ${y-50} L${x} ${y-140} L${x+80} ${y-50}Z" fill="#b08a3a"/><rect x="${x-14}" y="${y-30}" width="28" height="60" fill="#2a160e"/></g>`).join('')}
+<rect x="0" y="440" width="1000" height="180" fill="#3a2418"/>
+<circle id="fglow" cx="500" cy="440" r="220" fill="url(#gFire)"/>
+<g id="ring"></g>
+<g id="fire" transform="translate(500 470)"><g class="flick"><path d="M-70 0 Q-80 -80 -20 -140 Q-30 -80 10 -60 Q20 -150 60 -170 Q50 -90 80 -50 Q90 -20 70 0Z" fill="#ff6b4a"/><path d="M-44 0 Q-50 -60 -10 -100 Q-6 -60 20 -50 Q30 -100 50 -110 Q50 -50 56 0Z" fill="#ffb02e"/><path d="M-20 0 Q-24 -40 4 -64 Q10 -36 30 -30 Q34 -10 26 0Z" fill="#fff1a8"/></g><path d="M-80 8 L80 -6 M-80 -6 L80 8" stroke="#4a2a1a" stroke-width="14" stroke-linecap="round"/></g>
+${P('bright',{x:330,y:590,s:.95,top:'#8a6a52',legs:'#5a4a3a',arms:'up',beard:'#8a5a32',id:'bri'})}
+${person({x:690,y:590,s:1.05,skin:'#6b4430',hair:'#1a1210',hs:'long',top:'#c0392b',legs:'#2a1a12',id:'ire'})}${person({x:800,y:595,s:1.05,skin:'#5e3a28',hair:'#141014',hs:'short',top:'#e9c46a',legs:'#2a1a12',mouth:'flat',id:'kwa'})}`}
+function auntArt(night){return `<rect width="1000" height="620" fill="${night?'#151a3a':'#e7a77c'}"/><rect x="0" y="480" width="1000" height="140" fill="${night?'#241c30':'#7a4e2e'}"/>
+<g><rect x="720" y="80" width="200" height="220" fill="${night?'#0b0f2a':'#bfe3ff'}"/>${night?stars(20,8,0).replace(/cy="0"/g,'cy="150"')+cloud(820,190,.7,.95,'drift'):cloud(820,190,.6,.9,'drift')}<rect x="716" y="76" width="208" height="228" fill="none" stroke="#f4ecd6" stroke-width="8"/></g>
+<g data-h="closet" data-l="The closet of dresses"><rect x="80" y="90" width="300" height="390" fill="#5b3a26"/><rect x="96" y="106" width="268" height="360" fill="#2a1a14"/><rect x="96" y="130" width="268" height="6" fill="#aaa"/>
+${[['#7ab8ff','#ff9ec7'],['#d9d9e8','#b0b0c8'],['#3a7a4a','#2a5a3a'],['#c0392b','#8a2a20'],['#e9c46a','#c9a44a']].map(([a,b],i)=>`<path d="M${130+i*50} 136 l-22 50 l-6 150 h56 l-6 -150Z" fill="${a}"/><path d="M${130+i*50} 136 l-22 50 h44Z" fill="${b}"/>`).join('')}
+${[...Array(14)].map((_,i)=>`<circle cx="${172+(i%3)*8}" cy="${200+i*9}" r="2" fill="#fff" class="spark"/>`).join('')}<rect x="76" y="86" width="308" height="398" fill="none" stroke="#ffb02e" stroke-width="5" class="hl"/></g>
+<g data-h="record" data-l="Record player"><rect x="440" y="420" width="120" height="60" fill="#6e4a2c"/><rect x="448" y="400" width="104" height="22" rx="4" fill="#3a2a22"/><ellipse cx="500" cy="404" rx="34" ry="9" fill="#141414"/><ellipse cx="500" cy="404" rx="8" ry="2.5" fill="#2a9d8f"/><rect x="434" y="392" width="132" height="94" fill="none" stroke="#ffb02e" stroke-width="5" class="hl"/></g>
+<g id="benjg">${P('benj',{x:640,y:560,id:'benj'})}</g>`}
+function walkArt(){return `<rect width="1000" height="620" fill="#03040a"/><circle id="gl" cx="500" cy="310" r="260" fill="url(#gFire)" opacity="0"/>`}
+function clearingArt(){return `<rect width="1000" height="620" fill="url(#gJung)"/>
+${[...Array(14)].map((_,i)=>`<path d="M${i*76-20} 620 Q${i*76} ${280+(i*37)%90} ${i*76+30} ${200+(i*53)%120} Q${i*76+60} ${300} ${i*76+70} 620Z" fill="${i%2?'#1f4a33':'#2a5a3a'}"/>`).join('')}
+<rect x="0" y="470" width="1000" height="150" fill="#3a2a1a"/>
+${[[170,430],[830,430]].map(([x,y])=>`<g><rect x="${x-70}" y="${y-60}" width="140" height="90" fill="#6b4a2a"/><path d="M${x-90} ${y-50} L${x} ${y-120} L${x+90} ${y-50}Z" fill="#4a7a3a"/></g>`).join('')}
+<circle cx="500" cy="480" r="200" fill="url(#gFire)"/>
+<g transform="translate(500 500) scale(.7)"><g class="flick"><path d="M-70 0 Q-80 -80 -20 -140 Q-30 -80 10 -60 Q20 -150 60 -170 Q50 -90 80 -50 Q90 -20 70 0Z" fill="#ff6b4a"/><path d="M-44 0 Q-50 -60 -10 -100 Q-6 -60 20 -50 Q30 -100 50 -110 Q50 -50 56 0Z" fill="#ffb02e"/></g></g>
+${person({x:330,y:560,s:.8,skin:'#c68c6a',hair:'#222',hs:'short',top:'#3a6ea5',arms:'front'})}${person({x:680,y:560,s:.8,skin:'#8a5a3a',hair:'#141014',hs:'long',top:'#e9c46a',arms:'front'})}
+<path d="M300 470 l40 -10 l4 14z" fill="#8a5a36"/>
+<g id="iy">${P('iyel',{x:600,y:600,s:1.1})}</g><g id="briw">${P('bright',{x:240,y:610,s:1.1,top:'#8a6a52',legs:'#5a4a3a',beard:'#8a5a32',id:'bri'})}</g>`}
+
+/* ---------- chapters ---------- */
+const CH=[
+ {t:'Prologue',p:'Sun and Móòn',f:prologue,c:'The pages in the Klaudž'},
+ {t:'The Couch',p:'Benj',f:ch1,c:'YuNork City'},
+ {t:'Follow the Signs',p:'Benj',f:ch2,c:'Colorsado'},
+ {t:'The Doorless Door',p:'Beeya',f:ch3,c:'Oswald’s Correction Center for the Needed'},
+ {t:'Lampire',p:'Móòn',f:ch4,c:'Hollowood'},
+ {t:'Fail!',p:'Brighton',f:ch5,c:'The Ruwindian desert'},
+ {t:'The Fire',p:'Brighton',f:ch6,c:'Rafririca'},
+ {t:'Tushkarina',p:'Benj',f:ch7,c:'Colorsado'},
+ {t:'Toward the Fire',p:'Brighton',f:ch8,c:'The jungle'},
+ {t:'The Beginning',p:'Sun and Móòn',f:epilogue,c:'Thirteen billion years later'}];
+function setChap(i){const c=CH[i];$('#chap').innerHTML='';const a=document.createElement('span');a.textContent=(i&&i<CH.length-1?'Chatter '+roman(i)+': ':'')+c.t;const b=document.createElement('small');b.textContent=c.c;$('#chap').append(a,b)}
+function roman(n){return ['','I','II','III','IV','V','VI','VII','VIII'][n]||n}
+function run(i){
+  const my=++token;stopAmb();hideBox();setHint('');ov.innerHTML='';art.style.filter='';$('#white').style.opacity=0;bag.classList.remove('burn');
+  if(i>=CH.length){endCard();return}
+  S.ch=i;S.seen=Math.max(S.seen,i);save();setChap(i);renderBag();
+  CH[i].f().then(()=>{if(my===token)run(i+1)},e=>{if(e!=='abort')console.error(e)});
+}
+
+async function prologue(){
+  amb('sky');
+  await scene(skyArt(`<g id="clouds">${[[150,110],[300,70],[480,120],[820,90],[900,200],[110,250],[860,330],[230,420]].map(([x,y],i)=>cloud(x,y,.6+(i%3)*.12,.95,'drift',`data-h="c${i}" data-l="Cloud"`)).join('')}</g>`));
+  await say('Sun','Say Mom. Tell me the one about The Bright One?');
+  await say('Móòn','Again? You’ve heard it more times than there are stars.');
+  await say('Sun','Thirteen billion times. Tell it again. Please?');
+  await say('Móòn','Well… the trouble is, the pages are all jumbled. It’s as if someone took the entire manuscript and chucked it in the air, without numbering the pages.');
+  await say('Móòn','The Klaudž have them now. Will you catch them for me, {you}?');
+  let got=0;const h={};
+  for(let i=0;i<8;i++)h['c'+i]=async g=>{g.removeAttribute('data-h');g.style.transition='opacity .6s';g.style.opacity=.15;got++;tone(660+got*60,.4,'sine',.07);hiss(.25,.05,5000);setHint(`Pages caught: ${got} of 8`);await wait(200);return got>=8};
+  await explore(h,'Tap the clouds to shake the pages loose');
+  await wait(300);
+  await say('Móòn','Thank you, my love. Now, where to begin? Ah. As it always does.');
+  await nar('“In the beginning, as it was in the end, some things happened, and then, as one might expect, some other things happened.”');
+  await nar('“In the beginning, there was nothing. In the end, nothing still. Yet, somewhere in-between, for however brief a time, these beings pretended their existence was everything.”');
+  await say('Sun','The youmans!');
+  await say('Móòn','The youmans. Who gave names to peeple, attached words to things, and bestowed meaning upon that which was meaningless. Now hush, and listen. It starts on a couch.');
+}
+
+async function ch1(){
+  amb('office');
+  await scene(officeArt());
+  await nar('YuNork City. Loctor Benjammin Fosterman: psychetheraphist, hypnotheraphist, and one of the few ever to become a (however controversial) psychedeliphist. His patient Eliyle is deep in a session, with a small dose of dedicine coursing through him.');
+  await say('Benj','I want you to imagine that you are in your mother’s womb, and that you are wrapped in a warm blanket of love. Just imagine what it might be like.');
+  await say('Eliyle','I’m warm. I can’t see anything, but I feel a presence. It’s soothing and comforting.');
+  el('kglow').style.transition='opacity 1.5s';el('kglow').style.opacity='.9';$('#white').style.opacity=.18;tone(98,3,'sine',.12);tone(147,3,'sine',.08);
+  await kl('And to you, a good day, life liver. I have no name; none of us do, but for the sake of communication, you may call me Klaudž. Or not, it matters not to me.');
+  await nar('Benjammin glanced over to make sure the tape recorder was still running. His mind silently sang: hooly spit, hooly spit.');
+  const Q=[['Wait, woah. Is this really happening?','Does it matter?'],
+    ['Why in Dog’s name would you want to help me?','While you may see my actions as helpful, in helping you, I am also setting myself free, relieving myself of this small weight I have been holding onto for so many lifetimes.'],
+    ['Can’t you just tell me what’s in the book?','How youmans of your time desire ease, long for the end, have no patience for the glorious substance in the middle.'],
+    ['But why, uh, specifically me?','You’ve always had a way with peeple, with seeing the right now, not just the good or bad, but the heart of who they were. You may not see it now, but you serve a necessary purpose to this world.'],
+    ['Oh my dog, I’m in a session!','View it as you will. I can assure you Eliyle won’t recall a thing.']];
+  const left=Q.slice();
+  for(let n=0;n<3;n++){
+    const k=await choose('Benj',n?'(Benj tries again.)':'Benj’s mouth hangs open. What does he say?',left.map(q=>q[0]));
+    const q=left.splice(k,1)[0];await kl(q[1]);
+  }
+  await kl('At some point, in the next short while, you will get the sudden urge to do something spontaneous, to travel somewhere familiar. When you arrive at such a place, simply follow the signs….');
+  await kl('Just remember, when you see someone pointing at the moon, best be sure not to get caught up in the peerson pointing.');
+  await say('Benj','Pointing at the wha—?');
+  el('kglow').style.opacity='0';$('#white').style.opacity=0;
+  await nar('And just like that, the voice was gone.');
+  await say('Eliyle','It’s, it’s so beautiful, I can hardly believe it. I’ve never known love like this.');
+  await nar('He pressed stop on the tape recorder.');screech();
+  await nar('The tape made an unpleasant screeching sound. Whatever was on it was gone.');
+  const k=await choose('Benj','Weeks later, with no word from Klaudž, Benj sits alone with the ruined tape. Did it really happen?',['It definitely happened. I remember it perfectly.','Oh how I lie!']);
+  if(k===0)await nar('A practiced lientist would laugh at that. Memory, after all, is the least reliable witness in the room.');
+  else{tone(523,.15,'triangle',.08);tone(659,.15,'triangle',.08,.12);tone(784,.25,'triangle',.08,.24);await nar('Spoken like a true lientist. When they catch themselves treating a memory as truth, they simply begin to laugh, shaking their head, while saying, “oh how I lie!”');}
+  addLabel('Loctor');
+  await nar('You now carry a label: “Loctor.” Labels have a way of piling up. Keep an eye on them.');
+}
+
+async function ch2(){
+  amb('farm');
+  await scene(farmOut());
+  await nar('Colorsado. Cool, dry mountain air. A tea-shop girl with bright blue eyes teared up when he asked about the woman who had passed on to another dimension, then pointed him a mile north, to a cute little sunny yellow farmhouse.');
+  await explore({
+    trailer:async()=>{await nar('A rusting silver Windstream trailer, sinking on four flat tires. It isn’t going anywhere.');return false},
+    door:async()=>{await nar('The door had a hand-painted sign that said, “Welcome friends, come on in!” Benj took that as a sign to do just so.');return true}
+  },'Look around. Click what catches your eye');
+  amb('record');
+  await scene(farmIn());
+  await nar('Lavender. A high a-frame ceiling. And upstairs, music playing to no one.');
+  let rec=true,broke=false;
+  await explore({
+    books:async()=>{await nar('Walls of books: herstory, cooking, spirituality, science, mind. On the bottom shelf, wedged sideways: “Fealing Without Fealing; Read Only When You Are Full of Crap,” by Zed.');await say('Zed','“Think for yourself. Flush away all the crap and then, and only then, see what is left.”');return false},
+    table:async()=>{await nar('Light dancing in a slumbering mist on the circular dark walnut table.');return false},
+    kitchen:async()=>{await nar('A nearly all-green kitchen. It smells of garlic and tomato and, somehow, pizza. The stove is still warm.');return false},
+    record:async()=>{rec=!rec;if(rec){amb('record');await nar('He sets the needle back down. Fizzy Legstrong’s trombone fills the room again.')}else{stopAmb();amb('farm');await nar('Fizzy Legstrong, on autoplay. His father called this the Evil’s music. His aunt used to play it for him anyway. He lifts the needle.')}return false},
+    postits:async()=>{await nar('The desk and walls are covered in post-it notes: names, chapters, character descriptions.');await say('Post-it','BEEYA: funny, but only off her deds.\nMÓÒN: her light is not her own.\nSAMESH: hasn’t eaten in 50 yrs??\nTHE BRIGHT ONE: ending unfinished. Hasn’t happened yet.');return false},
+    chair:async()=>{if(broke){await nar('The chair is, very much, broken. But something is under the desk.');return false}broke=true;await nar('Benj sinks into the rolling chair to take it all in—');const c=el('chair');c.style.transition='transform .3s';c.setAttribute('transform','translate(-60 14) rotate(-28 328 290)');drum(0,80,0,.7);hiss(.4,.2,800);await say('','Hufshuclunk!');el('env').style.display='';await nar('From the floor, something under the desk catches his eye.');return false},
+    env:async()=>{chime();await nar('A manila envelope. On it, in a looping hand: FOR THESE EYES ONLY.');await nar('Inside, a leather-bound book: “The Greatest Story Never Told, By Youkey.”');return true}
+  },'Explore the farmhouse');
+  await nar('He opens it to the first page, and begins to read.');
+}
+
+async function ch3(){
+  amb('dark');
+  await scene(bedroomArt());
+  await nar('The manuscript begins. Beeya wakes from the same dream again, whispering:');
+  await say('Beeya','I am safe, I am meant to live, everything will be okay. I am safe, I am meant to live, everything will—');
+  await nar('In the mirror, with a slight sense of indifference, she tilts her head to the right.');
+  await say('Beeya','Ah, of course, it’s still you.');
+  await nar('On the dresser: the chalky hayberry shake that is her breakfast, with her deds stirred in. On deds she is numb, robotic, straight-A. Off them, everyone says she’s the funniest peerson in the world.');
+  const d=await choose('','Does Beeya drink it?',['Drink the shake, deds and all','Pour it into the plant']);
+  S.deds=d===0;save();
+  if(S.deds){art.style.filter='grayscale(1) brightness(.92)';await nar('Tunnel vision. Numbness. The world goes the color of a waiting room.')}
+  else await nar('She forgets her deds. She feels like herself. She cracks a joke in math class about cosigning, and gets sent to the principal.');
+  await nar('Either way, some things happened, and then some other things happened. A bully cornered her in a cold hallway, she snapped, everything went black, and a judge sent her away for six months.');
+  addLabel('Impatient');
+  amb('ward');
+  await scene(wardArt(),S.deds?'grayscale(1) brightness(.92)':'');
+  await nar('Oswald’s Correction Center for the Needed. Gray walls. Buzzing fluorescents. The smell of sweat and a dash of crazy. A long-haired man in a spotted white robe keeps making silly faces at her.');
+  await say('Júe','Psst. Relahax. Beeya, like the bug? I am Júe. You know, plaaaay by the rules but don’t live by them.');
+  await say('Júe','First, my secret breath. It blocks the deds. Breathe in with the circle, and tap when it is full.');
+  await breathe();
+  if(S.deds){art.style.filter='';await nar('Color seeps back in at the edges. Júe winks.')}
+  await say('Júe','Now we play pretend. Zombie face for Lr. Jayne!');
+  const Qs=[['How are we feeling today, Beeya?','Fine.','Like a bug in a jar. Beeya, like the bug.'],
+    ['Júe tells us about his “space brothers.” Do you believe him?','No, Lr. Jayne.','Only on weekdays.'],
+    ['Let’s talk about your parents.','I’d rather not.','Which ones? The one with the wine, or the one with the other wine?']];
+  let jokes=0;
+  for(const q of Qs){const k=await choose('Lr. Sarra Jayne',q[0],[q[1],q[2]]);if(k){jokes++;await say('Júe','(a snort he disguises as a cough)')}}
+  await say('Lr. Sarra Jayne',jokes>1?'I would consider which side you want to be on, Beeya.':'Good. Very good. Keep taking your dedication.');
+  await say('Júe','Remember, play by their rules and be ruled, live by my a way and Beeya free!');
+  await nar('A few nights later, Júe was simply gone. Nobody could explain how. The quiet girl, Iyel, said he got out by “Teleportation. Wonder, magic.”');
+  amb('ward');
+  await scene(hallArt(),'');
+  await say('Beeya','How? Every door in this place is locked.');
+  await say('Iyel','Like walking through a doorless door.');
+  await say('Beeya','Oh yes, of course, the doorless door, I grew up walking through those.');
+  await doorless();
+  await say('Iyel','And tonight, my love, you will… Until we meet again, in dreams and beyond.');
+}
+async function breathe(){
+  const my=token;hideBox();
+  const host=ovAdd(`<div class="center" style="top:28%;flex-direction:column;align-items:center"><svg width="180" height="180" viewBox="0 0 180 180"><circle cx="90" cy="90" r="80" fill="none" stroke="#ffffff55" stroke-width="3"/><circle id="bc" cx="90" cy="90" r="20" fill="#9fd8ffaa"/></svg><button class="btn main" id="bt" type="button">Tap at the top of the breath</button><div class="meter"><i id="bm"></i></div></div>`);
+  const bc=host.querySelector('#bc'),bm=host.querySelector('#bm'),bt=host.querySelector('#bt');let got=0,t0=performance.now(),raf;
+  setHint('Breathe in with the circle');
+  return new Promise((res,rej)=>{
+    const r=()=>((Math.sin((performance.now()-t0)/700-1.57)+1)/2);
+    const tick=()=>{if(my!==token){rej('abort');return}bc.setAttribute('r',20+r()*60);raf=requestAnimationFrame(tick)};tick();
+    const hit=e=>{e&&e.stopPropagation();const v=r();if(v>.8){got++;tone(392+got*98,.5,'sine',.08);bm.style.width=got/3*100+'%';setHint(['Good. Again.','One more.','There it is.'][got-1])}else{hiss(.2,.05,800);setHint('Wait for the circle to be full')}
+      if(got>=3){cancelAnimationFrame(raf);setTimeout(()=>{host.remove();setHint('');res()},600)}};
+    bt.onclick=hit;bt.focus({preventScroll:true});
+  });
+}
+async function doorless(){
+  const my=token;let tries=0,spoke=false,stage=0;
+  await say('Iyel','From where you stand, the door is just a door, but for those that have awakened to truth, the door is no longer a door, that is, of course, until it is a door once more, when the dust settles.');
+  hideBox();setHint('Find a way out');
+  return new Promise((res,rej)=>{
+    let idle=null;
+    const arm=()=>{clearTimeout(idle);if(stage>=1)idle=setTimeout(open,5200)};
+    const open=async()=>{if(my!==token)return;stage=9;setHint('');
+      const b=el('bars');b.style.transition='opacity 1s';b.style.opacity='1';tone(196,2,'sine',.1);await wait(1300).catch(()=>{});if(my!==token)return;
+      b.style.opacity='0';const w=el('walls');w.style.transition='opacity 2s';w.style.opacity='0';w.style.pointerEvents='none';const n=el('night');n.style.transition='opacity 2s';n.style.opacity='1';chime();pad([262,330,392],.02);
+      await wait(2100).catch(()=>{});if(my!==token)return;
+      try{await say('Beeya','It was never a door. It was a prison with invisible bars. I am my own captor.');await say('Beeya','Júe didn’t teleport. He just walked right out the door.');res()}catch(e){rej(e)}};
+    art.querySelectorAll('[data-h]').forEach(g=>{g.classList.add('hot');g.setAttribute('tabindex','0');g.setAttribute('role','button');
+      const go=async e=>{e.stopPropagation();if(stage>8||advance)return;tries++;hiss(.15,.15,300);drum(0,70,0,.4);arm();
+        const msgs=['Locked.','Locked. Of course.','Still locked.','A door, being very much a door.'];setHint(msgs[Math.min(tries-1,3)]);
+        if(tries===3&&!spoke){spoke=true;try{await say('Beeya','Er… I’m lost.');await say('Iyel','You were never lost, that’s just what they wanted you to believe.');hideBox();stage=1;setHint('The doors keep being doors');arm()}catch(x){}}
+        else if(tries>=7&&stage===1){setHint('What if you stopped trying the doors?')}};
+      g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'){go(e)}});});
+  });
+}
+
+const FEED=[
+ ['sheffinwithjeffin','#ff8a3c','Sheffin’ with Jeffin’','Ep. 412: I put a xero sugar lemon bacon date popsicle in a hot dog bun. You will NOT believe what happened next.'],
+ ['the.click','#d6127e','supperstar boosted supperstar2','who boosted supperstar. You were not tagged.'],
+ ['awaken.truth','#f4ecd6','Awaken to Truth: 50% off','“You cannot step in the same stream twice.” But you can step into my course. Today only. Robes sold separately.'],
+ ['curesnow','#2a9d8f','ONE WEIRD CURE','loctors HATE this one weird trick. Side effects may include everything.'],
+ ['kêkê','#ffb02e','Kêkê','SOS, URGENT, EMERGENCY, CALL ME RIGHT NOW!'],
+ ['anon_9921','#7a8cc9','comment on your post','who even eats cat soup lol'],
+ ['moonersfan16','#c97aa8','youie with a celeby!!','omg is that MÓÒN?? trying to like track down a celeby to boost my ah stats'],
+ ['winstigram','#3b6fd6','Your post is underperforming','Post again? Rare sightings earn bonus pawn points.']];
+async function ch4(){
+  amb('city');
+  await scene(pentArt());
+  await nar('Hollowood. A penthouse with glass walls and a west wall of awards. Móòn: cooking cewebrity, famous for her adorable cat-themed minute-meals such as Puurfect Pizza Bites and Cold Catnip Soup.');
+  addLabel('Cewebrity');
+  await say('Móòn','This house of beauty is not my oooo-wone… how did I end up here?');
+  await nar('Just one quick look at the comments. Just one.');
+  hideBox();
+  await phone();
+  await say('Móòn','Nothing matters if I don’t feel free! I’ve been living like a caged animal…');
+  amb('beach');
+  await scene(coveArt());
+  await nar('Green linen bag, dark glasses, cap. A ten-minute walk to her secret cove: dark jagged rocks piercing out towards the sea, painted with a living wall of neon green and yellow algae. The sky fades from brilliant blue into pink.');
+  await nar('She kicks off her sandals.');
+  await beachRun();
+  await say('Móòn','I’m done playing the victim. I have a choice in this.');
+  await nar('Running down the beach she was a blazing ball of light. But this Móòn’s light was not its own. It was only a reflection, a projection from a distance.');
+  await say('Móòn','The reason I feel so alone is because I’ve become a lampire, and I’m still living amongst so many youmans.');
+  await nar('The next morning: twelve missed calls from Kêkê. A one-million-dollar brand shoot in Ruwindia.');
+  await choose('Móòn','Well?',['Ruwindia it is.','Phuck it, why not?']);
+  await nar('In Ruwindia a lion tackled her in the street, and a stranger with blue-green eyes pulled it off her. He taught her to sing. They walked the streets till dawn. He called them twin flames.');
+  await nar('His name was Brighton. And he had come to Ruwindia looking for a naked old sage who hadn’t eaten or drunk in fifty years.');
+}
+async function phone(){
+  const my=token;let n=0,pts=1240,done=false;
+  const ph=ovAdd(`<div class="phone" role="region" aria-label="Phone"><div class="scr"><div class="bar"><span>Winstigram</span><span class="pts">Pawn points <span id="pp">1,240</span></span></div><div class="feed" id="feed"></div></div><button class="pwr" id="pwr" aria-label="Power button" type="button"></button><div class="scroll"><button class="btn main" id="nx" type="button">Scroll</button></div></div>`);
+  const feed=ph.querySelector('#feed'),pp=ph.querySelector('#pp'),nx=ph.querySelector('#nx'),pwr=ph.querySelector('#pwr');
+  const add=()=>{const f=FEED[n%FEED.length];const d=document.createElement('div');d.className='post';d.innerHTML=`<b></b><div class="pic" style="background:${f[1]}"></div><p></p>`;d.querySelector('b').textContent='@'+f[0];d.querySelector('.pic').textContent=f[2];d.querySelector('p').textContent=f[3];feed.prepend(d);while(feed.children.length>4)feed.lastChild.remove();n++;pts+=13+Math.floor(Math.random()*90);pp.textContent=pts.toLocaleString();tone(880,.06,'square',.03)};
+  add();setHint('Scroll the feed');
+  return new Promise((res,rej)=>{
+    let cat=false;
+    nx.onclick=async e=>{e.stopPropagation();if(done||my!==token)return;add();
+      if(n===7&&!cat){cat=true;setHint('');ph.classList.add('swat');tone(900,.2,'sawtooth',.08,0,500);const dd=el('dada');if(dd)dd.setAttribute('transform','translate(760 440) rotate(-20)');
+        await wait(900).catch(()=>{});if(my!==token)return;ph.classList.remove('swat');
+        setHint('Dádà pounced. The shiny silver button on the side turns it off. Hold it.');pwr.classList.add('glow')}
+      else if(n>7)setHint('Hold the silver button on the side of the phone');};
+    let t=0,iv=null;
+    const st=e=>{e.preventDefault();e.stopPropagation();if(n<7)return;t=0;clearInterval(iv);iv=setInterval(()=>{t+=100;if(t>=1600){clearInterval(iv);done=true;tone(220,.5,'sine',.1,0,110);ph.querySelector('.scr').style.background='#000';ph.querySelector('.scr').innerHTML='';setHint('');setTimeout(()=>{ph.remove();res()},900)}},100)};
+    const sp=()=>clearInterval(iv);
+    pwr.addEventListener('pointerdown',st);['pointerup','pointerleave','pointercancel'].forEach(x=>pwr.addEventListener(x,sp));pwr.addEventListener('click',e=>e.stopPropagation());
+    pwr.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)st(e)});pwr.addEventListener('keyup',sp);
+    nx.focus({preventScroll:true});
+  });
+}
+async function beachRun(){
+  const my=token;hideBox();setHint('Hold to run');
+  const host=ovAdd(`<div class="center" style="bottom:110px"></div>`);
+  let x=0;const r=el('runner'),tr=el('trail');
+  let iv=0;
+  const b=document.createElement('button');b.className='btn main';b.type='button';b.textContent='Run, barefoot';host.appendChild(b);
+  return new Promise((res,rej)=>{
+    let held=false;
+    const step=()=>{if(my!==token){clearInterval(iv);rej('abort');return}if(!held)return;x+=7;r.setAttribute('transform',`translate(${x} 0)`);if(x%35===0){tr.insertAdjacentHTML('beforeend',`<circle cx="${330+x}" cy="450" r="16" fill="#fffbe6" opacity=".55"/>`);hiss(.1,.04,1200)}
+      if(x>=560){clearInterval(iv);host.remove();setHint('');tr.insertAdjacentHTML('beforeend',`<circle cx="${330+x}" cy="440" r="70" fill="url(#gGlow)"/>`);chime();res()}};
+    iv=setInterval(step,30);
+    const on=e=>{e.preventDefault();e.stopPropagation();held=true},off=()=>held=false;
+    b.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(k=>b.addEventListener(k,off));b.addEventListener('click',e=>e.stopPropagation());
+    b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')on(e)});b.addEventListener('keyup',off);b.focus({preventScroll:true});
+  });
+}
+
+async function ch5(){
+  amb('desert');
+  await scene(desertArt());
+  await nar('The Ruwindian desert. After an hour of chasing a naked, mud-covered man with ocean-blue eyes across the plain, Brighton sits across from him. Samesh stares into the rising sun, never once taking his eyes off it.');
+  await say('Samesh','Yes, first thing you must a do is forget everything you is know.');
+  await say('Samesh','Now. Who are a you?');
+  for(let tries=0;tries<6;tries++){
+    const a=(await ask('Samesh',tries?'Who are a you?':'(Type your answer. Or don’t.)','Who are you?')).toLowerCase().replace(/[.!?]/g,'').trim();
+    const none=['','nothing','no one','noone','nobody','no-one','no thing','i dont know','i don’t know','idk','none','nothing at all','i am nothing','?','everything','i am','silence'];
+    if(none.includes(a)){await say('Samesh','Ah ha, very good, you are nothing, nothing at all, meaningless, no worth damn!');break}
+    if(S.name&&a===S.name.toLowerCase()){await say('Samesh','Fail! Same name you sign on front of book! I tell you to a forget everything that you is know, but you claim you have name!');}
+    else if(a.includes('brighton')){await say('Samesh','Fail! I tell you to a forget everything that you is know, but you claim you have name!');addLabel('My name is Brighton')}
+    else await say('Samesh',['Fail!','Fail! Ha!','Fail, fail, fail. You is very good at fail.','Still a fail! Try less.','Fail. You think too hard, like holy man.'][tries]);
+    if(tries===0)await nar('Brighton’s face went white. Samesh started laughing hysterically.');
+    if(tries===5)await say('Samesh','Lighten up friend, silly thing, for I only tease you.');
+  }
+  addLabel('Seeker');
+  await say('Samesh','Shush! Now, we a dance.');
+  await danceStop();
+  await say('Samesh','Nowa, take your hands, shoulder apart, very very slowly, bring together, facing a one another… do you feel that?');
+  await prana();
+  const t=await choose('Samesh','What do it taste a like?',['Um, taste? I haven’t exactly taken a bite of it…','Like sunlight.','Like nothing.']);
+  await say('Samesh',['Get used to it, yes indeed, for the next week that is much all that you will take.','Sunlight! Ha! Sunlight is a food for showoffs. But yes.','Nothing! Best flavor. No food, no a drink, no water, no thing, but ball of energy.'][t]);
+  await say('Samesh','This shall sustain you, or no, then die, either way, matters not me.');
+  await scene(desertArt(330));
+  await nar('Day four. Before dawn, Brighton hears the sound of a cup being filled. Samesh holds out a naturally woven cup.');
+  const c=await choose('Samesh','Sip?',['Drink it gratefully','Politely decline']);
+  S.cup=c===0;save();
+  if(S.cup){await say('Brighton','That is the best water I have ever drank.');await say('Samesh','Hahahahahah… You think Samesh pee pee is best water! Shows what you know bout water!');}
+  else{await say('Samesh','More for Samesh! Is pee pee, anyway. Is good for feal cuts. You no know what you miss.');}
+  await say('Samesh','Everything is holy! There is no place but where you is, that is the place, it must be the place, otherwise you not be there then!');
+  await nar('They build mandalas from branches, grass and rock.');
+  await mandala();
+  await say('Samesh','We create art fa art, this not for sell, no one can take way from you because is already gone.');
+  await say('Samesh','Walk a the walk, or betta, dance a dance. Be a you, be a me, be a free.');
+  await say('Samesh','Before you is awake, a riva, flowing steady, is but a riva. When you wake, a riva is no a riva, and, after you awake, riva is, once more, but a riva.');
+  await nar('Then Samesh danced off, never to be seen again.');
+  amb('city');
+  await scene(hotelArt());
+  await nar('Brighton surprises Móòn at her hotel, unshaven and covered in dirt. She throws her arms around him. They hold each other in the doorway for over an hour without speaking.');
+  hideBox();await holdButton('Hold her',3200,ovAdd('<div class="center" style="bottom:120px"></div>'));ov.innerHTML='';
+  await say('Brighton','Twin flames are forever connected in the timeless ether, as we are, entangled as one, but often on this physical plane they only share space for a short time.');
+  await nar('The sweetest and saddest breakup. In the morning she gives him a ticket to Rafririca. A visitor in her dream told her to.');
+  addLabel('Twin flame');
+}
+async function danceStop(){
+  const my=token;hideBox();
+  const host=ovAdd(`<div class="center" style="bottom:120px;flex-direction:column;align-items:center"><button class="btn main" id="db" type="button" style="min-width:200px">Dance!</button><div class="meter"><i id="dm"></i></div></div>`);
+  const b=host.querySelector('#db'),m=host.querySelector('#dm'),bri=el('bri');
+  let n=0,phase=0,still=0;setHint('Tap to dance with Samesh');
+  return new Promise((res,rej)=>{
+    b.onclick=e=>{e.stopPropagation();if(my!==token)return;
+      if(phase===0){n++;tone([392,440,523,587,659][n%5],.15,'triangle',.07);drum(0,140,0,.3);m.style.width=Math.min(100,n/14*100)+'%';bri.setAttribute('transform',`translate(690 580) rotate(${n%2?-8:8})`);el('sam').setAttribute('transform',`translate(430 560) rotate(${n%2?6:-6})`);
+        if(n>=14){phase=1;setHint('');b.textContent='…';showBox('Samesh','');txt.textContent='STOP!';drum(0,60,0,.8);bri.setAttribute('transform','translate(690 580)');el('sam').setAttribute('transform','translate(430 560)');arm()}}
+      else if(phase===1){showBox('Samesh','');txt.textContent='I say STOP! Still, still. Like rock.';hiss(.2,.1,700);setHint('Don’t touch anything');arm()}};
+    function arm(){clearTimeout(still);still=setTimeout(()=>{if(my!==token||phase!==1)return;phase=2;hideBox();host.remove();setHint('');chime();res()},3000)}
+    b.focus({preventScroll:true});
+  });
+}
+async function prana(){
+  const my=token;hideBox();setHint('Hold to bring your hands together');
+  const ovl=ovAdd(`<svg viewBox="0 0 400 200" style="position:absolute;left:50%;top:22%;transform:translateX(-50%);width:min(520px,92vw)"><circle id="ball" cx="200" cy="100" r="2" fill="url(#pGlow)"/><circle id="ball2" cx="200" cy="100" r="2" fill="#fff6c8" opacity=".8"/><g id="hl"><path d="M0 70 h60 q20 0 20 30 q0 30 -20 30 h-60z" fill="#e0b496"/></g><g id="hr"><path d="M400 70 h-60 q-20 0 -20 30 q0 30 20 30 h60z" fill="#e0b496"/></g><defs><radialGradient id="pGlow"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#ffb02e" stop-opacity="0"/></radialGradient></defs></svg>`);
+  const host=ovAdd('<div class="center" style="bottom:120px"></div>');
+  const hl=ovl.querySelector('#hl'),hr=ovl.querySelector('#hr'),ball=ovl.querySelector('#ball'),b2=ovl.querySelector('#ball2');
+  let p=0,held=false;
+  const b=document.createElement('button');b.className='btn main';b.type='button';b.textContent='Very, very slowly';host.appendChild(b);
+  return new Promise((res,rej)=>{
+    const iv=setInterval(()=>{if(my!==token){clearInterval(iv);rej('abort');return}p=Math.max(0,Math.min(1,p+(held?.012:-.006)));hl.setAttribute('transform',`translate(${p*110} 0)`);hr.setAttribute('transform',`translate(${-p*110} 0)`);ball.setAttribute('r',4+p*80);b2.setAttribute('r',2+p*22);
+      if(held&&Math.random()<.2)tone(300+p*400,.3,'sine',.02);
+      if(p>=1){clearInterval(iv);chime();setTimeout(()=>{ovl.remove();host.remove();setHint('');res()},900)}},30);
+    const on=e=>{e.preventDefault();e.stopPropagation();held=true},off=()=>held=false;
+    b.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(k=>b.addEventListener(k,off));b.addEventListener('click',e=>e.stopPropagation());
+    b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')on(e)});b.addEventListener('keyup',off);b.focus({preventScroll:true});
+  });
+}
+async function mandala(){
+  const my=token;hideBox();setHint('Tap the sand to place stones and petals');
+  const ovl=ovAdd(`<svg viewBox="0 0 400 400" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);width:min(440px,86vw,60vh);touch-action:none"><circle cx="200" cy="200" r="190" fill="#e8c48a" stroke="#c9995a" stroke-width="4"/><g id="pc"></g></svg>`);
+  const pc=ovl.querySelector('#pc');let n=0;
+  const host=ovAdd('<div class="center" style="bottom:110px"></div>');
+  const cols=['#2a9d8f','#d9573f','#7a5a3a','#f4ecd6','#e9c46a','#6aa846'];
+  return new Promise((res,rej)=>{
+    ovl.addEventListener('click',async e=>{e.stopPropagation();if(my!==token||n>=12)return;
+      const r=ovl.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*400-200,y=(e.clientY-r.top)/r.height*400-200;
+      if(Math.hypot(x,y)>185)return;const a=Math.atan2(y,x)*180/Math.PI,d=Math.hypot(x,y),c=cols[n%cols.length],sh=n%3;
+      for(let k=0;k<8;k++){pc.insertAdjacentHTML('beforeend',`<g transform="translate(200 200) rotate(${a+k*45})"><g transform="translate(${d} 0)">${sh===0?`<circle r="${8+n%4*2}" fill="${c}"/>`:sh===1?`<ellipse rx="16" ry="6" fill="${c}"/>`:`<path d="M-8 6 L0 -12 L8 6Z" fill="${c}"/>`}</g></g>`)}
+      n++;tone(523*Math.pow(1.06,n),.3,'triangle',.05);
+      if(n===12){setHint('Beautiful. Now Samesh holds out his hand.');const b=document.createElement('button');b.className='btn main';b.type='button';b.textContent='Sweep it away';host.appendChild(b);b.focus({preventScroll:true});
+        b.onclick=async ev=>{ev.stopPropagation();b.remove();hiss(1.2,.15,1500);pc.style.transition='opacity 1.4s,transform 1.4s';pc.style.transformOrigin='200px 200px';pc.style.transform='rotate(40deg) scale(1.3)';pc.style.opacity='0';await wait(1500).catch(()=>{});ovl.remove();host.remove();setHint('');res()}}
+      else setHint(`Pieces placed: ${n} of 12`);
+    });
+  });
+}
+
+async function ch6(){
+  amb('fire');
+  await scene(villageArt());
+  await nar('Rafririca. In Legos, Brighton slept in an alley and woke with his backpack, phony, passport and money all stolen. He laughed, as if it was out of a book, and followed the drums toward the mountains.');
+  await nar('Two years alone in an abandoned hut by a murky river. Then a knock. A tall woman with bone piercings and long braids: Iretomiwa. Her people are starving, and a prophecy speaks of “the half-man from the moon.” The Bright One.');
+  await say('Brighton','I used to be called Brighton.');
+  await say('Iretomiwa','Then why did you come here, Bright One?');
+  await say('Brighton','To die.');
+  await nar('At the Kimjarajara village, the crowd is silent. Her twin brother Kwame steps forward.');
+  await say('Kwame','I see you eat and drinka drinka near yo little hut. You lie you Evil man!');
+  await say('Brighton','Then watch me. Thirteen days. No food, no water. Work the fields, run with your hunters, and then… we dance.');
+  await nar('Days one and two in the fields. Then a three-day run behind the antelope, until it fell and Brighton fainted beside it, from seeing the animal suffer, he said, not from hunger. Now: the dance.');
+  await fireDance();
+  await say('Brighton','Give yourself to the fire, anything that burns is not for you to take… nothing that can burn is sacred, nothing that can be destroyed is yours.');
+  await burnLabels();
+  await say('Brighton','Let it go, let it go, let—it—go!');
+  await say('Kwame','You is me brotha!');
+  await say('Brighton','I may have come here to die, but in doing so I have truly lived.');
+  await nar('When it is time to go, Iretomiwa hands him a handmade patterned satchel. Inside: his stolen phony, cards, money and passport.');
+  await say('Iretomiwa','You is no the only one with special gifts to share.');
+}
+async function fireDance(){
+  const my=token;hideBox();
+  const host=ovAdd(`<div class="center" style="bottom:max(24px,env(safe-area-inset-bottom));flex-direction:column;align-items:center"><button id="drum" type="button">Dance</button><div class="meter"><i id="fm"></i></div></div>`);
+  const dr=host.querySelector('#drum'),fm=host.querySelector('#fm'),ring=el('ring');
+  setHint('Tap on the beat. Each good step brings someone into the dance');
+  const BEAT=620;let t0=performance.now()+400,beats=0,hits=0;const goal=12;
+  const spots=[[160,560],[840,560],[220,520],[780,520],[120,500],[880,500],[280,560],[720,560],[400,520],[600,520],[60,560],[940,560]];
+  return new Promise((res,rej)=>{
+    const iv=setInterval(()=>{if(my!==token){clearInterval(iv);rej('abort');return}const now=performance.now();if(now>=t0+beats*BEAT){drum(0,beats%4===0?90:130,0,beats%4===0?.6:.35);if(beats%2)hiss(.05,.05,5000);dr.classList.add('beat');setTimeout(()=>dr.classList.remove('beat'),110);beats++;if(beats>48&&hits<goal){hits=goal;finish()}}},15);
+    const addD=i=>{const [x,y]=spots[i%spots.length];const sk=['#6b4430','#5e3a28','#8a5a3a','#4a2e1e'][i%4],top=['#c0392b','#e9c46a','#2a9d8f','#f4ecd6'][i%4];ring.insertAdjacentHTML('beforeend',`<g class="sway" style="animation-delay:-${(i%5)*.3}s">${person({x,y,s:.7,skin:sk,hair:'#141014',hs:i%2?'long':'short',top,legs:'#2a1a12',arms:i%2?'up':'out'})}</g>`)};
+    const finish=()=>{clearInterval(iv);setHint('Everyone is dancing. Even Kwame.');for(let i=hits;i<goal;i++)addD(i);el('kwa').setAttribute('transform','translate(800 595) rotate(-6)');setTimeout(()=>{if(my!==token)return;host.remove();setHint('');res()},1500)};
+    dr.onclick=e=>{e.stopPropagation();if(hits>=goal)return;const now=performance.now();const ph=((now-t0)%BEAT+BEAT)%BEAT,off=Math.min(ph,BEAT-ph);
+      if(off<170){addD(hits);hits++;fm.style.width=hits/goal*100+'%';dr.classList.add('hit');setTimeout(()=>dr.classList.remove('hit'),120);tone(660+hits*20,.12,'triangle',.06);const f=el('fire');f.setAttribute('transform',`translate(500 470) scale(${1+hits*.04})`);if(hits>=goal)finish()}
+      else{hiss(.08,.05,600);setHint('Feel the drum, then tap')}};
+    dr.focus({preventScroll:true});
+  });
+}
+async function burnLabels(){
+  const my=token;
+  if(!S.labels.length)return;
+  hideBox();bag.classList.add('burn');setHint('Tap each label you carry to give it to the fire');
+  return new Promise((res,rej)=>{
+    bag.onclick=async e=>{const b=e.target.closest('.lbl');if(!b||b.classList.contains('gone')||my!==token)return;e.stopPropagation();b.classList.add('gone');S.burned.push(b.dataset.l);hiss(.8,.2,1200);tone(220,.8,'sine',.06,0,110);
+      const f=el('fire');f&&f.setAttribute('transform',`translate(500 470) scale(${1.5+S.burned.length*.05})`);
+      setTimeout(()=>{S.labels=S.labels.filter(x=>x!==b.dataset.l);save();if(!S.labels.length){bag.onclick=null;bag.classList.remove('burn');renderBag();setHint('');res()}},850)};
+  });
+}
+
+async function ch7(){
+  amb('room');
+  await scene(auntArt(false));
+  await nar('Back in Colorsado, Benj looks up from the manuscript. The book feels more real than his own life. He climbs the stairs to his late aunt’s room.');
+  let dressed=false,danced=false;
+  await explore({
+    closet:async()=>{if(dressed)return false;dressed=true;await nar('Silk, beaded, fluffy wool. As a boy his sister once put blush and a wig on him, and he felt more like himself than he ever had.');
+      const k=await choose('Benj','Which one?',['The blue and pink silk','The sparkling beaded one','The green wool']);
+      const col=['#7ab8ff','#d9d9e8','#3a7a4a'][k];el('benjg').innerHTML=P('benj',{x:640,y:560,dress:col,arms:'out',id:'benj'});chime();
+      await say('Benj','I feel so free, so alive! So, so, so me!');return false},
+    record:async()=>{if(!dressed){await nar('A record player and a shelf of records. Not yet. Something in the closet keeps catching his eye.');return false}
+      danced=true;el('benjg').innerHTML='<g class="sway">'+el('benjg').innerHTML+'</g>';
+      const mel=[392,440,523,440,392,330,392,294];let i=0;loop(()=>{drum(0,i%2?150:90,0,.3);tone(mel[i%8],.25,'square',.03);i++},330);
+      await nar('“Burn honey, burn, like a freak on fire.” He dances.');return true}
+  },'Look around your aunt’s room');
+  art.insertAdjacentHTML('beforeend',P('maya',{x:300,y:570,arms:'out',id:'maya'}));
+  await say('Maya','Just what the heck do you think you are doin ya freak?');
+  await say('Maya','You really phucked up the lipstick, but otherwise you make for a pretty hot chick.');
+  await nar('They dance together. Benj gives himself a name: Tushkarina Raine Greenrose.');
+  const sp=await choose('Benj','Maya, you’ve read your mom’s book a hundred times. How does it end? Why does Brighton go to Rafririca?',['Come on, just a hint.','Just tell me!']);
+  await say('Maya','No, Benj, you don’t understand, the end of the book is unfinished, the story has yet to be told because it hasn’t happened yet… you’ll just have to SEE for YOURSELF.');
+  stopAmb();amb('dark');
+  await scene(auntArt(true));
+  await nar('That night, between sleep and waking, the voice returns.');
+  await kl('I visited your aunt, and shared these stories with her. You wouldn’t have listened. I have tried a million times over, in alternative viewformalities.');
+  const a=await ask('Klaudž','The question remains: who are you when faced with truth?','Who are you?','k');
+  if(a)await kl(`“${a.slice(0,40)}.” A name. A word attached to a thing. Look again.`);
+  await reveal();
+  await say('Benj','I, I, I am Brighton?');
+  await kl('And now you know what you must do.');
+  await say('Maya','You are supposed to live it, not hold onto the story, but be in it, explore it, experience it. Brighton is only an idea, a tale, until properly explored, lived.');
+  await say('Maya','Go find your home you wyyyld creature you.');
+}
+async function reveal(){
+  const my=token;hideBox();
+  const names=['Benjammin','Beeya','Benj','Brighton'];
+  const notes=['one of eleven children, in a strict house','left them, became a woman, survived the ward','the accident took the memories','the one in the book, still to be lived'];
+  const host=ovAdd(`<div class="center" style="top:20%;flex-direction:column;align-items:center;gap:14px">${names.map((n,i)=>`<div class="nm" style="opacity:0;transition:all 1.2s;text-align:center"><div style="font-family:Caprasimo,Georgia,serif;font-size:clamp(28px,6vw,44px);color:var(--moon)">${n}</div><div class="small">${notes[i]}</div></div>`).join('')}</div>`);
+  const ns=[...host.querySelectorAll('.nm')];
+  for(let i=0;i<4;i++){await wait(1100);ns[i].style.opacity=1;tone([262,330,392,523][i],1.2,'sine',.07)}
+  await wait(1800);
+  ns.forEach((n,i)=>{n.style.transform=`translateY(${(1.5-i)*60}px) scale(.6)`;n.style.opacity=i===3?1:0});
+  chime();await wait(1600);host.remove();
+}
+
+async function ch8(){
+  amb('dark');
+  await scene(walkArt());
+  await nar('Brighton was off, to where, one might never know. This train, that bus, across a border, hitching a few rides, even walking with his eyes closed for what seemed like miles.');
+  await nar('Close your eyes too. Follow the music. (Sound helps here, but you can also watch for the glow.)');
+  amb('jungle');
+  await walk();
+  await nar('Barefoot, every morsel of his being urged him down a long earthen road. Monkeys howling. The hissing of snakes. A symphony of bugs. A river, raging.');
+  await say('Brighton','Maybe I’m the first freearian that eats!');
+  await say('Brighton','I doooon’t need to eat, but I loooove it so. Food may not make me grow, but oh the things I knooow!');
+  amb('fire');
+  await scene(clearingArt());
+  await nar('Just as the sun was beginning to go back to sleep, a clearing. Simple wooden structures. A fire burning brightly in the center; one with a guitar, another with a hand-made drum. A thin woman with golden-white hair, dressed in simple white linen, looks over, unsurprised, as though she had been expecting him.');
+  await say('Brighton','Iyel. It is you.');
+  await say('Iyel','So it is. I thought we may see each other once more.');
+  await say('Iyel','Forever more.');
+  await say('Brighton','I think of you often, always have, always will.');
+  await say('Iyel','I know.');
+  await say('Brighton','What is this place?');
+  await say('Iyel','Oh, perhaps a story for another time, though I think you already know.');
+  hideBox();
+  await holdButton('Take her hand',1400,ovAdd('<div class="center" style="bottom:120px"></div>'));ov.innerHTML='';
+  const b=el('briw'),iy=el('iy');b.style.transition='transform 3s';iy.style.transition='transform 3s';b.style.transform='translate(200px,-40px)';iy.style.transform='translate(-70px,-40px)';
+  await nar('Does it even really matter where I end and you begin? Iyel gently slipped her hand in his and they walked, once again, towards the fire.');
+}
+async function walk(){
+  const my=token;hideBox();
+  const host=ovAdd(`<div class="center" style="bottom:max(24px,env(safe-area-inset-bottom))"><button class="btn" data-d="-1" type="button">Left</button><button class="btn main" data-d="0" type="button">Ahead</button><button class="btn" data-d="1" type="button">Right</button></div>`);
+  const gl=el('gl');let step=0,dir=0;const need=5;
+  const pick=()=>{dir=[-1,0,1][Math.floor(Math.random()*3)]};pick();
+  setHint('Which way are the drums?');
+  return new Promise((res,rej)=>{
+    const iv=setInterval(()=>{if(my!==token){clearInterval(iv);rej('abort');return}drum(0,120,dir*.9,.25+step*.06);tone(196,.3,'triangle',.02+step*.01,.18,0,dir*.9);gl.setAttribute('cx',500+dir*330);gl.setAttribute('opacity',.18+step*.1)},900);
+    host.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();const d=+b.dataset.d;
+      if(d===dir){step++;hiss(.2,.06,900);tone(392+step*60,.2,'sine',.05);setHint(step>=need?'The drums are all around you now':['Closer.','The ground is warm.','A guitar, too.','Almost.'][step-1]||'');if(step>=need){clearInterval(iv);setTimeout(()=>{host.remove();setHint('');res()},800)}else pick()}
+      else{setHint('The river roars. The drums fade a little.');hiss(.5,.08,400)}});
+    host.querySelector('[data-d="0"]').focus({preventScroll:true});
+  });
+}
+
+async function epilogue(){
+  amb('sky');
+  await scene(skyArt(`${cloud(200,120,.7,.9,'drift')}${cloud(820,110,.8,.9,'drift')}${cloud(500,60,.5,.9,'drift')}`,false,false));
+  await say('Sun','My favorite story, you tell so well, especially the tale of The Bright One!');
+  await say('Sun','Say Mom. If peeple from back then somehow came into the future and saw us now, what do you think they would see?');
+  await say('Móòn','I think they would see what they once often saw, what we now refer to as Klaudž in the sky. Those white and fluffy pillows of slightly solidified something, always changing, constantly in motion, forming pictures and faces for but a moment before shifting and moving again.');
+  await say('Móòn','Transient, not solid, part of everything, those infinite patterns of nothingness, light and free, raining down buckets of love from time to time. Or perhaps they would see us like music, that invisible force that binds us all to nothing and everything all at once.');
+  await say('Sun','I think so too.');
+  await scene(skyArt(`${cloud(200,120,.7,.9,'drift')}${cloud(820,110,.8,.9,'drift')}`,true,true));
+  await nar('With a deep sigh, a breath for the world, after 13 billion years of living, Móòn was ready to rest, set free at last, finally able to let go of the burden of belief, the belief in being, the being of something, and was now becoming everything always.');
+  await nar('That is how this tale came to an end.');
+}
+function endCard(){
+  stopAmb();amb('sky');setChap(CH.length-1);hideBox();S.seen=CH.length-1;save();
+  const burned=S.burned.length?S.burned.join(', '):'nothing at all';
+  const d=ovAdd(`<div class="panel fadein"><div class="card"><h1>The beginning</h1><p>The end of the book is unfinished. The story has yet to be told, because it hasn’t happened yet.</p><blockquote id="sum"></blockquote><p class="small">Adapted from <i>Sun and The Search for Something</i> by Yoshua Greenfield, You Enjoy Life Publishing.</p><div class="row"><button class="btn main" id="again" type="button">Tell it again</button><button class="btn" id="toc2" type="button">Chatters</button></div></div></div>`);
+  const sum=d.querySelector('#sum');sum.textContent=`Edited by ${S.name||'YOU'}. You gave to the fire: ${burned}. ${S.cup===true?'You drank from Samesh’s cup.':S.cup===false?'You declined Samesh’s cup (wisely, or not).':''} ${S.deds===false?'Beeya poured her deds into the plant.':S.deds?'Beeya drank the shake.':''}`;
+  d.querySelector('#again').onclick=e=>{e.stopPropagation();S.labels=[];S.burned=[];S.cup=null;S.deds=null;save();run(0)};
+  d.querySelector('#toc2').onclick=e=>{e.stopPropagation();openToc()};
+}
+
+/* ---------- shell ---------- */
+function openToc(){
+  const l=$('#toclist');l.innerHTML='';
+  CH.forEach((c,i)=>{const li=document.createElement('li');const b=document.createElement('button');b.type='button';b.disabled=i>S.seen;
+    b.innerHTML=`<span class="n"></span><span class="t"></span><span class="p"></span>`;b.querySelector('.n').textContent=i&&i<CH.length-1?roman(i):'';b.querySelector('.t').textContent=c.t;b.querySelector('.p').textContent=c.p;
+    b.onclick=e=>{e.stopPropagation();$('#toc').hidden=true;$('#title').hidden=true;ac();run(i)};li.appendChild(b);l.appendChild(li)});
+  $('#toc').hidden=false;$('#tocx').focus({preventScroll:true});
+}
+$('#tocb').onclick=e=>{e.stopPropagation();openToc()};
+$('#tocx').onclick=e=>{e.stopPropagation();$('#toc').hidden=true};
+$('#mute').onclick=e=>{e.stopPropagation();A.muted=!A.muted;$('#mute').classList.toggle('off',A.muted);if(A.m)A.m.gain.value=A.muted?0:.55};
+$('#begin').onclick=e=>{e.stopPropagation();S.name=$('#editor').value.trim().slice(0,24);S.labels=[];S.burned=[];save();$('#title').hidden=true;ac();run(0)};
+$('#resume').onclick=e=>{e.stopPropagation();const v=$('#editor').value.trim();if(v)S.name=v.slice(0,24);$('#title').hidden=true;ac();run(S.ch)};
+$('#editor').addEventListener('keydown',e=>{if(e.key==='Enter')$('#begin').click()});
+$('#stage').addEventListener('click',e=>{if(e.target.closest('#top,#bag,.panel,button,input,form,[data-h]'))return;if(advance&&performance.now()-advT>220)advance()});
+addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&advance&&!e.target.closest('button,input')){e.preventDefault();if(performance.now()-advT>150)advance()}});
+function start(d){
+  load(d);
+  $('#editor').value=S.name||'';
+  if(S.seen>0){$('#resume').hidden=false;$('#resume').textContent='Continue: '+CH[Math.min(S.ch,CH.length-1)].t}
+  art.innerHTML=DEFS+skyArt(cloud(200,120,.7,.9,'drift')+cloud(820,110,.8,.9,'drift'),true,true);
+}
+if(navigator.webdriver)window.__sun={run,S,openToc};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>

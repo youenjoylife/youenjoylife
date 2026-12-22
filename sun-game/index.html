@@ -411,6 +411,13 @@ function pines(y,n,seed,hmin,hmax,col,x0=-20,x1=1020){const R=rng(seed);let s=''
 function tufts(n,seed,y0,y1,col='#6e6034'){const R=rng(seed);let s='';for(let i=0;i<n;i++){const x=R()*1000,y=y0+R()*(y1-y0);s+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)} q-3 -12 -8 -16 M${x.toFixed(0)} ${y.toFixed(0)} q1 -14 4 -20 M${x.toFixed(0)} ${y.toFixed(0)} q5 -10 11 -12"/>`}return `<g stroke="${col}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7">${s}</g>`}
 function washC(list){return `<g filter="url(#bl10)">${list.map(([x,y,rx,ry,c,o])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" opacity="${o||.6}"/>`).join('')}</g>`}
 function galaxy(x,y,s=1,rot=-18){return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})" filter="url(#bl10)"><ellipse rx="330" ry="46" fill="#8a6aa8" opacity=".35"/><ellipse rx="220" ry="26" fill="#d8a8c8" opacity=".35"/><ellipse rx="90" ry="14" fill="#fff0d8" opacity=".6"/><ellipse cx="-120" cy="8" rx="80" ry="10" fill="#2a2240" opacity=".5"/></g>`}
+function campfire(sc=1){const tongue=(x,h,w,c,o=1)=>`<path d="M${x-w} 0 Q${x-w*1.1} ${-h*.45} ${x-w*.25} ${-h*.75} Q${x-w*.1} ${-h*.55} ${x+w*.1} ${-h*.6} Q${x} ${-h*.85} ${x+w*.2} ${-h} Q${x+w*.55} ${-h*.6} ${x+w*.9} ${-h*.42} Q${x+w*1.1} ${-h*.2} ${x+w} 0Z" fill="${c}" opacity="${o}"/>`;
+  return `<g transform="scale(${sc})"><ellipse cx="0" cy="4" rx="110" ry="16" fill="#1a0e08" opacity=".5"/>
+  <g class="flick">${tongue(-34,120,34,'#c84a2c',.9)}${tongue(30,150,38,'#d85a30',.9)}${tongue(-6,190,44,'#e8743a')}${tongue(-26,110,28,'#f29a48')}${tongue(18,130,30,'#f6ae52')}
+  <g filter="url(#bl3)">${tongue(-4,96,30,'#ffd27a')}${tongue(6,64,22,'#fff1c0')}</g></g>
+  <g fill="#ffe2a0">${[[-40,-170,2.2],[30,-210,1.6],[60,-150,2],[-10,-240,1.4],[-70,-130,1.6],[12,-180,1.2]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" opacity=".85"/>`).join('')}</g>
+  <path d="M-84 10 L76 -10" stroke="#3a2214" stroke-width="15" stroke-linecap="round"/><path d="M-80 -8 L84 10" stroke="#4a2c1a" stroke-width="15" stroke-linecap="round"/><path d="M-40 -4 l20 3 M30 2 l18 -2" stroke="#f6a24e" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>
+  ${[-104,-78,-48,-14,22,56,88,108].map((x,i)=>`<ellipse cx="${x}" cy="${14+(i%2)*3}" rx="15" ry="9" fill="${i%2?'#6a5a4c':'#7a6a5a'}"/><path d="M${x-10} ${11+(i%2)*3} q8 -6 18 -1" stroke="#ffcf8a" stroke-width="1.4" fill="none" opacity=".55"/>`).join('')}</g>`}
 function rays(x,y,n=7,len=700,a0=150,a1=230,o=.5){let r='';for(let i=0;i<n;i++){const a=(a0+(a1-a0)*i/(n-1))*Math.PI/180,w=.035+(i%3)*.012;r+=`<path d="M${x} ${y} L${(x+Math.cos(a-w)*len).toFixed(0)} ${(y+Math.sin(a-w)*len).toFixed(0)} L${(x+Math.cos(a+w)*len).toFixed(0)} ${(y+Math.sin(a+w)*len).toFixed(0)}Z" fill="#fff2c8" opacity="${(i%2?.5:.9)*o}"/>`}return `<g filter="url(#bl10)" style="mix-blend-mode:screen">${r}</g>`}
 function haze(y,h,col,o=.5){return `<rect x="-20" y="${y}" width="1040" height="${h}" fill="${col}" opacity="${o}" filter="url(#bl10)"/>`}
 function shadeHatch(d,o=.6){return `<path d="${d}" fill="url(#hatch)" opacity="${o}"/>`}
@@ -421,62 +428,88 @@ function moon(x,y,r,closed){return `<g transform="translate(${x} ${y})"><circle 
 function sunKid(x,y,r,closed){let rays='';for(let i=0;i<16;i++){const a=i*22.5,l=i%2?1.42:1.6;rays+=`<path d="M0 ${-r*1.14} Q${r*.08} ${-r*1.3} 0 ${-r*l}" transform="rotate(${a})" stroke="#f3b04e" stroke-width="${r*.07}" fill="none" stroke-linecap="round"/>`}return `<g transform="translate(${x} ${y})"><circle r="${r*2.6}" fill="url(#gHalo)" opacity=".7"/><g class="rays">${rays}</g><circle r="${r}" fill="url(#gSun)"/>${face(r,closed,'#7a3a12')}</g>`}
 
 /* person: origin at feet, ~205 tall, adult proportions */
+function mixHex(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')}
+function taper(a,b,w0,w1,fill){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,f=n=>n.toFixed(1);
+  return `<g fill="${fill}"><path d="M${f(a[0]+nx*w0)} ${f(a[1]+ny*w0)} L${f(b[0]+nx*w1)} ${f(b[1]+ny*w1)} L${f(b[0]-nx*w1)} ${f(b[1]-ny*w1)} L${f(a[0]-nx*w0)} ${f(a[1]-ny*w0)}Z"/><circle cx="${f(a[0])}" cy="${f(a[1])}" r="${w0}"/><circle cx="${f(b[0])}" cy="${f(b[1])}" r="${w1}"/></g>`}
 function person(o){
   const {rim=null,rimSide=1,x=0,y=0,s=1,skin='#c68c6a',hair='#3b2618',hs='short',top='#41658a',legs='#2b2d42',dress=null,eyes='#2b1d14',closed=false,arms='down',pose='stand',flip=1,extra='',id='',beard=null,cap=null,mouth='smile',cls='',pack=null,glasses=false,bare=false,shoes='#3a2a20'}=o;
-  const sit=pose==='sit',dy=sit?66:0;const shade='#2b1d14';
-  let g=`<ellipse cx="0" cy="0" rx="${sit?52:30}" ry="6" fill="#2b1d14" opacity=".25"/>`;
-  // legs
-  if(sit){g+=`<path d="M-50 -2 Q-56 -26 -30 -34 Q0 -44 30 -34 Q56 -26 50 -2 Q0 8 -50 -2Z" fill="${legs}"/><path d="M-30 -22 Q-6 -14 22 -24 M-10 -32 Q8 -20 36 -18" stroke="${shade}" stroke-width="1.3" fill="none" opacity=".5"/><ellipse cx="-34" cy="-4" rx="11" ry="5" fill="${bare?skin:shoes}"/><ellipse cx="34" cy="-4" rx="11" ry="5" fill="${bare?skin:shoes}"/>`}
-  else if(!dress){g+=`<path d="M-15 -108 L-16 -60 L-13 -8 L-4 -8 L-2 -60 L0 -100 L2 -60 L4 -8 L13 -8 L16 -60 L15 -108Z" fill="${legs}"/><path d="M0 -100 L2 -60 L4 -8 L13 -8 L16 -60 L15 -108Z" fill="${shade}" opacity=".18"/><path d="M0 -100 L2 -60 L4 -8 L13 -8 L16 -60 L15 -108Z" fill="url(#hatch)" opacity=".5"/><path d="M-9 -70 l-1 10 M9 -62 l1 12" stroke="${shade}" stroke-width="1.2" opacity=".5"/>`;
-    g+=bare?`<path d="M-15 -8 Q-20 -1 -10 0 L-4 0 L-4 -8Z M15 -8 Q20 -1 10 0 L4 0 L4 -8Z" fill="${skin}"/>`:`<path d="M-15 -9 Q-22 0 -10 1 L-3 1 L-3 -9Z M15 -9 Q22 0 10 1 L3 1 L3 -9Z" fill="${shoes}"/>`}
-  else g+=`<path d="M-10 -46 L-9 -6 L-3 -6 L-2 -46Z M2 -46 L3 -6 L9 -6 L10 -46Z" fill="${skin}"/><path d="M-9 -6 Q-14 0 -4 0 L-3 -6Z M9 -6 Q14 0 4 0 L3 -6Z" fill="${bare?skin:shoes}"/>`;
+  const sit=pose==='sit',dy=sit?66:0,shade='#2b1d14';
+  const skD=mixHex(skin,'#5a2a1c',.28),skL=mixHex(skin,'#fff0d8',.22),cloth=dress||top,clD=mixHex(cloth,'#2b1d14',.3),clL=mixHex(cloth,'#fff4dc',.18),lgD=mixHex(legs,'#1a1010',.35),hrL=mixHex(hair,'#fff0d0',.28);
   const T=(sx,sy)=>`${sx} ${sy+dy}`;
-  // hair that falls behind the shoulders
-  if(hs==='long'||hs==='curls')g+=`<path d="M-15 ${-196+dy} Q-21 ${-160+dy} -19 ${-140+dy} Q0 ${-134+dy} 19 ${-140+dy} Q21 ${-160+dy} 15 ${-196+dy}Z" fill="${hair}"/>`;
-  // pack behind torso
-  if(pack)g+=`<path d="M${T(-26,-160)} Q${T(-32,-120)} ${T(-26,-100)} L${T(26,-100)} Q${T(32,-120)} ${T(26,-160)} Q${T(0,-172)} ${T(-26,-160)}Z" fill="${pack}"/>`;
-  // torso
-  if(dress)g+=`<path d="M${T(-19,-166)} Q${T(-23,-140)} ${T(-15,-112)} L${T(-32,-42)} Q${T(0,-36)} ${T(32,-42)} L${T(15,-112)} Q${T(23,-140)} ${T(19,-166)} Q${T(0,-172)} ${T(-19,-166)}Z" fill="${dress}"/><path d="M${T(6,-168)} Q${T(24,-140)} ${T(15,-112)} L${T(32,-42)} L${T(14,-40)} L${T(6,-112)}Z" fill="${shade}" opacity=".14"/><path d="M${T(9,-166)} Q${T(24,-140)} ${T(15,-112)} L${T(32,-42)} L${T(18,-40)} L${T(9,-112)}Z" fill="url(#hatch)" opacity=".5"/><path d="M${T(-6,-100)} L${T(-12,-44)} M${T(6,-96)} L${T(10,-42)}" stroke="${shade}" stroke-width="1.2" opacity=".45"/>`;
-  else g+=`<path d="M${T(-20,-166)} Q${T(-24,-140)} ${T(-17,-100)} L${T(17,-100)} Q${T(24,-140)} ${T(20,-166)} Q${T(0,-172)} ${T(-20,-166)}Z" fill="${top}"/><path d="M${T(6,-168)} Q${T(24,-140)} ${T(17,-100)} L${T(6,-100)}Z" fill="${shade}" opacity=".16"/><path d="M${T(8,-168)} Q${T(24,-140)} ${T(17,-100)} L${T(9,-100)}Z" fill="url(#hatch)" opacity=".55"/><path d="M${T(-6,-168)} L${T(0,-152)} L${T(6,-168)}" stroke="${shade}" stroke-width="1.4" fill="none" opacity=".6"/><path d="M${T(-10,-130)} q4 6 2 14 M${T(8,-124)} q-3 8 0 14" stroke="${shade}" stroke-width="1.1" fill="none" opacity=".4"/>`;
-  if(pack)g+=`<path d="M${T(-14,-168)} L${T(-12,-118)} M${T(14,-168)} L${T(12,-118)}" stroke="#5a4028" stroke-width="3.2"/>`;
-  // arms
-  const arm=sd=>{const sx=sd*19,sy=-162+dy;let p;
+  let g=`<ellipse cx="0" cy="0" rx="${sit?54:28}" ry="5.5" fill="#2b1d14" opacity=".22"/>`;
+  // ---- legs
+  if(sit){g+=`<path d="M-52 -2 Q-58 -24 -36 -34 Q-12 -44 0 -38 Q12 -44 36 -34 Q58 -24 52 -2 Q26 6 0 0 Q-26 6 -52 -2Z" fill="${legs}"/><path d="M0 -38 Q12 -44 36 -34 Q58 -24 52 -2 Q26 6 0 0Z" fill="${lgD}" opacity=".45"/><path d="M-34 -20 Q-10 -12 18 -22 M-12 -32 Q6 -22 34 -18 M-46 -8 Q-38 -16 -26 -14" stroke="${shade}" stroke-width="1.1" fill="none" opacity=".45"/>`;
+    const ft=(sx)=>bare?`<path d="M${sx-11} -3 Q${sx-12} -9 ${sx-2} -9 Q${sx+12} -8 ${sx+12} -3 Q${sx} 1 ${sx-11} -3Z" fill="${skin}"/><path d="M${sx+5} -7 l1 3 M${sx+8} -6.5 l1 3" stroke="${skD}" stroke-width=".8"/>`:`<path d="M${sx-11} -2 Q${sx-12} -10 ${sx-1} -10 Q${sx+13} -9 ${sx+12} -2Z" fill="${shoes}"/>`;
+    g+=ft(-34)+ft(34);}
+  else if(!dress){
+    g+=`<path d="M-16 -106 Q-18 -80 -15 -58 Q-14 -34 -11.5 -9 L-4.5 -9 Q-4 -34 -3.5 -58 Q-2 -78 0 -92 Q2 -78 3.5 -58 Q4 -34 4.5 -9 L11.5 -9 Q14 -34 15 -58 Q18 -80 16 -106Z" fill="${legs}"/>`;
+    g+=`<path d="M0 -92 Q2 -78 3.5 -58 Q4 -34 4.5 -9 L11.5 -9 Q14 -34 15 -58 Q18 -80 16 -106 L6 -106Z" fill="${lgD}" opacity=".5" filter="url(#bl3)"/><path d="M5 -100 Q4 -70 6 -40" stroke="url(#hatch)" stroke-width="7" opacity=".5"/>`;
+    g+=`<path d="M-10 -60 q-2 4 1 8 M10 -58 q2 4 -1 8 M-12 -30 l2 6 M-7 -96 q3 8 0 18" stroke="${shade}" stroke-width="1" fill="none" opacity=".4"/>`;
+    g+=bare?`<path d="M-11.5 -9 Q-20 -2 -16 0 L-4 0 Q-3 -5 -4.5 -9Z M11.5 -9 Q20 -2 16 0 L4 0 Q3 -5 4.5 -9Z" fill="${skin}"/><path d="M-12 -2 l-1 2 M-9 -1.5 l-.5 2 M12 -2 l1 2 M9 -1.5 l.5 2" stroke="${skD}" stroke-width=".7"/>`
+      :`<path d="M-12 -10 Q-22 -6 -19 0 L-3 0.5 Q-2 -6 -4 -10Z M12 -10 Q22 -6 19 0 L3 0.5 Q2 -6 4 -10Z" fill="${shoes}"/><path d="M-18 -1 L-4 -.5 M18 -1 L4 -.5" stroke="#fff" stroke-width=".8" opacity=".25"/>`}
+  else{g+=taper([-6,-50],[-7,-8],4.4,3,skin)+taper([6,-50],[7,-8],4.4,3,skin)+`<path d="M3 -50 L4 -8 L10 -8 L10 -50Z" fill="${skD}" opacity=".35"/>`;
+    g+=bare?`<path d="M-10 -6 Q-16 0 -9 .5 L-4 .5 L-4 -6Z M10 -6 Q16 0 9 .5 L4 .5 L4 -6Z" fill="${skin}"/>`:`<path d="M-11 -8 Q-17 0 -9 .5 L-3 .5 L-3 -8Z M11 -8 Q17 0 9 .5 L3 .5 L3 -8Z" fill="${shoes}"/>`}
+  // ---- hair behind shoulders
+  if(hs==='long'||hs==='curls')g+=`<path d="M-14 ${-198+dy} Q-24 ${-170+dy} -21 ${-142+dy} Q-12 ${-134+dy} 0 ${-138+dy} Q12 ${-134+dy} 21 ${-142+dy} Q24 ${-170+dy} 14 ${-198+dy}Z" fill="${hair}"/><path d="M-17 ${-180+dy} q-2 18 0 34 M17 ${-180+dy} q2 18 0 34 M-12 ${-170+dy} q-1 14 1 26" stroke="${shade}" stroke-width=".8" fill="none" opacity=".35"/>`;
+  if(pack)g+=`<path d="M${T(-25,-162)} Q${T(-33,-124)} ${T(-27,-98)} Q${T(0,-92)} ${T(27,-98)} Q${T(33,-124)} ${T(25,-162)} Q${T(0,-174)} ${T(-25,-162)}Z" fill="${pack}"/><path d="M${T(-27,-120)} L${T(27,-120)}" stroke="${shade}" stroke-width="1" opacity=".4"/>`;
+  // ---- torso
+  if(dress){
+    g+=`<path d="M${T(-6,-171)} Q${T(-15,-171)} ${T(-20,-165)} Q${T(-23,-152)} ${T(-19,-136)} Q${T(-14,-120)} ${T(-15,-108)} Q${T(-28,-74)} ${T(-34,-42)} Q${T(-16,-36)} ${T(0,-38)} Q${T(16,-36)} ${T(34,-42)} Q${T(28,-74)} ${T(15,-108)} Q${T(14,-120)} ${T(19,-136)} Q${T(23,-152)} ${T(20,-165)} Q${T(15,-171)} ${T(6,-171)} Q${T(0,-166)} ${T(-6,-171)}Z" fill="${dress}"/>`;
+    g+=`<path d="M${T(5,-168)} Q${T(22,-160)} ${T(19,-136)} Q${T(14,-120)} ${T(15,-108)} Q${T(28,-74)} ${T(34,-42)} Q${T(22,-37)} ${T(12,-38)} Q${T(10,-80)} ${T(6,-110)}Z" fill="${clD}" opacity=".5" filter="url(#bl3)"/><path d="M${T(8,-150)} Q${T(18,-120)} ${T(16,-100)} L${T(30,-46)} L${T(18,-40)} L${T(9,-100)}Z" fill="url(#hatch)" opacity=".45"/>`;
+    g+=`<path d="M${T(-14,-112)} Q${T(0,-108)} ${T(14,-112)} M${T(-6,-104)} Q${T(-14,-72)} ${T(-18,-40)} M${T(4,-102)} Q${T(8,-70)} ${T(8,-38)} M${T(-12,-150)} Q${T(-8,-140)} ${T(-10,-126)}" stroke="${shade}" stroke-width="1" fill="none" opacity=".4"/><path d="M${T(-14,-160)} Q${T(-10,-150)} ${T(-12,-136)}" stroke="${clL}" stroke-width="2" fill="none" opacity=".7"/>`;
+    g+=`<path d="M${T(-6,-171)} Q${T(0,-160)} ${T(6,-171)}" stroke="${shade}" stroke-width="1.1" fill="${skin}"/>`;
+  }else{
+    g+=`<path d="M${T(-6,-171)} Q${T(-15,-171)} ${T(-20,-165)} Q${T(-23,-154)} ${T(-21,-142)} Q${T(-18,-126)} ${T(-17,-112)} L${T(-18,-100)} Q${T(0,-96)} ${T(18,-100)} L${T(17,-112)} Q${T(18,-126)} ${T(21,-142)} Q${T(23,-154)} ${T(20,-165)} Q${T(15,-171)} ${T(6,-171)}Z" fill="${top}"/>`;
+    g+=`<path d="M${T(5,-169)} Q${T(22,-162)} ${T(21,-142)} Q${T(18,-126)} ${T(17,-112)} L${T(18,-100)} Q${T(12,-98)} ${T(8,-98)} Q${T(10,-130)} ${T(5,-169)}Z" fill="${clD}" opacity=".5" filter="url(#bl3)"/><path d="M${T(9,-160)} Q${T(19,-140)} ${T(16,-102)} L${T(10,-100)} Q${T(12,-130)} ${T(9,-160)}Z" fill="url(#hatch)" opacity=".5"/>`;
+    g+=`<path d="M${T(-6,-171)} L${T(0,-156)} L${T(6,-171)}Z" fill="${skin}"/><path d="M${T(-6,-171)} L${T(0,-156)} L${T(6,-171)}" stroke="${shade}" stroke-width="1.2" fill="none" opacity=".65"/>`;
+    g+=`<path d="M${T(-12,-134)} q5 6 2 16 M${T(8,-128)} q-4 8 0 16 M${T(-16,-104)} Q${T(0,-100)} ${T(16,-104)}" stroke="${shade}" stroke-width="1" fill="none" opacity=".4"/><path d="M${T(-15,-162)} Q${T(-11,-150)} ${T(-13,-138)}" stroke="${clL}" stroke-width="2.4" fill="none" opacity=".7"/>`;
+  }
+  if(pack)g+=`<path d="M${T(-13,-169)} Q${T(-16,-140)} ${T(-12,-116)} M${T(13,-169)} Q${T(16,-140)} ${T(12,-116)}" stroke="#5a4028" stroke-width="3.2" fill="none"/>`;
+  // ---- arms (same joint positions as before)
+  const arm=sd=>{const sx=sd*18,sy=-163+dy;let p;
     if(arms==='up')p=[[sx,sy],[sd*30,sy-28],[sd*30,sy-62]];
     else if(arms==='out')p=[[sx,sy],[sd*42,sy+12],[sd*62,sy-4]];
     else if(arms==='front')p=[[sx,sy],[sd*26,sy+34],[sd*6,sy+46]];
     else if(arms==='pray')p=[[sx,sy],[sd*24,sy+28],[sd*3,sy+14]];
     else if(arms==='knee')p=[[sx,sy],[sd*30,sy+34],[sd*36,sy+62]];
-    else p=[[sx,sy],[sd*25,sy+34],[sd*23,sy+64]];
-    const [a,b,c]=p,m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
-    return `<path d="M${a[0]} ${a[1]} L${b[0]} ${b[1]}" stroke="${dress||top}" stroke-width="10" stroke-linecap="round"/><path d="M${b[0]} ${b[1]} L${c[0]} ${c[1]}" stroke="${skin}" stroke-width="7" stroke-linecap="round"/><path d="M${m[0]} ${m[1]} L${b[0]} ${b[1]}" stroke="${dress||top}" stroke-width="10" stroke-linecap="round"/><circle cx="${c[0]}" cy="${c[1]}" r="4.6" fill="${skin}"/>`};
+    else p=[[sx,sy],[sd*24,sy+34],[sd*22,sy+64]];
+    const [a,b,c]=p,dx=c[0]-b[0],dyy=c[1]-b[1],L=Math.hypot(dx,dyy),ux=dx/L,uy=dyy/L,hx=c[0]+ux*3,hy2=c[1]+uy*3,ang=Math.atan2(uy,ux)*180/Math.PI;
+    const sl=[b[0]+(c[0]-b[0])*.25,b[1]+(c[1]-b[1])*.25];
+    return taper(b,c,3.6,2.8,skin)+(sd>0?taper(b,c,3.6,2.8,skD).replace('<g ','<g opacity=".35" '):'')+taper(a,sl,6.2,5,cloth)+(sd>0?taper(a,sl,6.2,5,clD).replace('<g ','<g opacity=".45" '):'')+
+      `<path d="M${(sl[0]-uy*5).toFixed(1)} ${(sl[1]+ux*5).toFixed(1)} L${(sl[0]+uy*5).toFixed(1)} ${(sl[1]-ux*5).toFixed(1)}" stroke="${shade}" stroke-width=".9" opacity=".45"/>`+
+      `<g transform="translate(${hx.toFixed(1)} ${hy2.toFixed(1)}) rotate(${(ang-90).toFixed(0)})"><path d="M-3.4 -2 Q-4 4 -1 6 Q2 7 3.4 3 Q4 -1 3 -2.5Z" fill="${skin}"/><path d="M${sd>0?3:-3.4} -1 q${sd>0?2:-2} 2 ${sd>0?1:-1} 4" stroke="${skD}" stroke-width=".9" fill="none"/></g>`};
   g+=arm(-1)+arm(1);
-  // neck + head
+  // ---- neck + head
   const hy=-190+dy;
-  if(hs==='wild'){let d='M';for(let a=0;a<=360;a+=20){const r=a*Math.PI/180,R=a%40?19:27;d+=`${(Math.cos(r)*R).toFixed(1)} ${(hy-4+Math.sin(r)*R*.95).toFixed(1)} L`}g+=`<path d="${d.slice(0,-2)}Z" fill="${hair}"/>`}
-  g+=`<path d="M-4.5 ${hy+10} L-5 ${hy+24} L5 ${hy+24} L4.5 ${hy+10}Z" fill="${skin}"/><path d="M0 ${hy+14} L4.5 ${hy+12} L5 ${hy+24} L0 ${hy+24}Z" fill="${shade}" opacity=".18"/>`;
-  g+=`<path d="M-11 ${hy-3} Q-11 ${hy-17} 0 ${hy-17} Q11 ${hy-17} 11 ${hy-3} Q11 ${hy+9} 0 ${hy+14} Q-11 ${hy+9} -11 ${hy-3}Z" fill="${skin}"/><path d="M6 ${hy-15} Q12 ${hy-10} 11 ${hy-2} Q10 ${hy+8} 2 ${hy+13} Q9 ${hy+3} 8 ${hy-6}Z" fill="${shade}" opacity=".1"/>`;
-  g+=`<ellipse cx="-11.2" cy="${hy}" rx="2" ry="3.4" fill="${skin}"/><ellipse cx="11.2" cy="${hy}" rx="2" ry="3.4" fill="${skin}"/>`;
+  if(hs==='wild'){let d='M';for(let a=0;a<=360;a+=15){const r=a*Math.PI/180,R=a%30?20:27+(a%45?0:3);d+=`${(Math.cos(r)*R).toFixed(1)} ${(hy-4+Math.sin(r)*R*.95).toFixed(1)} L`}g+=`<path d="${d.slice(0,-2)}Z" fill="${hair}"/>`}
+  g+=`<path d="M-4.8 ${hy+8} Q-5 ${hy+18} -6 ${hy+21} L6 ${hy+21} Q5 ${hy+18} 4.8 ${hy+8}Z" fill="${skin}"/><path d="M-4.8 ${hy+11} Q0 ${hy+16} 4.8 ${hy+11} L4.8 ${hy+14} Q0 ${hy+18} -4.8 ${hy+14}Z" fill="${skD}" opacity=".55"/>`;
+  g+=`<path d="M-10.6 ${hy-4} Q-11 ${hy-17.5} 0 ${hy-17.5} Q11 ${hy-17.5} 10.6 ${hy-4} Q10.6 ${hy+5} 6.4 ${hy+10.6} Q2.8 ${hy+14.2} 0 ${hy+14.2} Q-2.8 ${hy+14.2} -6.4 ${hy+10.6} Q-10.6 ${hy+5} -10.6 ${hy-4}Z" fill="${skin}"/>`;
+  g+=`<path d="M5 ${hy-16} Q11 ${hy-11} 10.6 ${hy-3} Q10.6 ${hy+5} 6.4 ${hy+10.6} Q3 ${hy+13.6} 1 ${hy+14} Q8 ${hy+6} 7.4 ${hy-4} Q7 ${hy-11} 5 ${hy-16}Z" fill="${skD}" opacity=".4" filter="url(#bl3)"/><path d="M-8 ${hy-12} Q-9.6 ${hy-6} -8.6 ${hy}" stroke="${skL}" stroke-width="2" fill="none" opacity=".6"/>`;
+  g+=`<path d="M-10.4 ${hy-3} Q-14 ${hy-4} -13.2 ${hy+1} Q-12.6 ${hy+4.6} -10 ${hy+3.4}Z M10.4 ${hy-3} Q14 ${hy-4} 13.2 ${hy+1} Q12.6 ${hy+4.6} 10 ${hy+3.4}Z" fill="${skin}"/><path d="M11.4 ${hy-1} q1.2 1.4 0 3 M-11.4 ${hy-1} q-1.2 1.4 0 3" stroke="${skD}" stroke-width=".7" fill="none"/>`;
+  g+=`<ellipse cx="-6" cy="${hy+5}" rx="2.6" ry="1.6" fill="#d0705a" opacity=".22"/><ellipse cx="6" cy="${hy+5}" rx="2.6" ry="1.6" fill="#d0705a" opacity=".22"/>`;
   // face
   const fc=`stroke="${eyes}" fill="none" stroke-linecap="round"`;
-  g+=closed?`<path d="M-6.5 ${hy-1} q2 1.6 4 0 M2.5 ${hy-1} q2 1.6 4 0" ${fc} stroke-width="1.2"/>`:`<ellipse cx="-4.4" cy="${hy-1}" rx=".95" ry="1.15" fill="${eyes}"/><ellipse cx="4.4" cy="${hy-1}" rx=".95" ry="1.15" fill="${eyes}"/>`;
-  g+=`<path d="M-7 ${hy-5} q2.5 -1.6 5 -.4 M2 ${hy-5.4} q2.5 -1.2 5 .4" ${fc} stroke-width=".9" opacity=".45"/><path d="M0 ${hy-1} L.8 ${hy+4} L-.8 ${hy+4.8}" ${fc} stroke-width=".8" opacity=".45"/>`;
-  if(mouth==='smile')g+=`<path d="M-3 ${hy+7.2} q3 2 6 0" ${fc} stroke-width=".9" opacity=".75"/>`;
-  if(mouth==='o')g+=`<ellipse cx="0" cy="${hy+8}" rx="1.8" ry="2.2" fill="#5a2a20"/>`;
-  if(mouth==='flat')g+=`<path d="M-2.6 ${hy+8} L2.6 ${hy+8}" ${fc} stroke-width="1.1"/>`;
-  if(glasses)g+=`<g ${fc} stroke-width="1"><rect x="-8.6" y="${hy-4}" width="7" height="5.4" rx="1.6"/><rect x="1.6" y="${hy-4}" width="7" height="5.4" rx="1.6"/><path d="M-1.6 ${hy-2} L1.6 ${hy-2}"/></g>`;
-  if(beard)g+=`<path d="M-11 ${hy-1} Q-12 ${hy+14} -5 ${hy+24} Q0 ${hy+(o.beardLong?40:28)} 5 ${hy+24} Q12 ${hy+14} 11 ${hy-1} Q8 ${hy+6} 3.5 ${hy+5.4} Q0 ${hy+4} -3.5 ${hy+5.4} Q-8 ${hy+6} -11 ${hy-1}Z" fill="${beard}"/><path d="M-3 ${hy+8} q3 1.6 6 0" stroke="#3a2014" stroke-width="1" fill="none"/><path d="M-6 ${hy+12} l1 8 M0 ${hy+13} l0 9 M6 ${hy+12} l-1 8" stroke="${shade}" stroke-width=".7" opacity=".4"/>`;
-  // hair front
-  if(hs==='short'||hs==='part')g+=`<path d="M-11.6 ${hy-2} Q-13 ${hy-20} 0 ${hy-20} Q13 ${hy-20} 11.6 ${hy-2} Q10 ${hy-12} 2 ${hy-13} Q-6 ${hy-10} -11.6 ${hy-2}Z" fill="${hair}"/>`;
-  if(hs==='curly'){for(let a=175;a<=365;a+=19){const r=a*Math.PI/180;g+=`<circle cx="${(Math.cos(r)*11).toFixed(1)}" cy="${(hy-4+Math.sin(r)*13).toFixed(1)}" r="5" fill="${hair}"/>`}}
-  if(hs==='long'||hs==='bob'||hs==='curls')g+=`<path d="M-12.4 ${hy+(hs==='bob'?12:2)} Q-14 ${hy-21} 0 ${hy-21} Q14 ${hy-21} 12.4 ${hy+(hs==='bob'?12:2)} Q11 ${hy-10} 3 ${hy-13} Q-4 ${hy-8} -10 ${hy-8} Q-11 ${hy} -12.4 ${hy+(hs==='bob'?12:2)}Z" fill="${hair}"/>`;
-  if(hs==='curls'){for(let i=0;i<6;i++)g+=`<circle cx="${i%2?13:-13}" cy="${hy+4+Math.floor(i/2)*10}" r="4.6" fill="${hair}"/>`}
+  if(closed)g+=`<path d="M-6.8 ${hy-.6} q2.3 1.6 4.4 0 M2.4 ${hy-.6} q2.3 1.6 4.4 0" ${fc} stroke-width="1"/><path d="M-6.4 ${hy+.6} l-.8 .8 M6.4 ${hy+.6} l.8 .8" ${fc} stroke-width=".5"/>`;
+  else g+=`<path d="M-7 ${hy-.8} Q-4.6 ${hy-2.8} -2.2 ${hy-.8} Q-4.6 ${hy+.8} -7 ${hy-.8}Z M2.2 ${hy-.8} Q4.6 ${hy-2.8} 7 ${hy-.8} Q4.6 ${hy+.8} 2.2 ${hy-.8}Z" fill="#f6eedc"/><circle cx="-4.4" cy="${hy-.8}" r="1.15" fill="${eyes}"/><circle cx="4.4" cy="${hy-.8}" r="1.15" fill="${eyes}"/><circle cx="-4" cy="${hy-1.4}" r=".35" fill="#fff"/><circle cx="4.8" cy="${hy-1.4}" r=".35" fill="#fff"/><path d="M-7.2 ${hy-.6} Q-4.6 ${hy-3.2} -2 ${hy-1} M2 ${hy-1} Q4.6 ${hy-3.2} 7.2 ${hy-.6}" ${fc} stroke-width=".65" opacity=".7"/>`;
+  g+=`<path d="M-7.6 ${hy-5} q2.6 -1.8 5.4 -.5 M2.2 ${hy-5.5} q2.6 -1.3 5.4 .5" stroke="${hair}" stroke-width=".95" fill="none" stroke-linecap="round" opacity=".7"/>`;
+  g+=`<path d="M.4 ${hy} Q1.6 ${hy+4} 1.4 ${hy+4.8} Q.4 ${hy+5.6} -1 ${hy+5}" stroke="${skD}" stroke-width=".9" fill="none" stroke-linecap="round"/><path d="M.6 ${hy+1} Q2.2 ${hy+4} 1.4 ${hy+5}" stroke="${skD}" stroke-width="1.6" fill="none" opacity=".35"/>`;
+  const lip=mixHex(skin,'#a04838',.35);
+  if(mouth==='smile')g+=`<path d="M-3.4 ${hy+8.2} Q0 ${hy+10.6} 3.4 ${hy+8.2} Q0 ${hy+12} -3.4 ${hy+8.2}Z" fill="${lip}"/><path d="M-3.6 ${hy+8} Q0 ${hy+10.4} 3.6 ${hy+8}" ${fc} stroke-width=".8" opacity=".8"/>`;
+  if(mouth==='o')g+=`<ellipse cx="0" cy="${hy+8.6}" rx="1.9" ry="2.4" fill="#5a2a20"/><ellipse cx="0" cy="${hy+8.6}" rx="1.9" ry="2.4" fill="none" stroke="${lip}" stroke-width=".9"/>`;
+  if(mouth==='flat')g+=`<path d="M-2.8 ${hy+8.6} Q0 ${hy+8} 2.8 ${hy+8.6}" ${fc} stroke-width=".9"/><path d="M-2 ${hy+9.4} Q0 ${hy+10.6} 2 ${hy+9.4}" stroke="${lip}" stroke-width="1.2" fill="none"/>`;
+  if(glasses)g+=`<g ${fc} stroke-width=".9"><rect x="-8.8" y="${hy-3.8}" width="7.2" height="5.4" rx="2"/><rect x="1.6" y="${hy-3.8}" width="7.2" height="5.4" rx="2"/><path d="M-1.6 ${hy-2} Q0 ${hy-3} 1.6 ${hy-2} M-8.8 ${hy-2} L-10.6 ${hy-3} M8.8 ${hy-2} L10.6 ${hy-3}"/></g><path d="M-7.6 ${hy-3} l2 -0 M2.8 ${hy-3} l2 0" stroke="#fff" stroke-width=".6" opacity=".6"/>`;
+  if(beard){const bl=o.beardLong?40:27;g+=`<path d="M-10.6 ${hy-2} Q-12 ${hy+12} -6 ${hy+22} Q0 ${hy+bl} 6 ${hy+22} Q12 ${hy+12} 10.6 ${hy-2} Q9 ${hy+5} 4 ${hy+6} Q0 ${hy+5} -4 ${hy+6} Q-9 ${hy+5} -10.6 ${hy-2}Z" fill="${beard}"/><path d="M-3.4 ${hy+8.6} Q0 ${hy+10.6} 3.4 ${hy+8.6}" stroke="${mixHex(skin,'#a04838',.35)}" stroke-width="1.6" fill="none"/><path d="M-7 ${hy+10} q0 6 2 10 M-3 ${hy+13} q0 6 1 ${bl-14} M3 ${hy+13} q0 6 -1 ${bl-14} M7 ${hy+10} q0 6 -2 10" stroke="${shade}" stroke-width=".6" fill="none" opacity=".45"/><path d="M-8 ${hy+4} q-1 6 1 10" stroke="${mixHex(beard,'#fff0d0',.3)}" stroke-width="1" fill="none" opacity=".7"/>`}
+  // ---- hair front
+  if(hs==='short'||hs==='part')g+=`<path d="M-11.4 ${hy-1} Q-13.4 ${hy-21} 0 ${hy-21} Q13.4 ${hy-21} 11.4 ${hy-1} Q11 ${hy-11} 6 ${hy-13} Q${hs==='part'?'-2':'2'} ${hy-15} ${hs==='part'?'-4':'-3'} ${hy-11} Q-9 ${hy-9} -11.4 ${hy-1}Z" fill="${hair}"/>`;
+  if(hs==='curly'){for(let a=170;a<=370;a+=16){const r=a*Math.PI/180;g+=`<circle cx="${(Math.cos(r)*11.4).toFixed(1)}" cy="${(hy-4+Math.sin(r)*13.4).toFixed(1)}" r="4.8" fill="${hair}"/><circle cx="${(Math.cos(r)*11.4-1).toFixed(1)}" cy="${(hy-5+Math.sin(r)*13.4).toFixed(1)}" r="1.6" fill="${hrL}" opacity=".5"/>`}}
+  if(hs==='long'||hs==='bob'||hs==='curls'){const e=hs==='bob'?12:4;g+=`<path d="M-12.6 ${hy+e} Q-14.6 ${hy-22} 0 ${hy-22} Q14.6 ${hy-22} 12.6 ${hy+e} Q11.4 ${hy-8} 5 ${hy-13} Q0 ${hy-15} -3 ${hy-11} Q-8 ${hy-7} -10 ${hy-4} Q-11 ${hy+2} -12.6 ${hy+e}Z" fill="${hair}"/>`}
+  if(hs==='curls'){for(let i=0;i<8;i++)g+=`<circle cx="${i%2?13.4:-13.4}" cy="${hy+2+Math.floor(i/2)*9}" r="4.6" fill="${hair}"/><circle cx="${i%2?12.4:-14.4}" cy="${hy+1+Math.floor(i/2)*9}" r="1.5" fill="${hrL}" opacity=".5"/>`}
   if(hs==='wild')g+=`<path d="M-12 ${hy-2} Q-14 ${hy-20} 0 ${hy-20} Q14 ${hy-20} 12 ${hy-2} Q8 ${hy-14} 0 ${hy-12} Q-8 ${hy-14} -12 ${hy-2}Z" fill="${hair}"/>`;
-  if(hs==='bun')g+=`<path d="M-11.6 ${hy+1} Q-13.4 ${hy-20} 0 ${hy-20} Q13.4 ${hy-20} 11.6 ${hy+1} Q10 ${hy-11} 1 ${hy-13} Q-8 ${hy-10} -11.6 ${hy+1}Z" fill="${hair}"/><circle cx="-2" cy="${hy-22}" r="6.4" fill="${hair}"/><path d="M-9 ${hy+2} q-2 6 -1 10 M10 ${hy+2} q2 5 1 9" stroke="${hair}" stroke-width="1.6" fill="none"/>`;
-  if(cap)g+=`<path d="M-12.4 ${hy-5} Q-12 ${hy-22} 0 ${hy-22} Q12 ${hy-22} 12.4 ${hy-5}Z" fill="${cap}"/><path d="M6 ${hy-6} L22 ${hy-3} L10 ${hy-10}Z" fill="${cap}"/>`;
-  // hair strands
-  if(['long','bob','bun','curls','part','short'].includes(hs))g+=`<path d="M-8 ${hy-16} q-3 6 -2 14 M-2 ${hy-19} q-1 6 0 9 M5 ${hy-18} q3 5 3 12" stroke="${shade}" stroke-width=".7" fill="none" opacity=".45"/>`;
-  // rim light from the sun or fire
-  if(rim){const k=rimSide;g+=`<g stroke="${rim}" fill="none" stroke-linecap="round" stroke-width="1.6" opacity=".9"><path d="M${k*3} ${hy-16} Q${k*10} ${hy-14} ${k*11} ${hy-5}"/></g>`}
+  if(hs==='bun')g+=`<path d="M-11.6 ${hy+1} Q-13.4 ${hy-20} 0 ${hy-20} Q13.4 ${hy-20} 11.6 ${hy+1} Q10 ${hy-11} 1 ${hy-13} Q-8 ${hy-10} -11.6 ${hy+1}Z" fill="${hair}"/><circle cx="-1" cy="${hy-23}" r="6.6" fill="${hair}"/><path d="M-5 ${hy-25} q4 -3 8 0" stroke="${hrL}" stroke-width="1" fill="none" opacity=".6"/><path d="M-9 ${hy+2} q-2 6 -1 10 M10 ${hy+2} q2 5 1 9" stroke="${hair}" stroke-width="1.4" fill="none"/>`;
+  if(cap)g+=`<path d="M-12.4 ${hy-5} Q-12 ${hy-23} 0 ${hy-23} Q12 ${hy-23} 12.4 ${hy-5}Z" fill="${cap}"/><path d="M5 ${hy-6} Q16 ${hy-6} 22 ${hy-3} L10 ${hy-10}Z" fill="${cap}"/><path d="M2 ${hy-22} Q8 ${hy-18} 10 ${hy-8}" stroke="${shade}" stroke-width=".8" fill="none" opacity=".4"/>`;
+  // hair highlight + strands
+  if(['long','bob','bun','curls','part','short'].includes(hs))g+=`<path d="M-9 ${hy-14} Q-4 ${hy-19} 4 ${hy-18}" stroke="${hrL}" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round"/><path d="M-8 ${hy-16} q-3 6 -2 14 M-2 ${hy-19} q-1 6 0 9 M5 ${hy-18} q3 5 3 12 M9 ${hy-14} q2 4 2 10" stroke="${shade}" stroke-width=".6" fill="none" opacity=".45"/>`;
+  if(rim){const k=rimSide;g+=`<g stroke="${rim}" fill="none" stroke-linecap="round" stroke-width="1.6" opacity=".9"><path d="M${k*3} ${hy-17} Q${k*10} ${hy-15} ${k*11.4} ${hy-5}"/></g>`}
   return `<g ${id?`id="${id}"`:''} class="${cls}" transform="translate(${x} ${y})"><g transform="scale(${s*flip} ${s})">${g}${extra}</g></g>`;
 }
 const SK={benj:{skin:'#e2b08f',hair:'#3a2618',hs:'part',top:'#4a5262',legs:'#2a2a30',glasses:true},
@@ -569,7 +602,7 @@ ${[[110,420],[300,400],[700,400],[890,420]].map(([x,y])=>`<g><rect x="${x-60}" y
 <rect x="0" y="440" width="1000" height="180" fill="#3a2618"/>${tufts(50,8,450,610,'#5a3a22')}
 <circle id="fglow" cx="500" cy="440" r="240" fill="url(#gFire)"/>
 <g id="ring"></g>
-<g id="fire" transform="translate(500 470)"><g class="flick"><path d="M-70 0 Q-80 -80 -20 -140 Q-30 -80 10 -60 Q20 -150 60 -170 Q50 -90 80 -50 Q90 -20 70 0Z" fill="#e0603a"/><path d="M-44 0 Q-50 -60 -10 -100 Q-6 -60 20 -50 Q30 -100 50 -110 Q50 -50 56 0Z" fill="#f2a24a"/><path d="M-20 0 Q-24 -40 4 -64 Q10 -36 30 -30 Q34 -10 26 0Z" fill="#fff0b0"/></g><path d="M-80 8 L80 -6 M-80 -6 L80 8" stroke="#3a2214" stroke-width="14" stroke-linecap="round"/></g>
+<g id="fire" transform="translate(500 470)">${campfire(.85)}</g>
 ${P('bright',{x:330,y:590,s:.95,top:'#8a6a52',legs:'#5a4a38',arms:'up',pack:null,bare:true,id:'bri',rim:'#ffb868'})}
 ${person({x:690,y:590,s:1.05,skin:'#6b4430',hair:'#1a1210',hs:'long',dress:'#a8442e',id:'ire',rim:'#ffb868',rimSide:-1})}${person({x:800,y:595,s:1.05,skin:'#5e3a28',hair:'#141014',hs:'short',top:'#c9a24a',legs:'#2a1a12',mouth:'flat',id:'kwa',rim:'#ffb868',rimSide:-1})}`}
 function auntArt(night){return `<rect width="1000" height="620" fill="${night?'#2a2846':'#c98e6a'}"/>${night?'':glowAt(820,190,300,.5)}<rect x="0" y="480" width="1000" height="140" fill="${night?'#2e2634':'#6a442a'}"/>
@@ -586,9 +619,8 @@ ${[...Array(16)].map((_,i)=>`<ellipse cx="${i*66}" cy="${470-(i*29)%40}" rx="60"
 <rect x="0" y="470" width="1000" height="150" fill="#3a2a1c"/>${tufts(60,9,480,610,'#5a4a2a')}
 ${[[170,430],[830,430]].map(([x,y])=>`<g><rect x="${x-70}" y="${y-60}" width="140" height="90" fill="#5a3e26"/><path d="M${x-90} ${y-50} L${x} ${y-120} L${x+90} ${y-50}Z" fill="#6a7a44"/>${[...Array(5)].map((_,k)=>`<path d="M${x-80+k*40} ${y-52} L${x} ${y-116}" stroke="#4a5a30" stroke-width="1.5" opacity=".6"/>`).join('')}</g>`).join('')}
 <circle cx="500" cy="480" r="220" fill="url(#gFire)"/>
-<g transform="translate(500 500) scale(.7)"><g class="flick"><path d="M-70 0 Q-80 -80 -20 -140 Q-30 -80 10 -60 Q20 -150 60 -170 Q50 -90 80 -50 Q90 -20 70 0Z" fill="#e0603a"/><path d="M-44 0 Q-50 -60 -10 -100 Q-6 -60 20 -50 Q30 -100 50 -110 Q50 -50 56 0Z" fill="#f2a24a"/></g></g>
+<g transform="translate(500 500)">${campfire(.6)}</g>
 ${person({x:330,y:560,s:.8,skin:'#c68c6a',hair:'#2a2220',hs:'short',top:'#5a6a7a',arms:'front',beard:'#2a2220',rim:'#ffb868'})}${person({x:680,y:560,s:.8,skin:'#8a5a3a',hair:'#141014',hs:'long',top:'#c9a24a',arms:'front',rim:'#ffb868',rimSide:-1})}
-<path d="M300 470 l40 -10 l4 14z" fill="#7a5034"/>
 <g id="iy">${P('iyel',{x:600,y:600,s:1.1,bare:true,rim:'#ffc878',rimSide:-1})}</g><g id="briw">${P('bright',{x:240,y:610,s:1.1,top:'#8a6a52',legs:'#5a4a38',bare:true,id:'bri',rim:'#ffc878'})}</g>`}
 
 /* ---------- chapter opening pages: a painted comic page built from the chapter's own scene ---------- */
@@ -599,7 +631,7 @@ const PAGES={
  3:()=>[bedroomArt(),[['0 0 1000 620','The manuscript begins. Beeya wakes from the same dream again.'],['330 80 260 360','Ah, of course, it’s still you.','say'],['520 370 170 130','The chalky hayberry shake that is her breakfast, with her deds stirred in.']]],
  4:()=>[pentArt(),[['0 0 1000 620','Hollowood. A penthouse with glass walls and a west wall of awards.'],['590 360 300 200','Móòn: cooking cewebrity.'],['760 420 160 110','Dádà.']]],
  5:()=>[desertArt(),[['0 0 1000 620','The Ruwindian desert.'],['330 390 220 220','Samesh stares into the rising sun, never once taking his eyes off it.'],['580 410 220 220','After an hour of chasing a naked, mud-covered man across the plain, Brighton sits across from him.']]],
- 6:()=>[villageArt(),[['0 0 1000 620','Rafririca.'],['380 290 240 220','He laughed, as if it was out of a book, and followed the drums toward the mountains.'],['610 390 260 220','Iretomiwa. Her people are starving.']]],
+ 6:()=>[villageArt(),[['0 0 1000 620','Rafririca.'],['380 335 240 160','He laughed, as if it was out of a book, and followed the drums toward the mountains.'],['600 330 290 240','Iretomiwa. Her people are starving.']]],
  7:()=>[auntArt(false),[['0 0 1000 620','Back in Colorsado, Benj looks up from the manuscript.'],['60 70 340 430','He climbs the stairs to his late aunt’s room.'],['560 340 180 240','The book feels more real than his own life.']]],
  8:()=>[clearingArt(),[['0 0 1000 340','This train, that bus, across a border, hitching a few rides, even walking with his eyes closed for what seemed like miles.'],['380 360 240 200','Follow the music.'],['130 360 240 230','Brighton was off, to where, one might never know.']]]};
 function chapterPage(i){
@@ -1139,7 +1171,7 @@ function start(d){
   if(!lite)B.classList.add('live');let n=0,t0=performance.now(),bad=0;
   const f=t=>{n++;if(t-t0>=2000){const fps=n*1000/(t-t0);n=0;t0=t;if(!document.hidden&&fps<28){if(++bad>=2){B.classList.remove('live');try{localStorage.setItem('sun-lite','1')}catch(e){}return}}else bad=0}
     requestAnimationFrame(f)};if(!lite)requestAnimationFrame(f)})();
-if(navigator.webdriver)window.__sun={run,S,openToc,paint:f=>{art.innerHTML=DEFS+({skyArt,officeArt,farmOut,farmIn,bedroomArt,wardArt,hallArt,pentArt,coveArt,desertArt,hotelArt,villageArt,auntArt,clearingArt})[f]()}};
+if(navigator.webdriver)window.__sun={run,S,openToc,cast:()=>{art.innerHTML=DEFS+`<rect width="1000" height="620" fill="#d8c8a8"/>`+Object.keys(SK).slice(0,8).map((k,i)=>P(k,{x:70+i*123,y:560,s:2.2,arms:i%3?"down":"front",mouth:["smile","flat","o"][i%3]})).join("")},paint:f=>{art.innerHTML=DEFS+({skyArt,officeArt,farmOut,farmIn,bedroomArt,wardArt,hallArt,pentArt,coveArt,desertArt,hotelArt,villageArt,auntArt,clearingArt})[f]()}};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
 }
 </script>

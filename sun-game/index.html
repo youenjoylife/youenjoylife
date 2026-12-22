@@ -181,6 +181,7 @@ body:not(.live) #art .drift,body:not(.live) #art .flick,body:not(.live) #art .sw
 .cap{position:absolute;left:10px;top:10px;max-width:min(62%,420px);background:var(--parch);font:15px/1.3 Kalam,cursive;padding:6px 11px 7px;border-radius:2px 6px 3px 7px/6px 3px 7px 2px;box-shadow:0 0 0 1px #2b1d1440,0 3px 8px #0003;transform:rotate(-.6deg)}
 .cap.say{background:#fbf8f0;border-radius:22px/18px;box-shadow:0 0 0 1.6px #2b1d14cc;left:auto;right:10px;transform:none;text-align:center}
 .cap.low{top:auto;bottom:10px}.cap.say.low{top:10px;bottom:auto;max-width:46%}
+.cimg{max-width:min(1060px,100%);max-height:calc(100dvh - 130px);object-fit:contain;box-shadow:0 0 0 2.5px var(--ink2),0 8px 24px #0004;animation:fi .8s backwards}
 .cturn{font:700 15px Kalam,cursive;opacity:.75}
 @media(max-aspect-ratio:1/1){.cpage{justify-content:flex-start;overflow:auto}.cgrid{grid-template-columns:1fr;grid-template-rows:none;height:auto}.cpanel{grid-column:auto!important;height:30vh;min-height:170px}.cpanel:first-child{height:34vh}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -609,6 +610,14 @@ ${person({x:330,y:560,s:.8,skin:'#c68c6a',hair:'#2a2220',hs:'short',top:'#5a6a7a
 <g id="iy">${P('iyel',{x:600,y:600,s:1.1,bare:true,rim:'#ffc878',rimSide:-1})}</g><g id="briw">${P('bright',{x:240,y:610,s:1.1,top:'#8a6a52',legs:'#5a4a38',bare:true,id:'bri',rim:'#ffc878'})}</g>`}
 
 /* ---------- watercolor backdrop painter: layered translucent washes on canvas ---------- */
+/* painted scene images (see ART-SHOTLIST.md): list a file here and it replaces the code painting.
+   Backdrop keys: farm desert desert330 village clearing cove sky. Opening pages: page-0 … page-9. */
+const ART={
+  // farm:'art/farm.jpg',
+  // 'page-1':'art/page-1.jpg',
+};
+const IMG={},PAGEIMG={};
+for(const [k,u] of Object.entries(ART)){const im=new Image();im.onload=()=>{if(k.startsWith('page-'))PAGEIMG[+k.slice(5)]=u;else IMG[k]=u};im.src=u}
 const WC=(()=>{
   const S=1.6,W=1000,H=620,cache={};let ctx,R;
   const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -675,7 +684,7 @@ const WC=(()=>{
     ctx.save();ctx.setTransform(1,0,0,1,0,0);const v=ctx.createRadialGradient(w/2,h/2,h*.4,w/2,h/2,h*1.05);v.addColorStop(0,'rgba(80,50,30,0)');v.addColorStop(1,'rgba(80,50,30,.28)');ctx.fillStyle=v;ctx.globalCompositeOperation='multiply';ctx.fillRect(0,0,w,h);ctx.restore();
   }
   const SCENES={};
-  function get(key){if(cache[key])return cache[key];const f=SCENES[key];if(!f)return '';
+  function get(key){if(IMG[key])return IMG[key];if(cache[key])return cache[key];const f=SCENES[key];if(!f)return '';
     const c=document.createElement('canvas');c.width=W*S;c.height=H*S;ctx=c.getContext('2d');ctx.scale(S,S);R=rng(key.length*97+key.charCodeAt(0));
     f({stars,galaxy,palm,hut,acaciaT,clip,wash,blob,sky,glow,cloud,streak,range,pine,forest,tree,strokes,band,mix,box,poly,line,text,win,rgba,ctx:()=>ctx,R:()=>R(),gauss});finish();
     return cache[key]=c.toDataURL('image/jpeg',.9)}
@@ -802,11 +811,11 @@ const PAGES={
  7:()=>[auntArt(false),[['0 0 1000 620','Back in Colorsado, Benj looks up from the manuscript.'],['60 70 340 430','He climbs the stairs to his late aunt’s room.'],['560 340 180 240','The book feels more real than his own life.']]],
  8:()=>[clearingArt(),[['0 0 1000 340','This train, that bus, across a border, hitching a few rides, even walking with his eyes closed for what seemed like miles.'],['380 360 240 200','Follow the music.'],['130 360 240 230','Brighton was off, to where, one might never know.']]]};
 function chapterPage(i){
-  const my=token,mk=PAGES[i];if(!mk)return Promise.resolve();hideBox();setHint('');
-  const [svg,panels]=mk(),bgu=takeBG(),n=panels.length-1;
-  const html=panels.map(([vb,cap,kind],k)=>`<div class="cpanel" style="grid-column:${k?`span ${6/n}`:'1 / -1'};animation-delay:${.2+k*.55}s">${bgu?`<svg class="bgp" viewBox="${vb}" preserveAspectRatio="${k?'xMidYMin':'xMidYMid'} slice" aria-hidden="true"><image href="${bgu}" width="1000" height="620" preserveAspectRatio="none"/></svg>`:''}<svg viewBox="${vb}" preserveAspectRatio="${k?'xMidYMin':'xMidYMid'} slice" aria-hidden="true">${DEFS+svg}</svg>${cap?`<div class="cap ${kind||''}${k?' low':''}">${cap}</div>`:''}</div>`).join('');
+  const my=token,mk=PAGES[i];if(!mk&&!PAGEIMG[i])return Promise.resolve();hideBox();setHint('');
+  const [svg,panels]=mk?mk():['',[]],bgu=takeBG(),n=panels.length-1;
+  const html=PAGEIMG[i]?`<img class="cimg" src="${PAGEIMG[i]}" alt="${CH[i].t}: opening comic page">`:panels.map(([vb,cap,kind],k)=>`<div class="cpanel" style="grid-column:${k?`span ${6/n}`:'1 / -1'};animation-delay:${.2+k*.55}s">${bgu?`<svg class="bgp" viewBox="${vb}" preserveAspectRatio="${k?'xMidYMin':'xMidYMid'} slice" aria-hidden="true"><image href="${bgu}" width="1000" height="620" preserveAspectRatio="none"/></svg>`:''}<svg viewBox="${vb}" preserveAspectRatio="${k?'xMidYMin':'xMidYMid'} slice" aria-hidden="true">${DEFS+svg}</svg>${cap?`<div class="cap ${kind||''}${k?' low':''}">${cap}</div>`:''}</div>`).join('');
   return new Promise(res=>{
-    const v=ovAdd(`<div class="cpage" role="dialog" aria-label="${CH[i].t}: opening page" tabindex="-1"><div class="cgrid">${html}</div><div class="cturn">tap to turn the page</div></div>`);
+    const v=ovAdd(`<div class="cpage" role="dialog" aria-label="${CH[i].t}: opening page" tabindex="-1">${PAGEIMG[i]?html:`<div class="cgrid">${html}</div>`}<div class="cturn">tap to turn the page</div></div>`);
     const t0=performance.now();hiss(.5,.04,2500);
     const go=()=>{if(performance.now()-t0<700)return;removeEventListener('keydown',key,true);hiss(.35,.05,3000);v.style.transition='opacity .45s';v.style.opacity='0';setTimeout(()=>{v.remove();if(my===token)res()},450)};
     const key=e=>{if(e.key===' '||e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();go()}};
@@ -1291,6 +1300,7 @@ async function walk(){
 }
 
 async function epilogue(){
+  await chapterPage(9);
   amb('sky');
   await scene(skyArt(`${cloud(200,120,.7,.9,'drift')}${cloud(820,110,.8,.9,'drift')}${cloud(500,60,.5,.9,'drift')}`,false,false));
   await say('Sun','My favorite story, you tell so well, especially the tale of The Bright One!');

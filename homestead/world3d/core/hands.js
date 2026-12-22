@@ -114,9 +114,16 @@ void main(){
   float vein=smoothstep(.32,.6,flow)*(1.-vCloth*.7);
   float tip=smoothstep(-.06,-.12,vL.z);                     /* toward the fingertips the light gathers */
   vec3 tint=mix(vec3(.7,.86,1.),vec3(1.,.78,.5),clamp(fl*1.5,0.,1.));
+  /* mystical: the edge turns slowly through dawn colours, and fine threads of light drift over the skin like a pattern
+     half remembered, never a symbol anyone could read */
+  float hue=fr*2.2+uTime*.07+vL.z*9.;
+  vec3 iri=.55+.45*cos(6.28*(hue+vec3(0.,.33,.67)));
+  tint=mix(tint,iri*1.1,.45*fr);
+  float th=noise(vec2(vL.x*110.+sin(vL.z*40.+uTime*.3)*1.2,vL.z*14.+uTime*.25)+vL.y*20.);
+  float thread=smoothstep(.018,.0,abs(th-.5))*smoothstep(.2,.8,sin(uTime*1.1-vL.z*70.)*.5+.5)*(1.-vCloth)*(1.-smoothstep(.0,.08,vL.z));
   vec3 skin=mix(c*1.05,base*.8,.3)+base*vec3(.4,.13,.06)*(.45+.6*fr);        /* light through skin: red at the thin edges */
-  vec3 gc=mix(skin,tint*1.2,.18+.45*fr)+tint*(.55*vein+.25*tip*(.5+.5*sh))*(1.+.6*hb)+vec3(1.,.86,.6)*uPulse*.5;
-  float ga=clamp(.62+.3*fr+.15*vein+.1*hb*sh+.3*uPulse-.25*smoothstep(.55,.9,sh),0.,.96)*(1.-smoothstep(.1,.3,vL.z));
+  vec3 gc=mix(skin,tint*1.2,.18+.45*fr)+tint*(.55*vein+.25*tip*(.5+.5*sh)+.7*thread)*(1.+.6*hb)+vec3(1.,.86,.6)*uPulse*.5;
+  float ga=clamp(.6+.3*fr+.15*vein+.2*thread+.1*hb*sh+.3*uPulse-.25*smoothstep(.55,.9,sh),0.,.96)*(1.-smoothstep(.1,.3,vL.z));
   gl_FragColor=vec4(applyFog(gc,vW),ga);
   #else
   gl_FragColor=vec4(applyFog(c,vW),1.);
@@ -133,6 +140,20 @@ function hmat(o = {}) {
 }
 const CURL = { R: { value: 0 }, L: { value: 0 } }, PULSE = { value: 0 };
 const SKINM = { R: hmat({ skin: 1, curl: CURL.R }), L: hmat({ skin: 1, curl: CURL.L }) };
+/* motes: small lights that rise off the fingertips and fade, as if the hands were giving something back to the air */
+const MOTE_V = `attribute float aSeed;uniform float uTime;varying float vA;
+void main(){float t=fract(uTime*(.16+.1*fract(aSeed*7.))+aSeed);
+  vec3 p=position+vec3(sin(uTime*1.3+aSeed*40.)*.012,-.05*t-.01*t*t,-.03*t)+vec3(cos(aSeed*90.+uTime*.7),0.,sin(aSeed*60.+uTime*.9))*.008*t;
+  vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_Position.z=-gl_Position.w+(gl_Position.z+gl_Position.w)*.04;
+  vA=sin(t*3.1416)*(.5+.5*fract(aSeed*13.));gl_PointSize=(3.+8.*vA)*(.06/max(-mv.z,.05))*10.;}`;
+const MOTE_F = `varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.0,d)*vA;gl_FragColor=vec4(vec3(1.,.93,.78)*1.3,a);}`;
+const MOTEM = new THREE.ShaderMaterial({ uniforms: { uTime: U.uTime }, vertexShader: MOTE_V, fragmentShader: MOTE_F, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+function motes() {
+  const n = RM ? 0 : 20, pos = new Float32Array(n * 3), seed = new Float32Array(n), tips = [-0.036, -0.0122, 0.0125, 0.036, 0.055];
+  for (let i = 0; i < n; i++) { const f = i % 5; pos[i * 3] = tips[f] + (Math.random() - 0.5) * 0.01; pos[i * 3 + 1] = -0.006; pos[i * 3 + 2] = f == 4 ? -0.06 : ZK - [0.049, 0.064, 0.071, 0.064][f] + 0.01; seed[i] = Math.random(); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
+  const m = new THREE.Points(g, MOTEM); m.frustumCulled = false; m.renderOrder = 11; return m;
+}
 /* see through: a depth pass first, so only the nearest skin shows and the fingers do not double over the palm */
 const SKINZ = { R: hmat({ skin: 1, curl: CURL.R }), L: hmat({ skin: 1, curl: CURL.L }) };
 for (const k of ['R', 'L']) { SKINM[k].transparent = true; SKINM[k].depthWrite = false; SKINZ[k].colorWrite = false; SKINZ[k].transparent = true; }      /* both drawn after the world, the depth pass first */
@@ -229,7 +250,7 @@ const handR = new THREE.Group(), handL = new THREE.Group(), inner = {}, held = {
     const g = new THREE.Group(); g.scale.x = side;
     const mk = bare => { const b = new Builder(); fill(b, bare); const g2 = b.build(), m = new THREE.Mesh(g2, SKINM[k]), z = new THREE.Mesh(g2, SKINZ[k]); m.frustumCulled = z.frustumCulled = false; m.renderOrder = 10; z.renderOrder = 9; m.add(z); return m; };
     const sleeve = mk(false), bare = mk(true); bare.visible = false;
-    g.add(sleeve, bare); g.userData = { sleeve, bare }; inner[k] = g; return g;
+    g.add(sleeve, bare, motes()); g.userData = { sleeve, bare }; inner[k] = g; return g;
   };
   handR.add(make('R', 1)); handL.add(make('L', -1)); hands.add(handR, handL);
 }

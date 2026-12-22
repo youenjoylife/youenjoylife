@@ -103,14 +103,20 @@ void main(){
   c+=base*uGlowAdd+base*uMarks2.z*(.1+.5*smoothstep(.72,.9,g2)*rim);       /* wet: a shine */
   c+=vec3(1.,.84,.55)*(rim*.8+.12)*uPulse;                                /* touched: the edge glows */
   #ifdef SKIN
-  /* the owner asked for hands less lifelike: a hand of light, see through, bright at its edges, a slow shimmer moving
-     inside it, cool by day and warm by the fire, the sleeve thinning to nothing toward the elbow */
+  /* the owner asked for hands of flowing light that still feel real and alive: cool by day, warm by the fire, the
+     sleeve thinning to nothing toward the elbow */
   float fr=pow(1.-clamp(abs(dot(n,v)),0.,1.),1.8);
-  float sh=noise(vL.xz*38.+vec2(uTime*.12,-uTime*.09)+vL.y*30.),sh2=noise(vL.zy*85.+vL.x*40.-uTime*.22);
-  vec3 tint=mix(vec3(.66,.84,.96),vec3(1.,.8,.52),clamp(fl*1.5,0.,1.));
-  float vein=smoothstep(.74,.96,sh2);
-  vec3 gc=tint*(.35+1.3*fr+.25*sh+.9*vein)+c*.08+vec3(1.,.86,.6)*uPulse*.5;
-  float ga=clamp(.03+.85*fr*fr+.05*sh+.3*vein+.3*uPulse,0.,.85)*(1.-smoothstep(.1,.3,vL.z));
+  /* alive: real skin underneath, warm and solid at the middle, thinning to light at the edges; light flows through it
+     from the wrist out to the fingertips like blood, and the whole hand swells faintly with a slow heartbeat */
+  float sh=noise(vL.xz*38.+vec2(uTime*.12,-uTime*.09)+vL.y*30.);
+  float hb=pow(.5+.5*sin(uTime*6.28*.9),8.)+.5*pow(.5+.5*sin(uTime*6.28*.9-.9),10.);
+  float flow=noise(vec2(vL.x*70.+sh*1.5,vL.z*45.+uTime*1.1))*noise(vec2(vL.x*31.,vL.z*22.+uTime*.55));
+  float vein=smoothstep(.32,.6,flow)*(1.-vCloth*.7);
+  float tip=smoothstep(-.06,-.12,vL.z);                     /* toward the fingertips the light gathers */
+  vec3 tint=mix(vec3(.7,.86,1.),vec3(1.,.78,.5),clamp(fl*1.5,0.,1.));
+  vec3 skin=mix(c*1.05,base*.8,.3)+base*vec3(.4,.13,.06)*(.45+.6*fr);        /* light through skin: red at the thin edges */
+  vec3 gc=mix(skin,tint*1.2,.18+.45*fr)+tint*(.55*vein+.25*tip*(.5+.5*sh))*(1.+.6*hb)+vec3(1.,.86,.6)*uPulse*.5;
+  float ga=clamp(.62+.3*fr+.15*vein+.1*hb*sh+.3*uPulse-.25*smoothstep(.55,.9,sh),0.,.96)*(1.-smoothstep(.1,.3,vL.z));
   gl_FragColor=vec4(applyFog(gc,vW),ga);
   #else
   gl_FragColor=vec4(applyFog(c,vW),1.);

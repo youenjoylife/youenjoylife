@@ -1,4 +1,4 @@
-/* hands: two painted hands with an inked edge, seen in first person, and whatever they hold. A region gives each thing
+/* hands: two hands of light, see through, seen in first person (once painted hands with an inked edge), and whatever they hold. A region gives each thing
    that can be carried a small model (heldModel). The right hand takes first, then the left; a third thing is tucked in
    the crook of the left arm. A hand reaches to a thing, closes, and the thing travels into it; the hand dips under the
    weight, lifts and settles. Held things sway on a spring with walking and turning. A thing put down travels to where it
@@ -102,7 +102,19 @@ void main(){
   #endif
   c+=base*uGlowAdd+base*uMarks2.z*(.1+.5*smoothstep(.72,.9,g2)*rim);       /* wet: a shine */
   c+=vec3(1.,.84,.55)*(rim*.8+.12)*uPulse;                                /* touched: the edge glows */
+  #ifdef SKIN
+  /* the owner asked for hands less lifelike: a hand of light, see through, bright at its edges, a slow shimmer moving
+     inside it, cool by day and warm by the fire, the sleeve thinning to nothing toward the elbow */
+  float fr=pow(1.-clamp(abs(dot(n,v)),0.,1.),1.8);
+  float sh=noise(vL.xz*38.+vec2(uTime*.12,-uTime*.09)+vL.y*30.),sh2=noise(vL.zy*85.+vL.x*40.-uTime*.22);
+  vec3 tint=mix(vec3(.66,.84,.96),vec3(1.,.8,.52),clamp(fl*1.5,0.,1.));
+  float vein=smoothstep(.74,.96,sh2);
+  vec3 gc=tint*(.35+1.3*fr+.25*sh+.9*vein)+c*.08+vec3(1.,.86,.6)*uPulse*.5;
+  float ga=clamp(.03+.85*fr*fr+.05*sh+.3*vein+.3*uPulse,0.,.85)*(1.-smoothstep(.1,.3,vL.z));
+  gl_FragColor=vec4(applyFog(gc,vW),ga);
+  #else
   gl_FragColor=vec4(applyFog(c,vW),1.);
+  #endif
   #endif
 }`;
 const MARKS = { value: new THREE.Vector4() }, MARKS2 = { value: new THREE.Vector4() };
@@ -115,6 +127,9 @@ function hmat(o = {}) {
 }
 const CURL = { R: { value: 0 }, L: { value: 0 } }, PULSE = { value: 0 };
 const SKINM = { R: hmat({ skin: 1, curl: CURL.R }), L: hmat({ skin: 1, curl: CURL.L }) };
+/* see through: a depth pass first, so only the nearest skin shows and the fingers do not double over the palm */
+const SKINZ = { R: hmat({ skin: 1, curl: CURL.R }), L: hmat({ skin: 1, curl: CURL.L }) };
+for (const k of ['R', 'L']) { SKINM[k].transparent = true; SKINM[k].depthWrite = false; SKINZ[k].colorWrite = false; SKINZ[k].transparent = true; }      /* both drawn after the world, the depth pass first */
 const HOBJ = hmat({ wear: 1, side: THREE.DoubleSide, pulse: PULSE }), HINK = hmat({ outline: 1 });
 
 /* ---- a builder that takes the hard corners off: a box becomes a chamfered box, a closed cylinder gets a bevelled rim.
@@ -206,7 +221,7 @@ const handR = new THREE.Group(), handL = new THREE.Group(), inner = {}, held = {
   };
   const make = (k, side) => {
     const g = new THREE.Group(); g.scale.x = side;
-    const mk = bare => { const b = new Builder(); fill(b, bare); const m = new THREE.Mesh(b.build(), SKINM[k]); m.frustumCulled = false; return m; };
+    const mk = bare => { const b = new Builder(); fill(b, bare); const g2 = b.build(), m = new THREE.Mesh(g2, SKINM[k]), z = new THREE.Mesh(g2, SKINZ[k]); m.frustumCulled = z.frustumCulled = false; m.renderOrder = 10; z.renderOrder = 9; m.add(z); return m; };
     const sleeve = mk(false), bare = mk(true); bare.visible = false;
     g.add(sleeve, bare); g.userData = { sleeve, bare }; inner[k] = g; return g;
   };

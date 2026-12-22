@@ -22,15 +22,16 @@ const range = a => Math.max(...a) - Math.min(...a);
     if (act) await act(); await sleep(ms);
     return page.evaluate(() => { window.__hon = false; return window.__hrec; });
   };
-  const W = page => page.evaluate(() => { const w = window.__w3d; return { id: w.stepId, hold: w.api.S.held, h: w.api.handsInfo(), t: w.target(), calls: w.info.calls, p: w.player, busy: w.busy, fb: Object.assign({}, w.api.FB) }; });
+  /* the cairn is a puzzle now (regions/a_woods.js): no ring on one thing, so the stone and the top of the cairn are found by name */
+  const W = page => page.evaluate(() => { const w = window.__w3d; return { id: w.stepId, hold: w.api.S.held, h: w.api.handsInfo(), t: w.stepId == 'cairn' ? w.thing(w.api.S.held.R == 'the small stone' ? 'a_top' : 'stone') : w.target(), calls: w.info.calls, p: w.player, busy: w.busy, fb: Object.assign({}, w.api.FB) }; });
   const until = async (page, fn, ms, msg) => { const t0 = Date.now(); for (;;) { const w = await W(page); if (page.errors.length) throw new Error(page.errors.join('\n')); if (fn(w)) return w; if (Date.now() - t0 > ms) { await pic(page, 'zz_fail'); throw new Error(msg + ' ' + JSON.stringify(w).slice(0, 900)); } await sleep(120); } };
   /* stand a little way from a spot, facing it */
   const face = (page, dx, dz, dist) => page.evaluate(([dx, dz, dist]) => { const w = window.__w3d, a = w.api, x = a.pathX(23.5) + dx, z = 23.5 + dz; w.warp(x, z + dist); w.cam.yaw = 0; w.cam.lp = -0.25; a.P.h = Math.PI; }, [dx, dz, dist]);
   const settle = async page => { await page.evaluate(() => { for (const id of ['label', 'teach', 'journal']) { const e = document.getElementById(id); if (e) e.style.visibility = 'hidden'; } }); await sleep(900); };
 
   const run = async rm => {
-    const page = await open(browser, 'ch=1&step=stone&flags=up,out&speed=1&q=2' + (rm ? '&rm' : '')), vp = page.viewportSize(), out = {};
-    await begin(page); await until(page, w => w.id == 'stone', 30000, 'the debug start did not reach the stone');
+    const page = await open(browser, 'ch=1&step=cairn&flags=up,a_out,out&speed=1&q=2' + (rm ? '&rm' : '')), vp = page.viewportSize(), out = {};
+    await begin(page); await until(page, w => w.id == 'cairn', 30000, 'the debug start did not reach the cairn');
     await face(page, 0.95, 0.9, 2.6); await sleep(1600);
     const base = (await W(page)).calls;
     if (!rm) await pic(page, '01_before');
@@ -86,7 +87,7 @@ const range = a => Math.max(...a) - Math.min(...a);
     if (!rm) { await sleep(900); await pic(page, '03_turned_over_close', true); }
 
     /* ---- set it on the cairn: it travels there, and the hand is empty */
-    await until(page, w => w.id == 'cairn', 10000, 'not at the cairn step'); await face(page, 1.7, 0, 2.4); await sleep(1200);
+    await until(page, w => w.id == 'cairn' && w.hold.R == 'the small stone', 10000, 'not at the cairn with the stone'); await face(page, 1.7, 0, 2.4); await sleep(1200);
     t = (await W(page)).t; need(t && t.front, 'the cairn is not in view');
     const down = await rec(page, 100, async () => { await tap(page, t.x, t.y); await until(page, w => !w.hold.R, 20000, 'the stone was not put down'); await sleep(1500); });
     const og = down.filter(f => f.h.models['the small stone'] && f.h.models['the small stone'].out);

@@ -102,3 +102,18 @@ The owner: "More mysterious. You wake, not sure where you are, and you solve a l
 - **Learning the people through what they left.** Before I meet anyone, I learn them from their things: a gate latched twice, a jar labelled in two hands, a pebble painted by a child, a note half burnt. Each find is a clue in a puzzle and a piece of who they were.
 - **Uncertain, then won over.** The mind doubts ("Someone lived here. Where did they go." "This is not safe."). Each solved puzzle answers a little and opens a little more of the world; the doubts thin as the place wins me over.
 - **A good puzzle here:** uses what I have observed, can be solved two or three ways, fails softly and teaches, needs a thought not a tap, and ends with a small wonder (the world responds).
+
+**Chapter 1, puzzle first (built).** Each beat is a puzzle; the skill is what it teaches.
+
+| Min | Puzzle | Answers | Teaches | From |
+|---|---|---|---|---|
+| 0 to 1 | Out of the hollow under the roots, in the dark, muffled | toward the light through the dead branch; toward the bird past the leaves (the earth roof does not give) | reading light and sound; a hollow under roots stays dry | STORY.md 17 |
+| 1 to 2 | The child's cairn, its top stone fallen | the flat stone; the painted pebble (the round one rolls) | flat ones low, small ones high | blend/story/ch1.js (the cairns) |
+| 2 to 3 | Something dry after rain | the lee of a pine; last year's nest (the long grass is wet); then cattail fluff at its heart | where the dry is; the tinder bundle | skills.json `fire_plough`, blend/story/ch1.js |
+| 3 to 4 | Where the doe went on past bare rock | a snapped twig; grass still getting up | tracking | the doe |
+| 4 to 5 | A gate latched twice | latch and twine; over where the hedge sags; round its end | how the people thought; pale hairs: a goat that works latches | blend/story/animals.js (a goat works the latch with her lips) |
+| 5 to 6 | Dry wood | the dead tree still standing; dead low twigs under pines (wood on the ground thuds) | dead standing wood is dry; dry wood rings | skills.json `firewood` |
+| 6 to 7 | The hidden drill | the hand on a ring stone points; a path worn from a log; or just lift (the ash holds a burnt scrap) | the kit left for whoever comes next | skills.json `page_fire` (tone), `fire_plough` |
+| 7 to 8 | The wind takes the smoke; three woods | grass or the combed pine; weigh, knock, burn | reading wind; choosing wood | as before |
+
+The mind's thoughts come further apart with each puzzle solved. `node tests/wake.js` solves the first puzzle both ways.

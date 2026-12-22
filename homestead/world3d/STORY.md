@@ -194,13 +194,22 @@ Where they went, and where I am going, is not said.
 
 ## 11. What is in chapter 1 now (so later stages match it; reworked to section 19)
 
+- **Puzzle first (DESIGN.md).** Every beat is a small puzzle with two or three answers, a soft failure and a small
+  wonder: out of the hollow under the roots where I wake (toward the light, or toward the bird; the earth roof does not
+  give), the cairn's top stone (the flat one, or the painted pebble; the round one rolls), something dry after rain
+  (the lee of a pine, or last year's nest; the long grass is wet), where the doe went on past the rock (a snapped twig,
+  or grass still getting up), a gate latched twice (latch and twine, over the sagging hedge, or round its end), dry wood
+  (the dead tree standing, or the dead low twigs under the pines; the wood on the ground thuds), the hidden drill (the
+  hand on a ring stone points, a path is worn from a log; the old ash holds only a burnt scrap), the wind, three woods.
+- **The people, before I meet them,** learned from what they left: the carved hand, the cairn and the painted pebble,
+  a gate latched twice with pale hairs in its twine, a scrap of a note burnt in the ash, a jar labelled DRY in two hands.
 - **No people.** I wake in a world gone dark, alone. The doe, small birds, the fox, loose goats far off. At first light
   someone else's smoke goes up far down the ridge, and nobody comes. Tamsin is met at the start of chapter 2.
 - **The loud mind** (`core/mind.js`): twelve short thoughts of fear, shown dim and unsteady in the journal's place when
   I am idle or sitting, quiet while my hands are busy, never the same twice in a row, fewer by morning.
 - **Verbs taught, once each:** look, walk, touch, pick up and carry, use a held thing, combine two held things,
   read a sign, sit still. After that the ring and its few words are trusted.
-- **Signs:** deer tracks, a broken twig, wind in the grass, three woods (punky sulks, pine flares, apple holds), dusk
+- **Signs:** the dry lee (under roots and low boughs), deer tracks, a broken twig, wind in the grass, three woods (punky sulks, pine flares, apple holds), dusk
   rising from the valley, smoke direction, stillness, the sound of water. Two more only for sharper senses: lichen,
   warm ground (bare feet only).
 - **Choices seen later:** the night's wood (apple: a coal bed at dawn, `banked`; pine: a cold grey ring, `out_`
@@ -212,7 +221,7 @@ Where they went, and where I am going, is not said.
   stream as a sound, someone else's smoke.
 - **The quiet end:** my own fire again, the loud thoughts gone quiet, and the take-it-outside card (dismissable).
 - **Open questions in the book:** what happened before the woods, who cut the hand, who stacked the cairn, why my
-  hands know, who sat round the fire, whose fire that is down the ridge.
+  hands know, who latched the gate the first time, who sat round the fire, whose fire that is down the ridge.
 
 ## 12. For stage 2
 

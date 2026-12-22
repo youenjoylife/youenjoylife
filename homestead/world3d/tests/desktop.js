@@ -26,7 +26,15 @@ const SHOTS = require('./lib.js').SHOTS + '/desktop';
   await page.click('#title'); await until(w => w.id == 'lying', 20000, 'did not wake on the forest floor');
   await sleep(1500); need(await page.evaluate(() => window.__w3d.audio) == 'running', 'the audio context is not running after the first click');
   await free(); await page.mouse.move(640, 360);
-  let w = await until(w => w.id == 'look', 60000, 'never sat up'); await sleep(1200); await shot('02_woke');
+  let w = await until(w => w.id == 'wake' && w.t && w.t.kind == 'solve', 60000, 'never sat up in the hollow'); await sleep(1200); await shot('02_hollow');
+  /* the first puzzle: a click on the dead branch where the light leaks in (the mouse turns the view to find it) */
+  { const t0 = Date.now(); let cx = 640, cy = 360, dx = 40;
+    for (;;) { w = await W(); if (w.id != 'wake') break; need(!errors.length, 'errors on the page'); need(Date.now() - t0 < 60000, 'could not get out of the hollow: ' + JSON.stringify(w.t));
+      const u = w.t.uses && w.t.uses.find(u => u.way == 'light');
+      if (u && u.front && u.x > 40 && u.x < 1240 && u.y > 40 && u.y < 680) { if (!(await page.evaluate(() => window.__w3d.busy))) { await page.mouse.click(u.x, u.y); await free(); await page.mouse.move(cx, cy); await sleep(2500); } else await sleep(200); }
+      else if (u && u.front && u.x > 40 && u.x < 1240) { cy = Math.max(20, Math.min(700, cy + (u.y > 680 ? 25 : -25))); await page.mouse.move(cx, cy); await sleep(150); }          /* tilt toward it */
+      else { if (cx + dx > 1250 || cx + dx < 30) dx = -dx; cx += dx; await page.mouse.move(cx, cy); await sleep(150); } } }          /* sweep the whole width, back and forth */
+  w = await until(w => w.id == 'look' || w.id == 'walk', 60000, 'never got out of the hollow'); await sleep(1200); await shot('02_woke');
   /* the mouse is the eye: move it, with no button held, and the view turns */
   const y0 = (await W()).yaw;
   for (let x = 640; x <= 1000; x += 30) { await page.mouse.move(x, 360); await sleep(40); }
@@ -58,24 +66,27 @@ const SHOTS = require('./lib.js').SHOTS + '/desktop';
   need((await W()).flags.hand, 'the click on the mark did not read it'); await shot('04_mark');
   /* out to the edge of the trees with W, and the valley opens */
   await steer('edge', 'KeyW', 120000, 'W and the mouse did not walk me out of the trees'); await sleep(2500); await shot('05_valley');
-  /* Enter uses whatever the ring is on: the stone, the cairn, the tinder, the tracks, and along the trail */
-  const enterTo = async id => { const t1 = Date.now(); for (;;) { w = await W(); if (w.id == id) return; need(!errors.length, 'errors on the page'); need(Date.now() - t1 < 150000, 'stuck at ' + w.id + ' on the way to ' + id); if (!w.walking && !w.player.moving) await page.keyboard.press('Enter'); await sleep(700); } };
-  await enterTo('grass'); await sleep(1200); await shot('06_cairn_mended');
+  /* Enter uses whatever the ring is on: the tracks, the nest, and along the trail (the puzzles, the cairn and the dry tinder, are clicked) */
+  const enterTo = async id => { const t1 = Date.now(); for (;;) { w = await W(); if (w.id == id) return; need(!errors.length, 'errors on the page'); need(Date.now() - t1 < 150000, 'stuck at ' + w.id + ' on the way to ' + id); if (w.walking || w.player.moving) { await sleep(700); continue; }
+    /* a puzzle has no ring for Enter to use: take its first way, as a click on that thing would */
+    if (w.t && w.t.kind == 'solve') { const way = w.t.ways[0], mine = w.t.uses.filter(u => !u.way || u.way == way), u = mine.find(u => u.way == way) || mine[0]; if (u && !(await page.evaluate(() => window.__w3d.busy))) await page.evaluate(k => window.__w3d.use(k), u.id); await sleep(1200); continue; }
+    await page.keyboard.press('Enter'); await sleep(700); } };
+  await enterTo('tinder'); await sleep(1200); await shot('06_cairn_mended');
   await enterTo('twig'); await sleep(1200); await shot('07_trail');
-  w = await W(); need(w.signs.join() == 'w_tracks' && w.flags.cairnFixed && w.flags.nest && ['before', 'hand', 'cairn', 'hands'].every(q => w.asked.includes(q)), 'the ridge did not leave one sign and four questions: ' + JSON.stringify(w));
+  w = await W(); need(w.signs.join() == 'w_dry,w_tracks' && w.flags.cairnFixed && w.flags.nest && ['before', 'hand', 'cairn', 'hands'].every(q => w.asked.includes(q)), 'the ridge did not leave two signs and four questions: ' + JSON.stringify(w));
   /* V: the same walk from behind */
   await page.keyboard.press('KeyV'); await until(w => w.view == 'tp', 5000, 'V did not change the view'); await sleep(2500); await shot('08_from_behind'); await page.keyboard.press('KeyV'); await until(w => w.view == 'fp', 5000, 'V did not change back');
   /* B: the book of field notes */
   await page.keyboard.press('KeyB'); await sleep(600);
   const book = await page.evaluate(() => ({ on: document.getElementById('book').classList.contains('on'), signs: [...document.querySelectorAll('#book .bsigns p')].map(p => p.textContent), qs: [...document.querySelectorAll('#book .bqs li')].map(p => p.textContent), glyphs: document.querySelectorAll('#book .bsigns svg').length }));
-  need(book.on && book.signs.length == 1 && book.glyphs == 1 && book.qs.length == 4, 'the book should show one sign with its glyph and four questions: ' + JSON.stringify(book));
+  need(book.on && book.signs.length == 2 && book.glyphs == 2 && book.qs.length == 4, 'the book should show two signs with their glyphs and four questions: ' + JSON.stringify(book));
   await shot('09_book'); console.log('  book:', book.signs.join(' | '), '||', book.qs.join(' | '));
   await page.click('#bclose');
   /* the save: reload, and go on from here */
   await open(); need(/go on/.test(await page.textContent('#go')), 'after a reload the title should offer to go on');
   await shot('10_go_on'); await page.click('#title');
   w = await until(w => w.id == 'twig', 20000, 'did not go on from the saved step');
-  need(w.restored && w.signs.length == 1 && w.flags.cairnFixed && w.place == 'out', 'the save lost something: ' + JSON.stringify(w));
+  need(w.restored && w.signs.length == 2 && w.flags.cairnFixed && w.place == 'out', 'the save lost something: ' + JSON.stringify(w));
   await sleep(2000); await shot('11_gone_on');
   /* and begin again, quietly, from the woods */
   await open(); await page.click('#fresh');

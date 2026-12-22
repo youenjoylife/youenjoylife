@@ -1,5 +1,7 @@
-/* a_woods: chapter one (STORY.md 19: alone for a long while). I wake on the forest floor in a world gone dark and do
-   not know what happened; I find the edge of the trees, follow a deer trail along the back of a ridge to a meadow and an
+/* a_woods: chapter one (STORY.md 19: alone for a long while; DESIGN.md, puzzle first). I wake in the dark under the
+   roots of a fallen tree and have to find my own way out; every beat after is a small puzzle with two or three answers
+   (the top stone of a child's cairn, something dry after rain, where the doe went, a gate latched twice, dry wood, the
+   hidden drill, the wind, three woods), and the people who lived here are learned from what they left. I find the edge of the trees, follow a deer trail along the back of a ridge to a meadow and an
    old fire pit, make fire with what my hands already know, learn three woods, choose what the fire gets for the night,
    sit still until a fox comes, sleep, and at first light see loose goats far off and someone else's smoke. No people.
    The loud mind (core/mind.js) speaks when I am idle. Tamsin is met at the start of chapter two (regions/b_stream.js).
@@ -19,7 +21,7 @@ import { makeFire } from '../world/fire.js';
 import { motes } from '../world/motes.js';
 import { aim, mossOn, wonderGlow } from './bc/forms.js';
 import { hidden, wave, stir } from '../world/magic.js';
-import { feel } from '../audio/audio.js';
+import { feel, setRoom } from '../audio/audio.js';
 import { here } from '../core/places.js';
 
 /* how my body is, for the sound of it (audio/audio.js): the ground under my feet, bare or booted, sitting or lying,
@@ -40,7 +42,7 @@ const SEEP = at(MAP.seep), GTUFT = { x: pathX(19.5) + 1.4, z: 19.6 }, TRACKS = {
 const ROCK = at(MAP.rock), TWIG = { x: pathX(-2.5) + 1.0, z: -2.5 }, DEER = { x: pathX(-11.5) + 0.3, z: -11.5 };
 export { FX, FZ };
 /* what stillness shows here (world/magic.js): a ring of small lights round the pale mushrooms under the oldest trees */
-hidden({ id: 'a_ring', kind: 'ring', at: () => [-5.2, hgt(-5.2, 42.6), 42.6], reach: 13, sign: 'w_still' });
+hidden({ id: 'a_ring', kind: 'ring', at: () => [-5.2, hgt(-5.2, 42.6), 42.6], reach: 13, sign: 'w_still', when: f => !!(f.hand || f.out) });
 const WIND = [0.8, 0.6];                                              /* the way the grass leans: away from the valley */
 const SEAT = { x: FX - WIND[0] * 2.7, z: FZ - WIND[1] * 2.7 }, UPWIND = [FX - WIND[0] * 2.05, FZ - WIND[1] * 2.05];
 const TUFT = { x: FX - 1.0, z: FZ + 3.0 }, DEADFALL = { x: FX + 3.6, z: FZ + 2.4 }, SNAG = { x: FX + 2.9, z: FZ - 3.6 }, FLAT = { x: FX + 1.25, z: FZ - 1.05 };
@@ -48,6 +50,20 @@ const RMARK = { a: 3.9 }, BED = { x: FX - 0.2, z: FZ + 2.3 }, PINES = { x: FX + 
 const F1 = { x: FX + 0.68, z: FZ + 3.26 }, F0 = { x: FX + 12, z: FZ + 6 };
 const PEN = { x: MAP.pen[0], z: MAP.pen[1], r: 4.2 }, KEEP = { x: pathX(-52) + 0.55, z: -50.0 }, GATE = at(MAP.gate);
 const LICHEN = { x: pathX(-30) + 2.2, z: -30 }, WARM = { x: pathX(-39), z: -39 };
+/* the first puzzles. The hollow I wake in: the root plate of a fallen tree behind me, a dead branch where the light
+   leaks in, a drift of leaves where a bird is heard (STORY.md 17: a hollow under roots stays dry) */
+const ROOTP = { x: WAKE.x - 0.1, z: WAKE.z + 1.5 }, BOUGH = { x: WAKE.x + 0.3, z: WAKE.z - 1.25 }, DRIFT = { x: WAKE.x - 1.3, z: WAKE.z - 0.15 };
+/* the cairn's other stones: a round one, and the painted pebble */
+const ROUND = { x: KID.x - 0.7, z: KID.z + 0.55 }, PEB = { x: KID.x + 0.42, z: KID.z + 0.3 };
+/* after the rain: dry grass in the lee of a pine, last year's nest in a bush (the long grass by the trail is wet) */
+const PINE3 = { x: pathX(20) + 5.2, z: 20 }, DRYG = { x: pathX(20) + 5.2 + 0.8 * 0.95, z: 20 + 0.6 * 0.95 }, BUSH = { x: pathX(17.5) + 2.4, z: 17.5 };
+/* past the rock: grass pressed down where she went on */
+const BENT = { x: pathX(-4.5) - 0.3, z: -4.5 };
+/* the hedge of dead brush at the edge of the meadow, and its gate, latched twice (the hinge post; the gate runs east) */
+const MG = { x: pathX(-9) - 0.95, z: -9 }, MGW = 1.9, SAG = { x: pathX(-9) + 3.1, z: -9 };
+const HEDGE = [[MG.x - 4.2, MG.x - 0.12], [MG.x + MGW + 0.12, MG.x + MGW + 4.6]], hedgeC = [], gateC = [], sagC = [];
+/* round the ring: a path worn from one log to the flat stone, and old ash with a scrap of paper in it */
+const ASH = { x: FX - 0.42, z: FZ + 0.35 };
 const STREAM = [MAP.ford[0], hgt(MAP.ford[0], -85) + 0.6, -85];
 /* things to look closer at (STORY.md 17), three and no more (DESIGN.md, chapter 1 in ten minutes): moss on one side
    of a trunk, two pines the wind has combed, a sapling rubbed bare. The pen post and the dry ground under the pines are
@@ -57,7 +73,9 @@ const POSTA = Math.PI + 0.19 + 11 / 15 * (6.283 - 0.38), POST = { x: PEN.x + Mat
 const WONDER = [{ p: [MOSS.x, hgt(MOSS.x, MOSS.z) + 1.1, MOSS.z - 0.5], seen: 'a_sawMoss', when: f => f.up }, { p: [FLAG.x, hgt(FLAG.x, FLAG.z) + 2.2, FLAG.z], seen: 'a_sawFlag', when: f => f.out },
   { p: [RUB.x, hgt(RUB.x, RUB.z) + 0.9, RUB.z], seen: 'a_sawRub', when: f => f.out }];
 
-const A = {}, anim = { gate: 0, flat: 0 };
+const A = {}, anim = { gate: 0, flat: 0, bough: 0, drift: 0, mg: 0 };
+/* the dead branch over the hollow: k 0 where it lay, 1 rolled away down the slope in front */
+function placeBough(k) { const h = A.bough.userData.home; A.bough.position.set(h.x + 0.5 * k, h.y - 0.25 * k, h.z - 1.5 * k); A.bough.rotation.set(0, 0.15 + 0.9 * k, -0.9 * k); }
 let fire, smoke, farSmoke, fox, foxT = null, deerT = null, burnT = null;
 const WD = {}, WOOD = { punky: { x: FX - 1.15, z: FZ + 1.55 }, pine: { x: FX - 0.62, z: FZ + 1.78 }, apple: { x: FX - 0.08, z: FZ + 1.66 } };
 const backOf = w => [FX + (w.x - FX) * 1.45, FZ + (w.z - FZ) * 1.45];
@@ -118,9 +136,11 @@ function build(api) {
   A.top = cairn(KID.x, KID.z, 0.62, 4)[4];
   const stoneFill = s => b => b.add(ball(1, 1), M(0, 0, 0, 0, 0.4, 0, 0.16 * s, 0.085 * s, 0.13 * s), v => new THREE.Color(v.y > 0.01 * s ? '#a9a08c' : '#d8d2c4'), { round: true });
   A.stone = add(stoneFill(0.6), STONE.x, 0.04, STONE.z);
-  S.add(ball(1, 1), M(KID.x + 0.42, Y(KID.x, KID.z) + 0.035, KID.z + 0.3, 0, 0, 0, 0.05, 0.03, 0.045), vary('#c9742e', 0.05), { round: true });       /* one painted pebble, left like a gift */
+  /* one painted pebble, left like a gift; and a round stone that would roll off anything */
+  A.peb = add(b => b.add(ball(1, 1), M(0, 0, 0, 0, 0, 0, 0.05, 0.03, 0.045), vary('#c9742e', 0.05), { round: true }), PEB.x, 0.035, PEB.z);
+  S.add(ball(1, 1), M(ROUND.x, Y(ROUND.x, ROUND.z) + 0.06, ROUND.z, 0, 0, 0, 0.11, 0.1, 0.11), vary('#9a9284', 0.06), { round: true });
   for (let i = 0; i < 18; i++) { const x = GTUFT.x + rr(-0.5, 0.5), z = GTUFT.z + rr(-0.45, 0.45), h = rr(0.5, 0.85);
-    LEAF.add(new THREE.ConeGeometry(0.03, h, 3), M(x + WIND[0] * h * 0.14, Y(x, z) + h * 0.48, z + WIND[1] * h * 0.14, WIND[1] * 0.3, rnd() * 6, -WIND[0] * 0.3), vary(i % 3 ? '#d8c48a' : '#c9ae80', 0.1), { sway: v => clamp((v.y - Y(x, z)) * 1.6, 0, 1.4) }); }
+    LEAF.add(new THREE.ConeGeometry(0.03, h, 3), M(x + WIND[0] * h * 0.14, Y(x, z) + h * 0.48, z + WIND[1] * h * 0.14, WIND[1] * 0.3, rnd() * 6, -WIND[0] * 0.3), vary(i % 3 ? '#8f9f5c' : '#a7ab6e', 0.1), { sway: v => clamp((v.y - Y(x, z)) * 1.6, 0, 1.4) }); }
   A.pool = add(b => b.add(cyl(1.25, 1.25, 0.02, 14), M(0, 0, 0, 0, 0, 0, 1, 1, 0.72), vary('#7f9aa6', 0.03)), SEEP.x - 0.2, 0.03, SEEP.z, null, paintMat({ glow: 0.2 }));
   for (let i = 0; i < 11; i++) { const x = SEEP.x + rr(-0.9, 0.5), z = SEEP.z + rr(-0.7, 0.7), y = Y(x, z), h = rr(1.05, 1.5), sw = v => clamp((v.y - y) * 0.7, 0, 1);
     LEAF.add(cyl(0.012, 0.016, h, 4), M(x, y + h / 2, z), vary('#8a9a5a', 0.1), { sway: sw });
@@ -232,10 +252,75 @@ function build(api) {
 
   /* far down, the stream is a thread of light in the fold of the valley: world/water.js draws it for every chapter */
 
+  /* ---- where I wake: under the roots of a fallen tree, half buried in its leaves. The root plate leans over me, roots
+     and dead leaves make a low roof, a dead branch lies across the way the light leaks in, and a drift of leaves banks
+     the side where a bird is heard. It all stays: later it is only a fallen tree */
+  { const y = Y(WAKE.x, WAKE.z), earth = shade2('#2a1f17', '#4a3626', y, y + 2.6), root = vary('#5a4232', 0.12), leafD = vary('#6e5034', 0.14);
+    S.add(cyl(1.75, 1.75, 0.45, 12), M(ROOTP.x, y + 1.3, ROOTP.z, Math.PI / 2 - 0.42, 0, 0), earth, { round: true });
+    S.add(cyl(0.3, 0.38, 7.2, 8), M(ROOTP.x - 0.3, y + 0.42, ROOTP.z + 3.7, Math.PI / 2 - 0.05, 0, 0.04), shade2('#4a382c', '#7a6450', y, y + 0.7));
+    colliders.push([ROOTP.x, ROOTP.z + 0.1, 1.1], [ROOTP.x - 0.3, ROOTP.z + 2.8, 0.5], [ROOTP.x - 0.4, ROOTP.z + 5.2, 0.5]);
+    for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283, r = rr(0.8, 1.7), l = rr(0.4, 1.1);
+      S.add(cyl(0.012, 0.045, l, 4), M(ROOTP.x + Math.cos(a) * r, y + 1.3 + Math.sin(a) * r * 0.91, ROOTP.z - 0.25 - Math.sin(a) * r * 0.41 - l * 0.3, rr(-1.3, -0.6), rnd() * 6, rr(-0.5, 0.5)), root); }
+    /* the roof: roots from the plate down to the ground in front, with the leaves caught on them */
+    for (let i = 0; i < 9; i++) { if (i == 5 || i == 6) continue;
+      const x = WAKE.x - 1.35 + i * 0.36 + rr(-0.06, 0.06), z0 = ROOTP.z - 0.55, y0 = y + 2.25 + rr(-0.15, 0.15), z1 = WAKE.z - 1.3 + rr(-0.15, 0.15), y1 = y - 0.05, dz = z1 - z0, dy = y1 - y0;
+      S.add(cyl(0.02, 0.05, Math.hypot(dz, dy), 4), M(x, (y0 + y1) / 2, (z0 + z1) / 2, Math.atan2(dz, dy), 0, 0), root);
+      for (const k of [0.22, 0.42, 0.62]) S.add(ball(1, 1), M(x + rr(-0.1, 0.1), y0 + dy * k + 0.06, z0 + dz * k, rr(-0.3, 0.3), rnd() * 6, 0, rr(0.3, 0.42), 0.09, rr(0.28, 0.4)), leafD, { round: true }); }
+    /* the bank on the east side, and the litter I lay in */
+    S.add(ball(1, 1), M(WAKE.x + 1.35, y + 0.25, WAKE.z + 0.2, 0, 0.3, 0, 0.7, 0.75, 1.5), earth, { round: true });
+    for (let i = 0; i < 9; i++) { const a = rnd() * 6.283, r = rr(0.3, 1.0); S.add(ball(1, 1), M(WAKE.x + Math.cos(a) * r, y - 0.01, WAKE.z + Math.sin(a) * r * 0.8, 0, rnd() * 6, 0, rr(0.2, 0.34), 0.05, rr(0.18, 0.3)), leafD, { round: true }); }
+    A.bough = add(b => { b.add(cyl(0.035, 0.05, 2.1, 5), M(0, 0.5, 0, 0, 0.2, 1.1), vary('#5e4838', 0.08));
+      for (let i = 0; i < 12; i++) { const k = i / 11; b.add(ball(rr(0.16, 0.28), 1), M(-0.85 + k * 1.7 + rr(-0.1, 0.1), 0.12 + k * 0.85 + rr(-0.12, 0.2), rr(-0.18, 0.18), 0, 0, 0, 1, 0.7, 1), vary(i % 2 ? '#8a6a44' : '#9c7a4a', 0.12), { round: true }); } },
+      BOUGH.x, 0, BOUGH.z);
+    A.bough.rotation.y = 0.15; A.bough.userData.home = A.bough.position.clone();
+    A.drift = add(b => { [[0, 0.22, 0, 0.6, 0.38, 0.55], [0.3, 0.16, 0.35, 0.42, 0.28, 0.4], [-0.25, 0.14, -0.3, 0.45, 0.26, 0.42]].forEach(([x, y, z, a, h, c]) => b.add(ball(1, 1), M(x, y, z, 0, rnd() * 6, 0, a, h, c), vary('#7e5c38', 0.12), { round: true })); },
+      DRIFT.x, 0, DRIFT.z);
+  }
+  /* the darkness inside the hollow: a shell round my eyes, open where the light leaks in and, a little, where the bird is */
+  A.dark = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), new THREE.ShaderMaterial({ uniforms: { uA: { value: 1 }, uH1: { value: new THREE.Vector3(0, 0, -1) }, uH2: { value: new THREE.Vector3(-1, 0, 0) }, uT: U.uTime },
+    transparent: true, depthTest: false, depthWrite: false, side: THREE.BackSide,
+    vertexShader: `varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader: `varying vec3 vD;uniform vec3 uH1,uH2;uniform float uA,uT;void main(){vec3 d=normalize(vD);float h1=smoothstep(.955,.997,dot(d,uH1))*(.85+.15*sin(uT*1.3)),h2=smoothstep(.975,.999,dot(d,uH2));
+      float a=uA*(.97-.85*h1-.35*h2);gl_FragColor=vec4(.03,.024,.018,clamp(a,0.,1.));}` }));
+  A.dark.renderOrder = 998; A.dark.frustumCulled = false; A.dark.scale.setScalar(0.5); outdoors.add(A.dark);
+  A.leak = api.glowSlot(1, 0.92, 0.7);
+
+  /* ---- after the rain: a pine on the open ridge, dry in its lee; a bush with last year's nest in its fork */
+  pine(PINE3.x, PINE3.z, 1.05);
+  for (let i = 0; i < 14; i++) { const x = DRYG.x + rr(-0.45, 0.45), z = DRYG.z + rr(-0.4, 0.4), h = rr(0.3, 0.5);
+    LEAF.add(new THREE.ConeGeometry(0.025, h, 3), M(x, Y(x, z) + h * 0.48, z, rr(-0.3, 0.3), rnd() * 6, rr(-0.3, 0.3)), vary(i % 3 ? '#dccb92' : '#cdb488', 0.1), { sway: 0.2 }); }
+  S.add(ball(1, 1), M(DRYG.x, Y(DRYG.x, DRYG.z) - 0.02, DRYG.z, 0, 0, 0, 1.1, 0.05, 1.0), vary('#8a6a46', 0.1), { round: true });
+  { const y = Y(BUSH.x, BUSH.z);
+    for (let i = 0; i < 6; i++) { const a = i * 1.05 + 0.3, l = rr(0.9, 1.3); S.add(cyl(0.01, 0.02, l, 4), M(BUSH.x + Math.cos(a) * 0.12, y + l * 0.46, BUSH.z + Math.sin(a) * 0.12, Math.sin(a) * 0.3, 0, -Math.cos(a) * 0.3), vary('#5a4434', 0.1));
+      LEAF.add(ball(rr(0.22, 0.32), 1), M(BUSH.x + Math.cos(a) * 0.42, y + l * 0.92, BUSH.z + Math.sin(a) * 0.42, 0, 0, 0, 1, 0.75, 1), vary('#6f8a46', 0.14), { round: true, sway: 0.4 }); }
+    A.bnest = add(b => { b.add(cyl(0.11, 0.07, 0.07, 9, true), M(0, 0, 0), vary('#9a8458', 0.1), { round: true }); b.add(cyl(0.085, 0.085, 0.01, 9), M(0, 0.02, 0), vary('#ece2cc', 0.05)); }, BUSH.x + 0.05, 0.95, BUSH.z - 0.05); }
+
+  /* ---- the hedge of dead brush across the trail at the edge of the meadow, the gate in it, the twine on its post */
+  { const brush = vary('#6a5442', 0.16), dead = vary('#7a6248', 0.14);
+    for (const [x0, x1] of HEDGE) for (let x = x0; x < x1; x += 0.22) { const sag = Math.abs(x - SAG.x) < 0.7, h = sag ? rr(0.35, 0.5) : rr(0.75, 1.05), z = MG.z + rr(-0.25, 0.25), y = Y(x, z);
+      S.add(cyl(0.012, 0.03, h * 1.5, 4), M(x, y + h * 0.45, z, rr(-0.9, 0.9), rnd() * 6, rr(-0.9, 0.9)), brush);
+      if (rnd() < 0.5) S.add(ball(1, 1), M(x, y + h * rr(0.5, 0.85), z, 0, rnd() * 6, 0, rr(0.16, 0.26), rr(0.1, 0.16), rr(0.16, 0.24)), dead, { round: true }); }
+    for (const [x0, x1] of HEDGE) for (let x = x0 + 0.3; x < x1; x += 0.6) { const c = [x, MG.z, 0.42]; colliders.push(c); hedgeC.push(c); if (Math.abs(x - SAG.x) < 0.75) sagC.push(c); }
+    const post = vary('#7c6650', 0.08);
+    for (const px of [MG.x - 0.06, MG.x + MGW + 0.06]) { S.add(box(0.12, 1.3, 0.12), M(px, Y(px, MG.z) + 0.6, MG.z), post, { round: true }); colliders.push([px, MG.z, 0.2]); }
+    for (let x = MG.x + 0.4; x < MG.x + MGW; x += 0.55) { const c = [x, MG.z, 0.42]; colliders.push(c); gateC.push(c); }
+    const w = vary('#a0907a', 0.08);
+    A.mg = add(b => { b.add(box(0.07, 0.95, 0.06), M(0.05, 0.55, 0), w, { round: true }); b.add(box(0.07, 0.95, 0.06), M(MGW - 0.1, 0.55, 0), w, { round: true });
+      [0.3, 0.6, 0.9].forEach(h => b.add(box(MGW - 0.08, 0.07, 0.04), M(MGW / 2 - 0.02, h, 0.01), w, { round: true })); b.add(box(MGW + 0.1, 0.06, 0.035), M(MGW / 2 - 0.02, 0.6, -0.02, 0, 0, 0.46), w, { round: true });
+      b.add(box(0.22, 0.045, 0.05), M(MGW - 0.02, 0.72, 0.04), vary('#5a4434', 0.06), { round: true }); }, MG.x, 0, MG.z);
+    A.twine = add(b => { b.add(new THREE.TorusGeometry(0.085, 0.009, 4, 12), M(0, 0, 0, Math.PI / 2, 0, 0), vary('#d8c9a2', 0.05)); for (let i = 0; i < 3; i++) b.add(box(0.004, 0.05, 0.004), M(0.06 + i * 0.012, -0.03, 0.04, 0.4, 0, 0.3), vary('#efe6d4', 0.03)); },
+      MG.x + MGW + 0.06, 1.12, MG.z); }
+
+  /* ---- round the ring: a short path worn from one log to the flat stone, and a scrap of paper in the old ash */
+  S.add(box(1.0, 0.01, 0.32), M(FX + 1.85, Y(FX + 1.85, FZ - 1.05) + 0.015, FZ - 1.05, 0, 0.05, 0), vary('#8a7a58', 0.08));
+  S.add(box(0.07, 0.004, 0.05), M(ASH.x, Y(ASH.x, ASH.z) + 0.05, ASH.z, 0, 0.6, 0.1), vary('#d9cfb8', 0.06));
+
   /* ---- what the hands can carry */
   api.heldModel('the small stone', stoneFill(0.36), { pos: [0, 0.05, -0.04] });
   const grassFill = b => { for (let i = 0; i < 11; i++) b.add(cyl(0.0035, 0.0035, rr(0.13, 0.2), 4), M(rr(-0.02, 0.02), 0.05, rr(-0.02, 0.02), rr(1.2, 1.9), rnd() * 6, 0), vary('#d8c48a', 0.12)); };
   api.heldModel('the dry grass', grassFill, { pos: [-0.01, 0.03, -0.04], ink: false });
+  api.heldModel('the painted pebble', b => b.add(ball(1, 1), M(0, 0, 0, 0, 0, 0, 0.05, 0.03, 0.045), vary('#c9742e', 0.05), { round: true }), { pos: [0, 0.03, -0.04] });
+  api.heldModel('the old nest', b => { b.add(cyl(0.075, 0.05, 0.05, 9, true), M(0, 0.03, 0), vary('#9a8458', 0.1), { round: true }); b.add(cyl(0.058, 0.058, 0.008, 9), M(0, 0.045, 0), vary('#ece2cc', 0.05)); }, { pos: [0, 0.03, -0.04], ink: false });
   api.heldModel('the cattail fluff', b => { for (let i = 0; i < 4; i++) b.add(ball(rr(0.022, 0.034), 1), M(rr(-0.025, 0.025), 0.04 + rr(0, 0.02), rr(-0.025, 0.025)), vary('#efe8d8', 0.05), { round: true }); }, { pos: [0, 0.03, -0.04], ink: false });
   api.heldModel('the tinder nest', b => { b.add(ball(1, 2), M(0, 0.02, 0, 0, 0, 0, 0.07, 0.038, 0.065), vary('#eadfb8', 0.06), { round: true }); for (let i = 0; i < 9; i++) b.add(cyl(0.0035, 0.0035, rr(0.1, 0.16), 4), M(rr(-0.03, 0.03), 0.045, rr(-0.03, 0.03), rr(0.9, 2.2), rnd() * 6, 0), vary('#d8c48a', 0.12)); }, { pos: [-0.01, 0.035, -0.04], ink: false });
   api.heldModel('the twigs', b => { for (let i = 0; i < 8; i++) b.add(cyl(0.005, 0.007, rr(0.2, 0.3), 5), M(rr(-0.025, 0.025), 0.1, rr(-0.02, 0.02), rr(-0.35, 0.1), 0, rr(-0.3, 0.3)), vary('#8a6a48', 0.18)); }, { pos: [0, 0, -0.04] });
@@ -278,8 +363,18 @@ function build(api) {
 /* what the flags mean for what is seen */
 function sync(f, api) {
   if (api.S.ch == 1) api.S.phase = f.dawn ? 'first' : f.night ? 'night' : f.pit ? 'dusk' : 'afternoon';          /* the clock is told what hour this chapter has reached */
-  A.stone.visible = !f.stoneUp || !!f.cairnFixed;
-  if (f.cairnFixed) { A.stone.position.set(KID.x, A.top, KID.z); A.stone.scale.setScalar(0.72); }
+  /* the cairn's top: the flat stone, or the painted pebble, or (from a debug start) the stone */
+  const flatTop = !!f.a_flatTop || (!!f.cairnFixed && !f.a_pebTop), pebTop = !!f.a_pebTop;
+  A.stone.visible = flatTop || !f.stoneUp;
+  if (flatTop) { A.stone.position.set(KID.x, A.top, KID.z); A.stone.scale.setScalar(0.72); } else { A.stone.position.set(STONE.x, Y(STONE.x, STONE.z) + 0.04, STONE.z); A.stone.scale.setScalar(1); }
+  A.peb.visible = pebTop || !f.a_pebUp; if (pebTop) A.peb.position.set(KID.x, A.top + 0.02, KID.z); else A.peb.position.set(PEB.x, Y(PEB.x, PEB.z) + 0.035, PEB.z);
+  /* the hollow: the branch rolled away, or the leaves dug through */
+  if (!anim.bough) placeBough(f.a_bough ? 1 : 0);
+  if (!anim.drift) A.drift.scale.set(f.a_dug ? 1.3 : 1, f.a_dug ? 0.35 : 1, f.a_dug ? 1.3 : 1);
+  A.bnest.visible = !f.a_oldNest;
+  /* the gate in the hedge: shut and tied, or open (it is passable from the meadow on, whatever a debug start says) */
+  const gOpen = !!f.a_gateOpen || !!f.pit; if (!anim.mg) A.mg.rotation.y = gOpen ? 1.45 : 0;
+  A.twine.visible = !f.a_twineOff && !gOpen; gateC.forEach(c => { c[2] = gOpen ? 0 : 0.42; }); sagC.forEach(c => { c[2] = f.a_over || gOpen ? 0 : 0.42; });
   A.nest.visible = !!f.laidT && !f.dawn; A.twigsL.visible = !!f.laidW && !f.dawn; A.woodL.visible = !!f.laidS && !f.dawn;
   A.kitSpot.visible = !!f.kit; if (!anim.flat) { A.flat.position.x = FLAT.x + (f.kit ? 0.5 : 0); A.flat.rotation.z = f.kit ? 0.5 : 0; }
   A.boots.visible = !!f.bootsOff && (!f.booted); P.bare = !!f.barefoot;
@@ -295,13 +390,14 @@ const woke = f => !f.out, ridge = f => !!f.out && !f.pit, laying = f => !!f.pit 
 /* the long silences of the chapter: the deer trail into the dusk, and the valley filling with blue while the new fire
    burns. Nothing is written and the loud mind keeps still; the light, the wind and the fire carry it. (By the fire at
    night, before the fox, the mind may still speak: that is the fearful part, and the heart is heard under it.) */
-const SILENT = ['trail2', 'dusk'];
+const SILENT = ['trail2', 'dusk'], SOLVED = ['a_out', 'cairnFixed', 'nest', 'twig', 'a_gateOpen', 'laidS', 'kit', 'lit'];
 const MIND = [
   { s: 'What if no one is left.', when: woke }, { s: 'Did I do something.', when: woke }, { s: 'My name is right there. I cannot reach it.', when: woke },
-  { s: 'That sound, before I woke. What was it.', when: woke }, { s: 'Is anyone looking for me.', when: f => woke(f) || ridge(f) },
-  { s: 'No roofs. No smoke. Where did everyone go.', when: ridge }, { s: 'If I stop walking, I will have to think.', when: ridge },
-  { s: 'Someone small built that. Where are they now.', when: f => ridge(f) && !!f.cairnFixed }, { s: 'What if it comes back.', when: f => ridge(f) || dark(f) },
-  { s: 'Not dark yet. Not yet.', when: laying }, { s: 'What if my hands cannot do this.', when: laying },
+  { s: 'That sound, before I woke. What was it.', when: woke }, { s: 'This is not safe.', when: f => woke(f) && !f.a_out }, { s: 'Is anyone looking for me.', when: f => woke(f) || (ridge(f) && !f.cairnFixed) },
+  { s: 'No roofs. No smoke. Where did everyone go.', when: f => ridge(f) && !f.cairnFixed }, { s: 'Someone lived here. Where did they go.', when: f => ridge(f) && !!f.cairnFixed && !f.twig },
+  { s: 'If I stop walking, I will have to think.', when: f => ridge(f) && !f.nest }, { s: 'What if it comes back.', when: f => (ridge(f) && !f.twig) || dark(f) },
+  { s: 'Latched twice. Against what.', when: f => ridge(f) && !!f.a_gateOpen },
+  { s: 'Not dark yet. Not yet.', when: laying }, { s: 'What if my hands cannot do this.', when: f => laying(f) && !f.kit }, { s: 'One word on a jar, in two hands. One taught the other.', when: f => laying(f) && !!f.kit },
   { s: 'Warm.', when: warm },
   { s: 'What is out there, past the light.', when: dark }, { s: 'The dark is so big. The fire is so small.', when: dark },
   { s: 'If I sleep, will I still be here.', when: dark }, { s: 'What if the fire goes out, and my hands forget.', when: dark },
@@ -319,19 +415,20 @@ function hideCard() {
 }
 if (!HOME) { const c = $('outside'); if (c) { $('outback').textContent = 'Back to my fire'; $('outback').onclick = e => { e.stopPropagation(); hideCard(); }; c.onclick = e => { if (e.target === c) hideCard(); }; } }
 
-const QN = { before: 'What happened, before the woods?', hand: 'Who cut the open hand into the tree?', cairn: 'Who stacked the little cairn, and where are they now?', hands: 'Is this what hands are for?', hearth: 'Who sat round this fire, and when?', whose: 'Whose fire is that, down the ridge?',
+const QN = { gate: 'Who latched it the first time?', before: 'What happened, before the woods?', hand: 'Who cut the open hand into the tree?', cairn: 'Who stacked the little cairn, and where are they now?', hands: 'Is this what hands are for?', hearth: 'Who sat round this fire, and when?', whose: 'Whose fire is that, down the ridge?',
   moss: 'Why does moss keep to one side of a trunk?', flag: 'What combs a tree to one side?', rub: 'What rubs the bark off a young tree, and why at that height?' };
 const westP = c => [c.position.x - 160, c.position.y + 24, c.position.z - 36];
 const foxTo = ph => { if (foxT) { foxT.ph = ph; foxT.t = 0; } };
 
 region('a_woods', {
   chapter: 1, title: 'The woods and the ridge', zone: 'a', founders: [],
-  canon: ['up', 'hand', 'out', 'stoneUp', 'cairnFixed', 'wet', 'nest', 'rock', 'twig', 'pit', 'laidT', 'laidW', 'laidS', 'kit', 'gust', 'lit', 'a_apple', 'night', 'banked', 'bread', 'heart', 'bootsOff', 'sleptFire', 'dawn', 'sharp', 'barefoot', 'bells', 'relit'],
-  start: { place: 'out', x: WAKE.x, z: WAKE.z, yaw: 1.25 },
+  canon: ['up', 'a_out', 'hand', 'out', 'stoneUp', 'a_flatTop', 'cairnFixed', 'a_dryGrass', 'wet', 'nest', 'rock', 'a_snap', 'twig', 'a_latchUp', 'a_twineOff', 'a_gateOpen', 'pit', 'laidT', 'laidW', 'laidS', 'kit', 'gust', 'lit', 'a_apple', 'night', 'banked', 'bread', 'heart', 'bootsOff', 'sleptFire', 'dawn', 'sharp', 'barefoot', 'bells', 'relit'],
+  start: { place: 'out', x: WAKE.x, z: WAKE.z, yaw: Math.atan2(BOUGH.x - WAKE.x, BOUGH.z - WAKE.z) + Math.PI },
   sounds: ['loop_wind_1', 'loop_crickets_1', 'loop_fire_1', 'loop_creek_1', 'step_grass_1', 'step_grass_2', 'step_grass_3', 'step_grass_4', 'step_dirt_1', 'step_dirt_2', 'step_dirt_3', 'step_dirt_4', 'step_dirt_5',
     'step_stone_1', 'step_stone_2', 'step_stone_3', 'fire_catch_1', 'cloth_1', 'arc_page', 'wood_knock_1', 'arc_stone_1', 'arc_stone_2', 'blow_1', 'mud_1', 'crumble_1', 'latch_1', 'creak_2',
     'bird_blackbird_1', 'bird_blackbird_2', 'bird_robin_1', 'bird_robin_2', 'bird_small_1', 'bird_small_2', 'bird_small_3', 'goat_1', 'goat_2', 'goat_3', 'goat_5'],
   signs: {
+    w_dry: { glyph: 'rain', note: 'rain comes in on the wind. under roots and low boughs, on the lee side, it stays dry' },
     w_tracks: { glyph: 'tracks', note: 'two toes, deepest at the tip: a deer, walking. it goes where the going is easy', at: () => [TRACKS.x, Y(TRACKS.x, TRACKS.z) + 0.55, TRACKS.z], when: f => f.nest },
     w_twig: { glyph: 'twig', note: 'a twig snapped, pale and wet at the break: something passed, not long ago', at: () => [TWIG.x - 0.4, Y(TWIG.x, TWIG.z) + 1.15, TWIG.z], when: f => f.rock },
     w_wind: { glyph: 'wind', note: 'grass leans away from the wind: kneel with your back to it', at: () => [TUFT.x, Y(TUFT.x, TUFT.z) + 1.5, TUFT.z], when: f => f.gust },
@@ -347,23 +444,73 @@ region('a_woods', {
   build, sync,
   things: {
     gap: { p: GAP, r: 2, quiet: 1 },
+    /* ---- the first puzzle, in the hollow: two ways out, and one way that is not */
+    a_bough: { p: [BOUGH.x, 0.55, BOUGH.z], stand: [WAKE.x, WAKE.z], r: 0.7, puff: 'dust', mat: 'leaf', way: 'light', label: 'The light, through the dead leaves.', show: f => !f.a_out && !f.out, wob: () => A.bough,
+      use: { set: 'a_bough', sfx: [['crumble_1', 0.2, 0.8], ['cloth_1', 0.2, 0.7, 0.2]], do: () => { anim.bough = 0.001; }, say: "I push at the dead branch. It is all dry leaves and no weight. It rolls away down the slope." } },
+    a_drift: { p: [DRIFT.x, 0.35, DRIFT.z], stand: [WAKE.x, WAKE.z], r: 0.7, puff: 'dust', mat: 'leaf', way: 'sound', label: 'The bird, past the leaves.', show: f => !f.a_out && !f.out, wob: () => A.drift,
+      use: { set: 'a_dug', sfx: [['crumble_1', 0.2, 1.1], ['crumble_1', 0.16, 0.9, 0.35]], do: () => { anim.drift = 0.001; }, say: "I dig toward the bird with both hands. The leaves are loose and dry. Then air on my fingers." } },
+    a_roof: { p: [WAKE.x - 0.2, 1.25, WAKE.z + 0.35], stand: [WAKE.x, WAKE.z], r: 0.6, puff: 'dust', mat: 'clay', way: 'no', show: f => !f.a_out && !f.out,
+      use: { sfx: [['crumble_1', 0.14, 0.7]], say: ["I push up. Cold earth sifts into my collar. Roots hold it.", "{note:not that way}"] } },
+    /* ---- the cairn: the fallen flat stone, the painted pebble, a round stone */
+    a_top: { p: [KID.x, 0.55, KID.z], stand: 1.0, r: 0.5, puff: 'pale', mat: 'stone', show: f => !!f.out && !f.cairnFixed, label: 'The top of the cairn.',
+      use: (f, api) => api.has('the small stone') ? { take: 'the small stone', set: 'a_flatTop', sfx: [['arc_stone_2', 0.2, 1.1]] }
+        : api.has('the painted pebble') ? { take: 'the painted pebble', set: 'a_pebTop', sfx: [['arc_stone_2', 0.16, 1.5]] }
+        : { say: "Small stones, stacked by small hands, flat ones low and small ones high. The top one is missing." } },
+    a_peb: { p: [PEB.x, 0.05, PEB.z], stand: 0.8, r: 0.35, puff: 'pale', mat: 'stone', way: 'pebble', label: 'The painted pebble.', show: f => !!f.out && !f.a_pebUp && !f.cairnFixed,
+      use: { give: 'the painted pebble', set: 'a_pebUp', sfx: [['arc_stone_1', 0.12, 1.6]], say: "A pebble painted orange, by a small careful hand. Left like a gift." } },
+    a_round: { p: [ROUND.x, 0.08, ROUND.z], stand: 0.8, r: 0.35, puff: 'pale', mat: 'stone', way: 'no', show: f => !!f.out && !f.cairnFixed,
+      use: { sfx: [['arc_stone_1', 0.1, 1.2]], say: "Round as an egg. It would roll off anything." } },
     carve: { p: [CARVE.x, 1.3, CARVE.z + 0.36], stand: [CARVE.x + 0.1, CARVE.z + 1.5], r: 0.7, puff: 'pale',
       look: f => f.hand ? { say: "The open hand. The cut is older than I can guess. Moss has started in the thumb." } : null },
     shroom: { p: [-5.2, 0.12, 42.6], stand: 1.1, r: 0.8, flat: 1, puff: 'pale', look: { say: "Pale mushrooms in the leaf litter, a ring of them, perfect. I do not know them. I leave them where they are." } },
-    stone: { p: [STONE.x, 0.08, STONE.z], stand: 0.8, r: 0.6, show: f => !f.stoneUp },
-    cairn: { p: [KID.x, 0.3, KID.z], stand: 1.0, r: 0.85, puff: 'pale',
+    stone: { p: [STONE.x, 0.08, STONE.z], stand: 0.8, r: 0.6, way: 'flat', label: 'The fallen stone.', show: f => !f.stoneUp && !f.cairnFixed,
+      use: { give: 'the small stone', set: 'stoneUp', sfx: [['arc_stone_1', 0.16, 1.3]], say: "Flat, and warm on the side the sun had. Cold on the side the ground had." } },
+    cairn: { p: [KID.x, 0.3, KID.z], stand: 1.0, r: 0.85, puff: 'pale', show: f => !f.out || !!f.cairnFixed,
       look: f => f.cairnFixed ? { sfx: [['arc_stone_2', 0.08, 1.4]], say: "Small stones, stacked by small hands. By its foot, one pebble painted orange, left like a gift." } : null },
-    gtuft: { p: [GTUFT.x, 0.4, GTUFT.z], stand: 0.95, r: 0.9, puff: 'petal' },
+    /* ---- something dry: the wet grass that is not, the pine's lee, last year's nest */
+    gtuft: { p: [GTUFT.x, 0.4, GTUFT.z], stand: 0.95, r: 0.9, puff: 'petal', way: 'no', show: f => !!f.cairnFixed && !f.nest,
+      use: { sfx: [['cloth_1', 0.2, 1.1]], say: ["Long grass by the trail, beaded with rain. It bends instead of snapping.", "{note:wet. it would only smoke}"] } },
+    a_under: { p: [DRYG.x, 0.15, DRYG.z], stand: 1.0, r: 0.75, flat: 1, puff: 'petal', mat: 'leaf', way: 'dry', label: "Under the pine's low boughs.", show: f => !!f.cairnFixed && !f.nest && !f.a_dryGrass && !f.a_oldNest,
+      use: { give: 'the dry grass', set: 'a_dryGrass', sfx: [['cloth_1', 0.3]], say: "In the lee of the pine the ground is dry, and so is last year's grass. It snaps instead of bending." } },
+    a_bnest: { p: [BUSH.x + 0.05, 0.95, BUSH.z - 0.05], stand: 0.9, r: 0.4, puff: 'petal', mat: 'leaf', way: 'nest', label: 'The fork of the bush.', show: f => !!f.cairnFixed && !f.nest && !f.a_oldNest && !f.a_dryGrass,
+      use: { give: 'the old nest', set: 'a_oldNest', sfx: [['cloth_1', 0.24, 1.2]], say: ["In the fork of the bush, last year's nest. Grass and moss and down, woven tight, dry as paper.", "{note:somebody already did the hardest part}"] } },
     cattail: { p: [SEEP.x - 0.1, 0.9, SEEP.z], stand: [SEEP.x + 1.5, SEEP.z + 0.2], r: 1.2, puff: 'pale' },
     tracks: { p: [TRACKS.x, 0.05, TRACKS.z], stand: [TRACKS.x + 0.5, TRACKS.z + 1.1], r: 0.95, flat: 1 },
     rock: { p: [ROCK.x, 0.1, ROCK.z], r: 1.4, flat: 1, quiet: 1 },
-    twig: { p: [TWIG.x - 0.4, 0.6, TWIG.z + 0.1], stand: [TWIG.x - 1.1, TWIG.z + 1.0], r: 0.8, puff: 'petal' },
+    a_rockT: { p: [ROCK.x - 0.3, 0.1, ROCK.z + 0.3], stand: 1.0, r: 0.9, flat: 1, mat: 'stone', way: 'no', show: f => !!f.rock && !f.twig, use: { say: "Bare rock. It keeps nothing." } },
+    twig: { p: [TWIG.x - 0.4, 0.6, TWIG.z + 0.1], stand: [TWIG.x - 1.1, TWIG.z + 1.0], r: 0.8, puff: 'petal', way: 'twig', label: 'The bush past the rock.', show: f => !!f.rock && !f.twig && !f.a_snap,
+      use: { set: 'a_snap', sign: 'w_twig', sfx: [['wood_knock_1', 0.1, 2.2]], say: "Past the rock, a twig snapped at the height of my knee. The break is pale, and still wet inside." } },
+    a_bent: { p: [BENT.x, 0.08, BENT.z], stand: 1.0, r: 0.8, flat: 1, puff: 'petal', way: 'bent', label: 'The grass past the rock.', show: f => !!f.rock && !f.twig && !f.a_bent,
+      use: { set: 'a_bent', say: "Past the rock the grass lies down in a line, all one way, and is still getting up." } },
+    /* ---- the gate latched twice: the latch, the twine, the low place in the hedge; and the gate itself, which only gives */
+    a_latch: { p: [MG.x + MGW - 0.05, 0.72, MG.z], stand: [MG.x + MGW - 0.4, MG.z + 1.1], r: 0.3, mat: 'wood', way: 'latch', label: 'The latch.', show: f => !!f.twig && !f.a_latchUp && !f.a_gateOpen && !f.pit,
+      use: { set: 'a_latchUp', sfx: [['latch_1', 0.3, 1.1]], say: ["I lift the latch. The gate gives a finger's width, and stops.", "{note:something else holds it}"] } },
+    a_twine: { p: [MG.x + MGW + 0.06, 1.12, MG.z], stand: [MG.x + MGW - 0.2, MG.z + 1.1], r: 0.25, mat: 'cloth', way: 'latch', label: 'The loop on the post.', show: f => !!f.twig && !f.a_twineOff && !f.a_gateOpen && !f.pit,
+      use: { set: 'a_twineOff', sfx: [['cloth_1', 0.2, 1.3]], say: ["A loop of twine over the post, holding the gate to it. I lift it off.", "Pale hairs caught in the twist. Coarse. Not a deer's."] } },
+    a_sag: { p: [SAG.x, 0.4, SAG.z], stand: [SAG.x, SAG.z + 0.9], r: 0.6, puff: 'dust', mat: 'wood', way: 'over', label: 'Where the hedge sags.', show: f => !!f.twig && !f.a_over && !f.a_gateOpen && !f.pit,
+      use: { set: 'a_over', sfx: [['wood_knock_1', 0.14, 1.8], ['crumble_1', 0.14, 1, 0.3]], do: api => { sagC.forEach(c => { c[2] = 0; }); api.goTo(SAG.x, SAG.z - 1.2); }, say: "Where the hedge sags I climb over. It cracks under me, and holds." } },
+    a_mg: { p: [MG.x + MGW * 0.45, 0.6, MG.z], stand: [MG.x + MGW * 0.45, MG.z + 1.1], r: 0.55, mat: 'wood', way: 'no', wob: () => A.mg, show: f => !!f.twig && !f.a_gateOpen && !f.pit,
+      use: { sfx: [['wood_knock_1', 0.1, 0.9]], say: "I push the gate. It is shut, and it means it." } },
     ring: { p: [FX, 0.08, FZ], stand: 2.1, r: 2.2, flat: 1 },
-    rmark: { p: [FX + Math.cos(RMARK.a) * 0.8, 0.24, FZ + Math.sin(RMARK.a) * 0.8], stand: [FX + Math.cos(RMARK.a) * 2.2, FZ + Math.sin(RMARK.a) * 2.2], r: 0.5, puff: 'spark',
+    rmark: { p: [FX + Math.cos(RMARK.a) * 0.8, 0.24, FZ + Math.sin(RMARK.a) * 0.8], stand: [FX + Math.cos(RMARK.a) * 2.2, FZ + Math.sin(RMARK.a) * 2.2], r: 0.5, puff: 'spark', show: f => !!f.kit || !f.laidS,
       look: { sfx: [['wood_knock_1', 0.08, 0.5]], do: api => api.swell(0.05, 6), say: "One stone of the ring has the open hand scratched into it, worn nearly smooth by heat. The same hand as the tree." } },
-    deadfall: { p: [DEADFALL.x, 0.2, DEADFALL.z], stand: 1.0, r: 1.0, puff: 'dust' },
-    snag: { p: [SNAG.x, 1.3, SNAG.z], stand: 1.0, r: 1.0, puff: 'dust' },
-    flat: { p: [FLAT.x, 0.1, FLAT.z], stand: [FLAT.x + 0.75, FLAT.z - 0.75], r: 0.75, flat: 1, show: f => f.laidS },
+    /* ---- dry wood after rain: the dead tree still standing, the dead low twigs under the pines; not the wood on the ground */
+    deadfall: { p: [DEADFALL.x, 0.2, DEADFALL.z], stand: 1.0, r: 1.0, puff: 'dust', way: 'no', show: f => !!f.laidT && !f.laidS,
+      use: { sfx: [['wood_knock_1', 0.12, 0.5]], say: ["Wood on the ground, dark with rain. It bends. Knocked, it thuds.", "{note:the ground keeps it wet}"] } },
+    snag: { p: [SNAG.x, 1.3, SNAG.z], stand: 1.0, r: 1.0, puff: 'dust', way: 'snag', label: 'The dead tree, still standing.', show: f => !!f.laidT && !f.laidS && !f.a_snagW && !f.a_lowW,
+      use: { give: 'the dry wood', set: 'a_snagW', sfx: [['wood_knock_1', 0.3], ['wood_knock_1', 0.22, 1.2, 0.35]], say: "A dead tree, still standing, grey and barkless. The rain ran off it. Its twigs snap with a crack." } },
+    a_lows: { p: [PINES.x - 0.6, 0.9, PINES.z + 0.4], stand: [PINES.x - 1.6, PINES.z + 0.6], r: 0.7, puff: 'dust', mat: 'wood', way: 'low', label: 'The low twigs under the pines.', show: f => !!f.laidT && !f.laidS && !f.a_snagW && !f.a_lowW,
+      use: { give: 'the dry wood', set: 'a_lowW', sfx: [['wood_knock_1', 0.24, 1.4], ['wood_knock_1', 0.2, 1.6, 0.3]], say: "Under the pines the lowest branches are dead and bare. They snap off clean, dry as bone." } },
+    /* ---- the hidden drill: the hand on a ring stone points, the grass is worn from a log; the old ash holds only a scrap */
+    a_rhand: { p: [FX + Math.cos(RMARK.a) * 0.8, 0.24, FZ + Math.sin(RMARK.a) * 0.8], stand: [FX + Math.cos(RMARK.a) * 2.2, FZ + Math.sin(RMARK.a) * 2.2], r: 0.5, puff: 'spark', mat: 'stone', way: 'hand', label: 'The ring stone with a mark.', show: f => !!f.laidS && !f.kit && !f.a_sawHand,
+      use: { set: 'a_sawHand', sfx: [['wood_knock_1', 0.08, 0.5]], do: api => api.swell(0.05, 5), say: "One stone of the ring has the open hand scratched into it, worn nearly smooth by heat. Its fingers point out of the ring, at one flat stone." } },
+    a_worn: { p: [FX + 1.9, 0.05, FZ - 1.05], stand: [FX + 2.0, FZ - 2.0], r: 0.55, flat: 1, puff: 'petal', way: 'path', label: 'The worn grass by the logs.', show: f => !!f.laidS && !f.kit && !f.a_sawPath,
+      use: { set: 'a_sawPath', say: "From one log to one flat stone, the grass is worn thin. Somebody reached there often from their seat." } },
+    flat: { p: [FLAT.x, 0.1, FLAT.z], stand: [FLAT.x + 0.75, FLAT.z - 0.75], r: 0.75, flat: 1, mat: 'stone', label: 'The flat stone.', show: f => !!f.laidS && !f.kit,
+      use: { give: ['the spindle', 'the hearth board'], set: 'kit', sfx: [['arc_stone_1', 0.2, 0.8], ['arc_page', 0.14, 0.8, 0.7]], do: () => { anim.flat = 0.001; },
+        say: ["Under it, dry, wrapped in oiled cloth: a straight stalk, a small board with a black notch burned into its edge, and a little jar.", "On the jar's lid one word, DRY, in a neat hand. Under it the same word again, bigger, in a child's letters.", "{note:left for whoever came next. that is me, now}"] } },
+    a_ash: { p: [ASH.x, 0.06, ASH.z], stand: 1.6, r: 0.35, flat: 1, puff: 'ash', mat: 'cloth', way: 'no', show: f => !!f.laidS && !f.kit,
+      use: f => f.a_note ? { say: "Only ash, packed by the rain." } : { set: 'a_note', sfx: [['arc_page', 0.12, 1.1]], say: ["In the old ash at the edge of the ring, a scrap of paper burnt to a curl. One line is left, in pencil:", { l: "Don't let the heat leave until it's given you everything it has." }] } },
     tuft: { p: [TUFT.x, 0.6, TUFT.z], stand: [TUFT.x - 1.0, TUFT.z + 0.7], r: 1.1, puff: 'petal', way: 'grass', label: 'Feel which way the wind comes.',
       use: { set: 'a_windGrass', sfx: [['blow_1', 0.14, 0.8]], sign: 'w_wind', say: ["I wet a finger and hold it up. It goes cold on the valley side.", "The long grass by the ring says the same. Every blade leans away from the valley."] } },
     /* ---- to look closer at. None of these is ever asked for; each is one true thing and one question */
@@ -407,47 +554,60 @@ region('a_woods', {
     { id: 'down', at: [pathX(-31), -31], r: 4, when: f => f.bells, say: "The trail tips downhill toward the bells. I stop. Not yet." }
   ],
   steps: [
-    /* ---- waking: the world has gone dark, and I do not know why */
-    { id: 'lying', auto: 2.5, wait: 1, need: ['find out where I am', 'I do not know these woods, or how I came to be lying in them'], ask: 'before',
+    /* ---- waking: dark, close, muffled, under the roots of a fallen tree. Getting out is the first puzzle. Nothing says
+       how: light leaks in at the front, a bird keeps calling past the leaves at the side, and the mind has one thought */
+    { id: 'lying', auto: 2.5, wait: 1, need: ['find a way out', 'the air in here moves. it is coming from somewhere'], ask: 'before',
       enter: api => { api.eyesShut(); setTimeout(() => api.wakeEyes(9), 500); api.memory(0.34, 5, 1.2); G.lying = true;
-        api.write(["I am on my back on the ground.", "Far off, something very large is finishing. I feel it in my teeth more than I hear it."]); },
-      do: api => { api.rise(); api.set('up'); G.levelT = 3; api.sfx('cloth_1', 0.2, 0.7); api.sfx('crumble_1', 0.12, 0.9, 0.2); },
-      say: ["I do not know what happened. I do not know how I came to be here. I do not know my name."] },
-    { id: 'look', resume: 'lying', t: 'gap', look: 0.42, label: '', teach: { touch: 'Drag to look around.', mouse: 'Move the mouse to look around.' },
+        api.write(["Dark. Leaves on my face. A weight on me, light, and all over.", "Far off, something very large is finishing. I feel it in my teeth more than I hear it."]); },
+      do: api => { api.rise(); if (!api.f('out')) api.sit(WAKE.x, WAKE.z, BOUGH.x, BOUGH.z, false); else G.levelT = 3; api.set('up'); api.sfx('cloth_1', 0.2, 0.7); api.sfx('crumble_1', 0.12, 0.9, 0.2); },
+      say: ["I sit up into roots. Earth over me, close.", "I do not know what happened. I do not know my name."] },
+    { id: 'wake', label: '', if: f => !f.out && !f.a_out, solve: { light: f => f.a_bough, sound: f => f.a_dug },
+      hint: { after: 9, light: 'a_bough', sound: 'a_drift' }, clue: "{note:where does the light get in? where is the bird?}", answer: "The light, through the dead leaves in front. Or the bird, past the drift at my side.",
+      done: f => ({ set: 'a_out', sign: 'w_dry', do: api => { G.birdAt = 0; G.levelT = 3; api.swell(0.05, 4, 1); for (let i = 0; i < 3; i++) api.sfxAt('bird_small_' + (1 + i), [WAKE.x - 2 + i * 2, Y(WAKE.x, WAKE.z) + 3, WAKE.z - 4], 0.7, 1 + i * 0.1, 0.3 + i * 0.25, { ref: 6 }); },
+        say: ["The whole wood comes in at once: light, birds, wind in the tops.", "I slept under the roots of a fallen tree. It rained. They kept me dry."] }) },
+    { id: 'look', t: 'gap', look: 0.42, label: '', need: ['find out where I am', 'I do not know these woods, or how I came to be in them'], teach: { touch: 'Drag to look around.', mouse: 'Move the mouse to look around.' },
       say: "There. Between the trunks, a brighter place, where the trees stop." },
     /* ---- walk, and touch. The one curiosity of this chapter: my palm fits the carved hand */
     { id: 'walk', t: 'carve', near: 2.6, label: 'Walk to where the trees thin.', teach: { touch: 'Tap the ground to walk.', mouse: 'W A S D to walk, or click the ground.' }, why: 'there is more sky that way' },
     { id: 'carve', t: 'carve', label: 'Touch the mark.', teach: 'Tap the glowing mark.', sfx: [['wood_knock_1', 0.07, 0.6]], set: 'hand', ask: 'hand', do: api => api.swell(0.05, 6),
       say: ["I lay my palm on it. It fits, finger for finger.", "{note:plenty of hands are this size} I take mine back."] },
-    /* ---- the edge of the trees: pick up, and use a held thing */
+    /* ---- the edge of the trees, and a child's cairn with its top stone fallen: which stone stays where it is put? */
     { id: 'edge', t: 'cairn', near: 5.5, label: 'Go on, to the edge of the trees.', set: 'out', mood: ['ridge', 7], wait: 1,
-      say: ["No roofs. No smoke. No road.", "On the wind, for one breath, something burnt. Not wood. Then only grass again."] },
-    { id: 'stone', t: 'stone', need: ['put the stone back', 'someone small stacked this, and it mattered to them'], label: 'Pick up the stone.', teach: 'Tap the fallen stone to pick it up.', sfx: [['arc_stone_1', 0.16, 1.3]], give: 'the small stone', set: 'stoneUp',
-      say: "I pick it up. Warm on the side the sun had. Cold on the side the ground had." },
-    { id: 'cairn', t: 'cairn', label: 'Set it back on the little cairn.', teach: 'Now tap the cairn.', sfx: [['arc_stone_2', 0.2, 1.1]], take: 'the small stone', set: 'cairnFixed', ask: 'cairn',
-      say: ["Someone small built this. There is nobody here to show it to."] },
-    /* ---- combine two held things */
-    { id: 'grass', t: 'gtuft', need: ['gather what a fire will want', 'the sun is past the top of the sky. up here the night will be cold'], label: 'Pull a twist of dry grass.', sfx: [['cloth_1', 0.3]], give: 'the dry grass',
-      say: "Last year's grass, bleached the colour of straw. It snaps instead of bending. It would take a spark." },
-    { id: 'fluff', t: 'cattail', label: 'Take the cattail fluff.', sfx: [['mud_1', 0.4], ['cloth_1', 0.24, 1.2, 0.5]], give: 'the cattail fluff', set: 'wet',
-      say: ["The mud takes my boots to the ankle. Cold water comes in over the tops."] },
-    { id: 'fold', hands: 1, label: 'Fold the fluff into the grass', teach: 'Tap your hands to put them together.', sfx: [['cloth_1', 0.3, 0.9]], take: ['the dry grass', 'the cattail fluff'], set: 'nest', ask: 'hands',
+      say: ["No roofs. No smoke. No road. Everything shines with rain.", "On the wind, for one breath, something burnt. Not wood."] },
+    { id: 'cairn', label: '', need: ['put the top stone back', 'someone small stacked this, and it mattered to them'], solve: { flat: f => f.a_flatTop, pebble: f => f.a_pebTop },
+      hint: { after: 10, flat: 'stone', top: 'a_top' }, clue: "{note:which of these would stay where it is put?}", answer: "Flat ones low, small ones high.",
+      done: f => ({ set: 'cairnFixed', ask: 'cairn', do: api => { [['the small stone', STONE, 'stoneUp'], ['the painted pebble', PEB, 'a_pebUp']].forEach(([n, p, k]) => { if (api.has(n)) { api.drop(n, { at: [p.x, Y(p.x, p.z) + 0.05, p.z], gone: true }); api.S.f[k] = 0; } }); api.sync(); },
+        say: [f.a_pebTop ? "The orange pebble on top. It is not how stones go. It is how someone small would have it." : "It sits, and it does not rock.", "Someone small built this. There is nobody here to show it to."] }) },
+    /* ---- after the rain, something dry: the long grass is wet. The dry is in the lee of a pine, or in last year's nest */
+    { id: 'tinder', label: '', need: ['find something dry enough to catch', 'the sun is past the top of the sky. up here the night will be cold'], solve: { dry: f => f.a_dryGrass, nest: f => f.a_oldNest },
+      hint: { after: 12, dry: 'a_under', nest: 'a_bnest' }, clue: "{note:where was I dry, when I woke?}", answer: "Under a pine's low boughs. Or somewhere a bird kept dry." },
+    { id: 'fluff', t: 'cattail', why: 'it wants a soft heart, something that takes a spark', label: 'Take the cattail fluff.', sfx: [['mud_1', 0.4], ['cloth_1', 0.24, 1.2, 0.5]], give: 'the cattail fluff', set: 'wet',
+      say: ["The mud takes my boots to the ankle. Cold water comes in over the tops. The fluff in the heads is dry."] },
+    { id: 'fold', hands: 1, label: 'Put the two together.', teach: 'Tap your hands to put them together.', sfx: [['cloth_1', 0.3, 0.9]], take: ['the dry grass', 'the old nest', 'the cattail fluff'], set: 'nest', ask: 'hands',
       say: ["I put it inside my shirt, against my skin, where the wet cannot get it."] },
-    /* ---- read a sign in the land */
+    /* ---- read a sign in the land, then a puzzle: where did she go on, where stone keeps no prints? */
     { id: 'tracks', t: 'tracks', label: 'Look at the marks in the mud.', teach: 'The land leaves signs. Tap one to read it.', sign: 'w_tracks', need: ['follow the deer trail', 'a deer goes where the going is easy'], set: 'rock',
-      say: ["In the mud by the seep, prints. Two toes, split like a heart, pressed deepest at the tip.", "A deer, walking, not running. The prints go north along the ridge, and stop where the trail crosses bare rock."] },
-    { id: 'twig', t: 'twig', why: 'stone keeps no tracks. something else might', label: 'Find where the deer went on.', sfx: [['wood_knock_1', 0.1, 2.2]], sign: 'w_twig', set: 'twig', do: () => { deerT = { ph: 'stand', t: 0 }; },
-      say: ["Past the rock, a twig snapped at the height of my knee. The break is pale, and still wet inside.", "She went this way, and not long ago."] },
+      say: ["In the mud by the seep, prints. Two toes, split like a heart, pressed deepest at the tip.", "A deer, walking. The prints go north along the ridge, and stop where the trail crosses bare rock."] },
+    { id: 'twig', label: '', why: 'stone keeps no tracks. something else might', solve: { twig: f => f.a_snap, bent: f => f.a_bent },
+      hint: { after: 10, twig: 'twig', bent: 'a_bent' }, clue: "{note:she went on. what did she touch on the way?}", answer: "A snapped twig past the rock. Grass still getting up.",
+      done: { set: 'twig', do: () => { deerT = { ph: 'stand', t: 0 }; }, say: "She went this way, and not long ago." } },
+    /* ---- a gate in a hedge of dead brush, latched twice: a latch, and a loop of twine over the post */
+    { id: 'mgate', label: '', need: ['get through the hedge', 'her trail goes on into a meadow'], solve: { latch: f => f.a_latchUp && f.a_twineOff, over: f => f.a_over, round: (f, a) => a.P.z < MG.z - 1.0 && Math.abs(a.P.x - MG.x) < 9 },
+      hint: { after: 10, latch: 'a_latch', twine: 'a_twine', over: 'a_sag' }, clue: "{note:a latch is not the only way to hold a gate shut}", answer: "The latch, and the loop over the post. Or over the hedge, where it sags.",
+      done: f => ({ set: 'a_gateOpen', ask: 'gate', sfx: [['creak_2', 0.2, 1.1, 0.2]], do: () => { anim.mg = 0.001; },
+        say: f.a_latchUp && f.a_twineOff ? "Latched, and then tied. Somebody here was cleverer than one latch. Or something was." : "From this side the loop lifts off with one finger. I swing the gate open, and leave it open." }) },
     /* ---- the meadow and the old fire pit: I am drawn to it */
     { id: 'trail2', t: 'ring', near: 5.2, why: 'a deer goes where the going is easy', label: 'Follow the deer trail.', set: 'pit', mood: ['dusk', 16], ask: 'hearth', give: 'the tinder nest', need: [NEED_FIRE, 'the light is going, and my feet are wet'],
       say: ["I do not decide to go to it. My feet do. Round it, six logs to sit on. Nobody on any of them."] },
     { id: 'layT', t: 'ring', label: 'Lay the nest in the ring.', sfx: [['cloth_1', 0.2, 0.8]], take: 'the tinder nest', set: 'laidT' },
-    { id: 'wood', t: 'snag', label: 'Break dry wood off the dead tree.', sfx: [['wood_knock_1', 0.3], ['wood_knock_1', 0.22, 1.2, 0.35]], give: 'the dry wood',
-      say: ["A dead tree, still standing, grey and barkless. Wood that dies on its feet stays dry."] },
+    /* ---- dry wood, after rain: what never lay on the wet ground */
+    { id: 'wood', label: '', need: ['find dry wood', 'everything on the ground is dark with rain'], solve: { snag: f => f.a_snagW, low: f => f.a_lowW },
+      hint: { after: 10, snag: 'snag', low: 'a_lows' }, clue: "{note:what wood never lay on the wet ground?}", answer: "Wood that died standing. The dead twigs low under a pine." },
     { id: 'layS', t: 'ring', label: 'Lay the wood on.', sfx: [['wood_knock_1', 0.1, 1.6], ['wood_knock_1', 0.3, 0.85, 0.4]], take: 'the dry wood', set: ['laidW', 'laidS'], need: ['find a way to light it', 'no matches. my pockets are empty, or nearly'],
       say: ["It is a good fire. It is not a fire yet. I have nothing to light it with."] },
-    { id: 'flat', t: 'flat', label: 'Lift the flat stone by the ring.', clue: "{note:somebody sat here often. where did they keep what they lit it with?}", sfx: [['arc_stone_1', 0.2, 0.8], ['arc_page', 0.14, 0.8, 0.7]], give: ['the spindle', 'the hearth board'], set: 'kit', do: () => { anim.flat = 0.001; },
-      say: ["One stone by the ring is too flat to be an accident. Under it, dry, wrapped in a scrap of oiled cloth:", "a straight stalk as long as my forearm, and a small board with a black notch burned into its edge.", "{note:left for whoever came next. that is me, now}"] },
+    /* ---- the hidden drill: where would the people who sat here keep it? Their hand on a ring stone points; their feet wore a path */
+    { id: 'flat', label: '', why: 'somebody sat here often', solve: { hand: f => f.kit && f.a_sawHand, path: f => f.kit && f.a_sawPath, stone: f => f.kit },
+      hint: { after: 12, hand: 'a_rhand', path: 'a_worn' }, clue: "{note:somebody sat here often. where did they keep what they lit it with?}", answer: "Somewhere dry, close to hand. The flat stone by the ring." },
     { id: 'drill1', t: 'ring', need: ['spin an ember', 'a stalk, a notched board, and my two palms'], label: 'Spin the stalk on the board.', set: 'gust', do: api => { G.gustT = 4; api.sfx('blow_1', 0.28, 1, 1.6); api.sfx('cloth_1', 0.12, 2.2); api.sfx('cloth_1', 0.12, 2.3, 0.3); api.sfx('cloth_1', 0.12, 2.4, 0.6); api.puff(FX - 1.6, Y(FX, FZ) + 0.2, FZ - 1.2, 'pale', 5); },
       say: ["It is clumsy. Then it is less clumsy. My palms burn.", "Smoke, a thread of it. Then a breath of wind comes in under my arm, and the thread is gone. {note:which way is the wind?}"] },
     /* a small puzzle, and two answers: the grass, or the combed pine (the one on the shoulder asked the question) */
@@ -546,7 +706,8 @@ region('a_woods', {
     fire.userData.set(fg * br, flick * (0.6 + 0.4 * br), t, camera);
     smoke.visible = fg > 0.02 || (G.smokeX || 0) > 0.02 || (!!f.dawn && !!(f.banked || f.smoky || f.relit)); smoke.material.uniforms.uA.value = f.dawn ? (f.smoky && !f.relit ? 0.85 : 0.35) : 0.3 + 0.5 * Math.min(fg, 1.2) + (G.smokeX || 0); smoke.material.uniforms.uPx.value = Q.px;
     farSmoke.visible = !HOME && !!f.dawn && !f.gone && G.place == 'out'; farSmoke.material.uniforms.uA.value = 0.6;
-    if (api.S.ch == 1 && !HOME) mindTick(MIND, f, { gap: f.dawn ? 30 : 16, hush: () => SILENT.includes(api.S.step) });
+    /* the doubts thin as the puzzles give way: each one solved leaves a longer quiet before the next thought */
+    if (api.S.ch == 1 && !HOME) mindTick(MIND, f, { gap: f.dawn ? 30 : 13 + 3 * SOLVED.filter(k => f[k]).length, hush: () => SILENT.includes(api.S.step) });
     U.uWarm.value += ((f.lit && !f.night ? 1 : f.lit && !f.dawn ? 0.5 : 0) - U.uWarm.value) * Math.min(1, dt * 0.16);
     air(api, f, t);
     wonderGlow(A.wonder, WONDER, f, P, G.place, t, live && !f.night || live && !!f.dawn);
@@ -554,6 +715,18 @@ region('a_woods', {
     if (G.gustT > 0) G.gustT -= dt;
     const wind = RM ? 0.3 : G.gustT > 0 ? 2.1 : f.gust && !f.lit ? 1.35 : 1; U.uWind.value += (wind - U.uWind.value) * Math.min(1, dt * 1.5);
     A.shaftMat.uniforms.uA.value += ((f.pit ? 0 : 0.34) - A.shaftMat.uniforms.uA.value) * Math.min(1, dt);
+    /* the hollow: dark round my eyes but where the light leaks in and the bird is, the world muffled, until I am out */
+    const hollow = api.S.ch == 1 && !HOME && !f.a_out && !f.out && (api.S.step == 'lying' || api.S.step == 'wake') && G.place == 'out';
+    G.darkA = G.darkA == null ? (hollow ? 1 : 0) : G.darkA + ((hollow ? 1 : 0) - G.darkA) * Math.min(1, dt * (hollow ? 3 : RM ? 2 : 0.7));
+    A.dark.visible = G.darkA > 0.01; A.dark.material.uniforms.uA.value = G.darkA; A.dark.position.copy(cp);
+    if (A.dark.visible) { const hd = (u, x, y, z) => u.value.set(x - cp.x, y - cp.y, z - cp.z).normalize(), du = A.dark.material.uniforms;
+      hd(du.uH1, BOUGH.x, Y(BOUGH.x, BOUGH.z) + 0.75, BOUGH.z - 0.4); hd(du.uH2, DRIFT.x - 0.4, Y(DRIFT.x, DRIFT.z) + 0.45, DRIFT.z); }
+    if (hollow && t > (G.muffAt || 0)) { G.muffAt = t + 1; G.muffled = true; setRoom(1, 0.3); } else if (!hollow && G.muffled) { G.muffled = false; setRoom(0, 2.5); }
+    A.leak(BOUGH.x + 0.1, Y(BOUGH.x, BOUGH.z) + 0.7, BOUGH.z - 0.55, hollow && G.started ? (0.5 + 0.2 * Math.sin(t * 1.3)) * G.darkA : 0, 160);
+    if (hollow && G.started && f.up && t > (G.hBird || 0)) { G.hBird = t + 2.6 + Math.random() * 2.2; api.sfxAt(['bird_robin_1', 'bird_blackbird_1', 'bird_robin_2'][Math.random() * 3 | 0], [DRIFT.x - 1.8, Y(DRIFT.x, DRIFT.z) + 0.8, DRIFT.z + 0.2], 0.75, 1, 0, { ref: 5 }); }
+    if (anim.bough) { anim.bough = Math.min(1, anim.bough + dt / (RM ? 0.3 : 1.1)); placeBough(1 - Math.pow(1 - anim.bough, 2)); if (anim.bough >= 1) anim.bough = 0; }
+    if (anim.drift) { anim.drift = Math.min(1, anim.drift + dt / (RM ? 0.3 : 1.0)); A.drift.scale.set(1 + 0.3 * anim.drift, 1 - 0.65 * anim.drift, 1 + 0.3 * anim.drift); if (anim.drift >= 1) anim.drift = 0; }
+    if (anim.mg) { anim.mg = Math.min(1, anim.mg + dt / 1.6); A.mg.rotation.y = 1.45 * (1 - Math.pow(1 - anim.mg, 3)); if (anim.mg >= 1) anim.mg = 0; }
     if (anim.flat) { anim.flat = Math.min(1, anim.flat + dt / 0.9); const a = sm(0, 1, anim.flat); A.flat.position.x = FLAT.x + 0.5 * a; A.flat.rotation.z = 0.5 * a; A.flat.position.y = Y(FLAT.x, FLAT.z) + 0.06 + Math.sin(a * Math.PI) * 0.16; if (anim.flat >= 1) anim.flat = 0; }
     if (anim.gate) { anim.gate = Math.min(1, anim.gate + dt / 1.3); const a = 1 - Math.pow(1 - anim.gate, 3); A.gate.rotation.y = -Math.PI / 2 - 1.15 * (1 - a); if (anim.gate >= 1) anim.gate = 0; }
     if (G.bellSwing > 0) G.bellSwing -= dt; A.bell.rotation.z = RM ? 0 : Math.sin(t * 7) * 0.5 * clamp((G.bellSwing || 0) / 6, 0, 1);
@@ -562,7 +735,7 @@ region('a_woods', {
     g[0](GAP[0], Y(GAP[0], GAP[2]) + 2.2, GAP[2] - 3, live && !f.out ? 0.55 : 0, 900);
     g[4](CARVE.x, Y(CARVE.x, CARVE.z) + 1.3, CARVE.z + 0.4, live && !f.hand && f.up ? 0.4 * pulse * sm(14, 4, Math.hypot(P.x - CARVE.x, P.z - CARVE.z)) : 0, 90);
     g[3](STREAM[0], STREAM[1] + 1, STREAM[2], f.sharp ? 0.5 + 0.2 * Math.sin(t * 2.3) : 0, -9);
-    g[5](A.twig.position.x, A.twig.position.y, A.twig.position.z, f.rock && !f.twig ? 0.3 * pulse : 0, 60);
+    g[5](A.twig.position.x, A.twig.position.y, A.twig.position.z, f.rock && !f.twig && !f.a_snap ? 0.3 * pulse : 0, 60);
     g[6](GATE.x, Y(GATE.x, GATE.z) + 1.3, GATE.z + 1.62, f.gone ? 0.3 * pulse : 0, 70);
     /* the fireflies gather in a ring for a moment when I stand still; and the place grows quieter */
     const q = RM ? 0 : sm(5, 13, G.still || 0); U.uQuiet.value += (q - U.uQuiet.value) * Math.min(1, dt * 1.5);

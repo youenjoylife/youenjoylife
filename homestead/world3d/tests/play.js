@@ -1,6 +1,8 @@
 /* Plays chapter one by touch on an emulated iPhone 13, from the title card into the first steps of chapter two: wakes in
-   a world gone dark, looks round with a finger drag, walks by tapping, touches the mark, carries a stone to the little
-   cairn, folds two held things together, reads the signs, makes the fire, learns three woods, gives the fire pine for
+   the dark under roots and gets out (the first puzzle), looks round with a finger drag, walks by tapping, touches the
+   mark, sets the top stone back on the little cairn, finds something dry after the rain and folds two held things
+   together, reads the signs, finds where the doe went, gets through the gate latched twice, finds dry wood and the
+   hidden drill, makes the fire, learns three woods, gives the fire pine for
    the night, sits still for the fox and shares the bread, sleeps under the pines, takes the boots off (or not), sees
    loose goats and someone else's smoke far off, puts away the take-it-outside card, and goes on into chapter two, where
    the first person is met at the gate. Fails on any console error, page error or failed request, on two prompts shown
@@ -19,7 +21,7 @@
 const { launch, open, play, begin, shot, sleep, close, SHOTS } = require('./lib.js');
 const DIR = SHOTS + '/ch1v2';
 /* the moments worth a picture: a step id, and how long to let it settle first */
-const PICS = { look: 2500, carve: 1200, edge: 1500, stone: 3500, fold: 1500, tracks: 2000, twig: 1500, trail2: 3000, wood: 1500, drill1: 1500, wind: 2500, woods: 3000, dusk: 7000,
+const PICS = { wake: 2500, look: 2500, carve: 1200, edge: 1500, cairn: 2500, tinder: 2000, fold: 1500, tracks: 2000, twig: 1500, mgate: 2000, trail2: 3000, wood: 1500, flat: 2000, drill1: 1500, wind: 2500, woods: 3000, dusk: 7000,
   night: 3000, sit: 2000, still: 3000, fox: 6000, foxGo: 4000, bed: 2500, dawn: 3500, boots: 4000, smokeFar: 5000, quiet: 3000, card: 1, last: 1200,
   b_bells: 3000, b_tamsin: 2500, b_gate: 2500, b_back: 2500, b_leave: 2500 };
 /* the choices: pine for the night (a cold grey ring at dawn), share the bread (the fox follows), sleep under the pines (the doe at first light) */

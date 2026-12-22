@@ -90,3 +90,15 @@ Hand a phone to five people who have not seen the game. Say only "play this." Wa
 4. What they say when it ends, unprompted.
 
 Their hesitations are the fix list; their smiles are what to protect.
+
+## Puzzle first (owner direction, supersedes earlier pacing notes where they clash)
+
+The owner: "More mysterious. You wake, not sure where you are, and you solve a little puzzle at first, guided, then slowly the game unfolds. Always using the stories and information I've already written, tweaked so it starts to make sense. A person uncovering a wild magical world where these people once lived, learning about them by experiencing, curious, uncertain, slowly won over, meeting mysterious characters. Really puzzle based; you just happen to learn skills through the puzzles."
+
+- **The core verb is solving.** Every beat is a small puzzle; the skill is what solving it teaches. Nothing is a chore of tapping the highlighted thing.
+- **The first minute is a puzzle.** I wake somewhere I do not know (dark, close, half-buried in leaves or in a hollow). Getting out and getting my bearings is the first puzzle, guided gently by light, sound and one or two thoughts, never by instructions.
+- **Guided, then less so.** Chapter 1's puzzles have one clear clue each in the world. By chapter 3, clues are spread out and combine. Hints on request always exist.
+- **Puzzles come from the owner's writing.** Mine homestead/blend/story/*.js, homestead/content/rooms/*.json, homestead/content/skills.json and the earlier 2D game's skill mechanics for puzzles, objects, and lines; tweak them so they make sense in this world. No invented facts.
+- **Learning the people through what they left.** Before I meet anyone, I learn them from their things: a gate latched twice, a jar labelled in two hands, a pebble painted by a child, a note half burnt. Each find is a clue in a puzzle and a piece of who they were.
+- **Uncertain, then won over.** The mind doubts ("Someone lived here. Where did they go." "This is not safe."). Each solved puzzle answers a little and opens a little more of the world; the doubts thin as the place wins me over.
+- **A good puzzle here:** uses what I have observed, can be solved two or three ways, fails softly and teaches, needs a thought not a tap, and ends with a small wonder (the world responds).

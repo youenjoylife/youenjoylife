@@ -13,7 +13,7 @@ import { Builder, M, box, cyl, ball, shade2, vary, painted, paintMat, made, INK,
 import { tree, pine, cairn, quad, handMark, stoneC } from '../world3d/world/props.js';
 import { makeFire } from '../world3d/world/fire.js';
 import { glowSlot } from '../world3d/core/feedback.js';
-import { place, item, recipe, area, AREAS, world, api, G, say, choose, jump, INSTANT, teach, journalBusy } from './engine.js';
+import { place, item, recipe, area, AREAS, world, api, G, say, choose, jump, INSTANT, teach, journalBusy, aimAt } from './engine.js';
 import { ghost } from './ghosts.js';
 
 const Y = hgt, P = Math.PI;
@@ -33,7 +33,7 @@ const CARVE = { x: 1.15, z: 36.6 };
 const FW = frameAt(-1.3, 41.4, CARVE.x + 1.3, CARVE.z - 41.4);                   /* the wood: toward the carved tree */
 const FC = frameAt(5.0, 26.7, -0.42, -0.91);                                      /* the cairn, the valley beyond */
 const FP = frameAt(pathX(19.8) - 1.0, 20.6, 0.85, -0.5);                          /* the lone pine, the wooded hill behind */
-const FS = frameAt(pathX(17.6) + 1.6, 17.4, -0.9, -0.46);                         /* the seep, the valley at its back */
+const FS = frameAt(pathX(17.6) + 0.27, 16.72, -0.9, -0.46);                       /* the seep, the valley at its back (clear of the lone pine behind) */
 const FR = frameAt(pathX(7.5) + 0.5, 7.6, -0.1, -1);                               /* the bare rock, the trail north */
 const FG = frameAt(pathX(-4.6) + 0.45, -4.6, 0.04, -1);                            /* the hedge and its gate */
 const RING = { x: FX, z: FZ };
@@ -46,6 +46,9 @@ const BED = { x: FX + 1.14, z: FZ - 1.52 }, NAP = { x: FX - 3.6, z: FZ + 1.4 };
 const FD = frameAt(BED.x, BED.z, PEN.x - BED.x, PEN.z - BED.z);                  /* first light, by the ring */
 const FD2 = frameAt(NAP.x, NAP.z, PEN.x - NAP.x + 2, PEN.z - NAP.z);              /* first light, under the pines */
 
+/* the way I came: a point a few metres back toward the place before, where the way back is tapped */
+function backTo(F, G0) { const dx = G0.ox - F.ox, dz = G0.oz - F.oz, l = Math.hypot(dx, dz), d = Math.min(4.5, l * 0.6), x = F.ox + dx / l * d, z = F.oz + dz / l * d; return [x, Y(x, z) + 0.9, z]; }
+const facing = (p, a = 0.9) => Math.abs(aimAt(p).yaw) < a;
 /* where the world must stay clear, so nothing grows in front of a view */
 const VIEWS = [[FH, 6, 0.5], [FW, 16, 0.16], [FC, 30, 0.42], [FP, 14, 0.45], [FS, 40, 0.45], [FR, 26, 0.36], [FG, 18, 0.4], [FRG, 26, 0.42], [FK, 14, 0.5], [FN, 14, 0.5], [FD, 42, 0.26], [FD2, 42, 0.24]];
 const clearOf = (x, z, pad = 0.8) => !VIEWS.some(([F, far, w]) => { const dx = x - F.ox, dz = z - F.oz, f = dx * F.fx + dz * F.fz, r = dx * F.rx + dz * F.rz; return f > -1.2 && f < far && Math.abs(r) < Math.max(0, f) * w + pad + 0.6; });
@@ -112,7 +115,7 @@ function build() {
   scatter(40, 6, () => { const z = rr(-150, 100); return [pathX(z) + rr(46, 120), z]; }, () => true).forEach(([x, z], i) => i % 2 ? pine(x, z, rr(1.2, 1.8), { far: true, ...into('far') }) : tree(x, z, rr(1.3, 2), { far: true, ...into('far') }));
   scatter(22, 6, () => [rr(-60, 70), rr(64, 120)], () => true).forEach(([x, z], i) => i % 2 ? pine(x, z, rr(1.2, 1.8), { far: true, ...into('far') }) : tree(x, z, rr(1.3, 2), { far: true, ...into('far') }));
 
-  buildHollow(); buildWood(); buildRidge(); buildHedge(); buildRing(); buildPen();
+  buildHollow(); buildWood(); buildRidge(); buildHedge(); buildRing(); buildPen(); buildAround();
   ['far', 'woods', 'east', 'hollow', 'wood', 'ridge', 'hedge', 'ring', 'pen'].forEach(n => bake(n, n != 'far'));
   buildBirds();
   world.update.push(update);
@@ -146,11 +149,19 @@ function buildHollow() {
   A.drift = thing('hollow', b => { [[0, 0.22, 0, 0.5, 0.36, 0.5], [0.25, 0.16, 0.3, 0.38, 0.27, 0.36], [-0.2, 0.14, -0.25, 0.4, 0.25, 0.4]].forEach(([x, yy, z, a, h, c]) => b.add(ball(1, 1), M(x, yy, z, 0, rnd() * 6, 0, a, h, c), vary('#7e5c38', 0.12), { round: true })); },
     [DRIFT[0], Y(DRIFT[0], DRIFT[2]), DRIFT[2]]);
   /* the dark round my eyes, open where the light leaks in and, a little, where the bird is */
-  darkShell = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), new THREE.ShaderMaterial({ uniforms: { uA: { value: 1 }, uH1: { value: new THREE.Vector3(0, 0, -1) }, uH2: { value: new THREE.Vector3(-1, 0, 0) }, uT: U.uTime },
+  darkShell = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), new THREE.ShaderMaterial({ uniforms: { uA: { value: 1 }, uH1: { value: new THREE.Vector3(0, 0, -1) }, uH2: { value: new THREE.Vector3(-1, 0, 0) }, uH3: { value: new THREE.Vector3(0, 0, 1) }, uT: U.uTime },
     transparent: true, depthTest: false, depthWrite: false, side: THREE.BackSide,
     vertexShader: `varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    fragmentShader: `varying vec3 vD;uniform vec3 uH1,uH2;uniform float uA,uT;void main(){vec3 d=normalize(vD);float h1=smoothstep(.93,.995,dot(d,uH1))*(.85+.15*sin(uT*1.3)),h2=smoothstep(.96,.998,dot(d,uH2));
-      float a=uA*(.95-.82*h1-.4*h2);gl_FragColor=vec4(.03,.024,.018,clamp(a,0.,1.));}` }));
+    fragmentShader: `varying vec3 vD;uniform vec3 uH1,uH2,uH3;uniform float uA,uT;void main(){vec3 d=normalize(vD);float h1=smoothstep(.93,.995,dot(d,uH1))*(.85+.15*sin(uT*1.3)),h2=smoothstep(.96,.998,dot(d,uH2)),h3=smoothstep(.975,.998,dot(d,uH3));
+      float a=uA*(.44-.36*h1-.2*h2-.22*h3);gl_FragColor=vec4(.03,.024,.018,clamp(a,0.,1.));}` }));
+  /* behind me the root plate, a snail shell held in it and a chink of light above; at my side a spider's web */
+  S.add(ball(1, 1), M(RP.x + 0.25, y + 0.95, RP.z - 0.42, 0.3, 0.4, 0, 0.06, 0.05, 0.06), vary('#efe6d6', 0.04), { round: true });
+  S.add(ball(1, 1), M(RP.x + 0.31, y + 0.97, RP.z - 0.45, 0.3, 0.4, 0, 0.025, 0.035, 0.025), vary('#c9b89a', 0.04), { round: true });
+  { const c = [WAKE.x + 0.66, y + 0.62, WAKE.z - 0.05], silk = vary('#f2eee6', 0.02);
+    for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283; seg(S, c, [c[0], c[1] + Math.sin(a) * 0.26, c[2] + Math.cos(a) * 0.26], 0.004, 0.004, silk); }
+    for (const r of [0.08, 0.15, 0.22]) S.add(new THREE.TorusGeometry(r, 0.003, 3, 8), M(c[0], c[1], c[2], 0, P / 2, 0), silk); }
+  for (let i = 0; i < 9; i++) { const z = WAKE.z + rr(-0.9, 0.9), x = WAKE.x + rr(0.68, 0.8), q = [x + 0.25, y + rr(0.9, 1.3), z + rr(-0.2, 0.2)];
+    seg(S, [x, y - 0.05, z], q, 0.03, 0.02, root); if (i % 2) S.add(ball(1, 1), M(q[0] - 0.1, q[1] - rr(0.2, 0.6), q[2], rr(-0.4, 0.4), rnd() * 6, 1.2, rr(0.14, 0.2), 0.05, rr(0.14, 0.2)), leafD, { round: true }); }
   darkShell.renderOrder = 998; darkShell.frustumCulled = false; darkShell.scale.setScalar(0.5); AREAS.hollow.add(darkShell);
   GL.leak = glowSlot(1, 0.92, 0.7);
 }
@@ -345,6 +356,22 @@ function buildPen() {
   const goat = (c, c2, s) => { const g = quad({ len: 0.95 * s, tall: 0.42 * s, girth: 0.2 * s, neck: 0.27 * s, col: v => new THREE.Color(Math.sin(v.x * 9 + v.z * 7 + s * 30) > 0.35 ? c2 : c), legc: vary(c2, 0.05), nose: vary('#e8dccb', 0.04), ear: 0.13 * s, earOut: 1.25, horn: 0.17 * s, beard: s > 0.9 }); g.scale.setScalar(1.6); AREAS.pen.add(g); return g; };
   [[goat('#e9dfcc', '#8a6a4a', 1), -2.6, 9.5, 1.9], [goat('#6a5040', '#3a2c26', 0.92), 1.9, 11.8, -0.6], [goat('#f1e9da', '#c9b08a', 0.62), -0.4, 13.4, 2.6]].forEach(([g, dx, dz, h]) => { g.position.set(PEN.x + dx, Y(PEN.x + dx, PEN.z + dz), PEN.z + dz); g.rotation.y = h; goats.push(g); });
 }
+/* ---- round about each standpoint, to the sides and behind: things worth turning for */
+const STUMP = FW.at(2.3, 0.4), POST = FC.at(-3.0, -0.6), ANTS = FP.at(2.4, 0.3), TROUGH = FS.at(2.2, -0.8), FEATHER = FR.at(1.5, -0.2), WHEEL = FG.at(-3.0, 0.4), RAKE = FRG.at(-2.8, 0.6);
+function buildAround() {
+  { const S = B('wood').s, [x, y, z] = STUMP; S.add(cyl(0.3, 0.36, 0.42, 9), M(x, y + 0.19, z), shade2('#4a3628', '#6e5440', y, y + 0.4)); S.add(cyl(0.29, 0.29, 0.02, 9), M(x, y + 0.41, z), vary('#c9ae84', 0.05));
+    for (let i = 0; i < 3; i++) S.add(cyl(0.2 - i * 0.06, 0.2 - i * 0.06, 0.006, 9), M(x, y + 0.425, z), vary('#9a7a56', 0.05)); }
+  { const S = B('ridge').s, [x, y, z] = POST; S.add(box(0.13, 1.2, 0.13), M(x, y + 0.55, z, 0.06, 0.5, 0.04), shade2('#7a7068', '#b8ae9e', y, y + 1.2), { round: true });
+    S.add(new THREE.TorusGeometry(0.09, 0.008, 4, 10), M(x + 0.02, y + 0.85, z, P / 2, 0, 0.2), vary('#8a4a2a', 0.06)); S.add(cyl(0.006, 0.006, 0.7, 4), M(x + 0.3, y + 0.6, z, 0, 0, 1.1), vary('#8a4a2a', 0.06)); }
+  { const S = B('ridge').s, [x, y, z] = ANTS; S.add(new THREE.ConeGeometry(0.42, 0.45, 9), M(x, y + 0.2, z), vary('#8a6a46', 0.12)); }
+  { const S = B('ridge').s, [x, y, z] = TROUGH, r = Math.atan2(FS.fx, FS.fz); S.add(box(0.5, 0.3, 1.6), M(x, y + 0.1, z, 0, r, 0), shade2('#4e3a2c', '#7a6048', y - 0.05, y + 0.25), { round: true });
+    S.add(box(0.36, 0.02, 1.4), M(x, y + 0.24, z, 0, r, 0), vary('#6f8a8e', 0.04)); for (let i = 0; i < 5; i++) S.add(ball(1, 1), M(x + rr(-0.2, 0.2), y + 0.26, z + rr(-0.6, 0.6), 0, 0, 0, 0.07, 0.04, 0.07), vary('#6f8a4e', 0.1), { round: true }); }
+  { const S = B('ridge').s, [x, y, z] = FEATHER; S.add(ball(1, 1), M(x, y + 0.03, z, 0, 0.7, 0, 0.045, 0.01, 0.16), v => new THREE.Color(Math.sin(v.z * 120) > 0 ? '#8a6a4a' : '#e8dcc4'), { round: true }); }
+  { const S = B('hedge').s, [x, y, z] = WHEEL, ry = FG.face(); S.add(new THREE.TorusGeometry(0.5, 0.035, 5, 18), M(x, y + 0.08, z, P / 2 - 0.12, 0, 0), vary('#7a4a2e', 0.1));
+    S.add(cyl(0.09, 0.09, 0.14, 8), M(x, y + 0.1, z), vary('#5a4434', 0.06)); for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283; S.add(cyl(0.015, 0.02, 0.44, 4), M(x + Math.cos(a) * 0.24, y + 0.09, z + Math.sin(a) * 0.24, P / 2, -a + P / 2, 0), vary('#8a735a', 0.08)); } }
+  { const S = B('ring').s, [x, y, z] = RAKE; S.add(cyl(0.02, 0.022, 1.7, 5), M(x, y + 0.04, z, P / 2, 0.4, 0), vary('#a08a66', 0.06)); const ex = x + Math.sin(0.4) * 0.85, ez = z + Math.cos(0.4) * 0.85;
+    S.add(box(0.5, 0.05, 0.06), M(ex, y + 0.05, ez, 0, 0.4, 0), vary('#8a735a', 0.06)); for (let i = 0; i < 6; i++) S.add(box(0.02, 0.1, 0.02), M(ex + Math.cos(0.4) * (i - 2.5) * 0.08, y + 0.1, ez - Math.sin(0.4) * (i - 2.5) * 0.08, 0.9, 0.4, 0), vary('#7a6248', 0.06)); }
+}
 /* ---- a few birds that cross the sky by day: small dark strokes that beat their wings */
 let birds;
 function buildBirds() {
@@ -387,6 +414,11 @@ function buildGhosts() {
   /* at night, round the fire: for a breath every log has someone on it */
   EG.circle = [0, 3, 4, 5].map((i, n) => { const [x, z] = LOGS[i]; const ks = [{ robe: ['#4f5a62', '#8796a0'], hair: '#8a8a86' }, { robe: ['#4a3550', '#8a6a8a'], hair: '#3a2c30', shawl: '#eadfc8' }, { robe: ['#4C6A33', '#9aa65a'], hair: '#C98A2B', hairStyle: 'long' }, { robe: ['#7a4a30', '#b98a62'], hair: '#4a3628', hat: 'scarf' }];
     return ghost({ id: 'circle' + n, max: 0.42, secs: 12, y: gy, k: ks[n], path(u, g) { g.x = x; g.z = z; g.ry = Math.atan2(FX - x, FZ - z); g.drop = SIT; g.lean = 0.12 + 0.04 * Math.sin(u * 12 + n); } }); });
+  /* on the ridge behind me, the way I came: someone walks by with an armful of dry grass */
+  { EG.carry = ghost({ id: 'carry', max: 0.5, secs: 10, y: gy, k: { robe: ['#6a5040', '#a08262'], hair: '#3a2c26', hat: 'scarf', hatc: '#5f7058' },
+      prop: b => { for (let i = 0; i < 9; i++) b.add(cyl(0.006, 0.01, 0.7, 3), M(rr(-0.06, 0.06), 0, rr(-0.06, 0.06), P / 2 + rr(-0.3, 0.3), rr(-0.3, 0.3), 0), vary('#dccb92', 0.08)); },
+      path(u, g) { const a = FP.at(-4, -4.5), b = FP.at(4.5, -5.5); g.x = a[0] + (b[0] - a[0]) * u; g.z = a[2] + (b[2] - a[2]) * u; g.ry = Math.atan2(b[0] - a[0], b[2] - a[2]); g.lean = 0.04; g.drop = RM ? 0 : Math.abs(Math.sin(u * 28)) * 0.02;
+        g.px = g.x - Math.cos(g.ry) * 0.28; g.pz = g.z + Math.sin(g.ry) * 0.28; g.py = Y(g.x, g.z) + 1.1; } }); }
   /* in the wood: someone between the trunks, a bundle of sticks on one hip */
   { EG.sticks = ghost({ id: 'sticks', max: 0.5, secs: 10, y: gy, k: { robe: ['#3a2e28', '#6E5638'], hair: '#241a1c', skin: '#b08a66' },
       prop: b => { for (let i = 0; i < 6; i++) b.add(cyl(0.012, 0.016, 0.9, 4), M(rr(-0.05, 0.05), 0, rr(-0.05, 0.05), P / 2 + rr(-0.2, 0.2), rr(-0.2, 0.2), 0), vary('#7a5a3e', 0.15)); },
@@ -451,7 +483,7 @@ function update(dt, t) {
   const hollow = sc == 'hollow' && !f.a_out;
   anim.dark = anim.dark == null ? (hollow ? 1 : 0) : anim.dark + ((hollow ? 1 : 0) - anim.dark) * Math.min(1, dt * (hollow ? 3 : RM ? 2 : 0.6));
   darkShell.visible = anim.dark > 0.01; darkShell.material.uniforms.uA.value = anim.dark; darkShell.position.copy(camera.position);
-  if (darkShell.visible) { const cp = camera.position, du = darkShell.material.uniforms; du.uH1.value.set(BOUGH[0] - cp.x, BOUGH[1] + 0.55 - cp.y, BOUGH[2] - 0.45 - cp.z).normalize(); du.uH2.value.set(DRIFT[0] - cp.x, DRIFT[1] + 0.3 - cp.y, DRIFT[2] - cp.z).normalize(); }
+  if (darkShell.visible) { const cp = camera.position, du = darkShell.material.uniforms; du.uH1.value.set(BOUGH[0] - cp.x, BOUGH[1] + 0.55 - cp.y, BOUGH[2] - 0.45 - cp.z).normalize(); du.uH2.value.set(DRIFT[0] - cp.x, DRIFT[1] + 0.3 - cp.y, DRIFT[2] - cp.z).normalize(); du.uH3.value.set(WAKE.x + 0.2 - cp.x, Y(WAKE.x, WAKE.z) + 2.1 - cp.y, WAKE.z + 1.2 - cp.z).normalize(); }
   GL.leak(BOUGH[0] + 0.1, BOUGH[1] + 0.6, BOUGH[2] - 0.55, hollow && G.started ? (0.5 + 0.2 * Math.sin(t * 1.3)) * anim.dark : 0, 160);
   if (anim.bough) { anim.bough = Math.min(1, anim.bough + dt / (RM ? 0.3 : 1.1)); const k = 1 - Math.pow(1 - anim.bough, 2), h = A.bough.userData.home; A.bough.position.set(h.x + 0.6 * k, h.y - 0.25 * k, h.z - 1.4 * k); A.bough.rotation.set(0, 0.15 + 0.9 * k, -0.9 * k); if (anim.bough >= 1) anim.bough = 0; }
   else if (f.a_bough) { const h = A.bough.userData.home; A.bough.position.set(h.x + 0.6, h.y - 0.25, h.z - 1.4); A.bough.rotation.set(0, 1.05, -0.9); }
@@ -481,6 +513,7 @@ function update(dt, t) {
   /* the echoes, place by place */
   if (sc == 'wood') echo(EG.sticks, 6, 40, "Between the trunks someone walks with a bundle of sticks on one hip. I blink. Trunks.");
   if (sc == 'cairn') echo(EG.kid, 5, 26, "For a breath, someone small kneels at the cairn and sets a flat stone on top. Then only the cairn, and its gap.", !f.cairnFixed);
+  if (sc == 'pine') echo(EG.carry, 3, 24, "Behind me on the ridge, someone goes by with an armful of dry grass, from the pine's side. I turn full round, and the ridge is empty.", facing(FP.at(0, -5)));
   if (sc == 'seep') echo(EG.water, 5, 34, "Someone kneels at the water with a pail, and stands, and carries it up the slope. The water has not moved.");
   if (sc == 'hedge') echo(EG.gate, 5, 26, "Someone at the gate. They lift the latch, then the loop over the post, and walk through it as if it were open. Then nobody.", !f.a_gateOpen);
   if (sc == 'ring') echo(EG.sit, 5, 26, "Someone on the near log, leaning down to the flat stone as if it were a drawer. Then the log is empty.", !!f.laidS && !f.kit);
@@ -539,6 +572,10 @@ place({ id: 'hollow', areas: ['hollow', 'woods'], cam: FH.cam(0.5, 1.4, 0.48, 0.
       use: { set: 'a_bough', sfx: [['crumble_1', 0.2, 0.8], ['cloth_1', 0.2, 0.7, 0.2]], do: () => { anim.bough = 0.001; }, say: "I push at the dead branch. It is all dry leaves and no weight. It rolls away down the slope." } },
     drift: { p: [DRIFT[0], DRIFT[1] + 0.3, DRIFT[2]], r: 0.42, label: 'The bird, past the leaves.', obj: () => A.drift, puff: 'dust', show: f => !f.a_out,
       use: { set: 'a_dug', sfx: [['crumble_1', 0.2, 1.1], ['crumble_1', 0.16, 0.9, 0.35]], do: () => { anim.drift = 0.001; }, say: "I dig toward the bird with both hands. The leaves are loose and dry. Then air on my fingers." } },
+    plate: { p: [WAKE.x + 0.15, Y(WAKE.x, WAKE.z) + 1.0, WAKE.z + 1.1], r: 0.5, label: 'The wall of roots behind me.', puff: 'dust',
+      use: { set: 'l_plate', sfx: [['crumble_1', 0.08, 1.3]], say: ["Behind me the roots stand up like a wall, earth still packed between them. A white snail shell is held in it, empty.", "{note:the whole tree went over, and took its floor with it}"] } },
+    web: { p: [WAKE.x + 0.66, Y(WAKE.x, WAKE.z) + 0.62, WAKE.z - 0.05], r: 0.3, label: 'Roots at my side.', puff: 'pale',
+      use: { set: 'l_web', say: "Roots come down at my side like the bars of a cot. Between two of them a spider is mending her web after the rain." } },
     roof: { p: FH.at(-0.5, 1.5, 1.3), r: 0.4, label: 'The roof of roots.', puff: 'dust', show: f => !f.a_out,
       use: { sfx: [['crumble_1', 0.14, 0.7]], say: ["I push up. Cold earth sifts into my collar. Roots hold it.", "{note:not that way}"] } }
   },
@@ -557,6 +594,10 @@ place({ id: 'wood', areas: ['woods', 'wood', 'hollow'], cam: FW.cam(1.62, 5, 0.8
     shroom: { p: [SHROOM[0], SHROOM[1] + 0.1, SHROOM[2]], r: 0.45, label: 'Pale mushrooms.', puff: 'pale', use: { say: "Pale mushrooms in the leaf litter, a ring of them, perfect. I do not know them. I leave them where they are." } },
     moss: { p: [MOSS[0], Y(MOSS[0], MOSS[1]) + 1.0, MOSS[1]], r: 0.5, label: 'Moss on a trunk.', puff: 'petal',
       use: { set: 'a_sawMoss', say: ["Moss on this trunk, thick as a sleeve, from the roots to above my head. But only on the one side.", "Round the back the bark is bare and dry. I walk round it twice to be sure.", "{note:why only this side?}"] } },
+    fallen: { p: [WAKE.x - 0.1, Y(WAKE.x, WAKE.z) + 1.3, WAKE.z + 1.5], r: 0.9, label: 'The fallen tree.', puff: 'dust',
+      use: { set: 'l_fallen', say: ["The tree I slept under, lying on its side. From out here its roots are a wall of earth stood on edge.", "{note:I would not have found myself}"] } },
+    stump: { p: [STUMP[0], STUMP[1] + 0.4, STUMP[2]], r: 0.4, label: 'An old stump.', puff: 'dust',
+      use: { set: 'l_stump', sfx: [['wood_knock_1', 0.08, 0.8]], say: ["A stump, cut flat, a long time ago. Saw marks, not an axe.", "{note:somebody cut wood here, and carried it somewhere}"] } },
     shafts: { p: FW.at(0.4, 7.5, 2.6), r: 0.7, label: 'Light through the leaves.', use: { say: "The light comes down in slabs between the trunks. Seeds turn in it, slowly, as if the air were water." } }
   },
   puzzles: [{ id: 'w_where', quiet: true, need: 'find out where I am', why: 'I do not know these woods, or how I came to be in them', solved: f => f.hand, nudge: ['carve'], clue: "{note:something here was made by a hand}", answer: "The mark on the tree. Touch it." }],
@@ -579,12 +620,14 @@ place({ id: 'cairn', areas: ['ridge', 'east'], cam: FC.cam(1.5, 3.1, 0.12), mood
       use: { sfx: [['arc_stone_1', 0.1, 1.2]], say: "Round as an egg. It would roll off anything." } },
     cairnS: { p: [KID[0], KID[1] + 0.25, KID[2]], r: 0.28, label: 'The little cairn.', show: f => !!f.cairnFixed,
       use: { sfx: [['arc_stone_2', 0.08, 1.4]], say: "Small stones, stacked by small hands. Somebody small comes here, or came." } },
+    post: { p: [POST[0], POST[1] + 0.8, POST[2]], r: 0.4, label: 'A post, on its own.', puff: 'dust',
+      use: { set: 'l_post', say: ["A fence post on its own in the grass, grey and split. A twist of rusted wire still holds to it.", "{note:no fence. just the post, keeping its place}"] } },
     valley: { p: VALLEY, r: 3, label: 'The valley.', use: { say: ["The land falls away west into a long valley. Mist lies in the bottom of it.", "No roofs down there either."] } }
   },
   puzzles: [{ id: 'cairnFixed', need: 'put the top stone back', why: 'someone small stacked this, and it mattered to them', solved: f => f.a_flatTop || f.a_pebTop,
     nudge: f => f.stoneUp || f.a_pebUp ? ['top'] : ['stone', 'peb'], clue: "{note:which of these would stay where it is put?}", answer: "Flat ones low, small ones high.",
     done: f => ({ do: dropStones, say: [f.a_pebTop ? "The orange pebble on top. It is not how stones go. It is how someone small would have it." : "It sits, and it does not rock.", "Someone small built this. There is nobody here to show it to."] }) }],
-  exits: [{ id: 'ridge', to: 'pine', p: FC.at(1.6, 7, 1.2), dir: 'right', label: 'Along the ridge', show: f => f.cairnFixed }, { id: 'back', to: 'wood', p: FC.at(1.4, 1.2, 0.2), dir: 'down', label: 'Back into the wood' }]
+  exits: [{ id: 'ridge', to: 'pine', p: FC.at(1.6, 7, 1.2), dir: 'right', label: 'Along the ridge', show: f => f.cairnFixed }, { id: 'back', to: 'wood', p: backTo(FC, FW), dir: 'down', label: 'Back into the wood' }]
 });
 function topWith(n) { return n == 'the small stone' ? { take: n, set: 'a_flatTop', sfx: [['arc_stone_2', 0.2, 1.1]] } : { take: n, set: 'a_pebTop', sfx: [['arc_stone_2', 0.16, 1.5]] }; }
 /* ---- 4. the lone pine: something dry after rain */
@@ -596,11 +639,13 @@ place({ id: 'pine', areas: ['ridge', 'east'], cam: FP.cam(1.55, 4.0, 0.45), mood
       use: { give: 'the dry grass', set: 'a_dryGrass', sfx: [['cloth_1', 0.3]], say: "In the lee of the pine the ground is dry, and so is last year's grass. It snaps instead of bending." } },
     bnest: { p: [BUSH[0] + 0.05, BUSH[1] + 0.95, BUSH[2] - 0.05], r: 0.25, label: 'The fork of the bush.', obj: () => A.bnest, puff: 'petal', show: f => !f.a_dryGrass && !f.a_oldNest,
       use: { give: 'the old nest', set: 'a_oldNest', sfx: [['cloth_1', 0.24, 1.2]], say: ["In the fork of the bush, last year's nest. Grass and moss and down, woven tight, dry as paper.", "{note:somebody already did the hardest part}"] } },
+    ants: { p: [ANTS[0], ANTS[1] + 0.35, ANTS[2]], r: 0.45, label: 'An ant hill.', puff: 'dust',
+      use: { set: 'l_ants', say: "A heap of pine needles as high as my knee, busy all over. Now the rain is done the ants are carrying their eggs up into the sun." } },
     pineT: { p: [PINE3[0], Y(PINE3[0], PINE3[1]) + 2.4, PINE3[1]], r: 0.8, label: 'The pine.', use: { say: "A pine alone on the ridge. Under its skirt the needles are brown and dry. The rain came in on the wind, and the tree took it." } }
   },
   puzzles: [{ id: 'tinderA', need: 'find something dry enough to catch', why: 'the sun is past the top of the sky. up here the night will be cold', solved: f => f.a_dryGrass || f.a_oldNest, nudge: ['under', 'bnest'],
     clue: "{note:where was I dry, when I woke?}", answer: "Under a pine's low boughs. Or somewhere a bird kept dry.", done: { say: "{note:dry on the outside. it wants a soft heart}" } }],
-  exits: [{ id: 'seep', to: 'seep', p: FP.at(-1.8, 3, 0.5), dir: 'left', label: 'Down to the wet ground', show: f => f.tinderA }, { id: 'back', to: 'cairn', p: FP.at(-0.4, 1.0, 0.1), dir: 'down', label: 'Back to the cairn' }]
+  exits: [{ id: 'seep', to: 'seep', p: FP.at(-1.8, 3, 0.5), dir: 'left', label: 'Down to the wet ground', show: f => f.tinderA }, { id: 'back', to: 'cairn', p: backTo(FP, FC), dir: 'down', label: 'Back to the cairn' }]
 });
 /* ---- 5. the seep: a soft heart for the tinder, and the deer's prints */
 place({ id: 'seep', areas: ['ridge', 'east'], cam: FS.cam(1.55, 3.4, 0.3), mood: 'ridge', waveAt: SEEP,
@@ -612,6 +657,8 @@ place({ id: 'seep', areas: ['ridge', 'east'], cam: FS.cam(1.55, 3.4, 0.3), mood:
     pool: { p: [SEEP[0], SEEP[1] + 0.05, SEEP[2]], r: 0.7, label: 'The water.', obj: () => A.pool, puff: 'pale', use: { sfx: [['b_trickle_1', 0.1]], say: "A seep, not a stream. The water comes up out of the hill and lies still, and the sky lies in it." } },
     prints: { p: [PRINTS[0], PRINTS[1] + 0.03, PRINTS[2]], r: 0.4, label: 'Marks in the mud.', puff: 'dust',
       use: f => f.rock ? { say: "Two toes, split like a heart. North, along the ridge." } : { set: 'rock', say: ["In the mud by the seep, prints. Two toes, split like a heart, pressed deepest at the tip.", "A deer, walking. The prints go north along the ridge."] } },
+    trough: { p: [TROUGH[0], TROUGH[1] + 0.3, TROUGH[2]], r: 0.6, label: 'A trough in the grass.', puff: 'pale',
+      use: { set: 'l_trough', sfx: [['wood_knock_1', 0.07, 0.7]], say: ["A trough hollowed out of one log, half sunk in the grass. Rainwater in it, and moss on the lip.", "{note:somebody watered animals here}"] } },
     wet: { p: [RINGWET[0], RINGWET[1] + 0.08, RINGWET[2]], r: 0.25, label: 'A flat stone by the water.', show: f => !!f.s_wet, obj: () => A.wet,
       use: { say: "A ring of wet on the flat stone, the size of a pail's foot. It is drying as I look." } }
   },
@@ -619,7 +666,7 @@ place({ id: 'seep', areas: ['ridge', 'east'], cam: FS.cam(1.55, 3.4, 0.3), mood:
     { id: 'nest', need: 'make a heart for the fire', why: 'it wants a soft heart, something that takes a spark', solved: f => f.nest, nudge: ['cattail'], quiet: false,
       clue: "{note:something soft and dry, inside something dry}", answer: "The cattail fluff, folded into the dry grass. Tap one held thing, then the other." },
     { id: 'tracks', when: f => f.nest, need: 'follow the deer trail', why: 'a deer goes where the going is easy', solved: f => f.rock, nudge: ['prints'], clue: "{note:something passed here, by the water}", answer: "The prints in the mud." }],
-  exits: [{ id: 'on', to: 'rock', p: FS.at(2.6, 3, 0.6), dir: 'right', label: 'Follow the prints', show: f => f.nest && f.rock }, { id: 'back', to: 'pine', p: FS.at(1.2, 1, 0.1), dir: 'down', label: 'Back to the pine' }]
+  exits: [{ id: 'on', to: 'rock', p: FS.at(2.6, 3, 0.6), dir: 'right', label: 'Follow the prints', show: f => f.nest && f.rock }, { id: 'back', to: 'pine', p: backTo(FS, FP), dir: 'down', label: 'Back to the pine' }]
 });
 /* ---- 6. the bare rock: where did she go on, where stone keeps no prints? */
 place({ id: 'rock', areas: ['ridge', 'east', 'hedge'], cam: FR.cam(1.6, 4.2, 0.2), mood: 'ridge', waveAt: TWIG,
@@ -628,13 +675,15 @@ place({ id: 'rock', areas: ['ridge', 'east', 'hedge'], cam: FR.cam(1.6, 4.2, 0.2
     rockT: { p: [ROCK[0], ROCK[1] + 0.08, ROCK[2]], r: 0.8, label: 'The bare rock.', puff: 'dust', show: f => !f.twig, use: { say: "Bare rock. It keeps nothing." } },
     twig: { p: TWIG, r: 0.3, label: 'The bush past the rock.', obj: () => A.twig, puff: 'petal', show: f => !f.twig && !f.a_snap,
       use: { set: 'a_snap', sfx: [['wood_knock_1', 0.1, 2.2]], say: "Past the rock, a twig snapped at the height of my knee. The break is pale, and still wet inside." } },
+    feather: { p: [FEATHER[0], FEATHER[1] + 0.05, FEATHER[2]], r: 0.3, label: 'A feather.', puff: 'petal',
+      use: { set: 'l_feather', say: "A feather in the grass, barred brown and pale. An owl's. I wave it, and it makes no sound at all." } },
     bent: { p: [BENT[0], BENT[1] + 0.06, BENT[2]], r: 0.45, label: 'The grass past the rock.', puff: 'petal', show: f => !f.twig && !f.a_bent,
       use: { set: 'a_bent', say: "Past the rock the grass lies down in a line, all one way, and is still getting up." } }
   },
   puzzles: [{ id: 'twig', need: 'find where she went on', why: 'stone keeps no tracks. something else might', solved: f => f.a_snap || f.a_bent, nudge: ['twig', 'bent'],
     clue: "{note:she went on. what did she touch on the way?}", answer: "A snapped twig past the rock. Grass still getting up.",
     done: { say: "She went this way, and not long ago.", do: () => { deerT = { ph: 'stand', t: 0 }; } } }],
-  exits: [{ id: 'on', to: 'hedge', p: FR.at(0.2, 8, 1.0), dir: 'up', label: 'After her', show: f => f.twig }, { id: 'back', to: 'seep', p: FR.at(-1.1, 1.2, 0.1), dir: 'down', label: 'Back to the seep' }]
+  exits: [{ id: 'on', to: 'hedge', p: FR.at(0.2, 8, 1.0), dir: 'up', label: 'After her', show: f => f.twig }, { id: 'back', to: 'seep', p: backTo(FR, FS), dir: 'down', label: 'Back to the seep' }]
 });
 /* ---- 7. a gate in a hedge of dead brush, latched twice */
 place({ id: 'hedge', areas: ['hedge', 'east', 'ring'], cam: FG.cam(1.6, 3.9, 0.5), mood: 'ridge', waveAt: GATEC,
@@ -646,12 +695,14 @@ place({ id: 'hedge', areas: ['hedge', 'east', 'ring'], cam: FG.cam(1.6, 3.9, 0.5
       use: { set: 'a_twineOff', sfx: [['cloth_1', 0.2, 1.3]], say: ["A loop of twine over the post, holding the gate to it. I lift it off.", "Pale hairs caught in the twist. Coarse. Not a deer's."] } },
     sag: { p: SAG, r: 0.4, label: 'Where the hedge sags.', puff: 'dust', show: f => !f.a_over && !f.a_gateOpen,
       use: { set: 'a_over', sfx: [['wood_knock_1', 0.14, 1.8], ['crumble_1', 0.14, 1, 0.3]], say: "Where the hedge sags I climb over. It cracks under me, and holds." } },
+    wheel: { p: [WHEEL[0], WHEEL[1] + 0.15, WHEEL[2]], r: 0.55, label: 'An old cart wheel.', puff: 'dust',
+      use: { set: 'l_wheel', sfx: [['wood_knock_1', 0.08, 0.9]], say: ["An old cart wheel lying in the grass, its rim rusted thin as lace. Grass grows up through the spokes.", "{note:there was a cart. there was a road for it, once}"] } },
     mg: { p: GATEC, r: 0.35, label: 'The gate.', obj: () => A.mg, puff: 'dust', show: f => !f.a_gateOpen, use: { sfx: [['wood_knock_1', 0.1, 0.9]], say: "I push the gate. It is shut, and it means it." } }
   },
   puzzles: [{ id: 'a_gateOpen', need: 'get through the hedge', why: 'her trail goes on into the meadow', solved: f => (f.a_latchUp && f.a_twineOff) || f.a_over, nudge: ['latch', 'twine', 'sag'],
     clue: "{note:a latch is not the only way to hold a gate shut}", answer: "The latch, and the loop over the post. Or over the hedge, where it sags.",
     done: f => ({ do: api => { anim.mg = 0.001; api.sfx('creak_2', 0.2, 1.1, 0.2); }, say: f.a_latchUp && f.a_twineOff ? ["Latched, and then tied. Somebody here was cleverer than one latch. Or something was.", "{note:latched twice. against what?}"] : "From this side the loop lifts off with one finger. I swing the gate open, and leave it open." }) }],
-  exits: [{ id: 'on', to: 'ring', p: FG.at(-0.5, 7, 0.9), dir: 'up', label: 'Into the meadow', show: f => f.a_gateOpen, o: { lift: 0.4 } }, { id: 'back', to: 'rock', p: FG.at(1.3, 1.1, 0.1), dir: 'down', label: 'Back to the rock' }]
+  exits: [{ id: 'on', to: 'ring', p: FG.at(-0.5, 7, 0.9), dir: 'up', label: 'Into the meadow', show: f => f.a_gateOpen, o: { lift: 0.4 } }, { id: 'back', to: 'rock', p: backTo(FG, FR), dir: 'down', label: 'Back to the rock' }]
 });
 /* ---- 8. the old fire pit, the sun going down behind it */
 const ringMood = f => f.gust ? 'dusk3' : f.kit ? 'dusk2' : f.laidS ? 'dusk' : 'late';
@@ -690,6 +741,8 @@ place({ id: 'ring', areas: ['ring', 'east', 'hedge'], cam: FRG.cam(1.8, 4.7, 0.0
     flag2: { p: [FLAG2[0], Y(FLAG2[0], FLAG2[1]) + 1.8, FLAG2[1]], r: 0.9, label: 'The pine with one side.', puff: 'petal',
       use: f => f.gust ? { set: 'a_windTree', sfx: [['blow_1', 0.14, 0.8]], say: ["A pine past the ring with every branch on one side. Bare toward the valley, streaming away from it.", "No tree grows like that by choice. One wind did this, for years, out of the valley. It is the wind that took my smoke."] }
         : { say: "A pine with all its branches on one side, like a flag on a pole." } },
+    rake: { p: [RAKE[0], RAKE[1] + 0.1, RAKE[2]], r: 0.6, label: 'A wooden rake.', puff: 'petal',
+      use: { set: 'l_rake', say: "A wooden rake lying in the grass, its teeth worn to stubs. Put down for a minute, by someone who never came back for it." } },
     logs: { p: [NEARLOG[0], Y(NEARLOG[0], NEARLOG[1]) + 0.3, NEARLOG[1]], r: 0.5, label: 'The near log.', puff: 'dust', use: { say: "A log worn smooth on top by sitting. Five of them round the ring, and a gap where a sixth was. The grass between them is short." } }
   },
   puzzles: [
@@ -703,7 +756,7 @@ place({ id: 'ring', areas: ['ring', 'east', 'hedge'], cam: FRG.cam(1.8, 4.7, 0.0
       clue: "{note:what does the wind lean on, all day, every day?}", answer: "The long grass by the ring. The pine with all its branches on one side.",
       done: { say: "{note:it comes out of the valley. then I kneel on that side, with my back to it}" } }],
   exits: [{ id: 'kneel', to: 'hearth', p: [UP.x, Y(UP.x, UP.z) + 0.9, UP.z], dir: 'up', label: 'Kneel with my back to the wind', show: f => f.a_windGrass || f.a_windTree, o: { lift: 0.6 } },
-    { id: 'back', to: 'hedge', p: FRG.at(1.3, 1.2, 0.1), dir: 'down', label: 'Back to the gate', show: f => !f.gust }]
+    { id: 'back', to: 'hedge', p: backTo(FRG, FG), dir: 'down', label: 'Back to the gate', show: f => !f.gust }]
 });
 function f0(o) { return o.visible ? o : null; }
 function A_RM() { return [FX + Math.cos(RMARKA) * 0.8, Y(FX, FZ) + 0.24, FZ + Math.sin(RMARKA) * 0.8]; }
@@ -723,6 +776,8 @@ place({ id: 'hearth', areas: ['ring', 'east'], cam: FK.cam(1.0, 2.6, 0.3, 0.78),
       use: { set: 'a_pine', do: () => { WD.pine.userData.fly = 0.0001; burn('pine'); }, say: ["Pale pine, split, sticky where the pitch beads out. It smells like a whole forest.", "It goes up all at once, bright and loud, spitting sparks. For a moment it is a big fire.", "Then it is a small one again. The pine is nearly gone already."] } },
     apple: { p: WOOD.apple, r: 0.2, label: 'The heavy dark round.', obj: () => WD.apple, puff: 'dust', show: f => !!f.woodsShown && !f.night && !f.a_apple,
       use: { set: 'a_apple', do: () => { WD.apple.userData.fly = 0.0001; burn('apple'); }, say: ["Old apple wood, heavy for its size. I knock it on a stone and it rings like a bell. Dry right through.", "It takes its time to catch. Then it just burns, low and steady, and keeps on burning."] } },
+    behind: { p: FK.at(0, -30, 4), r: 3, label: 'The valley behind me.', show: f => !f.night,
+      use: { set: 'l_valley', say: ["Behind me the valley, where the wind comes from. It is cold on my face when I turn to it.", "The sun sits on the far ridge, big and soft, and I can look straight at it."] } },
     dusk: { p: FK.at(0.6, 30, 2.5), r: 3, label: 'The dark, coming up.', show: f => !!f.a_apple && !f.night,
       use: { set: 'night', mood: ['night', 22], say: ["The valley fills with blue from the bottom up. The high ground holds the light longest, and then it lets it go.", "{note:night rises out of the valleys}"] } }
   },
@@ -732,7 +787,7 @@ place({ id: 'hearth', areas: ['ring', 'east'], cam: FK.cam(1.0, 2.6, 0.3, 0.78),
       clue: "{note:which one will still be burning when it is dark?}", answer: "The heavy one that rings.",
       done: f => ({ say: f.a_punky && f.a_pine ? "Three pieces, three fires. One sulked, one shouted, one stays." : "The heavy one holds. {note:the other two are still by the ring. I could try them}" }) },
     { id: 'p_dusk', when: f => !!f.a_apple, need: 'watch the night come', why: 'the sun is on the far ridge', solved: f => f.night, nudge: ['dusk'], answer: "Look up, past the fire, at the dark coming up.", quiet: true }],
-  exits: [{ id: 'sit', to: 'night', p: [SEAT.x, Y(SEAT.x, SEAT.z) + 0.6, SEAT.z], dir: 'down', label: 'Sit where the smoke is not going', show: f => !!f.night }]
+  exits: [{ id: 'sit', to: 'night', p: FK.at(-0.9, 1.7, 0.35), dir: 'down', label: 'Sit where the smoke is not going', show: f => !!f.night }]
 });
 /* ---- 10. the night by the fire: what it gets for the night, the fox, where I sleep */
 const NIGHT = { at: 0 };
@@ -756,6 +811,8 @@ place({ id: 'night', areas: ['ring', 'east'], cam: FN.cam(0.95, 2.6, 0.2), mood:
   update(dt, t, api) { flowNight(api, false); },
   things: {
     fire: { p: [FX, Y(FX, FZ) + 0.35, FZ], r: 0.5, label: 'The fire.', use: f => ({ say: f.smoky ? "Smoke crawls out of the ring, low along the ground." : f.out_ ? "Tall and loud. It will not last the night, but it is a good fire now." : "Low and steady. The apple wood keeps its word." }) },
+    stars: { p: FN.at(0, -20, 12), r: 4, label: 'The dark behind me.',
+      use: { set: 'l_stars', say: ["Behind me the dark is full. More stars than I have ever seen, or than I remember.", "{note:the fire makes the night look darker than it is}"] } },
     edge: { p: FN.at(1.8, 8, 0.4), r: 1.2, label: 'Past the edge of the light.', show: f => !!f.bread && !f.foxSeen, use: { say: "Something is moving, out past the edge of the light. If I keep still, it might come closer." } },
     foxT: { p: [F1[0], F1[1] + 0.3, F1[2]], r: 0.4, label: 'The fox.', show: f => !!f.foxDone && !f.bedDone, use: { say: "She has the firelight in her eyes. She does not blink first." } }
   },
@@ -790,6 +847,8 @@ place({ id: 'dawn', areas: ['ring', 'east', 'pen', 'hedge'], cam: f => f.sleptPi
         () => api.after(INSTANT ? 0.3 : 3, () => api.run({ set: 'quiet', do: a => { if (a.f.banked || a.f.smoky) a.set('relit'); a.sfx('fire_catch_1', 0.2, 1.2, 0.6); },
           say: [api.f.out_ ? "My own ring is cold. I would have to start again from nothing. My hands know how now." : api.f.smoky ? "I pull the rotten wood off my ring. Under it, a few coals. I give them pine, and the fire comes back." : "I feed my coals a little apple wood. The fire comes back, as if it had only been resting.",
             "For a while the loud thoughts are quiet. I did not make them stop.", () => api.after(INSTANT ? 0.3 : 5, () => api.card('The woods and the ridge', 'Chapter one ends here, at first light. Somebody else\'s smoke, far down the ridge. Nobody comes. Not yet.'))] }))] }) },
+    mist: { p: f => (f.sleptPines ? FD2 : FD).at(0, -30, 3), r: 3, label: 'The valley, behind me.',
+      use: { set: 'l_mist', say: "Behind me the valley is full of mist to the brim, and the sun is coming up out of it, slow and red." } },
     ringD: { p: [FX, Y(FX, FZ) + 0.15, FZ], r: 0.5, label: 'The ring.', use: f => ({ say: f.out_ ? "Grey to the bottom. Cold." : f.smoky ? "Still smoking, low and sour." : "Under the grey, the coals are still breathing." }) },
     bootsT: { p: [FX - 1.05, Y(FX, FZ) + 0.15, FZ + 0.95], r: 0.3, label: 'My boots.', show: f => !!f.bootsOff && !f.booted, use: { say: "Side by side, empty, stiff with yesterday." } }
   },

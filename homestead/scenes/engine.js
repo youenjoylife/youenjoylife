@@ -1,6 +1,8 @@
-/* engine: place to place. One framed view per place, from a fixed eye that breathes and lets me look round a few
-   degrees (drag, tilt the phone, or move the mouse). Things in the view glow a little under the finger or the pointer;
-   a tap looks or uses. Exits wait at the edges; a tap there glides the eye on to the next place. The painted world,
+/* engine: place to place. Each place is a standpoint: I never walk, but I can turn my head all the way round and look
+   up and down (drag, tilt the phone, the arrow keys, or the mouse at the edges of the screen), eased, with a little
+   inertia. Things in the view glow a little under the finger or the pointer;
+   a tap looks or uses (a drag never taps). The ways on are marks on things in the world (a path, a gap, the way back),
+   which I may have to turn to find; an arrow at the screen's edge says which way. A tap on one glides the eye on. The painted world,
    the sky, the grass, the fire and the motes are the 3D game's own (homestead/world3d), imported as they are.
    A chapter is a list of places (scene()), each with its things, its exits and its puzzles; chapter 2 adds more places
    the same way. Address flags: ?instant (tests: lines and glides at once), ?speed=N, ?nosave, ?rm, ?q=0..3, ?at=place. */
@@ -20,7 +22,7 @@ export const INSTANT = QS.has('instant');
 export const SPEED = Math.max(0.25, Math.min(8, +QS.get('speed') || 1));
 const NOSAVE = QS.has('nosave'), KEY = 'homestead.scenes.v1';
 export const PLACES = {}, ITEMS = {}, RECIPES = [], ORDER = [];
-export const G = { t: 0, scene: null, glide: null, idle: 0, busy: false, choice: null, ended: false, started: false, timers: [], hover: null, sel: -1, moodName: null, look: { x: 0, y: 0, tx: 0, ty: 0, dx: 0, dy: 0 }, nudge: { ids: [], t: 0 }, wave: { t: 99, x: 0, z: 0 }, card: false };
+export const G = { t: 0, scene: null, glide: null, idle: 0, busy: false, choice: null, ended: false, started: false, timers: [], hover: null, sel: -1, moodName: null, look: { y: 0, p: 0, ty: 0, tp: 0, vy: 0, vp: 0, tx: 0, tt: 0, ex: 0, ey: 0, kx: 0, ky: 0 }, nudge: { ids: [], t: 0 }, wave: { t: 99, x: 0, z: 0 }, card: false };
 const fresh = () => ({ scene: null, f: {}, held: [], hint: {}, seen: {}, ch: 1 });
 export let S = fresh();
 function save() { if (NOSAVE) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -45,6 +47,11 @@ function frameOf(p) { const c = p.cam, d = new THREE.Vector3(c.look[0] - c.pos[0
 function camFor(p) { const c = p.cam; return typeof c == 'function' ? c(S.f) : c; }
 function frameNow(p) { const c = camFor(p); return frameOf({ cam: c }); }
 let zoom = 1;
+const PMIN = -35 * Math.PI / 180, PMAX = 30 * Math.PI / 180;
+function lookHome() { const L = G.look; L.y = L.p = L.ty = L.tp = L.vy = L.vp = 0; }
+/* how far to turn (yaw, pitch) to face a point, from where I look now */
+export function aimAt(p) { const d = v3a.set(p[0] - camera.position.x, p[1] - camera.position.y, p[2] - camera.position.z); return { yaw: wrap(Math.atan2(-d.x, -d.z) - camera.rotation.y), pitch: Math.asin(d.y / d.length()) - camera.rotation.x }; }
+const v3a = new THREE.Vector3();
 function placeEye(dt, t) {
   const L = G.look, g = G.glide;
   let pos, yaw, pitch;
@@ -54,12 +61,18 @@ function placeEye(dt, t) {
     $('veil').style.opacity = RM ? (k < 0.5 ? k * 2 : (1 - k) * 2).toFixed(2) : (Math.sin(k * Math.PI) * (g.dim || 0.22)).toFixed(3);
     if (g.t >= 1) { G.glide = null; $('veil').style.opacity = ''; g.done(); } }
   else { const fr = G.frame; pos = fr.pos.clone(); yaw = fr.yaw; pitch = fr.pitch; zoom += (fr.zoom - zoom) * Math.min(1, dt * 1.5); }
-  /* look round a little: the pointer, a drag or the tilt of the phone; then a slow breath and drift */
-  L.x += (clamp(L.tx + L.dx, -0.11, 0.11) - L.x) * Math.min(1, dt * 3); L.y += (clamp(L.ty + L.dy, -0.07, 0.07) - L.y) * Math.min(1, dt * 3);
-  if (!G.dragging) { L.dx *= 1 - Math.min(1, dt * 0.08); L.dy *= 1 - Math.min(1, dt * 0.08); }
+  /* look round: all the way round, and up and down (a drag, the keys, the mouse at the edges, the tilt of the phone);
+     the eye eases after where I want to look, and a flick keeps turning a little (not with reduced motion) */
+  if (!g) {
+    if (!G.dragging) { L.ty += L.vy * dt; L.tp += L.vp * dt; const k = Math.exp(-dt * 4.5); L.vy *= k; L.vp *= k; if (Math.abs(L.vy) < 0.002) L.vy = 0; if (Math.abs(L.vp) < 0.002) L.vp = 0; }
+    L.ty += (L.ex + L.kx) * dt; L.tp += (L.ey + L.ky) * dt;
+    L.tp = clamp(L.tp, PMIN - pitch, PMAX - pitch);
+    const e = Math.min(1, dt * (RM ? 14 : 7)); L.y += (L.ty - L.y) * e; L.p += (L.tp - L.p) * e;
+    yaw += L.y + L.tx; pitch = clamp(pitch + L.p + L.tt, PMIN, PMAX);
+  }
   const br = RM ? 0 : 1;
   pos.y += br * 0.012 * Math.sin(t * 1.35); pos.x += br * 0.01 * Math.sin(t * 0.21); pos.z += br * 0.008 * Math.sin(t * 0.17 + 1);
-  yaw += -L.x + br * 0.006 * Math.sin(t * 0.13); pitch += -L.y + br * 0.004 * Math.sin(t * 0.19 + 2);
+  yaw += br * 0.006 * Math.sin(t * 0.13); pitch += br * 0.004 * Math.sin(t * 0.19 + 2);
   camera.position.copy(pos); camera.rotation.set(pitch, yaw, 0, 'YXZ');
   const f = Q.fov() / zoom; if (Math.abs(camera.fov - f) > 0.01) { camera.fov = f; camera.updateProjectionMatrix(); }
 }
@@ -171,7 +184,7 @@ export function hint() {
   if (k == 2 && z.clue) say(z.clue); else if (k >= 3 && z.answer) say(z.answer); else if (k == 1) say("{note:look again, slowly}");
   $('hint').classList.add('on'); setTimeout(() => $('hint').classList.remove('on'), 600); save();
 }
-function nudgeExits() { document.querySelectorAll('.exit.on').forEach(e => e.animate([{ transform: e.style.transform + ' scale(1)' }, { transform: e.style.transform + ' scale(1.25)' }, { transform: e.style.transform + ' scale(1)' }], { duration: 900 })); }
+function nudgeExits() { document.querySelectorAll('.exit.on, .ehint.on').forEach(e => e.animate([{ transform: e.style.transform + ' scale(1)' }, { transform: e.style.transform + ' scale(1.25)' }, { transform: e.style.transform + ' scale(1)' }], { duration: 900 })); }
 
 /* ---- a choice: never more than three */
 export function choose(p) {
@@ -186,7 +199,7 @@ export function choose(p) {
 export function go(id, o = {}) {
   const to = PLACES[id]; if (!to || G.glide) return; const from = G.scene; G.sel = -1; drawStrip(); hideLabel();
   const b = frameNow(to), a = G.frame ? { pos: camera.position.clone(), yaw: camera.rotation.y, pitch: camera.rotation.x, zoom } : b;
-  enterScene(id, true);
+  enterScene(id, true); lookHome();
   const d = a.pos.distanceTo(b.pos), secs = INSTANT ? 0.25 : RM ? 0.8 : clamp(1.6 + d * 0.06, 1.8, 3.4);
   G.glide = { a, b, t: 0, secs: o.secs || secs, lift: o.lift != null ? o.lift : Math.min(0.5, d * 0.03), dim: o.dim, done: () => arrived(id, from) };
   SND.sfx('step_grass_' + (1 + (Math.random() * 4 | 0)), 0.07, 1); SND.sfx('step_grass_' + (1 + (Math.random() * 4 | 0)), 0.06, 1, 0.45);
@@ -211,7 +224,7 @@ export function veil(fn, text, secs = 3) {
   setTimeout(() => { fn && fn(); setTimeout(() => { el.classList.remove('on'); G.veiled = false; }, INSTANT ? 50 : 600); }, INSTANT ? 120 : (RM ? 900 : 1100) + secs * 1000);
 }
 /* jump straight to a place, with no glide (a saved walk, a night passing) */
-export function jump(id) { enterScene(id, false); G.frame = frameNow(PLACES[id]); arrived(id, null); }
+export function jump(id) { enterScene(id, false); lookHome(); G.frame = frameNow(PLACES[id]); arrived(id, null); }
 export function reframe() { if (G.scene) G.frame = frameNow(PLACES[G.scene]); }
 
 /* ---- the card at the end of the chapter */
@@ -231,7 +244,7 @@ function pick(x, y, slack = 1) {
 function showLabel(th, x, y) { const el = $('label'); if (!th || !th.label) { el.classList.remove('on'); return; } el.textContent = val(th.label, S.f); el.style.left = clamp(x, 70, size.w - 70) + 'px'; el.style.top = Math.max(40, y) + 'px'; el.classList.add('on'); }
 function hideLabel() { $('label').classList.remove('on'); G.hover = null; }
 function useThing(th) {
-  if (!th) return; activity(); G.hover = th; G.hoverT = 0.8;
+  if (!th) return; activity(); G.hover = th; G.hoverT = 0.8; G.taps = (G.taps || 0) + 1;
   const o = th.obj && th.obj(); if (o) o.userData.press = 1;
   if (th.puff) puff(th.at[0], th.at[1], th.at[2], th.puff, 6); buzz(6);
   /* a held thing chosen first is tried on what I tap */
@@ -240,35 +253,51 @@ function useThing(th) {
   run(th.use || th.look, th);
 }
 
-/* ---- input: a pointer that looks, a drag that looks a little further, a tap that does */
-const ptr = { x: -1e3, y: -1e3, down: false, sx: 0, sy: 0, moved: 0, mouse: false, t: 0 };
+/* ---- input: a drag turns my head (it never taps); a tap that barely moved does; the mouse at the screen's edges and
+   the arrow keys turn it too */
+const ptr = { x: -1e3, y: -1e3, down: false, sx: 0, sy: 0, moved: 0, mouse: false, t: 0, id: null, hist: [] };
 const cv = $('world');
 function activity() { G.idle = 0; }
+const radPx = () => 2 * Math.tan(camera.fov * Math.PI / 360) / size.h * 1.45;     /* a drag holds the world under the finger, a little quicker */
+const lookFree = () => G.started && !G.glide && !G.choice && !G.card && !G.veiled;
 cv.addEventListener('pointermove', e => {
-  ptr.mouse = e.pointerType == 'mouse'; ptr.x = e.clientX; ptr.y = e.clientY; G.idle = Math.min(G.idle, ptr.mouse ? G.idle : 0);
-  if (ptr.mouse && !ptr.down) { G.look.tx = (e.clientX / size.w - 0.5) * 2 * 0.06; G.look.ty = (e.clientY / size.h - 0.5) * 2 * 0.035; }
-  if (ptr.down) { const dx = e.clientX - ptr.lx, dy = e.clientY - ptr.ly; ptr.lx = e.clientX; ptr.ly = e.clientY; ptr.moved += Math.abs(dx) + Math.abs(dy);
-    if (ptr.moved > 14 && !ptr.mouse) { G.dragging = true; G.look.dx = clamp(G.look.dx - dx / size.w * 0.3, -0.11, 0.11); G.look.dy = clamp(G.look.dy - dy / size.h * 0.2, -0.07, 0.07); hideLabel(); } }
-  if (!G.choice && !G.glide && G.started && (!ptr.down || !G.dragging)) { const th = pick(e.clientX, e.clientY); if (th !== G.hover) { G.hover = th; showLabel(th, e.clientX, e.clientY - 26); cv.style.cursor = th ? 'pointer' : ''; } else if (th) showLabel(th, e.clientX, e.clientY - 26); }
+  ptr.mouse = e.pointerType == 'mouse'; ptr.x = e.clientX; ptr.y = e.clientY;
+  if (ptr.mouse && !ptr.down) { const ex = e.clientX / size.w, ey = e.clientY / size.h, m = 0.07;     /* the mouse at an edge turns the head */
+    G.look.ex = ex < m ? 1.3 * sm(m, 0, ex) : ex > 1 - m ? -1.3 * sm(1 - m, 1, ex) : 0; G.look.ey = ey < m * 0.8 ? 0.7 * sm(m * 0.8, 0, ey) : ey > 1 - m * 0.8 && ey < 1 ? -0.7 * sm(1 - m * 0.8, 1, ey) : 0; }
+  if (ptr.down && e.pointerId === ptr.id) { const dx = e.clientX - ptr.lx, dy = e.clientY - ptr.ly; ptr.lx = e.clientX; ptr.ly = e.clientY; ptr.moved = Math.max(ptr.moved, Math.hypot(e.clientX - ptr.sx, e.clientY - ptr.sy));
+    if (!G.dragging && ptr.moved > (ptr.mouse ? 6 : 10)) { G.dragging = true; hideLabel(); G.look.vy = G.look.vp = 0; }
+    if (G.dragging && lookFree()) { const k = radPx(); G.look.ty += dx * k; G.look.tp += dy * k; G.idle = 0;
+      const now = performance.now(); ptr.hist.push([now, dx * k, dy * k]); while (ptr.hist.length && now - ptr.hist[0][0] > 90) ptr.hist.shift(); } }
+  if (!G.choice && !G.glide && G.started && !G.dragging) { const th = pick(e.clientX, e.clientY); if (th !== G.hover) { G.hover = th; showLabel(th, e.clientX, e.clientY - 26); cv.style.cursor = th ? 'pointer' : ''; } else if (th) showLabel(th, e.clientX, e.clientY - 26); }
 });
+cv.addEventListener('pointerleave', () => { G.look.ex = G.look.ey = 0; });
+addEventListener('blur', () => { G.look.ex = G.look.ey = G.look.kx = G.look.ky = 0; KEYS.clear(); });
 cv.addEventListener('pointerdown', e => {
-  ptr.down = true; ptr.sx = ptr.lx = ptr.x = e.clientX; ptr.sy = ptr.ly = ptr.y = e.clientY; ptr.moved = 0; ptr.mouse = e.pointerType == 'mouse'; G.dragging = false; activity();
+  if (ptr.down) return;
+  ptr.down = true; ptr.id = e.pointerId; ptr.sx = ptr.lx = ptr.x = e.clientX; ptr.sy = ptr.ly = ptr.y = e.clientY; ptr.moved = 0; ptr.hist = []; ptr.mouse = e.pointerType == 'mouse'; G.dragging = false; activity();
+  G.look.vy = G.look.vp = 0; G.look.ty = G.look.y + (G.look.ty - G.look.y) * 0.3; G.look.tp = G.look.p + (G.look.tp - G.look.p) * 0.3;   /* a touch catches the turn */
   if (!ptr.mouse && !G.choice && !G.glide) { const th = pick(e.clientX, e.clientY, 1.15); G.hover = th; showLabel(th, e.clientX, e.clientY - 60); }
   askTilt();
 });
-addEventListener('pointerup', e => {
-  if (!ptr.down) return; ptr.down = false; const wasDrag = G.dragging; G.dragging = false;
+const up = e => {
+  if (!ptr.down || e.pointerId !== ptr.id) return; ptr.down = false; const wasDrag = G.dragging; G.dragging = false;
+  if (wasDrag) { const now = performance.now(), h = ptr.hist.filter(q => now - q[0] < 90); if (!RM && h.length >= 2) { const span = Math.max(0.03, (now - h[0][0]) / 1000); G.look.vy = clamp(h.reduce((a, q) => a + q[1], 0) / span * 0.5, -4, 4); G.look.vp = clamp(h.reduce((a, q) => a + q[2], 0) / span * 0.35, -2, 2); } }
   if (!ptr.mouse) { ptr.x = ptr.y = -1e3; setTimeout(() => { if (!ptr.down) hideLabel(); }, 700); }
-  if (e.target !== cv || wasDrag || G.choice || G.glide || !G.started || G.card || G.veiled) return;
+  if (e.type == 'pointercancel' || e.target !== cv || wasDrag || G.choice || G.glide || !G.started || G.card || G.veiled) return;
   const th = pick(e.clientX, e.clientY, ptr.mouse ? 1 : 1.2);
   if (th) useThing(th); else if (J.cur && J.q.length) { nextLine(); } else if (G.sel >= 0) { G.sel = -1; drawStrip(); }
-});
-addEventListener('keydown', e => { if (e.key == 'h' || e.key == '?') hint(); });
-/* tilt: the phone's own lean looks round a little (asked for once, on the first touch, where the phone asks) */
+};
+addEventListener('pointerup', up); addEventListener('pointercancel', up);
+const KEYS = new Set();
+const keyLook = () => { G.look.kx = (KEYS.has('ArrowLeft') ? 1.25 : 0) - (KEYS.has('ArrowRight') ? 1.25 : 0); G.look.ky = (KEYS.has('ArrowUp') ? 0.7 : 0) - (KEYS.has('ArrowDown') ? 0.7 : 0); };
+addEventListener('keydown', e => { if (e.key == 'h' || e.key == '?') hint();
+  if (/^Arrow/.test(e.key)) { e.preventDefault(); KEYS.add(e.key); keyLook(); activity(); } });
+addEventListener('keyup', e => { if (/^Arrow/.test(e.key)) { KEYS.delete(e.key); keyLook(); } });
+/* tilt: the phone's own lean looks round a little more (asked for once, on the first touch, where the phone asks) */
 let tilt0 = null, tiltAsked = false;
 function askTilt() {
   if (tiltAsked || RM) return; tiltAsked = true;
-  const on = () => addEventListener('deviceorientation', ev => { if (ev.gamma == null) return; if (!tilt0) tilt0 = [ev.gamma, ev.beta]; G.look.tx = clamp((ev.gamma - tilt0[0]) / 30 * 0.06, -0.08, 0.08); G.look.ty = clamp(-(ev.beta - tilt0[1]) / 30 * 0.04, -0.05, 0.05); });
+  const on = () => addEventListener('deviceorientation', ev => { if (ev.gamma == null) return; if (!tilt0) tilt0 = [ev.gamma, ev.beta]; G.look.tx = clamp(-(ev.gamma - tilt0[0]) / 30 * 0.12, -0.16, 0.16); G.look.tt = clamp((ev.beta - tilt0[1]) / 30 * 0.08, -0.1, 0.1); });
   try { if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission == 'function') DeviceOrientationEvent.requestPermission().then(r => { if (r == 'granted') on(); }).catch(() => {}); else on(); } catch (e) {}
 }
 $('hint').onclick = e => { e.stopPropagation(); hint(); };
@@ -280,20 +309,28 @@ $('againB').onclick = e => { e.stopPropagation(); again(); };
 $('sndB').textContent = 'Sound: ' + (SND.soundOn() ? 'on' : 'off');
 function again() { wipe(); try { localStorage.removeItem(KEY); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('at'); location.href = u.toString(); }
 
-/* ---- the exits at the edges of the view */
-const EX = {};
+/* ---- the ways on: a mark on the thing in the world itself (a path, a gap, the way back); when it is out of sight, a
+   small hint at the edge of the screen says which way to turn (a tap on it turns me) */
+const EX = {}, EH = {};
 const ARROW = { up: 'M12 19V6M6 11l6-6 6 6', left: 'M18 12H5M10 6l-6 6 6 6', right: 'M6 12h13M14 6l6 6-6 6', down: 'M12 5v13M6 13l6 6 6-6', back: 'M12 5v13M6 13l6 6 6-6' };
+function turnTo(p) { const a = aimAt(p), L = G.look; L.vy = L.vp = 0; L.ty = L.y + a.yaw; L.tp = L.p + a.pitch * 0.6; }
 function stepExits() {
-  const p = PLACES[G.scene], box = $('exits'), live = new Set();
+  const p = PLACES[G.scene], box = $('exits'), live = new Set(), sides = { l: 0, r: 0 };
   if (p && !G.glide && !G.choice && G.started && !G.ended) for (const x of p.exits) {
     if (x.show && !x.show(S.f)) continue; const key = G.scene + ':' + x.id; live.add(key);
     let el = EX[key]; if (!el) { el = EX[key] = document.createElement('button'); el.className = 'exit'; el.dataset.id = x.id;
       el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="#fbf4e2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${ARROW[x.dir || 'up']}"/></svg><span>${lineHTML(val(x.label, S.f))}</span>`;
-      const born = performance.now(); el.onclick = e => { e.stopPropagation(); if (G.glide || G.choice || G.veiled || performance.now() - born < 450) return; activity(); if (x.use) run(x.use); if (x.to) go(x.to, x.o); }; box.appendChild(el); requestAnimationFrame(() => el.classList.add('on')); }
-    const s = toScreen(val(x.p, S.f)), m = 64, ex = clamp(s.on ? s.x : (s.x < size.w / 2 ? m : size.w - m), m, size.w - m), ey = clamp(s.y, 100, size.h - 150);
-    el.style.transform = `translate(${(ex - 50).toFixed(0)}px,${(ey - 30).toFixed(0)}px)`; el.style.width = '100px';
+      const born = performance.now(); el.onclick = e => { e.stopPropagation(); if (G.glide || G.choice || G.veiled || performance.now() - born < 450 || !el.classList.contains('on')) return; activity(); if (x.use) run(x.use); if (x.to) go(x.to, x.o); }; box.appendChild(el); }
+    let hn = EH[key]; if (!hn) { hn = EH[key] = document.createElement('button'); hn.className = 'ehint'; hn.dataset.id = x.id; hn.setAttribute('aria-label', 'Turn toward: ' + val(x.label, S.f));
+      hn.onclick = e => { e.stopPropagation(); if (G.glide || G.choice) return; activity(); turnTo(val(x.p, S.f)); }; box.appendChild(hn); }
+    const at = val(x.p, S.f), s = toScreen(at), m = 60, inView = s.on && s.x > 20 && s.x < size.w - 20 && s.y > 50 && s.y < size.h - 120;
+    el.classList.toggle('on', inView); hn.classList.toggle('on', !inView);
+    if (inView) { const ex = clamp(s.x, m, size.w - m), ey = clamp(s.y, 100, size.h - 150); el.style.transform = `translate(${(ex - 50).toFixed(0)}px,${(ey - 30).toFixed(0)}px)`; el.style.width = '100px'; }
+    else { const a = aimAt(at), left = a.yaw > 0, k = left ? sides.l++ : sides.r++, behind = Math.abs(a.yaw) > 1.9;
+      hn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="#fbf4e2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${left ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/>${behind ? `<path d="${left ? 'M20 5l-7 7 7 7' : 'M4 5l7 7-7 7'}" opacity=".55"/>` : ''}</svg>`;
+      hn.style.transform = `translate(${left ? 4 : size.w - 48}px,${(size.h * 0.46 + k * 54).toFixed(0)}px)`; }
   }
-  for (const k in EX) if (!live.has(k)) { EX[k].remove(); delete EX[k]; }
+  for (const k in EX) if (!live.has(k)) { EX[k].remove(); delete EX[k]; EH[k].remove(); delete EH[k]; }
 }
 
 /* ---- the world, built once */
@@ -369,7 +406,12 @@ export function boot(first) {
     get audio() { return SND.audioState(); }, get mood() { return sky.name; }, ghosts: ghostInfo, get idle() { return G.idle; },
     thing(id) { const th = things().find(t => t.id == id); if (!th) return null; const s = toScreen(th.at); return s.on ? { x: s.x, y: s.y } : null; },
     things() { return things().map(t => t.id); },
-    exits() { return [...document.querySelectorAll('.exit')].map(e => { const r = e.getBoundingClientRect(); return { id: e.dataset.id, x: r.left + r.width / 2, y: r.top + 26 }; }); },
+    aim(id) { const th = things().find(t => t.id == id); if (th) return aimAt(th.at); const x = (PLACES[G.scene].exits || []).find(e => e.id == id); return x ? aimAt(val(x.p, S.f)) : null; },
+    get radPx() { return radPx(); }, get taps() { return G.taps || 0; },
+    get look() { const L = G.look; return { yaw: +camera.rotation.y.toFixed(3), pitch: +camera.rotation.x.toFixed(3), off: +L.y.toFixed(3), moving: Math.abs(L.ty - L.y) + Math.abs(L.tp - L.p) + Math.abs(L.vy) + Math.abs(L.vp) > 0.004 }; },
+    setLook(y, p) { const L = G.look; L.vy = L.vp = 0; L.y = L.ty = y; L.p = L.tp = p || 0; },
+    hints() { return [...document.querySelectorAll('.ehint.on')].map(e => { const r = e.getBoundingClientRect(); return { id: e.dataset.id, x: r.left + r.width / 2, y: r.top + r.height / 2 }; }); },
+    exits() { return [...document.querySelectorAll('.exit.on')].map(e => { const r = e.getBoundingClientRect(); return { id: e.dataset.id, x: r.left + r.width / 2, y: r.top + 26 }; }); },
     slots() { return [...document.querySelectorAll('#strip .slot')].map(e => { const r = e.getBoundingClientRect(); return { n: e.getAttribute('aria-label'), x: r.left + r.width / 2, y: r.top + r.height / 2 }; }); },
     buttons() { return [...document.querySelectorAll('#cb button')].map(e => { const r = e.getBoundingClientRect(); return { text: e.textContent, x: r.left + r.width / 2, y: r.top + r.height / 2 }; }); },
     card() { const r = $('cardStay').getBoundingClientRect(); return G.card ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; },

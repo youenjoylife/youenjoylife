@@ -19,6 +19,10 @@ button{font:inherit;-webkit-tap-highlight-color:transparent}
 #exits{position:fixed;inset:0;pointer-events:none;z-index:3}
 .exit{position:absolute;left:0;top:0;pointer-events:auto;border:0;background:none;padding:10px;color:var(--cream);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0;transition:opacity 1.2s;will-change:transform}
 .exit.on{opacity:1}
+.exit:not(.on){pointer-events:none}
+.ehint{position:absolute;left:0;top:0;width:44px;height:44px;padding:4px;border:0;border-radius:22px;background:rgba(30,18,26,.28);pointer-events:none;opacity:0;transition:opacity .6s;cursor:pointer}
+.ehint.on{opacity:.85;pointer-events:auto}
+.ehint svg{width:36px;height:36px;filter:drop-shadow(0 1px 4px rgba(20,10,20,.8))}
 .exit svg{width:40px;height:40px;filter:drop-shadow(0 1px 5px rgba(20,10,20,.8)) drop-shadow(0 0 10px rgba(255,210,140,.35));animation:ebreathe 2.8s ease-in-out infinite}
 .exit span{font:17px/1.1 var(--hand);text-shadow:0 1px 5px rgba(20,10,20,.95),0 0 10px rgba(20,10,20,.6);max-width:9em;text-align:center}
 @keyframes ebreathe{0%,100%{opacity:.62;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}

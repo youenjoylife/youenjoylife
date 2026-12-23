@@ -3,7 +3,7 @@
    Fails on any console error, page error, failed request or bad response.
      node homestead/scenes/tests/play.js            (SHOTS=1 also saves a picture of each place to the scratchpad) */
 const http = require('http'), fs = require('fs'), path = require('path');
-const ROOT = path.resolve(__dirname, '..', '..');
+const ROOT = process.env.SCENES_ROOT ? path.resolve(process.env.SCENES_ROOT) : path.resolve(__dirname, '..', '..');   /* SCENES_ROOT and SCENES_BASE=/ play a copy served on its own */
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 const ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
 const SHOTS = process.env.SCENES_SHOTS || '/tmp/claude-0/-home-user-youenjoylife/4b8a503a-89c3-5d67-9123-37a0dc74798f/scratchpad/scenes/play';
@@ -51,7 +51,7 @@ function driver(page, name) {
       const b = (await sc('__sc.buttons()')).find(x => x.text.startsWith(text)); if (!b) fail(`no choice "${text}": ${(await sc('__sc.choice'))}`);
       await tap(b.x, b.y); await until('!__sc.choice', 5000); await settle(); log(`choose ${text}`);
     },
-    async hint() { const h = await sc('__sc.hintXY()'); await tap(h.x, h.y); await settle(); return sc('__sc.line'); },
+    async hint() { const h = await sc('__sc.hintXY()'); await tap(h.x, h.y); await settle(); return sc('__sc.log.slice(-1)[0]'); },
     async expect(expr, what) { if (!(await sc(expr))) fail('expected ' + (what || expr) + '; flags ' + JSON.stringify(await sc('__sc.flags')) + ' held ' + JSON.stringify(await sc('__sc.held'))); },
     async still(ms) { await sleep(ms); }
   };

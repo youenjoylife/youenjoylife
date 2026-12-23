@@ -224,7 +224,7 @@ function buildRidge() {
     for (let i = 0; i < 13; i++) { const cx = CATT[0] + rr(-0.5, 0.5), cz = CATT[2] + rr(-0.45, 0.45), cy = Y(cx, cz), h = rr(1.05, 1.5), sw = v => clamp((v.y - cy) * 0.7, 0, 1);
       L.add(cyl(0.012, 0.016, h, 4), M(cx, cy + h / 2, cz), vary('#8a9a5a', 0.1), { sway: sw });
       L.add(cyl(0.036, 0.036, 0.2, 6), M(cx, cy + h - 0.16, cz), vary('#6a4326', 0.08), { sway: sw });
-      if (i % 2 == 0) L.add(ball(1, 1), M(cx + 0.03, cy + h - 0.06, cz, 0, 0, 0, 0.07, 0.09, 0.07), vary('#f6ecd2', 0.05), { round: true, sway: sw });
+      if (i % 2 == 0) L.add(ball(1, 1), M(cx + 0.03, cy + h - 0.06, cz, 0, 0, 0, 0.07, 0.09, 0.07), vary('#fff1cc', 0.04), { round: true, sway: sw });
       L.add(new THREE.ConeGeometry(0.03, h * 0.8, 3), M(cx + 0.08, cy + h * 0.4, cz + 0.05, 0.1, rnd() * 6, 0.16), vary('#7f9a5a', 0.1), { sway: sw }); }
     const ink = vary('#3d2e22', 0.05);
     for (let i = 0; i < 6; i++) { const [px, pz] = FS.L(0.25 + (i % 2 ? 0.1 : -0.1), 1.3 + i * 0.32), py = Y(px, pz) + 0.02, r = Math.atan2(FS.fx, FS.fz);

@@ -97,9 +97,9 @@ function stepOnce(dt) {
     const [tx, tz] = walk.pts[0], dx = tx - P.x, dz = tz - P.z, d = Math.hypot(dx, dz);
     const last = walk.pts.length == 1;
     if (d < (last ? 0.03 : 0.3)) { walk.pts.shift(); if (!walk.pts.length && walk.act) { const a = walk.act; walk.act = null; a(); } }
-    else { vx = dx / d; vz = dz / d; want = 1; if (last) cap = Math.min(Math.sqrt(3.2 * d), 4 * d); }      /* only the last stretch slows: a walk eases out where it ends, to almost nothing */
+    else { vx = dx / d; vz = dz / d; want = 1; if (last) cap = Math.min(Math.sqrt(7 * d), 7 * d); }      /* only the last stretch slows, and briefly: a walk settles where it ends, it does not drift on */
   } else if (P.kb && P.speed > 0.03 && !G.frozen) { vx = P.dx; vz = P.dz; glide = true; }      /* the keys let go: a step or two of slowing, not a dead stop */
-  const target = want * 2.7 * (1 - 0.3 * P.load);
+  const target = want * 2.3 * (1 - 0.3 * P.load);
   /* and eases in: I lean into a step, I do not jump into it. The speed is a soft spring, so it never starts or stops dead */
   P.acc += ((target - P.speed) * (target > P.speed ? 3.2 : 5) - P.acc) * Math.min(1, dt * 9); P.speed = Math.max(0, P.speed + P.acc * dt);
   if (P.speed > cap) { P.acc = Math.min(P.acc, (cap - P.speed) / Math.max(dt, 1e-3)); P.speed = cap; }

@@ -180,9 +180,13 @@ export function tp(t) { const p = val(t.p, camera); out3[0] = p[0]; out3[2] = p[
 const shown = t => t.place == G.place && (!t.region || t.region.built) && (!t.show || t.show(S.f, S));
 function standPoint(t, s) {
   const st = (s && s.stand) || t.stand; if (Array.isArray(st)) return st;
-  const p = val(t.p, camera), far = firstPerson() ? 0.4 : 0;
+  const p = val(t.p, camera), fp = firstPerson();
   let dx = P.x - p[0], dz = P.z - p[2]; const d = Math.hypot(dx, dz) || 1; if (d < 0.3) { dx = 0; dz = 1; }
-  return [p[0] + dx / d * (st + far), p[2] + dz / d * (st + far)];
+  /* the owner, on a phone: a tap glided me right up to the tree, almost through it. Stop at arm's length and a bit, and if
+     I am already within reach, do not walk at all: just turn and reach */
+  const want = fp ? Math.max((+st || 0.9) + 0.4, 1.5 + (t.r || 0) * 0.5) : (+st || 0.9);
+  if (fp && d >= want * 0.75 && d <= want + 1.4) return [P.x, P.z];
+  return [p[0] + dx / d * want, p[2] + dz / d * want];
 }
 
 /* ---- hands */
@@ -378,8 +382,10 @@ export function tap(x, y) {
   ndc.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera);
   const o = ray.ray.origin, d = ray.ray.direction; if (d.y > -0.02) return;
   const fl = here().floor; let tt = -(o.y - fl(o.x, o.z)) / d.y; for (let i = 0; i < 3; i++) { const hx = o.x + d.x * tt, hz = o.z + d.z * tt; tt = (fl(hx, hz) - o.y) / d.y; }
-  const max = firstPerson() ? 34 : 60; if (tt > max) tt = max;
-  const e = goTo(o.x + d.x * tt, o.z + d.z * tt), ey = fl(e[0], e[1]); showMark(e[0], ey, e[1]);
+  const max = firstPerson() ? 14 : 60; if (tt > max) tt = max;          /* a tap on the ground is a few steps, not a long glide */
+  let gx = o.x + d.x * tt, gz = o.z + d.z * tt;
+  for (const c of here().colliders) { const cx = gx - c[0], cz = gz - c[1], cd = Math.hypot(cx, cz), m = c[2] + 0.9; if (cd < m) { const ux = cd > 1e-3 ? cx / cd : P.x - c[0], uz = cd > 1e-3 ? cz / cd : P.z - c[1], ul = Math.hypot(ux, uz) || 1; gx = c[0] + ux / ul * m; gz = c[1] + uz / ul * m; } }      /* never stop with my face in a trunk */
+  const e = goTo(gx, gz), ey = fl(e[0], e[1]); showMark(e[0], ey, e[1]);
   pat(e[0], ey, e[1], (here().surf && here().surf(e[0], e[1])) || here().step);
 }
 /* a finger on my own hands: fold two things together when that is what is asked; else turn the thing over to see its

@@ -38,7 +38,7 @@ const FR = frameAt(pathX(7.5) + 0.5, 7.6, -0.1, -1);                            
 const FG = frameAt(pathX(-4.6) + 0.45, -4.6, 0.04, -1);                            /* the hedge and its gate */
 const RING = { x: FX, z: FZ };
 const FRG = frameAt(FX + 4.7 * 0.98, FZ + 4.7 * 0.2, -0.98, -0.2);              /* the old ring, the sun going down behind it */
-const UP = { x: FX - WIND[0] * 2.05, z: FZ - WIND[1] * 2.05 }, SEAT = { x: FX - WIND[0] * 2.75, z: FZ - WIND[1] * 2.75 };
+const UP = { x: FX - WIND[0] * 2.6, z: FZ - WIND[1] * 2.6 }, SEAT = { x: FX - WIND[0] * 2.75, z: FZ - WIND[1] * 2.75 };
 const FK = frameAt(UP.x, UP.z, WIND[0], WIND[1]);                                  /* kneeling, back to the wind */
 const FN = frameAt(SEAT.x, SEAT.z, 0.71, 0.705);                                  /* the seat, at night */
 const PEN = { x: MAP.pen[0], z: MAP.pen[1] };
@@ -274,15 +274,15 @@ function buildHedge() {
 /* ---- the old fire pit: blackened stones, six logs to sit on, a dead tree standing, wood on the wet ground, pines with dead
    low twigs, a flat stone too flat, a mark on one ring stone, a path worn from one log, old ash with a scrap in it */
 const RA = Math.atan2(-WIND[1], -WIND[0]);
-const LOGS = [0, 1, 2, 3, 4, 5].map(i => { const a = RA + i * 1.047; return [FX + Math.cos(a) * 2.7, FZ + Math.sin(a) * 2.7, a]; });
-const NEARLOG = LOGS[2], FLATP = [FX + Math.cos(RA + 2.094) * 1.5, FZ + Math.sin(RA + 2.094) * 1.5], RMARKA = RA + 2.094;
-const SNAG = FRG.at(-1.45, 8.6), DEADFALL = FRG.at(-0.95, 2.1), PINES = FRG.at(-2.2, 9.6), LOWS = FRG.at(-1.7, 8.2, 0.9), TUFT = FRG.at(-0.62, 3.5), FLAG2 = FRG.L(1.2, 12), ASH = [FX - 0.3, Y(FX, FZ) + 0.05, FZ + 0.4];
-const WOOD = { punky: FK.at(-0.5, 1.05, 0.075), pine: FK.at(-0.08, 0.98, 0.06), apple: FK.at(0.36, 1.06, 0.072) };
+const LOGS = [0, 1, 2, 3, 4, 5].map(i => { const a = RA + 0.52 + i * 1.047; return [FX + Math.cos(a) * 2.7, FZ + Math.sin(a) * 2.7, a]; });
+const NEARLOG = LOGS[1], FLATP = [FX + Math.cos(RA + 1.3) * 1.5, FZ + Math.sin(RA + 1.3) * 1.5], RMARKA = RA + 1.3;
+const SNAG = FRG.at(-1.45, 8.6), DEADFALL = FRG.at(-0.95, 4.3), PINES = FRG.at(-2.2, 9.6), LOWS = FRG.at(-1.7, 8.2, 0.9), TUFT = FRG.at(-0.62, 3.5), FLAG2 = FRG.L(1.2, 12), ASH = [FX - 0.3, Y(FX, FZ) + 0.05, FZ + 0.4];
+const WOOD = { punky: FK.at(-0.42, 1.5, 0.075), pine: FK.at(0.0, 1.42, 0.06), apple: FK.at(0.42, 1.5, 0.072) };
 function buildRing() {
   const S = B('ring').s, L = B('ring').l, y = Y(FX, FZ), dark = vary('#6f665e', 0.12);
   for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283, r = 0.78 + rr(-0.04, 0.04), s = rr(0.17, 0.25); S.add(ball(1, 1), M(FX + Math.cos(a) * r, y + 0.08, FZ + Math.sin(a) * r, 0, rnd() * 6, 0, s, s * 0.68, s * rr(0.8, 1.1)), i % 3 ? dark : stoneC, { round: true }); }
   S.add(cyl(0.66, 0.7, 0.04, 12), M(FX, y + 0.02, FZ), vary('#4a4446', 0.08));
-  LOGS.forEach(([x, z, a], i) => { const l = i ? rr(1.3, 1.8) : 1.6; S.add(cyl(0.21, 0.23, l, 8), M(x, Y(x, z) + 0.2, z, 0, -a + P / 2 + P / 2 + (i ? rr(-0.15, 0.15) : 0), P / 2), shade2('#5a4636', '#9a8266', y, y + 0.45)); });
+  LOGS.forEach(([x, z, a], i) => { if (i == 2) return; const l = i ? rr(1.3, 1.8) : 1.6; S.add(cyl(0.21, 0.23, l, 8), M(x, Y(x, z) + 0.2, z, 0, -a + P / 2 + P / 2 + (i ? rr(-0.15, 0.15) : 0), P / 2), shade2('#5a4636', '#9a8266', y, y + 0.45)); });
   /* the dead tree that still stands, and the wood that lies on the wet ground */
   { const [x, yy, z] = SNAG; S.add(cyl(0.07, 0.2, 4.6, 6), M(x, yy + 2.2, z, 0.05, 0, -0.04), shade2('#8f8a84', '#c9c2b6', yy, yy + 4.4));
     for (let i = 0; i < 6; i++) { const a = i * 1.9 + 0.4, h = 0.9 + i * 0.55, l = rr(0.5, 1.0); S.add(cyl(0.012, 0.035, l, 4), M(x + Math.cos(a) * l * 0.42, yy + h + l * 0.18, z + Math.sin(a) * l * 0.42, Math.sin(a) * 1.1, 0, -Math.cos(a) * 1.1), vary('#b3aca0', 0.06)); } }
@@ -385,7 +385,7 @@ function buildGhosts() {
   { EG.sit = ghost({ id: 'sit', max: 0.55, secs: 9, y: gy, k: { robe: ['#9a6a2a', '#E3B44A'], hair: '#5a4636', shawl: '#C98A2B', reach: true },
       path(u, g) { g.x = NEARLOG[0]; g.z = NEARLOG[1]; g.ry = Math.atan2(FLATP[0] - g.x, FLATP[1] - g.z); g.drop = SIT; g.lean = 0.1 + 0.45 * Math.sin(sm(0.3, 0.8, u) * P); } }); }
   /* at night, round the fire: for a breath every log has someone on it */
-  EG.circle = [1, 3, 4, 5].map((i, n) => { const [x, z] = LOGS[i]; const ks = [{ robe: ['#4f5a62', '#8796a0'], hair: '#8a8a86' }, { robe: ['#4a3550', '#8a6a8a'], hair: '#3a2c30', shawl: '#eadfc8' }, { robe: ['#4C6A33', '#9aa65a'], hair: '#C98A2B', hairStyle: 'long' }, { robe: ['#7a4a30', '#b98a62'], hair: '#4a3628', hat: 'scarf' }];
+  EG.circle = [0, 3, 4, 5].map((i, n) => { const [x, z] = LOGS[i]; const ks = [{ robe: ['#4f5a62', '#8796a0'], hair: '#8a8a86' }, { robe: ['#4a3550', '#8a6a8a'], hair: '#3a2c30', shawl: '#eadfc8' }, { robe: ['#4C6A33', '#9aa65a'], hair: '#C98A2B', hairStyle: 'long' }, { robe: ['#7a4a30', '#b98a62'], hair: '#4a3628', hat: 'scarf' }];
     return ghost({ id: 'circle' + n, max: 0.42, secs: 12, y: gy, k: ks[n], path(u, g) { g.x = x; g.z = z; g.ry = Math.atan2(FX - x, FZ - z); g.drop = SIT; g.lean = 0.12 + 0.04 * Math.sin(u * 12 + n); } }); });
   /* in the wood: someone between the trunks, a bundle of sticks on one hip */
   { EG.sticks = ghost({ id: 'sticks', max: 0.5, secs: 10, y: gy, k: { robe: ['#3a2e28', '#6E5638'], hair: '#241a1c', skin: '#b08a66' },
@@ -429,7 +429,7 @@ function update(dt, t) {
       for (const a of [0.3, 0.5, 0.7]) api.puff(FX + (c.x - FX) * a * 0.55, Y(FX, FZ) + 0.7 + a * 0.3, FZ + (c.z - FZ) * a * 0.55, 'spark', 4); }
     if (u >= 0 && u < 1) br = u < 0.3 ? 1 - 0.4 * Math.sin(u / 0.3 * P) : 1 + (RM ? 0.3 : 0.75) * Math.sin((u - 0.3) / 0.7 * P); }
   fire.userData.set(FIRE.grow * br, flick * (0.6 + 0.4 * br), t, camera);
-  U.uFirePos.value.set(FX, Y(FX, FZ) + 0.5, FZ); U.uFire.value = FIRE.grow * flick * 1.15 * (AREAS.ring.visible ? 1 : 0);
+  U.uFirePos.value.set(FX, Y(FX, FZ) + 0.5, FZ); U.uFire.value = FIRE.grow * flick * 0.8 * (AREAS.ring.visible ? 1 : 0);
   U.uWarm.value += ((f.lit && !f.night ? 1 : f.lit && !f.dawn ? 0.5 : 0) - U.uWarm.value) * Math.min(1, dt * 0.16);
   const smokeOn = FIRE.grow > 0.02 || FIRE.smokeX > 0.02 || FIRE.gust > 0 || (!!f.dawn && !!(f.banked || f.smoky || f.relit));
   smoke.visible = smokeOn; smoke.material.uniforms.uA.value = FIRE.gust > 0 ? 0.55 * sm(0, 1, FIRE.gust) : f.dawn ? (f.smoky && !f.relit ? 0.85 : 0.35) : 0.3 + 0.5 * Math.min(FIRE.grow, 1.2) + FIRE.smokeX; smoke.material.uniforms.uPx.value = Q.px;
@@ -539,7 +539,7 @@ place({ id: 'hollow', areas: ['hollow', 'woods'], cam: FH.cam(0.5, 1.4, 0.48, 0.
       use: { set: 'a_bough', sfx: [['crumble_1', 0.2, 0.8], ['cloth_1', 0.2, 0.7, 0.2]], do: () => { anim.bough = 0.001; }, say: "I push at the dead branch. It is all dry leaves and no weight. It rolls away down the slope." } },
     drift: { p: [DRIFT[0], DRIFT[1] + 0.3, DRIFT[2]], r: 0.42, label: 'The bird, past the leaves.', obj: () => A.drift, puff: 'dust', show: f => !f.a_out,
       use: { set: 'a_dug', sfx: [['crumble_1', 0.2, 1.1], ['crumble_1', 0.16, 0.9, 0.35]], do: () => { anim.drift = 0.001; }, say: "I dig toward the bird with both hands. The leaves are loose and dry. Then air on my fingers." } },
-    roof: { p: FH.at(-0.05, 0.8, 1.15), r: 0.4, label: 'The roof of roots.', puff: 'dust', show: f => !f.a_out,
+    roof: { p: FH.at(-0.5, 1.5, 1.3), r: 0.4, label: 'The roof of roots.', puff: 'dust', show: f => !f.a_out,
       use: { sfx: [['crumble_1', 0.14, 0.7]], say: ["I push up. Cold earth sifts into my collar. Roots hold it.", "{note:not that way}"] } }
   },
   puzzles: [{ id: 'a_out', need: 'find a way out', why: 'the air in here moves. it is coming from somewhere', solved: f => f.a_bough || f.a_dug, nudge: ['bough', 'drift'],
@@ -560,8 +560,7 @@ place({ id: 'wood', areas: ['woods', 'wood', 'hollow'], cam: FW.cam(1.62, 5, 0.8
     shafts: { p: FW.at(0.4, 7.5, 2.6), r: 0.7, label: 'Light through the leaves.', use: { say: "The light comes down in slabs between the trunks. Seeds turn in it, slowly, as if the air were water." } }
   },
   puzzles: [{ id: 'w_where', quiet: true, need: 'find out where I am', why: 'I do not know these woods, or how I came to be in them', solved: f => f.hand, nudge: ['carve'], clue: "{note:something here was made by a hand}", answer: "The mark on the tree. Touch it." }],
-  onward: "Between the trunks, the brighter place. That way.",
-  exits: [{ id: 'edge', to: 'cairn', p: GAP, dir: 'up', label: 'Where the trees thin' }]
+  exits: [{ id: 'edge', to: 'cairn', p: GAP, dir: 'up', label: 'Where the trees thin', show: f => !!f.hand }]
 });
 /* ---- 3. the edge of the trees: a child's cairn, its top stone fallen */
 const dropStones = api => { [['the small stone', 'stoneUp'], ['the painted pebble', 'a_pebUp']].forEach(([n, k]) => { if (api.has(n)) { api.take(n); api.S.f[k] = 0; } }); };
@@ -667,7 +666,7 @@ const ringUse = (f, api) => {
 };
 place({ id: 'ring', areas: ['ring', 'east', 'hedge'], cam: FRG.cam(1.8, 4.7, 0.05), mood: ringMood, moodSecs: 14, waveAt: [FX, 0, FZ],
   enter(api, first) { if (first) api.set('pit'); },
-  first: ["I do not decide to go to it. My feet do. Round it, six logs to sit on. Nobody on any of them."],
+  first: ["I do not decide to go to it. My feet do. Round it, logs to sit on, worn smooth. Nobody on any of them."],
   things: {
     ring: { p: [FX, Y(FX, FZ) + 0.15, FZ], r: 0.6, label: f => f.laidS ? 'The laid fire.' : 'The old ring.', obj: () => f0(A.nest), puff: 'ash', use: ringUse },
     deadfall: { p: [DEADFALL[0], DEADFALL[1] + 0.2, DEADFALL[2]], r: 0.6, label: 'Wood on the ground.', obj: () => A.deadfall, puff: 'dust', show: f => !!f.laidT && !f.laidS,
@@ -691,7 +690,7 @@ place({ id: 'ring', areas: ['ring', 'east', 'hedge'], cam: FRG.cam(1.8, 4.7, 0.0
     flag2: { p: [FLAG2[0], Y(FLAG2[0], FLAG2[1]) + 1.8, FLAG2[1]], r: 0.9, label: 'The pine with one side.', puff: 'petal',
       use: f => f.gust ? { set: 'a_windTree', sfx: [['blow_1', 0.14, 0.8]], say: ["A pine past the ring with every branch on one side. Bare toward the valley, streaming away from it.", "No tree grows like that by choice. One wind did this, for years, out of the valley. It is the wind that took my smoke."] }
         : { say: "A pine with all its branches on one side, like a flag on a pole." } },
-    logs: { p: [NEARLOG[0], Y(NEARLOG[0], NEARLOG[1]) + 0.3, NEARLOG[1]], r: 0.5, label: 'The near log.', puff: 'dust', use: { say: "A log worn smooth on top by sitting. Six of them, round the ring, and the grass between them short." } }
+    logs: { p: [NEARLOG[0], Y(NEARLOG[0], NEARLOG[1]) + 0.3, NEARLOG[1]], r: 0.5, label: 'The near log.', puff: 'dust', use: { say: "A log worn smooth on top by sitting. Five of them round the ring, and a gap where a sixth was. The grass between them is short." } }
   },
   puzzles: [
     { id: 'p_lay', need: 'make a fire before dark', why: 'the light is going, and my feet are wet', solved: f => f.laidT, nudge: ['ring'], clue: "{note:a fire starts small, in the middle}", answer: "Lay the tinder nest in the ring." },
@@ -713,7 +712,7 @@ const catchFire = api => ({ take: 'the hand drill', set: 'lit', sfx: [['cloth_1'
   say: ["My back to the wind. The stalk, the board, my palms. It is less clumsy now.", "Smoke. Then, in the black dust, a coal no bigger than a lentil. I tip it into the nest and breathe on it, long and slow.",
     () => { FIRE.litAt = G.t + 0.3; api.sfx('fire_catch_1', 0.45, 1, 0.1); api.mood('ember', 9); }, "Then it is fire.", () => { FIRE.breathAt = G.t + (INSTANT ? 0 : 1.2); }, "It breathes back. Once. Warm, on my face.",
     () => api.after(INSTANT ? 0.3 : 3, () => { say(["The fire wants something to eat. By the ring, three pieces of wood: grey and crumbly, pale and split, dark and heavy.", "{note:weigh each one in my hand. knock it on a stone. listen}"], true); api.set('woodsShown'); }) ] });
-place({ id: 'hearth', areas: ['ring', 'east'], cam: FK.cam(0.95, 2.05, 0.15), mood: f => f.night ? 'night' : f.lit ? 'ember' : 'dusk3', moodSecs: f => f.night ? 22 : 9, waveAt: [FX, 0, FZ],
+place({ id: 'hearth', areas: ['ring', 'east'], cam: FK.cam(1.0, 2.6, 0.3, 0.78), mood: f => f.night ? 'night' : f.lit ? 'ember' : 'dusk3', moodSecs: f => f.night ? 22 : 9, waveAt: [FX, 0, FZ],
   first: ["I kneel on the side the wind comes from. It pushes at my back. In front of me the ring is quiet."],
   things: {
     ring: { p: [FX, Y(FX, FZ) + 0.2, FZ], r: 0.55, label: f => f.lit ? 'The fire.' : 'The laid fire.', obj: () => f0(A.woodL), puff: 'ash',
@@ -724,7 +723,7 @@ place({ id: 'hearth', areas: ['ring', 'east'], cam: FK.cam(0.95, 2.05, 0.15), mo
       use: { set: 'a_pine', do: () => { WD.pine.userData.fly = 0.0001; burn('pine'); }, say: ["Pale pine, split, sticky where the pitch beads out. It smells like a whole forest.", "It goes up all at once, bright and loud, spitting sparks. For a moment it is a big fire.", "Then it is a small one again. The pine is nearly gone already."] } },
     apple: { p: WOOD.apple, r: 0.2, label: 'The heavy dark round.', obj: () => WD.apple, puff: 'dust', show: f => !!f.woodsShown && !f.night && !f.a_apple,
       use: { set: 'a_apple', do: () => { WD.apple.userData.fly = 0.0001; burn('apple'); }, say: ["Old apple wood, heavy for its size. I knock it on a stone and it rings like a bell. Dry right through.", "It takes its time to catch. Then it just burns, low and steady, and keeps on burning."] } },
-    dusk: { p: FK.at(1.5, 30, 10), r: 3, label: 'The dark, coming up.', show: f => !!f.a_apple && !f.night,
+    dusk: { p: FK.at(0.6, 30, 2.5), r: 3, label: 'The dark, coming up.', show: f => !!f.a_apple && !f.night,
       use: { set: 'night', mood: ['night', 22], say: ["The valley fills with blue from the bottom up. The high ground holds the light longest, and then it lets it go.", "{note:night rises out of the valleys}"] } }
   },
   puzzles: [

@@ -289,7 +289,7 @@ function stepExits() {
     if (x.show && !x.show(S.f)) continue; const key = G.scene + ':' + x.id; live.add(key);
     let el = EX[key]; if (!el) { el = EX[key] = document.createElement('button'); el.className = 'exit'; el.dataset.id = x.id;
       el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="#fbf4e2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${ARROW[x.dir || 'up']}"/></svg><span>${lineHTML(val(x.label, S.f))}</span>`;
-      el.onclick = e => { e.stopPropagation(); if (G.glide || G.choice || G.veiled) return; activity(); if (x.use) run(x.use); if (x.to) go(x.to, x.o); }; box.appendChild(el); requestAnimationFrame(() => el.classList.add('on')); }
+      const born = performance.now(); el.onclick = e => { e.stopPropagation(); if (G.glide || G.choice || G.veiled || performance.now() - born < 450) return; activity(); if (x.use) run(x.use); if (x.to) go(x.to, x.o); }; box.appendChild(el); requestAnimationFrame(() => el.classList.add('on')); }
     const s = toScreen(val(x.p, S.f)), m = 64, ex = clamp(s.on ? s.x : (s.x < size.w / 2 ? m : size.w - m), m, size.w - m), ey = clamp(s.y, 100, size.h - 150);
     el.style.transform = `translate(${(ex - 50).toFixed(0)}px,${(ey - 30).toFixed(0)}px)`; el.style.width = '100px';
   }

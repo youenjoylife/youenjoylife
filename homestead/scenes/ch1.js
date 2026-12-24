@@ -10,11 +10,12 @@ import { hgt, pathX } from '../world3d/world/land.js';
 import { FX, FZ, MAP } from '../world3d/world/map.js';
 import { MOODS } from '../world3d/world/sky.js';
 import { Builder, M, box, cyl, ball, shade2, vary, painted, paintMat, made, INK, INKTHIN, LEAFINK } from '../world3d/world/paint.js';
-import { tree, pine, cairn, quad, handMark, stoneC } from '../world3d/world/props.js';
+import { tree, pine, cairn, handMark, stoneC } from '../world3d/world/props.js';
 import { makeFire } from '../world3d/world/fire.js';
 import { glowSlot } from '../world3d/core/feedback.js';
 import { place, item, recipe, area, AREAS, world, api, G, say, choose, jump, INSTANT, teach, journalBusy, aimAt } from './engine.js';
 import { ghost } from './ghosts.js';
+import { doe, fox as foxShape, goat as goatShape, alive } from './animals.js';
 
 const Y = hgt, P = Math.PI;
 /* a place's own frame: (r, f) metres to the right of and ahead of where I stand, heading (hx, hz) */
@@ -250,8 +251,7 @@ function buildRidge() {
       L.add(ball(rr(0.16, 0.24), 1), M(x + Math.cos(a) * 0.4, y + l * 0.95, z + Math.sin(a) * 0.4, 0, 0, 0, 1, 0.7, 1), vary('#7a8f4a', 0.14), { round: true, sway: 0.5 }); }
     A.twig = thing('ridge', b => { b.add(cyl(0.007, 0.009, 0.34, 4), M(0, -0.15, 0, 0, 0, 0.5), vary('#6a4a36', 0.1)); b.add(ball(0.014, 1), M(-0.01, 0.01, 0), vary('#f3e6c4', 0.03), { round: true }); }, [x - 0.3, y + 0.58, z + 0.1], INKTHIN, 0.14); }
   for (let i = 0; i < 14; i++) { const [x, z] = FR.L(-0.5 + rr(-0.12, 0.12), 5.0 + i * 0.13); L.add(new THREE.ConeGeometry(0.025, 0.4, 3), M(x, Y(x, z) + 0.05, z, -1.2, Math.atan2(FR.fx, FR.fz), 0), vary('#9aa65a', 0.12), { sway: 0.1 }); }
-  deer = quad({ len: 1.15, tall: 0.66, girth: 0.2, neck: 0.44, col: vary('#b08a5a', 0.06), legc: vary('#8a6a46', 0.05), nose: vary('#3a2a24', 0.04), ear: 0.17, earOut: 0.6, earc: vary('#c9a878', 0.05),
-    tail: b => b.add(ball(1, 1), M(0, 0, -0.03, 0, 0, 0, 0.05, 0.09, 0.04), vary('#fbf4e2', 0.03), { round: true }) });
+  deer = doe();
   deer.visible = false; AREAS.ridge.add(deer);
   /* the shoulder of the ridge: a few pines, rocks and sedge */
   [[FC, -2.4, 9], [FS, 2.6, 7], [FR, 2.4, 9], [FP, -2.2, 7.5]].forEach(([F, r, f]) => { const [x, z] = F.L(r, f); if (clearOf(x, z, -0.4) || true) pine(x, z, rr(0.9, 1.15), into('ridge')); });
@@ -338,8 +338,7 @@ function buildRing() {
     fragmentShader: `uniform vec3 uFogCol,uLight;uniform float uA;varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.1,d)*vA*uA;if(a<.01)discard;gl_FragColor=vec4(mix(uFogCol,uLight,.45)*1.05,a*.5);}` });
   smoke = new THREE.Points(g, smokeMat(WIND)); smoke.position.set(FX, y, FZ); smoke.frustumCulled = false; smoke.renderOrder = 6; AREAS.ring.add(smoke);
   farSmoke = new THREE.Points(g, smokeMat([0.12, 0.06])); farSmoke.position.set(PEN.x + 3.4, Y(PEN.x + 3.4, PEN.z - 2.4), PEN.z - 2.4); farSmoke.scale.setScalar(1.7); farSmoke.frustumCulled = false; farSmoke.renderOrder = 6; AREAS.pen.add(farSmoke);
-  fox = quad({ len: 0.62, tall: 0.2, girth: 0.1, neck: 0.13, col: shade2('#a84e22', '#d9742e', 0.18, 0.42), legc: vary('#33221e', 0.05), nose: vary('#f6ecd8', 0.03), ear: 0.1, earOut: 0.25, earc: vary('#33221e', 0.05),
-    tail: b => { b.add(ball(1, 2), M(0, -0.04, -0.2, 0.3, 0, 0, 0.075, 0.075, 0.22), vary('#c8642a', 0.06), { round: true }); b.add(ball(1, 1), M(0, -0.09, -0.39, 0.3, 0, 0, 0.05, 0.05, 0.07), vary('#fbf4e2', 0.03), { round: true }); } });
+  fox = foxShape();
   fox.visible = false; AREAS.ring.add(fox);
   GL.eyes = [glowSlot(0.62, 1, 0.5), glowSlot(0.62, 1, 0.5)];
 }
@@ -353,7 +352,7 @@ function buildPen() {
   const sx = PEN.x + 2.0, sz = PEN.z - 0.2, wl = vary('#8a735a', 0.08);
   S.add(box(0.12, 1.25, 2.6), M(sx + 1.0, y + 0.62, sz), wl); S.add(box(2.0, 1.25, 0.12), M(sx, y + 0.62, sz - 1.3), wl); S.add(box(2.0, 1.25, 0.12), M(sx, y + 0.62, sz + 1.3), wl);
   S.add(box(2.5, 0.16, 3.1), M(sx - 0.05, y + 1.38, sz, 0, 0, 0.16), shade2('#4C6A33', '#86964a', y + 1.1, y + 1.7), { round: true });
-  const goat = (c, c2, s) => { const g = quad({ len: 0.95 * s, tall: 0.42 * s, girth: 0.2 * s, neck: 0.27 * s, col: v => new THREE.Color(Math.sin(v.x * 9 + v.z * 7 + s * 30) > 0.35 ? c2 : c), legc: vary(c2, 0.05), nose: vary('#e8dccb', 0.04), ear: 0.13 * s, earOut: 1.25, horn: 0.17 * s, beard: s > 0.9 }); g.scale.setScalar(1.6); AREAS.pen.add(g); return g; };
+  const goat = (c, c2, s) => { const g = goatShape(c, c2, s); AREAS.pen.add(g); return g; };
   [[goat('#e9dfcc', '#8a6a4a', 1), -2.6, 9.5, 1.9], [goat('#6a5040', '#3a2c26', 0.92), 1.9, 11.8, -0.6], [goat('#f1e9da', '#c9b08a', 0.62), -0.4, 13.4, 2.6]].forEach(([g, dx, dz, h]) => { g.position.set(PEN.x + dx, Y(PEN.x + dx, PEN.z + dz), PEN.z + dz); g.rotation.y = h; goats.push(g); });
 }
 /* ---- round about each standpoint, to the sides and behind: things worth turning for */
@@ -391,36 +390,36 @@ const KNEEL = -0.58, SIT = -0.46;
 const gy = (x, z) => Y(x, z);
 const EG = {};
 function buildGhosts() {
-  /* the child at the cairn: small, an orange smock; sets a flat stone on top, flat ones low and small ones high */
+  /* at the cairn, in the warm air over the stones: a child, or a bird; sets a flat stone on top, flat ones low and small ones high */
   { const st = FC.at(0.55, 2.55), top = [KID[0], KIDTOP.y + 0.03, KID[2]];
-    EG.kid = ghost({ id: 'kid', h: 0.6, max: 0.6, secs: 9, y: gy, k: { robe: ['#b85a22', '#e08a3a'], hair: '#6a4326', skin: '#dcb48c', wide: 1.05, reach: true },
+    EG.kid = ghost({ id: 'kid', style: 'heat', h: 0.6, max: 0.6, secs: 9, y: gy,
       prop: b => b.add(ball(1, 1), M(0, 0, 0, 0, 0.4, 0, 0.1, 0.05, 0.08), vary('#d8d2c4', 0.04), { round: true }),
       path(u, g) { const [x, , z] = FC.at(0.62, 2.75); g.x = x; g.z = z; g.ry = Math.atan2(KID[0] - x, KID[2] - z); g.drop = KNEEL * 0.6; g.lean = 0.25 + 0.15 * Math.sin(u * P);
         const k = sm(0.35, 0.7, u); g.px = st[0] + (top[0] - st[0]) * k; g.py = st[1] + 0.05 + (top[1] - st[1]) * k + Math.sin(k * P) * 0.12; g.pz = st[2] + (top[2] - st[2]) * k; if (u > 0.86) g.py = -99; } }); }
   /* at the seep: someone kneels with a pail, and carries it away up the slope */
-  { EG.water = ghost({ id: 'water', max: 0.55, secs: 11, y: gy, k: { robe: ['#5f7058', '#9aa67a'], hair: '#8a8078', hairStyle: 'plait', shawl: '#b5683a' },
+  { EG.water = ghost({ id: 'water', style: 'ripple', max: 0.55, secs: 11, y: gy,
       prop: b => { b.add(cyl(0.13, 0.1, 0.22, 10, true), M(0, 0, 0), vary('#8a735a', 0.06)); b.add(new THREE.TorusGeometry(0.12, 0.008, 4, 10, P), M(0, 0.12, 0), vary('#5a4a3a', 0.05)); },
       path(u, g) { const a = FS.at(0.75, 3.55), b = FS.at(2.3, 5.2); const k = sm(0.45, 1, u); g.x = a[0] + (b[0] - a[0]) * k; g.z = a[2] + (b[2] - a[2]) * k;
         g.ry = k > 0.01 ? Math.atan2(b[0] - a[0], b[2] - a[2]) : Math.atan2(SEEP[0] - a[0], SEEP[2] - a[2]); g.drop = KNEEL * (1 - sm(0.32, 0.48, u)); g.lean = 0.35 * (1 - sm(0.3, 0.45, u));
         const hx = g.x + Math.sin(g.ry) * 0.35, hz = g.z + Math.cos(g.ry) * 0.35; g.px = k > 0 ? g.x + Math.cos(g.ry) * 0.3 : hx; g.pz = k > 0 ? g.z - Math.sin(g.ry) * 0.3 : hz; g.py = Y(g.px, g.pz) + (k > 0 ? 0.62 : 0.08 + 0.1 * sm(0.3, 0.45, u)); },
       done() { api.set('s_wet'); } }); }
   /* at the gate: someone lifts the latch, and then the loop on the post, and goes through */
-  { EG.gate = ghost({ id: 'gate', max: 0.55, secs: 10, y: gy, k: { robe: ['#5f7058', '#9aa67a'], hair: '#8a8078', hairStyle: 'plait', shawl: '#b5683a', hat: 'straw' },
+  { EG.gate = ghost({ id: 'gate', style: 'knot', max: 0.55, secs: 10, y: gy,
       path(u, g) { const a = FG.at(-0.15, 3.2), b = FG.at(-0.55, 5.2); const k = sm(0.62, 0.95, u); g.x = a[0] + (b[0] - a[0]) * k; g.z = a[2] + (b[2] - a[2]) * k; g.ry = FG.face() + P;
         g.lean = u < 0.3 ? 0.3 * Math.sin(sm(0.05, 0.3, u) * P) : u < 0.58 ? -0.2 * Math.sin(sm(0.32, 0.58, u) * P) : 0; g.drop = 0; } }); }
   /* by the ring: someone on the near log leans down to the flat stone, as if it were a drawer */
-  { EG.sit = ghost({ id: 'sit', max: 0.55, secs: 9, y: gy, k: { robe: ['#9a6a2a', '#E3B44A'], hair: '#5a4636', shawl: '#C98A2B', reach: true },
+  { EG.sit = ghost({ id: 'sit', style: 'dust', max: 0.55, secs: 9, y: gy,
       path(u, g) { g.x = NEARLOG[0]; g.z = NEARLOG[1]; g.ry = Math.atan2(FLATP[0] - g.x, FLATP[1] - g.z); g.drop = SIT; g.lean = 0.1 + 0.45 * Math.sin(sm(0.3, 0.8, u) * P); } }); }
   /* at night, round the fire: for a breath every log has someone on it */
-  EG.circle = [0, 3, 4, 5].map((i, n) => { const [x, z] = LOGS[i]; const ks = [{ robe: ['#4f5a62', '#8796a0'], hair: '#8a8a86' }, { robe: ['#4a3550', '#8a6a8a'], hair: '#3a2c30', shawl: '#eadfc8' }, { robe: ['#4C6A33', '#9aa65a'], hair: '#C98A2B', hairStyle: 'long' }, { robe: ['#7a4a30', '#b98a62'], hair: '#4a3628', hat: 'scarf' }];
-    return ghost({ id: 'circle' + n, max: 0.42, secs: 12, y: gy, k: ks[n], path(u, g) { g.x = x; g.z = z; g.ry = Math.atan2(FX - x, FZ - z); g.drop = SIT; g.lean = 0.12 + 0.04 * Math.sin(u * 12 + n); } }); });
+  EG.circle = [0, 3, 4, 5].map((i, n) => { const [x, z] = LOGS[i];
+    return ghost({ id: 'circle' + n, style: 'ember', n, fire: [FX, FZ], max: 0.42, secs: 12, y: gy, path(u, g) { g.x = x; g.z = z; g.ry = Math.atan2(FX - x, FZ - z); g.drop = SIT; g.lean = 0.12 + 0.04 * Math.sin(u * 12 + n); } }); });
   /* on the ridge behind me, the way I came: someone walks by with an armful of dry grass */
-  { EG.carry = ghost({ id: 'carry', max: 0.5, secs: 10, y: gy, k: { robe: ['#6a5040', '#a08262'], hair: '#3a2c26', hat: 'scarf', hatc: '#5f7058' },
+  { EG.carry = ghost({ id: 'carry', style: 'chaff', max: 0.5, secs: 10, y: gy,
       prop: b => { for (let i = 0; i < 9; i++) b.add(cyl(0.006, 0.01, 0.7, 3), M(rr(-0.06, 0.06), 0, rr(-0.06, 0.06), P / 2 + rr(-0.3, 0.3), rr(-0.3, 0.3), 0), vary('#dccb92', 0.08)); },
       path(u, g) { const a = FP.at(-4, -4.5), b = FP.at(4.5, -5.5); g.x = a[0] + (b[0] - a[0]) * u; g.z = a[2] + (b[2] - a[2]) * u; g.ry = Math.atan2(b[0] - a[0], b[2] - a[2]); g.lean = 0.04; g.drop = RM ? 0 : Math.abs(Math.sin(u * 28)) * 0.02;
         g.px = g.x - Math.cos(g.ry) * 0.28; g.pz = g.z + Math.sin(g.ry) * 0.28; g.py = Y(g.x, g.z) + 1.1; } }); }
   /* in the wood: someone between the trunks, a bundle of sticks on one hip */
-  { EG.sticks = ghost({ id: 'sticks', max: 0.5, secs: 10, y: gy, k: { robe: ['#3a2e28', '#6E5638'], hair: '#241a1c', skin: '#b08a66' },
+  { EG.sticks = ghost({ id: 'sticks', style: 'moss', max: 0.5, secs: 10, y: gy,
       prop: b => { for (let i = 0; i < 6; i++) b.add(cyl(0.012, 0.016, 0.9, 4), M(rr(-0.05, 0.05), 0, rr(-0.05, 0.05), P / 2 + rr(-0.2, 0.2), rr(-0.2, 0.2), 0), vary('#7a5a3e', 0.15)); },
       path(u, g) { const a = FW.at(2.6, 8.5), b = FW.at(-2.6, 10.5); g.x = a[0] + (b[0] - a[0]) * u; g.z = a[2] + (b[2] - a[2]) * u; g.ry = Math.atan2(b[0] - a[0], b[2] - a[2]); g.lean = 0.05; g.drop = RM ? 0 : Math.abs(Math.sin(u * 30)) * 0.02;
         g.px = g.x + Math.cos(g.ry) * 0.3; g.pz = g.z - Math.sin(g.ry) * 0.3; g.py = Y(g.x, g.z) + 0.95; } }); }
@@ -506,6 +505,8 @@ function update(dt, t) {
   stepFox(dt, t, f);
   /* goats at first light, grazing outside the pen */
   goats.forEach((gt, i) => { const u = gt.userData, graze = Math.sin(t * 0.31 + i * 2.2) > 0.1; u.head.rotation.x += ((graze ? 0.95 : 0.05) - u.head.rotation.x) * Math.min(1, dt * 1.6); u.head.rotation.y = graze ? 0 : Math.sin(t * 0.6 + i) * 0.5; });
+  /* each of them a little alive: breath, a blink, an ear, a look back at me */
+  alive(deer, dt, t); alive(fox, dt, t); goats.forEach(gt => alive(gt, dt, t));
   /* birds by day */
   const day = !f.pit || f.dawn, bu = birds.material.uniforms, bd = birds.userData; bu.uPx.value = Q.px;
   if (bd.t > 1) { if (t > bd.next && day && !RM && sc != 'hollow') { bd.t = 0; const a = rnd() * 6.283; bu.uDir.value.set(Math.cos(a), Math.sin(a)); camera.getWorldDirection(tmp); bu.uC.value.set(camera.position.x + tmp.x * 40, camera.position.y + 14 + rnd() * 8, camera.position.z + tmp.z * 40); api.sfx('bird_small_' + (1 + (rnd() * 3 | 0)), 0.08, 1); } bu.uA.value = 0; }
@@ -532,12 +533,12 @@ function stepFox(dt, t, f) {
       if (c.ph == 'sniff' || c.ph == 'eat') { const k = sm(0, 1.5, c.t), r = c.ph == 'eat' ? 0.3 : 0.14; x += (cp.x - x) * r * k; z += (cp.z - z) * r * k; } }
     else { const fed = !!f.foxFed, k = clamp(c.t / (INSTANT ? 0.8 : fed ? 3.5 : 5.5), 0, 1), x0 = c.x0 != null ? c.x0 : (c.x0 = fox.position.x), z0 = c.z0 != null ? c.z0 : (c.z0 = fox.position.z), tx = fed ? F0[0] : FX + 14, tz = fed ? F0[2] : FZ - 12;
       x = x0 + (tx - x0) * k; z = z0 + (tz - z0) * k; h = Math.atan2(tx - x0, tz - z0); bob = 1; if (k >= 1) { foxT = fed ? { ph: 'curl', t: 0 } : null; if (!fed) fox.visible = false; } }
-    if (foxT && foxT.ph != 'curl') { fox.visible = c.ph != 'eyes'; fox.position.set(x, Y(x, z) + (RM ? 0 : Math.abs(Math.sin(c.t * 9)) * 0.025 * bob) - liek * 0.13, z); fox.rotation.set(-0.52 * sitk, h, 0, 'YXZ');
+    if (foxT && foxT.ph != 'curl') { fox.visible = c.ph != 'eyes'; u.sleepy = false; fox.position.set(x, Y(x, z) + (RM ? 0 : Math.abs(Math.sin(c.t * 9)) * 0.025 * bob) - liek * 0.13, z); fox.rotation.set(-0.52 * sitk, h, 0, 'YXZ');
       u.head.rotation.x = 0.5 * sitk - liek * 0.2; u.tail.rotation.y = liek * 1.4 + (RM ? 0 : Math.sin(t * 2.1) * 0.25 * (1 - bob)); u.tail.rotation.x = -0.3 * sitk;
       const hy = Y(x, z) + 0.36 + 0.2 * sitk - liek * 0.2, hx = x + Math.sin(h) * 0.3, hz = z + Math.cos(h) * 0.3, px = Math.cos(h) * 0.035, pz = -Math.sin(h) * 0.035, ea = ex * (c.ph == 'out' ? 0 : 0.8);
       GL.eyes[0](hx + px, hy, hz + pz, ea, 26); GL.eyes[1](hx - px, hy, hz - pz, ea, 26); return; } }
   /* the fox I fed: curled at the edge of the trees till morning */
-  if (f.foxFed && (G.scene == 'dawn' || (foxT && foxT.ph == 'curl'))) { const [x, , z] = G.scene == 'dawn' ? (f.sleptPines ? FD2.at(-1.6, 6) : FD.at(1.6, 6.5)) : F0; fox.visible = true; fox.position.set(x, Y(x, z) - 0.13, z); fox.rotation.set(0, 2.2, 0, 'YXZ'); fox.userData.tail.rotation.y = 1.4; fox.userData.head.rotation.x = -0.2; }
+  if (f.foxFed && (G.scene == 'dawn' || (foxT && foxT.ph == 'curl'))) { const [x, , z] = G.scene == 'dawn' ? (f.sleptPines ? FD2.at(-1.6, 6) : FD.at(1.6, 6.5)) : F0; fox.visible = true; fox.position.set(x, Y(x, z) - 0.13, z); fox.rotation.set(0, 2.2, 0, 'YXZ'); fox.userData.sleepy = true; fox.userData.tail.rotation.y = 1.4; fox.userData.head.rotation.x = -0.2; }
   else if (!foxT) fox.visible = false;
   GL.eyes[0](0, -99, 0, 0, 1); GL.eyes[1](0, -99, 0, 0, 1);
 }

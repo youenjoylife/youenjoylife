@@ -175,6 +175,8 @@ export const api = {
 export function run(a, thing) {
   a = val(a, S.f, api); if (!a) return;
   if (a.need && !has(a.need)) { say(val(a.needSay, S.f) || "I would need something for that."); return; }
+  if (a.give) { const gs0 = arr(a.give).filter(n => !has(n)), room = () => 3 - S.held.length + arr(a.take).filter(has).length;      /* never stuck with full hands: a thing I no longer need is set down */
+    while (room() < gs0.length) { const sp = S.held.find(n => ITEMS[n] && ITEMS[n].spare && !arr(a.take).includes(n)); if (!sp) break; take(sp); say('I set down ' + sp + '.'); } }
   if (a.give) { const gs = arr(a.give).filter(n => !has(n)); if (S.held.length + gs.length - arr(a.take).filter(has).length > 3) { say(["My hands are full.", "{note:three things is all I can carry}"]); shakeStrip(); return; } }
   arr(a.take).forEach(take); arr(a.give).forEach(give);
   if (a.set) api.set(a.set);

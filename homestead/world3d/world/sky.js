@@ -105,6 +105,9 @@ export function starLine(list) {
   const L = { m, k: RM ? 1 : 0, gone: false, clear() { L.gone = true; } }; lines.push(L); return L;
 }
 
+/* opt-in looks for the far ridges (the scenes set them; 0 draws as before): k, air and sunlit crests; haze, how thick the
+   air between me and them (more is closer, less is clearer and farther) */
+export const SKYFX = { k: { value: 0 }, haze: { value: 1 } };
 /* far mountain, middle hills, near hills: flat painted layers that go pastel with distance. All three in one draw: each
    vertex knows its ridge (aR), and the colours, haze and snow line come per ridge */
 const RIDGE = { pos: [], aB: [], aR: [], idx: [], cols: [C('#000'), C('#000'), C('#000')], keys: [] };
@@ -121,14 +124,21 @@ const ridges = [(() => {
   const R = RIDGE, g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(R.pos, 3)); g.setAttribute('aB', new THREE.Float32BufferAttribute(R.aB, 1));
   g.setAttribute('aR', new THREE.Float32BufferAttribute(R.aR, 1)); g.setIndex(R.idx);
   const m = new THREE.Mesh(g, new THREE.ShaderMaterial({
-    uniforms: { uCols: { value: R.cols }, uFogCol: U.uFogCol, uGlowCol: U.uGlowCol, uSunDir: U.uSunDir, uHazes: { value: new THREE.Vector3(...R.keys.map(k => k[1])) }, uSnows: { value: new THREE.Vector3(...R.keys.map(k => k[2])) } }, side: THREE.DoubleSide,
+    uniforms: { uCols: { value: R.cols }, uFogCol: U.uFogCol, uGlowCol: U.uGlowCol, uSunDir: U.uSunDir, uHazes: { value: new THREE.Vector3(...R.keys.map(k => k[1])) }, uSnows: { value: new THREE.Vector3(...R.keys.map(k => k[2])) }, uVista: SKYFX.k, uHazeK: SKYFX.haze }, side: THREE.DoubleSide,
     vertexShader: `attribute float aB,aR;uniform vec3 uCols[3];uniform vec3 uHazes,uSnows;varying float vB;varying vec3 vP;varying vec3 vCol;varying vec2 vHS;
       void main(){vB=aB;vP=position;int r=int(aR+.5);vCol=r==0?uCols[0]:r==1?uCols[1]:uCols[2];vHS=r==0?vec2(uHazes.x,uSnows.x):r==1?vec2(uHazes.y,uSnows.y):vec2(uHazes.z,uSnows.z);
       gl_Position=projectionMatrix*viewMatrix*vec4(position.x+cameraPosition.x,position.y,position.z+cameraPosition.z,1.);}`,
     fragmentShader: `varying float vB;varying vec3 vP;varying vec3 vCol;varying vec2 vHS;uniform vec3 uFogCol,uGlowCol,uSunDir;
+      uniform float uVista,uHazeK;
       void main(){float uHaze=vHS.x,uSnow=vHS.y;vec3 uCol=vCol;float g=pow(max(dot(normalize(vP.xz),normalize(uSunDir.xz)),0.),3.);vec3 f=mix(uFogCol,uGlowCol,g*.6);
       float b=smoothstep(0.,1.,vB);float a=atan(vP.x,-vP.z);float sn=step(uSnow+9.*sin(a*31.)+6.*sin(a*67.+1.)+14.*abs(sin(a*13.)),vP.y);
-      vec3 base=mix(uCol,mix(uGlowCol,vec3(1.,.93,.86),.55),sn*.5);float lit=smoothstep(-.02,.02,sin(a*9.+vP.y*.035))*.07;base+=lit*uGlowCol;vec3 c=mix(base,f,uHaze+(1.-uHaze)*b*b*.9);gl_FragColor=vec4(c,1.);}`
+      vec3 base=mix(uCol,mix(uGlowCol,vec3(1.,.93,.86),.55),sn*.5);float lit=smoothstep(-.02,.02,sin(a*9.+vP.y*.035))*.07;base+=lit*uGlowCol;
+      float hz=uHaze;
+      /* opt-in (the scenes; 0 everywhere else): air between me and each ridge turns it bluer, the crests catch the sun,
+         and the haze lies thick and bright along the foot of every ridge */
+      if(uVista>0.){vec3 air=mix(f,vec3(.56,.68,.9)*max(dot(f,vec3(.33)),.12)*1.5,.3);base=mix(base,mix(base,air,.5),uHaze*uVista);
+        float cr=1.-smoothstep(0.,.05,vB);base+=uGlowCol*cr*(.05+.28*g)*uVista;hz=uHaze*uHazeK;b=pow(b,mix(1.,.6,uVista));}
+      vec3 c=mix(base,f,hz+(1.-hz)*b*b*.9);gl_FragColor=vec4(c,1.);}`
   }));
   m.frustumCulled = false; m.renderOrder = -6; return m;
 })()];

@@ -76,7 +76,8 @@ function driver(page, name) {
     async choose(text) {
       await until('!!__sc.choice', 30000, 'a choice before "' + text + '"'); await sleep(INSTANT_WAIT);
       const b = (await sc('__sc.buttons()')).find(x => x.text.startsWith(text)); if (!b) fail(`no choice "${text}": ${(await sc('__sc.choice'))}`);
-      await tap(b.x, b.y); await until('!__sc.choice', 5000); await settle(); log(`choose ${text}`);
+      const was = JSON.stringify(await sc('__sc.choice'));          /* a choice may lead straight to the next one: wait for this one to go */
+      await tap(b.x, b.y); await until(`!__sc.choice || JSON.stringify(__sc.choice) != ${JSON.stringify(was)}`, 5000, 'the choice "' + text + '" to be taken'); await settle(); log(`choose ${text}`);
     },
     async hint() { const h = await sc('__sc.hintXY()'); await tap(h.x, h.y); await settle(); return sc('__sc.log.slice(-1)[0]'); },
     async expect(expr, what) { if (!(await sc(expr))) fail('expected ' + (what || expr) + '; flags ' + JSON.stringify(await sc('__sc.flags')) + ' held ' + JSON.stringify(await sc('__sc.held'))); },

@@ -20,6 +20,7 @@ import { motes } from '../world3d/world/motes.js';
 import { glowSlot, flushGlows, stepFeedback, puff, buzz } from '../world3d/core/feedback.js';
 import { stepGhosts, ghostInfo } from './ghosts.js';
 import { stepSheen } from './sheen.js';
+import { stepVista, hazeOn, hazeOff } from './vista.js';
 import * as SND from './audio.js';
 import * as MT from './meters.js';
 
@@ -418,10 +419,10 @@ function frame(now) {
   const bnow = MT.band(); if (G.bandNow && bnow != G.bandNow && G.moodName) api.mood(G.moodName, 5); G.bandNow = bnow;
   U.uDeep.value += (({ fear: -0.32, wary: 0, open: 0.16 })[bnow] - U.uDeep.value) * Math.min(1, dt * 0.5);
   SND.drone(G.started && bnow == 'open' && !G.card ? 0.012 : 0); stepMind(dt);
-  stepSheen(dt, bnow, G.scene, sky.name);
+  stepSheen(dt, bnow, G.scene, sky.name); stepVista(dt, bnow, sky.name);
   stepFeedback(dt); flushGlows(); stepJournal(dt); stepExits();
   if (teachT > 0) { teachT -= dt; if (teachT <= 0) $('teach').classList.remove('on'); }
-  renderer.render(scene, camera);
+  hazeOn(); renderer.render(scene, camera); hazeOff();
 }
 
 /* ---- begin */

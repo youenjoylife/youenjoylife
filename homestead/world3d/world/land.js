@@ -89,6 +89,9 @@ float pathMask(vec2 p){
 /* the ground: small cells near its middle, big ones far off. The middle follows the walker (groundFollow), a few
    thousand points a frame, so every zone has small cells underfoot and no frame pays for the whole sheet. */
 export let ground = null;
+/* opt-in looks for the ground (the scenes set them; 0 draws as before): sun, light and shade on the shape of the hills;
+   gust, the waves of wind seen far off; t, their clock */
+export const LANDFX = { sun: { value: 0 }, gust: { value: 0 }, t: { value: 0 } };
 const GN = 100, wp = u => Math.sign(u) * Math.pow(Math.abs(u), 1.6) * 380;
 const G0 = { cx: 0, cz: -5, job: null };
 export function buildGround() {
@@ -96,9 +99,12 @@ export function buildGround() {
   const P = g.attributes.position; G0.u = new Float32Array(P.count * 2);
   for (let i = 0; i < P.count; i++) { const ux = wp(P.getX(i)), uz = wp(P.getZ(i)); G0.u[i * 2] = ux; G0.u[i * 2 + 1] = uz; const x = ux + G0.cx, z = uz + G0.cz; P.setXYZ(i, x, hgt(x, z), z); }
   ground = new THREE.Mesh(g, new THREE.ShaderMaterial({
-    uniforms: { ...U },
-    vertexShader: `varying vec3 vW;void main(){vW=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
-    fragmentShader: `varying vec3 vW;${COMMON}${LAND}${NOISE}
+    uniforms: { ...U, uLSun: LANDFX.sun, uLGust: LANDFX.gust, uLT: LANDFX.t },
+    vertexShader: `varying vec3 vW;varying vec3 vLN;uniform float uLSun;${LAND}
+void main(){vW=position;vLN=vec3(0.,1.,0.);
+  if(uLSun>0.){vec2 p=position.xz;float e=1.2+length(p-cameraPosition.xz)*.02;vLN=normalize(vec3(hgt(p-vec2(e,0.))-hgt(p+vec2(e,0.)),2.*e,hgt(p-vec2(0.,e))-hgt(p+vec2(0.,e))));}
+  gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
+    fragmentShader: `varying vec3 vW;varying vec3 vLN;uniform float uLSun,uLGust,uLT;${COMMON}${LAND}${NOISE}
 void main(){
   vec2 p=vW.xz;float n=noise(p*.33)*.6+noise(p*1.4)*.4;
   float hue=sin(p.x*.21+sin(p.y*.17)*1.7)*.5+.5;
@@ -111,6 +117,12 @@ void main(){
   vec3 litter=mix(vec3(.3,.25,.16),vec3(.42,.36,.2),floor(n*3.+.5)/3.)*mix(uShadow,uLight,.46);
   g=mix(g,mix(litter,g,.32+.25*step(.62,noise(p*.5+11.))),wd*.9);
   vec3 c=mix(g,dirt,smoothstep(.25,.6,pm));
+  /* opt-in (the scenes; 0 everywhere else): the hills take the sun in soft toon bands, warm on the lit side and cool in
+     the lee, and the long gusts that roll over the grass show far off as lighter waves on the land (grass.js GRASSFX.gust) */
+  if(uLSun>0.){float nl=dot(normalize(vLN),uSunDir)*.5+.5;float bd=smoothstep(.5,.6,nl)*.55+smoothstep(.7,.78,nl)*.45;
+    c*=mix(vec3(1.),mix(uShadow*1.3+vec3(.05,.06,.1),uLight*1.32,bd),uLSun*.75);}
+  if(uLGust>0.){float gw=dot(p,vec2(.8,.6))*.16-uLT*1.25+sin(p.x*.03+p.y*.021)*2.2+sin(dot(p,vec2(-.6,.8))*.045+uLT*.2)*1.6;
+    c+=c*pow(.5+.5*sin(gw),4.)*(.55+.45*sin(dot(p,vec2(-.6,.8))*.07+uLT*.15))*uLGust*.35*(1.-smoothstep(.25,.6,pm));}
   float d=length(p-uPlayer.xz);c*=1.-.34*(1.-smoothstep(.15,.62,d))*uPlayer.y;
   float fl=fireAt(vW);c+=c*uFireCol*fl*1.7+uFireCol*fl*fl*.12;
   gl_FragColor=vec4(applyFog(c,vW),1.);

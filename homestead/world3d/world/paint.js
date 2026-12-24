@@ -64,12 +64,15 @@ const PAINT_V = `
 attribute vec3 color;attribute vec3 aOut;attribute float aSway;
 varying vec3 vC;varying vec3 vN;varying vec3 vW;
 ${COMMON}
-uniform float uOutW,uOutMin,uLean;
+uniform float uOutW,uOutMin,uLean,uGustK,uSheenT;
 void main(){
   vec4 wp=modelMatrix*vec4(position,1.);
   float g=smoothstep(.2,1.,sin(dot(wp.xz,vec2(.8,.6))*.11-uTime*.9));
   wp.x+=(sin(uTime*1.1+wp.x*.3+wp.z*.2)*.1+g*.16)*aSway*uWind;
   wp.z+=(cos(uTime*.9+wp.x*.2)*.07+g*.1)*aSway*uWind;
+  /* opt-in (the scenes): the long gusts that roll over the grass bow the leaves as they pass (grass.js GRASSFX.gust) */
+  if(uGustK>0.&&aSway>0.){float gw=dot(wp.xz,vec2(.8,.6))*.16-uSheenT*1.25+sin(wp.x*.03+wp.z*.021)*2.2+sin(dot(wp.xz,vec2(-.6,.8))*.045+uSheenT*.2)*1.6;
+    float G=pow(.5+.5*sin(gw),4.)*(.55+.45*sin(dot(wp.xz,vec2(-.6,.8))*.07+uSheenT*.15))*uGustK;wp.xz+=vec2(.8,.6)*G*.32*aSway;}
   #ifndef HANDS
   if(uVision>0.){float hh=max(wp.y-uVisPt.y-.4,0.);vec2 to=uVisPt.xz-wp.xz;float tl=length(to)+.001;wp.xz+=to/tl*min(hh*hh*.035,tl*.6)*uVision*uLean;}
   #endif
@@ -140,12 +143,12 @@ void main(){
   #endif
 }`;
 /* the sheen: opt-in, shared by every paint. 0 (as homestead/world3d leaves it) draws exactly as before; the scenes set it
-   (scenes/sheen.js): its strength, its tint, and its own clock (still under reduced motion) */
-export const SHEEN = { k: { value: 0 }, col: { value: C('#ffe6b0') }, t: { value: 0 } };
+   (scenes/sheen.js): its strength, its tint, its own clock (still under reduced motion), and the gusts in the leaves */
+export const SHEEN = { k: { value: 0 }, col: { value: C('#ffe6b0') }, t: { value: 0 }, gust: { value: 0 } };
 export function paintMat(opt = {}) {
   return new THREE.ShaderMaterial({
     uniforms: { ...U, uOutW: { value: opt.w || 0.0042 }, uOutMin: { value: opt.min || 0.012 }, uInk: { value: C('#3a2430') }, uGlowAdd: { value: opt.glow || 0 }, uSolid: { value: 1 }, uAlive: { value: opt.alive || 0 }, uLean: { value: RM ? 0 : 1 },
-      uSheen: SHEEN.k, uSheenCol: SHEEN.col, uSheenT: SHEEN.t, uRimCol: { value: C(opt.rim || '#000') }, uRimK: { value: opt.rim ? (opt.rimK || 0.8) : 0 } },
+      uSheen: SHEEN.k, uSheenCol: SHEEN.col, uSheenT: SHEEN.t, uGustK: SHEEN.gust, uRimCol: { value: C(opt.rim || '#000') }, uRimK: { value: opt.rim ? (opt.rimK || 0.8) : 0 } },
     vertexShader: PAINT_V, fragmentShader: PAINT_F,
     defines: Object.assign(opt.outline ? { OUTLINE: 1 } : {}, opt.hands ? { HANDS: 1 } : {}, opt.inside ? { INSIDE: 1 } : {}, opt.moss ? { MOSS: 1 } : {}, opt.ghost ? { GHOST: 1, GHOSTRATE: RM ? '0.' : '18.' } : {}), side: opt.outline ? THREE.BackSide : (opt.side || THREE.FrontSide)
   });

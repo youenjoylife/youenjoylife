@@ -8,7 +8,7 @@ import { outdoors } from './sky.js';
 const GRASS_V = `
 attribute vec3 aOff;attribute vec4 aData;
 uniform float uTile,uWide;uniform vec2 uCenter;uniform vec4 uCull;
-uniform float uGVary,uDew,uGSheenT;
+uniform float uGVary,uDew,uGSheenT,uGGust,uGSun;
 varying vec3 vC;
 ${COMMON}${LAND}
 void main(){
@@ -34,6 +34,10 @@ void main(){
   float gust=smoothstep(.2,1.,sin(dot(p,wd)*.11-uTime*.9+sin(p.x*.045+p.y*.03)*2.5));
   float fl=sin(uTime*2.6+p.x*.9+aData.w*6.28)*.1+sin(uTime*1.3+p.y*.4)*.08;
   vec2 bend=wd*(.1+gust*.6+fl)*uWind+vec2(sa,-ca)*(aData.w-.5)*.45;
+  /* opt-in (the scenes; 0 everywhere else): long gusts that roll across the land in waves, on their own clock */
+  float GW=0.;
+  if(uGGust>0.){float gw=dot(p,wd)*.16-uGSheenT*1.25+sin(p.x*.03+p.y*.021)*2.2+sin(dot(p,vec2(-.6,.8))*.045+uGSheenT*.2)*1.6;
+    GW=pow(.5+.5*sin(gw),4.)*(.55+.45*sin(dot(p,vec2(-.6,.8))*.07+uGSheenT*.15))*uGGust;bend+=wd*GW*.9;}
   /* the grass ripples in toward whoever walks it, and parts round their feet */
   vec2 dp=p-uPlayer.xz;float dl=length(dp)+.001;
   float rip=sin(dl*1.4+uTime*2.1)*.5+.5;float ra=smoothstep(12.,4.,dl)*smoothstep(.8,2.4,dl);
@@ -59,6 +63,8 @@ void main(){
   col+=tip*uLight*rip*ra*.16*y;
   float rim=pow(max(dot(normalize(p-cameraPosition.xz),normalize(uSunDir.xz)),0.),2.);
   col+=uGlowCol*rim*.3*y*y;
+  if(uGSun>0.){col=mix(col,tip*mix(uShadow,uLight,.7+.3*y),.3*uGSun);col*=1.+uGSun*.3*y;col+=(uGlowCol*.8+tip*.5)*rim*uGSun*.45*y*y;}
+  if(uGGust>0.)col+=(uLight*.55+tip*.7)*GW*y*y*.6;
   float f=fireAt(wp);col+=tip*uFireCol*f*(.5+1.2*y);
   #ifdef FLOWER
   col=mix(col,fc*mix(uShadow,uLight,.8)+fc*uFireCol*f,head);
@@ -69,10 +75,14 @@ void main(){
   vC=applyFog(col,wp);
   gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);
 }`;
-/* opt-in looks (the scenes set them; 0 draws as before): vary, the kinds of blade and flower; dew, at first light; t, its clock */
-export const GRASSFX = { vary: { value: 0 }, dew: { value: 0 }, t: { value: 0 } };
+/* opt-in looks (the scenes set them; 0 draws as before): vary, the kinds of blade and flower; dew, at first light; t, its clock;
+   gust, the waves of wind rolling over the land; sun, the warm light through the blades when they stand against the sun */
+export const GRASSFX = { vary: { value: 0 }, dew: { value: 0 }, t: { value: 0 }, gust: { value: 0 }, sun: { value: 0 } };
 const CULL = { value: new THREE.Vector4(0, -1, -2, 3) };          /* the eye's level forward (x, z), the cosine of half the wedge, and a ring always kept */
-function grassLayer(count, tile, wide, hMin, hMax, flower, plain) {
+/* a layer of blades (or flowers): exported so a game can lay an extra one of its own (the scenes' tufts near the eye), with
+   its own random numbers (R) so the shared stream, and so the land's layout, is not disturbed */
+export function grassLayer(count, tile, wide, hMin, hMax, flower, plain, R = rnd) {
+  const rnd_ = R, rr_ = (a, b) => a + (b - a) * R();
   const g = new THREE.InstancedBufferGeometry();
   if (flower) {
     /* a stem and a six-petal disc tilted to the sky */
@@ -85,13 +95,13 @@ function grassLayer(count, tile, wide, hMin, hMax, flower, plain) {
   }
   const off = new Float32Array(count * 3), dat = new Float32Array(count * 4);
   for (let i = 0; i < count; i++) {
-    off[i * 3] = rnd() * tile; off[i * 3 + 2] = rnd() * tile;
-    dat[i * 4] = rnd() * 6.283; dat[i * 4 + 1] = rr(hMin, hMax) * (flower ? 1 : (0.7 + 0.6 * rnd() * rnd())); dat[i * 4 + 2] = flower ? rr(0.05, 0.085) : rr(0.07, 0.13); dat[i * 4 + 3] = rnd();
+    off[i * 3] = rnd_() * tile; off[i * 3 + 2] = rnd_() * tile;
+    dat[i * 4] = rnd_() * 6.283; dat[i * 4 + 1] = rr_(hMin, hMax) * (flower ? 1 : (0.7 + 0.6 * rnd_() * rnd_())); dat[i * 4 + 2] = flower ? rr_(0.05, 0.085) : rr_(0.07, 0.13); dat[i * 4 + 3] = rnd_();
   }
   g.setAttribute('aOff', new THREE.InstancedBufferAttribute(off, 3)); g.setAttribute('aData', new THREE.InstancedBufferAttribute(dat, 4));
   g.instanceCount = count;
   const m = new THREE.Mesh(g, new THREE.ShaderMaterial({
-    uniforms: { ...U, uTile: { value: tile }, uWide: { value: wide }, uCenter: { value: new THREE.Vector2() }, uCull: CULL, uGVary: GRASSFX.vary, uDew: GRASSFX.dew, uGSheenT: GRASSFX.t }, side: THREE.DoubleSide,
+    uniforms: { ...U, uTile: { value: tile }, uWide: { value: wide }, uCenter: { value: new THREE.Vector2() }, uCull: CULL, uGVary: GRASSFX.vary, uDew: GRASSFX.dew, uGSheenT: GRASSFX.t, uGGust: GRASSFX.gust, uGSun: GRASSFX.sun }, side: THREE.DoubleSide,
     defines: flower ? { FLOWER: 1, WOODK: '0.12' } : plain ? { WOODK: '0.5', PLAIN: 1 } : { WOODK: '0.5' }, vertexShader: GRASS_V, fragmentShader: `varying vec3 vC;void main(){gl_FragColor=vec4(vC,1.);}`
   }));
   m.frustumCulled = false; outdoors.add(m); return m;

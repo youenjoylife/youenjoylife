@@ -80,3 +80,11 @@ export function memory(peak = 0.3, hold = 4) {
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + 1.5); g.gain.setTargetAtTime(0, t + 1.5 + hold, hold / 2);
     s.connect(f); f.connect(g); g.connect(A.master); s.start(t); s.stop(t + 1.5 + hold * 5); } catch (e) {}
 }
+/* the held tone under the wind, when I see the world as company: a low open fifth, barely there, eased in and out */
+let dr = null;
+export function drone(v) {
+  const c = A.ctx; if (!c) return;
+  if (!dr) { if (v < 0.0005) return; try { const g = c.createGain(); g.gain.value = 0; const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 600; g.connect(f); f.connect(A.muffle);
+    const os = [98, 147, 196.5].map((hz, i) => { const o = c.createOscillator(), og = c.createGain(); o.frequency.value = hz; og.gain.value = 1 / (1 + i); o.connect(og); og.connect(g); o.start(); return o; }); dr = { g, os, v: 0 }; } catch (e) { return; } }
+  if (Math.abs(dr.v - v) < 0.0004) return; dr.v = v; dr.g.gain.setTargetAtTime(v, c.currentTime, 2.5);
+}

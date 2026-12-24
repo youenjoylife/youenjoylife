@@ -43,6 +43,10 @@ button{font:inherit;-webkit-tap-highlight-color:transparent}
 #jin p.letter{color:#ffe7b4;font-style:italic}
 #teach{position:fixed;z-index:3;left:50%;top:34%;transform:translateX(-50%);width:min(20em,86vw);text-align:center;pointer-events:none;font:20px/1.25 var(--hand);color:var(--pencil);text-shadow:0 1px 6px rgba(20,12,20,.95);opacity:0;transition:opacity 1s}
 #teach.on{opacity:.95}
+/* the loud mind: a dim, small, unsteady line, one at a time */
+#mind{position:fixed;z-index:3;left:50%;top:22%;transform:translateX(-50%) rotate(-.8deg);width:min(18em,80vw);text-align:center;pointer-events:none;font:18px/1.25 var(--hand);color:#cfc6dc;text-shadow:0 1px 6px rgba(20,12,20,.95);opacity:0;transition:opacity 1.4s}
+#mind.on{opacity:.7}
+#jin s{opacity:.55;text-decoration-thickness:1.5px}
 /* what I hold: three small places, no more */
 #strip{position:fixed;z-index:4;left:max(12px,env(safe-area-inset-left));bottom:var(--sb);display:flex;gap:9px}
 #strip .slot{width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(251,244,226,.28);background:radial-gradient(circle at 50% 40%,rgba(60,40,50,.5),rgba(26,16,26,.55));display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;transition:border-color .3s,box-shadow .3s,transform .2s}
@@ -79,5 +83,5 @@ button{font:inherit;-webkit-tap-highlight-color:transparent}
 #fresh{display:none;margin:0 auto}
 #err{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;color:var(--cream);font:20px var(--hand);padding:30px;text-align:center;background:#120e16}
 #mute{display:none}
-@media (prefers-reduced-motion:reduce){.exit svg,#title .go{animation:none}#jin p{animation:none}#veil{transition:opacity .3s}#choices{transition:opacity .3s}}
+@media (prefers-reduced-motion:reduce){.exit svg,#title .go{animation:none}#jin p{animation:none}#mind{transition:none}#veil{transition:opacity .3s}#choices{transition:opacity .3s}}
 @media (min-width:800px){#journal{bottom:calc(var(--sb) + 40px);font-size:23px}#teach{top:30%}}

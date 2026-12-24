@@ -175,8 +175,12 @@ export function ghost(o) {
   mUsed += g.mn; for (let i = g.m0; i < g.m0 + g.mn; i++) { ml[i * 2] = -1; ma[i] = 0; mp[i * 3 + 1] = -99; }
   o.path(0, g); LIST.push(g); return g;
 }
-/* each frame: nearPx(sx, sy) says how far the finger or the pointer is from a point on the screen (pixels) */
-export function stepGhosts(dt, t, cam, size, nearPx) {
+/* each frame: nearPx(sx, sy) says how far the finger or the pointer is from a point on the screen (pixels); pr is how I
+   see (meters.js presence()): in fear they keep to the very edge of the eye, firm and quick, and go the instant I look;
+   in the open they come nearer the middle, softer and warmer, and hold half a breath when looked at */
+const PR = { edge: 0.55, hold: 0.15, near: 1, warm: 0.2 }, warmC = C('#ffb46a'), tc0 = new THREE.Color();
+export function stepGhosts(dt, t, cam, size, nearPx, pr) {
+  if (pr) for (const k in PR) PR[k] += (pr[k] - PR[k]) * Math.min(1, dt * 0.8);
   let anyMote = false; motes.material.uniforms.uPx.value = Q.px;
   for (const g of LIST) {
     const st = g.st, hh = g.o.h || 1;
@@ -186,15 +190,20 @@ export function stepGhosts(dt, t, cam, size, nearPx) {
     const on = v.z < 1 && Math.abs(v.x) < 1.2 && Math.abs(v.y) < 1.2; g.sx = (v.x * 0.5 + 0.5) * size.w; g.sy = (-v.y * 0.5 + 0.5) * size.h;
     const near = on ? nearPx(g.sx, g.sy) : 1e9, centre = Math.hypot(v.x * size.w / size.h, v.y);
     const looked = sm(150, 50, near);                       /* a finger or pointer reaching toward them */
-    g.thin += (Math.max(looked, sm(0.3, 0.05, centre) * 0.6) - g.thin) * Math.min(1, dt * 5);
-    g.gone = Math.max(0, g.gone - dt); if (looked > 0.6 && g.solid > 0.08) g.gone = 1.2;
-    let want = g.want * (g.o.max || 0.62) * (0.55 + 0.45 * sm(0.04, 0.3, centre)) * (1 - looked) * (g.gone > 0 ? 0 : 1);
+    const mid = sm(0.3, 0.05, centre); g.held = mid > 0.5 ? (g.held || 0) + dt : 0;                      /* how long I have looked straight at them */
+    const stay = g.held < PR.hold ? 0.35 : 1;
+    g.thin += (Math.max(looked, mid * 0.6 * stay) - g.thin) * Math.min(1, dt * 5);
+    g.gone = Math.max(0, g.gone - dt); if (looked > 0.6 && g.solid > 0.08 && g.held >= PR.hold) g.gone = 1.2;
+    const ek = 0.25 + 0.75 * PR.edge, edgeOk = 1 - ek * 0.6 + ek * 0.6 * sm(0.04, 0.3 + 0.25 * ek, centre);
+    let want = g.want * Math.min(1, (g.o.max || 0.62) * PR.near) * edgeOk * (1 - looked * (g.held < PR.hold ? 0.3 : 1)) * (g.gone > 0 ? 0 : 1);
     if (!RM && want > 0) want *= 0.86 + 0.14 * Math.sin(t * 2.3 + g.x);            /* a light that is not quite steady */
     g.solid += (want - g.solid) * Math.min(1, dt * (want < g.solid ? 6 : 1.4));
     const vis = g.solid > 0.015, U2 = g.mat.uniforms, I2 = g.ink.uniforms, yy = g.o.y(g.x, g.z), k = sm(0.03, 0.8, g.solid / (g.o.max || 0.62));
     U2.uSolid.value = I2.uSolid.value = g.solid; g.group.visible = vis;
+    U2.uTint.value.copy(g.tint0 || (g.tint0 = U2.uTint.value.clone())).lerp(warmC, PR.warm * 0.45); U2.uMix.value = g.st.mix * (1.15 - 0.3 * PR.warm);
     if (vis) {
-      g.group.position.set(g.x, yy + g.drop + (RM ? 0 : Math.sin(t * 1.1 + g.z) * 0.01), g.z); g.group.rotation.y = g.ry; g.mesh.rotation.x = g.lean;
+      g.group.position.set(g.x, yy + g.drop + (RM ? 0 : Math.sin(t * 1.1 + g.z) * 0.01), g.z);
+      if (PR.edge > 0.7 && !RM) g.group.position.y += Math.sin(t * 23 + g.x) * 0.006;                 /* in fear the shape will not quite hold still */ g.group.rotation.y = g.ry; g.mesh.rotation.x = g.lean;
       /* each comes its own way: out of a scatter of grains, up out of the ground or the water, in from one side */
       const ry = g.ry, R = U2.uRev.value, cx = g.x, cz = g.z;
       if (st.come == 'rise') R.set(0, -1, 0, -(yy + g.drop - 0.1 + k * 2.1 * hh));

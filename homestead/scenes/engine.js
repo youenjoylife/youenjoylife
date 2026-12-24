@@ -4,19 +4,23 @@
    a tap looks or uses (a drag never taps). The ways on are marks on things in the world (a path, a gap, the way back),
    which I may have to turn to find; an arrow at the screen's edge says which way. A tap on one glides the eye on. The painted world,
    the sky, the grass, the fire and the motes are the 3D game's own (homestead/world3d), imported as they are.
-   A chapter is a list of places (scene()), each with its things, its exits and its puzzles; chapter 2 adds more places
-   the same way. Address flags: ?instant (tests: lines and glides at once), ?speed=N, ?nosave, ?rm, ?q=0..3, ?at=place. */
+   A chapter is a list of places (scene()), each with its things, its exits and its puzzles; a later chapter is loaded
+   when the one before it ends (or when a saved walk is already in it) and adds its places the same way. How I see (the
+   hidden meters, meters.js) grades the light, the sound, the lines, the hints and the loud mind.
+   Address flags: ?instant (tests: lines and glides at once), ?speed=N, ?nosave, ?rm, ?q=0..3, ?at=place, and the meters'
+   own (?t=8, ?feet=bare, ?sh=3, ?ta=4). */
 import { THREE, RM, QS, $, clamp, sm, wrap } from '../world3d/core/base.js';
 import { U, renderer, scene, camera, Q, applyQuality, watchFrames, resize } from '../world3d/core/gfx.js';
 import '../world3d/world/map.js';
 import { buildGround, landNear, groundFollow } from '../world3d/world/land.js';
-import { updateSky, buildMist, setMood, sky } from '../world3d/world/sky.js';
+import { updateSky, buildMist, setMood, sky, MOODS } from '../world3d/world/sky.js';
 import { buildGrass, updateGrass } from '../world3d/world/grass.js';
 import { buildWater, updateWater } from '../world3d/world/water.js';
 import { motes } from '../world3d/world/motes.js';
 import { glowSlot, flushGlows, stepFeedback, puff, buzz } from '../world3d/core/feedback.js';
 import { stepGhosts, ghostInfo } from './ghosts.js';
 import * as SND from './audio.js';
+import * as MT from './meters.js';
 
 export const INSTANT = QS.has('instant');
 export const SPEED = Math.max(0.25, Math.min(8, +QS.get('speed') || 1));
@@ -25,10 +29,11 @@ export const PLACES = {}, ITEMS = {}, RECIPES = [], ORDER = [];
 export const G = { t: 0, scene: null, glide: null, idle: 0, busy: false, choice: null, ended: false, started: false, timers: [], hover: null, sel: -1, moodName: null, look: { y: 0, p: 0, ty: 0, tp: 0, vy: 0, vp: 0, tx: 0, tt: 0, ex: 0, ey: 0, kx: 0, ky: 0 }, nudge: { ids: [], t: 0 }, wave: { t: 99, x: 0, z: 0 }, card: false };
 const fresh = () => ({ scene: null, f: {}, held: [], hint: {}, seen: {}, ch: 1 });
 export let S = fresh();
+MT.attach(() => S.f);
 function save() { if (NOSAVE) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function load() { if (NOSAVE) return false; try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.scene) { S = Object.assign(fresh(), j); return true; } } catch (e) {} return false; }
 export const hasSave = () => { if (NOSAVE) return false; try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); return !!(j && j.scene); } catch (e) { return false; } };
-export function wipe() { try { localStorage.removeItem(KEY); } catch (e) {} S = fresh(); }
+export function wipe() { try { localStorage.removeItem(KEY); } catch (e) {} S = fresh(); MT.init(); }
 
 /* ---- the chapter adds its places, its held things and what two held things make together */
 export function place(def) { PLACES[def.id] = def; ORDER.push(def.id); def.things = def.things || {}; def.exits = def.exits || []; def.puzzles = def.puzzles || []; return def; }
@@ -38,6 +43,30 @@ export function area(name, parent) { const g = new THREE.Group(); g.name = name;
 function showAreas(ids) { const on = new Set(); ids.forEach(id => { const p = PLACES[id]; if (p) (p.areas || []).forEach(a => on.add(a)); }); for (const k in AREAS) AREAS[k].visible = on.has(k) || !!AREAS[k].userData.always; }
 export function item(name, o) { ITEMS[name] = o; }
 export function recipe(a, b, out, act) { RECIPES.push({ a, b, out, act }); }
+
+/* ---- how I see: the light of a place, graded by the band. Fear mixes it toward the cool of under the trees, the
+   colour drained a little and the shadows long and blue; open mixes it a little toward the honey of a fire */
+const COOL = { shadow: '#2c3768', fog: '#8f9ab4', glow: '#b9c4e0', light: '#e8ecf6' };
+function graded(name) {
+  const b = MT.band(); if (b == 'wary' || !MOODS[name]) return name; const key = name + '@' + b; if (MOODS[key]) return key;
+  const A = MOODS[name], E = MOODS.ember, o = {};
+  for (const k in A) { const x = A[k];
+    if (x && x.isColor) { const c = x.clone(); if (b == 'fear') { const l = c.r * 0.3 + c.g * 0.55 + c.b * 0.15; c.lerp(new THREE.Color(l, l, l * 1.08), 0.3); if (COOL[k]) c.lerp(new THREE.Color(COOL[k]), 0.28); } else c.lerp(E[k], k == 'light' || k == 'glow' || k == 'shadow' ? 0.2 : 0.12); o[k] = c; }
+    else if (x && x.isVector3) o[k] = x.clone(); else o[k] = b == 'fear' && k == 'fogK' ? x * 1.12 : x; }
+  MOODS[key] = o; return key;
+}
+/* the loud mind: a short thought when I have been idle a while. In fear one at every idle stretch; wary, one in three,
+   and half of those questions; open, rarely, and only a plain noticing. A chapter hands over its three lists */
+const MIND = { lists: null, next: 16, n: 0, last: '', t: 0 };
+export function think(s) { const el = $('mind'); if (!el) return false; el.textContent = s; el.classList.add('on'); MIND.t = INSTANT ? 1.2 : 5.5; MIND.last = s; S.mind = (S.mind || []).concat([s]).slice(-40); return true; }
+function stepMind(dt) {
+  if (MIND.t > 0) { MIND.t -= dt; if (MIND.t <= 0) $('mind').classList.remove('on'); }
+  const gap = INSTANT ? 5 : 16; if (G.idle < 1) MIND.next = gap;
+  if (!MIND.lists || !G.started || G.ended || G.choice || G.glide || G.veiled || J.cur != null || G.idle < MIND.next) return;
+  const b = MT.band(); MIND.next += b == 'fear' ? gap : gap * 2; const go = b == 'fear' ? true : b == 'wary' ? MIND.n++ % 3 == 0 : MIND.n++ % 5 == 0; if (!go) return;
+  const L = (val(MIND.lists, S.f) || {})[b] || [], ok = L.filter(x => (typeof x == 'string' ? x : x.s) != MIND.last && (typeof x == 'string' || !x.when || x.when(S.f)));
+  if (ok.length) { const x = ok[Math.random() * ok.length | 0]; think(typeof x == 'string' ? x : x.s); }
+}
 
 /* ---- the eye */
 Q.fov = () => Q.portrait ? 62 : 50;
@@ -88,7 +117,7 @@ const arr = x => x == null ? [] : Array.isArray(x) ? x : [x];
 
 /* ---- the journal: one line at a time */
 const J = { q: [], cur: null, t: 0, dur: 0, idle: 0 };
-function lineHTML(s) { return String(s).replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c])).replace(/\{note:([^}]*)\}/g, '<span class="note">$1</span>'); }
+function lineHTML(s) { return String(s).replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c])).replace(/\{note:([^}]*)\}/g, '<span class="note">$1</span>').replace(/~~([^~]*)~~/g, '<s>$1</s>'); }
 export function say(lines, append) {
   const L = arr(lines).flat().filter(l => l != null && l !== '');
   if (!L.length) return; if (!append) J.q = []; J.q.push(...L); if (!append || !J.cur) nextLine();
@@ -136,10 +165,11 @@ export const api = {
   get f() { return S.f; }, get S() { return S; }, get t() { return G.t; }, get idle() { return G.idle; }, INSTANT, RM,
   set(k, v = 1) { arr(k).forEach(x => { S.f[x] = v; }); }, has, give, take, say, teach,
   sfx: (n, v, r, d, pan) => SND.sfx(n, v, r, d, pan), snd: SND, buzz, puff,
-  mood(name, secs = 6) { G.moodName = name; setMood(name, INSTANT ? 0.3 : secs); },
+  mood(name, secs = 6) { G.moodName = name; setMood(graded(name), INSTANT ? 0.3 : secs); },
+  m: (k, d) => MT.m(k, d), band: () => MT.band(), two: (a, b) => MT.two(a, b), meters: MT, think: s => think(s), minds: l => { MIND.lists = l; },
   wave(x, z) { G.wave = { t: 0, x, z }; }, swell: (p, h) => SND.swell(p, h),
   after(secs, fn) { G.timers.push({ at: G.t + (INSTANT ? Math.min(secs, 0.4) : secs), fn }); },
-  go: (id, o) => go(id, o), choose: p => choose(p), card: (t, p) => showCard(t, p), veil: (fn, text, secs) => veil(fn, text, secs),
+  go: (id, o) => go(id, o), choose: p => choose(p), card: (t, p, next) => showCard(t, p, next), veil: (fn, text, secs) => veil(fn, text, secs),
   run: a => run(a), save
 };
 export function run(a, thing) {
@@ -148,6 +178,7 @@ export function run(a, thing) {
   if (a.give) { const gs = arr(a.give).filter(n => !has(n)); if (S.held.length + gs.length - arr(a.take).filter(has).length > 3) { say(["My hands are full.", "{note:three things is all I can carry}"]); shakeStrip(); return; } }
   arr(a.take).forEach(take); arr(a.give).forEach(give);
   if (a.set) api.set(a.set);
+  if (a.m) MT.apply(val(a.m, S.f));
   arr(a.sfx).forEach(s => SND.sfx(s[0], s[1], s[2], s[3], thing ? panOf(thing) : 0));
   if (a.say) say(val(a.say, S.f, api), a.append);
   if (a.teach) teach(a.teach);
@@ -165,7 +196,7 @@ function checkPuzzles() {
   const p = PLACES[G.scene]; if (!p) return; let again = true;
   while (again) { again = false;
     for (const z of p.puzzles) if (!S.f[z.id] && (!z.when || z.when(S.f)) && z.solved(S.f, api)) { S.f[z.id] = 1; again = true; G.nudge.ids = [];
-      const d = val(z.done, S.f, api); if (d) { if (d.say) say(val(d.say, S.f, api), true); if (d.set) api.set(d.set); if (d.do) d.do(api); if (d.mood) api.mood(...arr(d.mood)); }
+      const d = val(z.done, S.f, api); if (d) { if (d.say) say(val(d.say, S.f, api), true); if (d.set) api.set(d.set); if (d.m) MT.apply(d.m); if (d.do) d.do(api); if (d.mood) api.mood(...arr(d.mood)); }
       if (!z.quiet) { SND.swell(0.035, 2.5); const c = val(z.at || p.waveAt || p.cam.look, S.f); if (c) api.wave(c[0], c[2]); } }
   }
   drawNeed();
@@ -181,7 +212,7 @@ export function hint() {
   const z = current(); if (!z) { say(val(PLACES[G.scene].onward, S.f) || "Nothing here asks anything of me. The way on is open."); nudgeExits(); return; }
   const k = (S.hint[z.id] || 0) + 1; S.hint[z.id] = Math.min(3, k);
   G.nudge = { ids: arr(val(z.nudge, S.f)), t: INSTANT ? 3 : 7 };
-  if (k == 2 && z.clue) say(z.clue); else if (k >= 3 && z.answer) say(z.answer); else if (k == 1) say("{note:look again, slowly}");
+  if (k == 2 && z.clue) say([MT.hintNote(), z.clue]); else if (k >= 3 && z.answer) say(z.answer); else if (k == 1) say("{note:look again, slowly}");
   $('hint').classList.add('on'); setTimeout(() => $('hint').classList.remove('on'), 600); save();
 }
 function nudgeExits() { document.querySelectorAll('.exit.on, .ehint.on').forEach(e => e.animate([{ transform: e.style.transform + ' scale(1)' }, { transform: e.style.transform + ' scale(1.25)' }, { transform: e.style.transform + ' scale(1)' }], { duration: 900 })); }
@@ -200,7 +231,7 @@ export function go(id, o = {}) {
   const to = PLACES[id]; if (!to || G.glide) return; const from = G.scene; G.sel = -1; drawStrip(); hideLabel();
   const b = frameNow(to), a = G.frame ? { pos: camera.position.clone(), yaw: camera.rotation.y, pitch: camera.rotation.x, zoom } : b;
   enterScene(id, true); lookHome();
-  const d = a.pos.distanceTo(b.pos), secs = INSTANT ? 0.25 : RM ? 0.8 : clamp(1.6 + d * 0.06, 1.8, 3.4);
+  const d = a.pos.distanceTo(b.pos), secs = INSTANT ? 0.25 : RM ? 0.8 : clamp(1.6 + d * 0.06, 1.8, 3.4) * (S.f.bootsDone ? MT.feetK() : 1);
   G.glide = { a, b, t: 0, secs: o.secs || secs, lift: o.lift != null ? o.lift : Math.min(0.5, d * 0.03), dim: o.dim, done: () => arrived(id, from) };
   SND.sfx('step_grass_' + (1 + (Math.random() * 4 | 0)), 0.07, 1); SND.sfx('step_grass_' + (1 + (Math.random() * 4 | 0)), 0.06, 1, 0.45);
 }
@@ -228,8 +259,9 @@ export function jump(id) { enterScene(id, false); lookHome(); G.frame = frameNow
 export function reframe() { if (G.scene) G.frame = frameNow(PLACES[G.scene]); }
 
 /* ---- the card at the end of the chapter */
-function showCard(t, p) { G.card = true; G.ended = true; $('cardT').textContent = t; $('cardP').textContent = p; $('card').classList.add('on'); drawNeed(); save(); }
+function showCard(t, p, next) { G.card = true; G.ended = true; G.next = next && LOADERS[next] ? next : null; next = G.next; $('cardT').textContent = t; $('cardP').textContent = p; $('cardOn').style.display = next ? '' : 'none'; $('card').classList.add('on'); drawNeed(); save(); }
 $('cardStay').onclick = e => { e.stopPropagation(); $('card').classList.remove('on'); G.card = false; };
+$('cardOn').onclick = e => { e.stopPropagation(); if (!G.next) return; const n = G.next; G.next = null; $('cardOn').style.display = 'none'; nextChapter(n); };
 $('cardAgain').onclick = e => { e.stopPropagation(); again(); };
 
 /* ---- things under the finger */
@@ -334,7 +366,7 @@ function stepExits() {
 }
 
 /* ---- the world, built once */
-export const world = { update: [] };
+export const world = { update: [], vis: {} };
 let built = false;
 export function buildWorld(build) {
   if (built) return; built = true;
@@ -377,20 +409,36 @@ function frame(now) {
   const nl = G.nudge.t > 0 ? things().filter(th => G.nudge.ids.includes(th.id)) : [];
   nudgeGlows.forEach((g, i) => { const th = nl[i]; if (th) g(th.at[0], th.at[1], th.at[2], (0.3 + 0.2 * Math.sin(t * 3.2)) * sm(0, 1, G.nudge.t), Math.max(90, (th.r || 0.4) * 700)); else g(0, -99, 0, 0, 1); });
   const mu = motes.material.uniforms; if (nl[0]) { mu.uTgt.value.set(...nl[0].at); mu.uTgtK.value += (1 - mu.uTgtK.value) * Math.min(1, dt); } else mu.uTgtK.value += (0 - mu.uTgtK.value) * Math.min(1, dt);
-  stepGhosts(dt, t, camera, size, (x, y) => Math.hypot(ptr.x - x, ptr.y - y));
+  stepGhosts(dt, t, camera, size, (x, y) => Math.hypot(ptr.x - x, ptr.y - y), MT.presence());
+  /* the band: when it changes, the light of the place eases over to it; fear drains the colour, open deepens it; open
+     keeps a held tone under the wind */
+  const bnow = MT.band(); if (G.bandNow && bnow != G.bandNow && G.moodName) api.mood(G.moodName, 5); G.bandNow = bnow;
+  U.uDeep.value += (({ fear: -0.32, wary: 0, open: 0.16 })[bnow] - U.uDeep.value) * Math.min(1, dt * 0.5);
+  SND.drone(G.started && bnow == 'open' && !G.card ? 0.012 : 0); stepMind(dt);
   stepFeedback(dt); flushGlows(); stepJournal(dt); stepExits();
   if (teachT > 0) { teachT -= dt; if (teachT <= 0) $('teach').classList.remove('on'); }
   renderer.render(scene, camera);
 }
 
 /* ---- begin */
-export function boot(first) {
-  const saved = load(); drawStrip();
+/* ---- chapters: the first is built with the world; each later one is loaded when it is reached */
+const LOADERS = {}, BUILT = {};
+export function chapters(list) { Object.assign(LOADERS, list); }
+async function loadChapter(n) { if (BUILT[n] || !LOADERS[n]) return BUILT[n]; let c = null; try { c = await LOADERS[n](); } catch (e) { return null; } c.build(api); applyQuality(); BUILT[n] = c; return c; }
+const chapterOf = id => { const m = /^([b-h])_/.exec(id || ''); return m ? 'abcdefgh'.indexOf(m[1]) + 1 : 1; };
+function startChapter(n, c) { S.ch = n; S.f.ch = n; MT.drift(n); if (c && c.minds) MIND.lists = c.minds; save(); }
+function nextChapter(n) {
+  veil(async () => { const c = await loadChapter(n); if (!c) return; $('card').classList.remove('on'); G.card = false; G.ended = false; startChapter(n, c); jump(c.first); }, null, 1.2);
+}
+export async function boot(first, c1) {
+  const saved = load(); MT.init(); MT.fromAddress(QS); drawStrip(); if (c1 && c1.minds) MIND.lists = c1.minds;
+  const at0 = QS.get('at'), upto = Math.max(S.ch || 1, at0 ? chapterOf(at0) : 1);
+  for (let n = 2; n <= upto; n++) { const c = await loadChapter(n); if (c && c.minds) MIND.lists = c.minds; if (at0 && n == upto && !S.f['drift' + n]) startChapter(n, c); }
   if (saved) { $('goT').textContent = 'tap to go on'; $('fresh').style.display = 'block'; }
   const at = QS.get('at'); if (at && PLACES[at]) { S.scene = at; if (QS.get('flags')) QS.get('flags').split(',').forEach(k => { S.f[k] = 1; }); }
   const id = S.scene && PLACES[S.scene] ? S.scene : first;
   enterScene(id, false);
-  setMood(G.moodName || 'woods', 0.01); placeEye(0, 0); resize();
+  setMood(graded(G.moodName || 'woods'), 0.01); G.bandNow = MT.band(); placeEye(0, 0); resize();
   const begin = fresh => {
     if (G.started) return; if (fresh) { again(); return; }
     G.started = true; SND.soundStart(); $('title').classList.remove('on'); $('hint').style.display = 'block'; $('menuB').style.display = 'block';
@@ -403,7 +451,9 @@ export function boot(first) {
     get scene() { return G.scene; }, get flags() { return Object.assign({}, S.f); }, get held() { return S.held.slice(); }, get started() { return G.started; }, get glide() { return !!G.glide; },
     get busy() { return !!G.glide || G.veiled || J.q.length > 0; }, get choice() { return G.choice ? [...document.querySelectorAll('#cb button')].map(b => b.textContent) : null; }, get ended() { return G.ended; },
     get line() { return J.cur; }, get log() { return (S.log || []).slice(); }, get need() { const z = current(); return z ? z.id : null; }, get calls() { return renderer.info.render.calls; }, get tris() { return renderer.info.render.triangles; },
-    get audio() { return SND.audioState(); }, get mood() { return sky.name; }, ghosts: ghostInfo, get idle() { return G.idle; },
+    get audio() { return SND.audioState(); }, get mood() { return sky.name; }, get meters() { return MT.snapshot(); }, get deep() { return +U.uDeep.value.toFixed(2); }, get mind() { return (S.mind || []).slice(); }, get ch() { return S.ch; },
+    vis(n) { let o = world.vis[n]; if (!o || !o.visible) return false; while (o.parent) { o = o.parent; if (!o.visible) return false; } return true; }, get nextCh() { return G.next; },
+    cardOn() { const r = $('cardOn').getBoundingClientRect(); return G.card && G.next ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; }, ghosts: ghostInfo, get idle() { return G.idle; },
     thing(id) { const th = things().find(t => t.id == id); if (!th) return null; const s = toScreen(th.at); return s.on ? { x: s.x, y: s.y } : null; },
     things() { return things().map(t => t.id); },
     aim(id) { const th = things().find(t => t.id == id); if (th) return aimAt(th.at); const x = (PLACES[G.scene].exits || []).find(e => e.id == id); return x ? aimAt(val(x.p, S.f)) : null; },

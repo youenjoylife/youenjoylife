@@ -74,25 +74,36 @@ export function fox() {
       b.add(ball(1, 1), M(0, -0.04 - 0.13 * k, -0.05 - 0.27 * k, 0.5, 0, 0, r, r, r * 1.5), solid(k > 0.85 ? '#fbf4e2' : k > 0.7 ? '#b8562a' : '#c8642a'), { round: true }); } } });
 }
 /* ---- a goat: square-bodied, patched, a beard, horns swept back, ears out sideways. s: size */
-export function goat(c, c2, s) {
+/* ---- a goat: square-bodied, patched, a beard, horns swept back, ears out sideways. s: size. o (chapter two's dairy
+   goats, after the books): ears 'long' (hanging past the jaw), horns false (the buck is hornless), collar (a colour: the
+   lead doe's, with a bell), udder, one (the whole goat in one painted piece, for the herd: cheaper, and it walks) */
+export function goat(c, c2, s, o = {}) {
   const patch = (v, n) => Math.sin(v.x * 7 + v.z * 6 + s * 30) + Math.sin(v.z * 11 - v.y * 5) * 0.6 > 0.35;
   const coat = fur(c, [[v => v.y > 0.95 && Math.abs(v.x) < 0.05, c2], [patch, c2]]), leg = fur(c, [[v => v.y < 0.07, '#3a2c26'], [v => v.y < 0.3, c2]]);
-  const g = rig({ headAt: [0, 0.85, 0.36], earsAt: [0, 0.3, 0.12], eyesAt: [0, 0.31, 0.17], tailAt: [0, 0.92, -0.44], breath: 1.4, top: 1.0, wag: 2, bake: true,
+  const K = { headAt: [0, 0.85, 0.36], earsAt: [0, 0.3, 0.12], eyesAt: [0, 0.31, 0.17], tailAt: [0, 0.92, -0.44], breath: 1.4, top: 1.0, wag: 2, bake: true,
     body: b => { b.add(ball(1, 2), M(0, 0.78, 0, 0, 0, 0, 0.2, 0.22, 0.44), coat, { round: true }); b.add(ball(1, 1), M(0, 0.75, 0.22, 0, 0, 0, 0.19, 0.24, 0.2), coat, { round: true });
-      for (const [x, z] of [[-1, 0.27], [1, 0.27], [-1, -0.3], [1, -0.3]]) { limb(b, [x * 0.11, 0.66, z], [x * 0.1, 0.04, z + 0.02], 0.045, 0.028, leg); b.add(ball(1, 1), M(x * 0.1, 0.03, z + 0.03, 0, 0, 0, 0.03, 0.03, 0.04), solid('#2a201e'), { round: true }); } },
+      for (const [x, z] of [[-1, 0.27], [1, 0.27], [-1, -0.3], [1, -0.3]]) { limb(b, [x * 0.11, 0.66, z], [x * 0.1, 0.04, z + 0.02], 0.045, 0.028, leg); b.add(ball(1, 1), M(x * 0.1, 0.03, z + 0.03, 0, 0, 0, 0.03, 0.03, 0.04), solid('#2a201e'), { round: true }); }
+      if (o.udder) { b.add(ball(1, 1), M(0, 0.55, -0.22, 0, 0, 0, 0.1, 0.08, 0.1), solid('#e8b8a8'), { round: true }); for (const x of [-1, 1]) b.add(cyl(0.012, 0.016, 0.06, 5), M(x * 0.045, 0.47, -0.22), solid('#d89a8a')); } },
     head: b => { limb(b, [0, -0.05, -0.02], [0, 0.26, 0.12], 0.1, 0.075, coat);
       b.add(ball(1, 2), M(0, 0.3, 0.16, 0.5, 0, 0, 0.075, 0.08, 0.12), fur(c, [[v => v.z > 0.25, '#e8dccb']]), { round: true });                 /* a long pale nose */
       b.add(new THREE.ConeGeometry(0.03, 0.12, 5), M(0, 0.16, 0.24, P, 0, 0), solid(c2));                                                           /* the beard */
-      for (const sx of [-1, 1]) { limb(b, [sx * 0.035, 0.37, 0.1], [sx * 0.05, 0.45, 0.02], 0.016, 0.012, solid('#6a5a4a')); limb(b, [sx * 0.05, 0.45, 0.02], [sx * 0.07, 0.43, -0.08], 0.012, 0.005, solid('#6a5a4a')); } },
+      if (o.horns !== false) for (const sx of [-1, 1]) { limb(b, [sx * 0.035, 0.37, 0.1], [sx * 0.05, 0.45, 0.02], 0.016, 0.012, solid('#6a5a4a')); limb(b, [sx * 0.05, 0.45, 0.02], [sx * 0.07, 0.43, -0.08], 0.012, 0.005, solid('#6a5a4a')); }
+      if (o.collar) { b.add(new THREE.TorusGeometry(0.1, 0.018, 4, 12), M(0, 0.05, 0.02, P / 2 - 0.5, 0, 0), solid(o.collar)); b.add(cyl(0.025, 0.035, 0.05, 6), M(0, -0.03, 0.12), solid('#b89a4a')); } },
     eyes: b => { for (const sx of [-1, 1]) { b.add(ball(1, 1), M(sx * 0.07, 0, 0, 0, 0, 0, 0.01, 0.014, 0.016), solid('#d8b040'), { round: true }); b.add(ball(1, 1), M(sx * 0.079, 0, 0.002, 0, 0, 0, 0.003, 0.004, 0.011), solid('#140c0c')); } },
-    ears: b => { for (const sx of [-1, 1]) b.add(ball(1, 1), M(sx * 0.1, 0, 0, 0, 0, sx * 1.3, 0.025, 0.085, 0.015), fur(c, [[patch, c2]]), { round: true }); },
-    tail: b => b.add(new THREE.ConeGeometry(0.025, 0.1, 5), M(0, 0.04, -0.01, -0.5, 0, 0), solid(c2)) });
+    ears: o.ears == 'long' ? b => { for (const sx of [-1, 1]) b.add(ball(1, 1), M(sx * 0.095, -0.07, 0.02, 0.15, 0, sx * 0.22, 0.028, 0.13, 0.016), fur(c, [[patch, c2]]), { round: true }); }
+      : b => { for (const sx of [-1, 1]) b.add(ball(1, 1), M(sx * 0.1, 0, 0, 0, 0, sx * 1.3, 0.025, 0.085, 0.015), fur(c, [[patch, c2]]), { round: true }); },
+    tail: b => b.add(new THREE.ConeGeometry(0.025, 0.1, 5), M(0, 0.04, -0.01, -0.5, 0, 0), solid(c2)) };
+  let g;
+  if (o.one) { const at = (b, p) => { const T = M(...p); return { add: (gg, m, cc, op) => b.add(gg, mul(T, m), cc, op) }; };
+    g = new THREE.Group(); g.add(piece(b => { K.body(b); const H = at(b, K.headAt); K.head(H); K.ears({ add: (gg, m, cc, op) => H.add(gg, mul(M(...K.earsAt), m), cc, op) }); K.eyes({ add: (gg, m, cc, op) => H.add(gg, mul(M(...K.eyesAt), m), cc, op) }); K.tail(at(b, K.tailAt)); }));
+    g.userData = { one: true }; }
+  else g = rig(K);
   g.scale.setScalar(s * 1.05); return g;
 }
 /* ---- a little alive: breathing, blinking, an ear flicked, the tail, and the head turned to me while I look at it */
 const hw = new THREE.Vector3(), fw = new THREE.Vector3();
 export function alive(a, dt, t) {
-  const u = a.userData; if (!a.visible) return;
+  const u = a.userData; if (!a.visible || u.one) return;
   if (RM) { u.eyes.scale.y = u.sleepy ? 0.12 : 1; return; }
   u.body.scale.set(1 + Math.sin(t * u.breath + u.ph) * 0.008, 1 + Math.sin(t * u.breath + u.ph) * 0.014, 1);
   /* blink; asleep, the eyes stay shut but for a look now and then */

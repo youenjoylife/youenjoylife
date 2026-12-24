@@ -57,6 +57,31 @@ const SHAPES = {
       if (i % 3 == 1) b.add(new THREE.TorusGeometry(r * 0.6, 0.014, 4, 12), M(0, y + 0.06, 0, P / 2 + ra(-0.2, 0.2), 0, 0), wc); });
     for (let i = 0; i < 10; i++) { const y = ra(0.2, 1.6); b.add(ball(1, 1), M(ra(-0.12, 0.12), y, ra(-0.12, 0.12), 0, 0, 0, 0.03, 0.05, 0.03), col('#ffffff', 0.04), { round: true }); }
   },
+  /* on a gatepost (chapter two): the shimmer of heat over the post and the dust a goat raises, all in straight lines.
+     Upright, angular, a straight back and a flat brim; it could be someone resting an arm on the gate, or the post's
+     own heat haze with a hair of goat caught in it */
+  latch(b) {
+    const sl = mix2('#5f7058', '#b8c48a'), rust = col('#b5683a', 0.1), dust = mix2('#c9ae80', '#efe0b8'), straw = col('#e3cf8e', 0.06);
+    const S = (x, y, z, w, h, d, c, r = 0) => b.add(box(w, h, d), M(x, y, z, 0, 0, r), c);
+    for (let i = 0; i < 9; i++) { const x = -0.2 + i * 0.05; S(x, 0.62 + ra(-0.03, 0.03), ra(-0.06, 0.06), 0.016, 1.15 - Math.abs(x) * 0.6, 0.016, sl); }          /* a straight back, a long skirt of lines */
+    for (let i = 0; i < 6; i++) S(ra(-0.16, 0.16), 1.32 + i * 0.012, ra(-0.05, 0.05), 0.34, 0.016, 0.016, rust, ra(-0.15, 0.15));                                 /* a shawl, or a rail */
+    for (let i = 0; i < 4; i++) S(0.24, 1.25 - i * 0.012, 0.18 + i * 0.03, 0.016, 0.016, 0.4, sl);                                                                 /* an arm along the gate */
+    for (let i = 0; i < 5; i++) S(ra(-0.07, 0.07), 1.6, ra(-0.07, 0.07), 0.016, 0.2, 0.016, dust);                                                                 /* a head of dust */
+    for (let i = 0; i < 12; i++) { const a = i / 12 * P; b.add(box(0.62, 0.012, 0.028), M(0, 1.74, 0, 0, a, 0), straw); }      /* a flat brim */
+    b.add(box(0.2, 0.1, 0.2), M(0, 1.8, 0), straw);
+    for (let i = 0; i < 16; i++) b.add(box(0.012, ra(0.05, 0.14), 0.012), M(ra(-0.3, 0.3), ra(0.0, 0.4), ra(-0.2, 0.2), ra(-0.4, 0.4), 0, ra(-0.4, 0.4)), dust);       /* dust at the foot */
+  },
+  /* on the stream bank (chapter two): water light thrown up on the bank, broken by ripples. Long and stooped, made of
+     upright lines that waver, banded across like the light off moving water; it casts no reflection */
+  walker(b) {
+    const wl = mix2('#4f5a62', '#cfe4f0'), hi = col('#f2fbff', 0.04);
+    for (let i = 0; i < 26; i++) { const a = ra(-0.2, 0.2), z = ra(-0.12, 0.12), h = ra(1.3, 1.75) - Math.abs(a) * 0.8, lean = 0.22;
+      limb(b, [a, 0.02, z], [a * 0.8, h, z + h * lean * 0.5], 0.008, 0.006, wl, 3); }
+    for (let i = 0; i < 9; i++) { const y = 0.25 + i * 0.16; b.add(box(0.46 - i * 0.02, 0.012, 0.03), M(0, y, y * 0.11 + 0.04, 0, ra(-0.2, 0.2), 0), hi); }   /* the bands of thrown light */
+    b.add(ball(1, 1), M(0, 1.72, 0.36, 0, 0, 0, 0.11, 0.12, 0.12), wl, { round: true });                                                                     /* a head bowed toward the water */
+    b.add(ball(1, 1), M(0, 1.78, 0.34, 0, 0, 0, 0.13, 0.05, 0.14), col('#4f5a62', 0.06), { round: true });                                                   /* a cap */
+    limb(b, [0.18, 1.35, 0.25], [0.3, 0.9, 0.55], 0.03, 0.02, wl, 4);                                                                                         /* a hand toward the water */
+  },
   /* in the hedge's shadow: a sturdy knot of branches that stands like someone at the gate, a hat of twigs, a belt of them */
   knot(b) {
     const tw = mix2('#6a4428', '#c9823a'), lit = col('#ffb04a', 0.1), lf = mix2('#6a7a3a', '#a8a04a');
@@ -111,7 +136,9 @@ const STYLES = {
   dust: { tint: '#ffd27a', rim: '#fff0c0', ink: '#8a5a1a', come: 'gather', mix: 0.38, wob: [0.006, 4, 1.2], rate: 0.7, flick: [0.5, 0.08], motes: 'dust', n: 14 },
   ember: { tint: '#ff9a4a', rim: '#ffd890', ink: '#5a2a1a', come: 'fire', mix: 0.45, wob: [0.01, 7, 5], rate: 1.2, flick: [6, 0.14], motes: 'ember', n: 8 },
   chaff: { tint: '#f6e6a8', rim: '#fffbe0', ink: '#8a7a3a', come: 'gather', mix: 0.36, wob: [0.014, 6, 4], rate: 1, flick: [2, 0.1], motes: 'chaff', n: 14 },
-  moss: { tint: '#cfe6a8', rim: '#f4ffe0', ink: '#24341e', come: 'walk', mix: 0.3, wob: [0.006, 4, 1.4], rate: 0.8, flick: [0.6, 0.08], motes: 'dew', n: 12 }
+  moss: { tint: '#cfe6a8', rim: '#f4ffe0', ink: '#24341e', come: 'walk', mix: 0.3, wob: [0.006, 4, 1.4], rate: 0.8, flick: [0.6, 0.08], motes: 'dew', n: 12 },
+  latch: { tint: '#c8d29a', rim: '#fff0c8', ink: '#4a5a40', come: 'top', mix: 0.36, wob: [0.003, 2, 0.8], rate: 0.7, flick: [0, 0.3], tick: 1, motes: 'dust', n: 10 },
+  walker: { tint: '#bfe0f2', rim: '#ffffff', ink: '#3f5a6e', come: 'rise', mix: 0.48, wob: [0.03, 1.2, 2.6], rate: 0.6, flick: [1.1, 0.12], motes: 'drip', n: 12 }
 };
 /* the 3D game's ghost paint, made to come in its own way: a reveal plane (uRev), coarser grain while half formed
    (uBlock), its own light (uTint, uRim), and a shimmer of its stuff (uWob) */
@@ -138,7 +165,7 @@ function ghostMats(st) {
   body.needsUpdate = ink.needsUpdate = true; return { body, ink };
 }
 /* the motes: one pool for all of them. Each echo has its own few, and its own way of moving them */
-const MN = 128, mp = new Float32Array(MN * 3), mc = new Float32Array(MN * 3), ma = new Float32Array(MN), ms = new Float32Array(MN), mv = new Float32Array(MN * 3), ml = new Float32Array(MN * 2), mgr = new Float32Array(MN), mwg = new Float32Array(MN), mtw = new Float32Array(MN);
+const MN = 168, mp = new Float32Array(MN * 3), mc = new Float32Array(MN * 3), ma = new Float32Array(MN), ms = new Float32Array(MN), mv = new Float32Array(MN * 3), ml = new Float32Array(MN * 2), mgr = new Float32Array(MN), mwg = new Float32Array(MN), mtw = new Float32Array(MN);
 const mg = new THREE.BufferGeometry(); mg.setAttribute('position', new THREE.BufferAttribute(mp, 3)); mg.setAttribute('aC', new THREE.BufferAttribute(mc, 3)); mg.setAttribute('aA', new THREE.BufferAttribute(ma, 1)); mg.setAttribute('aSz', new THREE.BufferAttribute(ms, 1));
 const motes = new THREE.Points(mg, new THREE.ShaderMaterial({ uniforms: { uPx: { value: 1 } }, transparent: true, depthWrite: false,
   vertexShader: `attribute vec3 aC;attribute float aA,aSz;uniform float uPx;varying vec3 vC;varying float vA;void main(){vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;gl_PointSize=uPx*aSz*260./max(-m.z,.5);vC=aC;vA=aA;}`,
@@ -208,11 +235,13 @@ export function stepGhosts(dt, t, cam, size, nearPx, pr) {
       const ry = g.ry, R = U2.uRev.value, cx = g.x, cz = g.z;
       if (st.come == 'rise') R.set(0, -1, 0, -(yy + g.drop - 0.1 + k * 2.1 * hh));
       else if (st.come == 'side' || st.come == 'walk') { const nx = st.come == 'side' ? -Math.cos(ry) : Math.sin(ry), nz = st.come == 'side' ? Math.sin(ry) : Math.cos(ry); R.set(nx, 0, nz, nx * cx + nz * cz + 0.6 - k * 1.25); }
+      else if (st.come == 'top') { const top = yy + g.drop + 1.95 * hh; R.set(0, 1, 0, top - k * 2.1 * hh); }
       else if (st.come == 'fire') { const fx = g.o.fire ? g.o.fire[0] : cx, fz = g.o.fire ? g.o.fire[1] : cz - 1, l = Math.hypot(cx - fx, cz - fz) || 1, nx = -(cx - fx) / l, nz = -(cz - fz) / l; R.set(nx, 0, nz, nx * cx + nz * cz + 0.55 - k * 1.15); }
       else R.set(0, 0, 0, -1);
       I2.uRev.value.copy(R);
       U2.uBlock.value = I2.uBlock.value = 1 + (st.come == 'gather' ? 4 : 1.5) * (1 - k) + 3 * g.thin;
-      const fl = RM ? 0 : Math.sin(t * st.flick[0] + g.ph) * 0.6 + Math.sin(t * st.flick[0] * 2.7 + g.ph * 3) * 0.4; U2.uPulse.value = 1 + st.flick[1] * fl;
+      /* the latcher's light ticks twice, like a double latch; the others flicker their own way */
+      const tk = (t * 0.55 + g.ph) % 1, fl = RM ? 0 : st.tick ? (sm(0, 0.03, tk) * (1 - sm(0.05, 0.09, tk)) + sm(0.16, 0.19, tk) * (1 - sm(0.21, 0.25, tk))) * 1.6 - 0.2 : Math.sin(t * st.flick[0] + g.ph) * 0.6 + Math.sin(t * st.flick[0] * 2.7 + g.ph * 3) * 0.4; U2.uPulse.value = 1 + st.flick[1] * fl;
       if (g.solid > 0.2 && on && centre < 1) g.seen += dt;
       g.group.updateMatrixWorld(true);
     }

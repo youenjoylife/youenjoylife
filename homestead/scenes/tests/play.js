@@ -1,9 +1,12 @@
-/* Plays chapter one of the scenes from waking to first light, by taps on an iPhone 13 page, twice: each run takes a
-   different answer to most puzzles, tries a wrong thing or two, asks for hints, and makes different choices at night.
+/* Plays chapters one and two of the scenes, from waking to the second card, by taps on an iPhone 13 page, twice: each
+   run takes a different answer to most puzzles, tries a wrong thing or two, asks for hints, and makes different choices.
+   Way A is barefoot, the fox fed, things shared and food let in; way B keeps its boots, feeds no one and keeps what it
+   has. After each chapter the test checks the hidden meters and what they do to the world on screen.
    Each place is a standpoint I can look all the way round from: in one place on each way the test drags a full turn
    (no tap may come of a drag), checks the draw calls all the way round, and taps something behind the first view.
    Fails on any console error, page error, failed request or bad response.
-     node homestead/scenes/tests/play.js            (SHOTS=1 also saves a picture of each place to the scratchpad) */
+     node homestead/scenes/tests/play.js            (SHOTS=1 also saves a picture of each place to the scratchpad;
+                                                     CH2=1 starts at chapter two with chapter one's meters set) */
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = process.env.SCENES_ROOT ? path.resolve(process.env.SCENES_ROOT) : path.resolve(__dirname, '..', '..');   /* SCENES_ROOT and SCENES_BASE=/ play a copy served on its own */
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
@@ -47,7 +50,7 @@ function driver(page, name) {
   };
   const onScreen = p => p && p.x > 30 && p.x < 360 && p.y > 100 && p.y < 580;
   const D = {
-    log, sc, until, settle, drag, still, turnToward,
+    log, sc, until, settle, drag, still, turnToward, tap,
     async thing(id) {
       await settle(); let p = await sc(`__sc.thing(${JSON.stringify(id)})`); if (!onScreen(p) && await sc(`!!__sc.aim(${JSON.stringify(id)})`)) { await turnToward(id); log(`turn toward ${id}`); }
       const t0 = Date.now();
@@ -179,13 +182,97 @@ async function wayB(d) {
   await d.expect('__sc.mood == "dawn@fear" && __sc.deep < -0.1', 'a fearful dawn, drained and blue');
   await d.expect('__sc.log.some(l => /as if they could see me/.test(l))', 'the fearful line at the bells');
 }
+/* chapter two, after the card: Go on */
+async function goOn(d) {
+  await d.expect('__sc.nextCh == 2', 'the first card offers chapter two'); const b = await d.sc('__sc.cardOn()'); if (!b) throw new Error('no Go on button');
+  await d.tap(b.x, b.y); await d.until('__sc.scene == "b_slope" && !__sc.busy && __sc.ch == 2', 40000, 'chapter two'); d.log('→ chapter two');
+}
+async function wayA2(d) {
+  await d.expect('__sc.meters.band == "open"', 'a trusting night comes to the second day open');
+  await d.expect('__sc.vis("warmline") && __sc.vis("fox")', 'bare feet find the warm line, and the fox follows');
+  await d.expect('__sc.log.some(l => /Thistles/.test(l))', 'bare feet on the slope');
+  await d.thing('warm'); await d.expect('__sc.flags.b_slopeDone');
+  await d.exit('down', 'b_pen');
+  await d.thing('bar'); await d.expect('__sc.log.some(l => /responds to relationship/.test(l))', 'the words on the top bar');
+  await d.thing('tamsin'); await d.choose('Lean on the gate'); await d.expect('__sc.flags.b_goatsWatched');
+  await d.thing('chase'); await d.expect('!__sc.flags.b_herded', 'chasing scatters them');
+  await d.thing('lead'); await d.expect('__sc.flags.b_herded');
+  await d.thing('topL'); await d.expect('__sc.flags.b_ajar && !__sc.flags.b_latched', 'one latch is for hands');
+  await d.thing('lowL'); await d.expect('__sc.flags.b_latched');
+  await d.exit('in', 'b_stand');
+  await d.thing('doe'); await d.expect('!__sc.flags.b_letdown', 'pulling does not do it');
+  await d.thing('cloth'); await d.thing('kettle'); await d.expect('__sc.held.includes("the warm cloth")');
+  await d.thing('doe'); await d.expect('__sc.flags.b_letdown');
+  await d.choose('Leave one side'); await d.choose('Drink it warm'); await d.until('__sc.flags.b_tamGone', 20000, 'the empty gate');
+  await d.exit('out', 'b_west');
+  await d.thing('limb'); await d.expect('__sc.held.includes("the cottonwood limb")');
+  await d.exit('ford', 'b_ford');
+  await d.thing('smooth'); await d.expect('!__sc.flags.b_ford', 'smooth water is deep');
+  await d.thing('narrow'); await d.expect('__sc.flags.b_ford == "limb"');
+  await d.exit('on', 'b_weir');
+  await d.until('__sc.flags.b_orrMet', 30000, 'the man at the weir');
+  await d.thing('stick'); await d.expect('!__sc.flags.b_gap', 'one stick does not hold water');
+  await d.thing('withies'); await d.thing('gap'); await d.expect('__sc.flags.b_woven');
+  await d.choose('Open my hands'); await d.expect('__sc.flags.shed_grievance');
+  await d.exit('down', 'b_basket');
+  await d.thing('fast'); await d.expect('!__sc.flags.b_set', 'nothing holds in the fast');
+  await d.thing('prints'); await d.thing('basket'); await d.expect('__sc.flags.b_set');
+  await d.thing('basket'); await d.choose('Let the old one go'); await d.choose('Watch his hands'); await d.until('__sc.flags.b_fishDone', 20000, 'the fish wrapped');
+  await d.exit('pool', 'b_pool');
+  await d.thing('rock'); await d.until('__sc.flags.heronIn', 30000, 'the heron, by keeping still');
+  await d.thing('heron'); await d.expect('__sc.flags.heronStay', 'open, the heron stays');
+  await d.thing('fire'); await d.choose('Give one to the fox'); await d.expect('__sc.flags.b_foxFish');
+  await d.exit('night', 'b_night');
+  await d.choose('In his lean-to'); await d.until('__sc.scene == "b_dawn" && !__sc.busy', 40000, 'first light by the water');
+  await d.expect('__sc.vis("fox") && __sc.vis("orrin")', 'the fox curled by the willows, and Orrin upstream');
+  await d.thing('bottom'); await d.until('__sc.ended', 30000, 'the second card');
+  await d.expect('__sc.meters.t == 10 && __sc.meters.band == "open" && __sc.meters.sh == 4 && __sc.meters.ta == 2 && __sc.meters.feet == "bare"', 'the meters of an open second day');
+  await d.expect('__sc.mood == "dawn@open" && __sc.deep > 0.05', 'an open dawn, warmed');
+  await d.expect('__sc.log.some(l => /lifts one hand/.test(l)) && __sc.log.some(l => /gone sour/.test(l))', 'Orrin lifts a hand; the warm milk has soured');
+}
+async function wayB2(d) {
+  await d.expect('__sc.meters.band == "fear"', 'a fearful night comes to the second day afraid');
+  await d.expect('!__sc.vis("warmline") && !__sc.vis("fox")', 'boots feel no warm line, and no fox follows');
+  await d.expect('__sc.log.some(l => /boots take the slope/.test(l))', 'boots on the slope');
+  await d.thing('scree'); await d.expect('!__sc.flags.b_slopeDone', 'the scree is the wrong way down');
+  await d.thing('bell'); await d.expect('__sc.flags.b_slopeDone');
+  await d.exit('down', 'b_pen');
+  await d.thing('tamsin'); await d.choose('Ask again'); await d.expect('__sc.flags.b_tamAsk');
+  await d.thing('pan'); await d.expect('__sc.flags.b_herded');
+  await d.thing('lowL'); await d.thing('topL'); await d.expect('__sc.flags.b_latched');
+  await d.exit('in', 'b_stand');
+  await d.thing('kid'); await d.expect('__sc.flags.b_letdown');
+  await d.choose('Milk both sides'); await d.choose('Cool it'); await d.until('__sc.flags.b_tamGone', 20000, 'the empty gate');
+  await d.exit('out', 'b_west');
+  await d.thing('slack'); await d.exit('ford', 'b_ford');
+  let h = await d.hint(); h = await d.hint(); h = await d.hint();
+  if (!/breaks white/.test(h || '')) throw new Error('[B] the third hint at the ford should say where to cross, said: ' + h);
+  await d.thing('white'); await d.choose('Wade in the boots'); await d.expect('__sc.flags.b_wadeBoots');
+  await d.exit('on', 'b_weir');
+  await d.until('__sc.flags.b_orrMet', 30000, 'the man at the weir');
+  await d.thing('rocks'); await d.thing('gap'); await d.expect('__sc.flags.b_stoned');
+  await d.choose('Nod'); await d.expect('__sc.flags.b_agreed');
+  await d.exit('down', 'b_basket');
+  await d.thing('bank'); await d.until('__sc.flags.b_holdAt', 20000, 'the fish, by sitting still');
+  await d.thing('basket'); await d.thing('basket'); await d.choose('Keep her'); await d.choose('Cook them whole'); await d.until('__sc.flags.b_fishDone', 20000, 'the fish wrapped');
+  await d.exit('pool', 'b_pool');
+  await d.thing('fire'); await d.expect('!__sc.choice.some(c => /fox/.test(c))', 'no fox to give a fish to'); await d.choose('Eat both');
+  await d.exit('night', 'b_night');
+  await d.choose('Under the willow'); await d.until('__sc.scene == "b_dawn" && !__sc.busy', 40000, 'first light by the water');
+  await d.expect('!__sc.vis("fox") && __sc.vis("orrin")', 'no fox at first light; Orrin upstream');
+  await d.thing('bottom'); await d.until('__sc.ended', 30000, 'the second card');
+  await d.expect('__sc.meters.t == 3 && __sc.meters.band == "fear" && __sc.meters.sh == -2 && __sc.meters.ta == 0 && __sc.meters.feet == "boots" && __sc.meters.blis == 2', 'the meters of a fearful second day');
+  await d.expect('__sc.mood == "dawn@fear" && __sc.deep < -0.1', 'a fearful dawn, drained and blue');
+  await d.expect('__sc.log.some(l => /still telling it/.test(l)) && __sc.log.some(l => /still sweet/.test(l))', 'Orrin still chopping at the water; the cold milk sweet');
+}
 
 (async () => {
   const { chromium, devices } = require('playwright');
   if (process.env.SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
   const server = await serve(), browser = await chromium.launch({ args: ARGS });
   let bad = 0;
-  for (const [name, way] of [['A', wayA], ['B', wayB]]) { if (process.env.ONLY && process.env.ONLY != name) continue;
+  const CH2 = !!process.env.CH2, START = { A: '&t=6&feet=bare&sh=1', B: '&t=2&feet=boots' };
+  for (const [name, way, way2] of [['A', wayA, wayA2], ['B', wayB, wayB2]]) { if (process.env.ONLY && process.env.ONLY != name) continue;
     const ctx = await browser.newContext({ ...devices['iPhone 13'] }), page = await ctx.newPage(), errors = [];
     page.on('console', m => { if (m.type() == 'error') errors.push('console: ' + m.text()); });
     page.on('pageerror', e => errors.push('pageerror: ' + e.message));
@@ -193,15 +280,19 @@ async function wayB(d) {
     page.on('response', r => { if (r.status() >= 400) errors.push('http ' + r.status() + ': ' + r.url()); });
     const t0 = Date.now();
     try {
-      await page.goto(server.url + BASE + 'index.html?instant&nosave&speed=3');
+      await page.goto(server.url + BASE + 'index.html?instant&nosave&speed=3' + (CH2 ? '&at=b_slope' + START[name] : ''));
       await page.waitForFunction(() => window.__sc && document.getElementById('title').classList.contains('on'), null, { timeout: 90000 });
+      if (CH2 && name == 'A') await page.evaluate(() => { __sc.setFlag('foxFed'); __sc.setFlag('bootsDone'); });
       await page.touchscreen.tap(195, 420);
-      await page.waitForFunction(() => __sc.started && __sc.scene == 'hollow', null, { timeout: 10000 });
+      await page.waitForFunction(CH2 ? () => __sc.started && __sc.scene == 'b_slope' : () => __sc.started && __sc.scene == 'hollow', null, { timeout: 10000 });
       await sleep(1500);
-      const d = driver(page, name); await way(d);
+      const d = driver(page, name);
+      if (!CH2) { await way(d); console.log(`  [${name}] chapter one card in ${((Date.now() - t0) / 1000).toFixed(0)}s`); await goOn(d); }
+      await way2(d);
       const f = await page.evaluate('__sc.flags'), calls = await page.evaluate('__sc.calls'), g = await page.evaluate('__sc.ghosts()');
       const echoes = g.filter(x => x.plays > 0).map(x => x.id);
-      console.log(`  [${name}] dawn reached in ${((Date.now() - t0) / 1000).toFixed(0)}s; draw calls ${calls}; echoes seen: ${echoes.join(', ') || 'none'}`);
+      console.log(`  [${name}] second card in ${((Date.now() - t0) / 1000).toFixed(0)}s; meters ${JSON.stringify(await page.evaluate('__sc.meters'))}; draw calls ${calls}; echoes seen: ${echoes.join(', ') || 'none'}`);
+      if (!echoes.includes('walker')) throw new Error(`[${name}] the stream walker did not come`);
       if (!echoes.length) throw new Error(`[${name}] no echo of the homesteaders played`);
       if (d.maxCalls) console.log(`  [${name}] most draw calls looking round: ${d.maxCalls}`);
       if (calls > 60) throw new Error(`[${name}] ${calls} draw calls`);
@@ -212,6 +303,6 @@ async function wayB(d) {
     await ctx.close();
   }
   await browser.close(); server.close();
-  console.log(bad ? `scenes play: ${bad} failure(s)` : 'scenes play: both ways through chapter one, no errors');
+  console.log(bad ? `scenes play: ${bad} failure(s)` : `scenes play: both ways through ${CH2 ? 'chapter two' : 'chapters one and two'}, no errors`);
   process.exit(bad ? 1 : 0);
 })();

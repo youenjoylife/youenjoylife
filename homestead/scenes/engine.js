@@ -458,6 +458,7 @@ export async function boot(first, c1) {
     things() { return things().map(t => t.id); },
     aim(id) { const th = things().find(t => t.id == id); if (th) return aimAt(th.at); const x = (PLACES[G.scene].exits || []).find(e => e.id == id); return x ? aimAt(val(x.p, S.f)) : null; },
     get radPx() { return radPx(); }, get taps() { return G.taps || 0; },
+    setFlag(k, v = 1) { S.f[k] = v; }, jump(id) { jump(id); },
     get look() { const L = G.look; return { yaw: +camera.rotation.y.toFixed(3), pitch: +camera.rotation.x.toFixed(3), off: +L.y.toFixed(3), moving: Math.abs(L.ty - L.y) + Math.abs(L.tp - L.p) + Math.abs(L.vy) + Math.abs(L.vp) > 0.004 }; },
     setLook(y, p) { const L = G.look; L.vy = L.vp = 0; L.y = L.ty = y; L.p = L.tp = p || 0; },
     hints() { return [...document.querySelectorAll('.ehint.on')].map(e => { const r = e.getBoundingClientRect(); return { id: e.dataset.id, x: r.left + r.width / 2, y: r.top + r.height / 2 }; }); },

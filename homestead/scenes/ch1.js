@@ -774,6 +774,7 @@ place({ id: 'ring', areas: ['ring', 'east', 'hedge'], cam: FRG.cam(1.8, 4.7, 0.0
 function f0(o) { return o.visible ? o : null; }
 function A_RM() { return [FX + Math.cos(RMARKA) * 0.8, Y(FX, FZ) + 0.24, FZ + Math.sin(RMARKA) * 0.8]; }
 /* ---- 9. kneeling with my back to the wind: the fire, and three woods */
+const HEARTH = { n: 0 };
 const catchFire = api => ({ take: 'the hand drill', set: 'lit', sfx: [['cloth_1', 0.12, 2.2], ['cloth_1', 0.12, 2.3, 0.3], ['cloth_1', 0.12, 2.4, 0.6], ['blow_1', 0.2, 0.7, 1.4]],
   say: ["My back to the wind. The stalk, the board, my palms. It is less clumsy now.", "Smoke. Then, in the black dust, a coal no bigger than a lentil. I tip it into the nest and breathe on it, long and slow.",
     () => { FIRE.litAt = G.t + 0.3; api.sfx('fire_catch_1', 0.45, 1, 0.1); api.mood('ember', 9); }, "Then it is fire.", () => { FIRE.breathAt = G.t + (INSTANT ? 0 : 1.2); }, "It breathes back. Once. Warm, on my face.",
@@ -799,8 +800,11 @@ place({ id: 'hearth', areas: ['ring', 'east'], cam: FK.cam(1.0, 2.6, 0.3, 0.78),
     { id: 'p_woods', when: f => !!f.woodsShown, need: 'feed the fire', why: 'three pieces of wood by the ring. they do not look alike', solved: f => f.a_apple, nudge: ['apple'],
       clue: "{note:which one will still be burning when it is dark?}", answer: "The heavy one that rings.",
       done: f => ({ say: f.a_punky && f.a_pine ? "Three pieces, three fires. One sulked, one shouted, one stays." : "The heavy one holds. {note:the other two are still by the ring. I could try them}" }) },
-    { id: 'p_dusk', when: f => !!f.a_apple, need: 'watch the night come', why: 'the sun is on the far ridge', solved: f => f.night, nudge: ['dusk'], answer: "Look up, past the fire, at the dark coming up.", quiet: true }],
-  exits: [{ id: 'sit', to: 'night', p: FK.at(-0.9, 1.7, 0.35), dir: 'down', label: 'Sit where the smoke is not going', show: f => !!f.night }]
+    { id: 'p_dusk', when: f => !!f.a_apple, need: 'watch the night come', why: 'the sun is on the far ridge', solved: f => f.night, nudge: ['dusk'], answer: "Look up, past the fire, at the dark coming up.", quiet: true },
+    { id: 'p_sit', when: f => !!f.night, need: 'sit with the fire', why: 'the dark is all the way up now', solved: f => !!f.nightWood, nudge: ['ring'], answer: "Tap the way down, Sit where the smoke is not going. Or just wait.", quiet: true }],
+  exits: [{ id: 'sit', to: 'night', p: FK.at(-0.6, 2.4, 0.6), dir: 'down', label: 'Sit where the smoke is not going', show: f => !!f.night }],
+  /* the owner got stuck here: once the dark is up, the way on is in view, the need line says so, and if I only sit and watch, the night comes to me */
+  update(dt, t, api) { const f = api.S.f; if (!f.night || G.choice || G.glide || G.veiled) { HEARTH.n = 0; return; } HEARTH.n = (HEARTH.n || 0) + dt; if (HEARTH.n > (INSTANT ? 2 : 14) && !journalBusy()) { HEARTH.n = -999; jump('night'); } }
 });
 /* ---- 10. the night by the fire: what it gets for the night, the fox, where I sleep */
 const NIGHT = { at: 0 };

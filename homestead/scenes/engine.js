@@ -439,7 +439,7 @@ export async function boot(first, c1) {
   const at0 = QS.get('at'), upto = Math.max(S.ch || 1, at0 ? chapterOf(at0) : 1);
   for (let n = 2; n <= upto; n++) { const c = await loadChapter(n); if (c && c.minds) MIND.lists = c.minds; if (at0 && n == upto && !S.f['drift' + n]) startChapter(n, c); }
   if (saved) { $('goT').textContent = 'tap to go on'; $('fresh').style.display = 'block'; }
-  const at = QS.get('at'); if (at && PLACES[at]) { S.scene = at; if (QS.get('flags')) QS.get('flags').split(',').forEach(k => { S.f[k] = 1; }); }
+  const at = QS.get('at'); if (at && PLACES[at]) { S.scene = at; if (QS.get('flags')) QS.get('flags').split(',').forEach(k => { S.f[k] = 1; }); if (QS.get('held')) S.held = QS.get('held').split('|').slice(0, 3); }      /* a debug start: ?at=scene&flags=a,b&held=x|y */
   const id = S.scene && PLACES[S.scene] ? S.scene : first;
   enterScene(id, false);
   setMood(graded(G.moodName || 'woods'), 0.01); G.bandNow = MT.band(); placeEye(0, 0); resize();

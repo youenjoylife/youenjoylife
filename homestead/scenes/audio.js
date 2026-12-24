@@ -16,19 +16,39 @@ function fetchOne(n) {
 }
 export function want(names) { names.forEach(n => { WANT.add(n); fetchOne(n); }); }
 export function soundStart() {
-  if (A.ctx) { if (A.ctx.state != 'running') A.ctx.resume().catch(() => {}); return; }
+  if (A.ctx) { wake(); return; }
   try {
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
     const c = A.ctx = new AC(); A.master = c.createGain(); A.master.gain.value = A.on ? 0.9 : 0;
     const comp = c.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 3; A.master.connect(comp); comp.connect(c.destination);
     A.muffle = c.createBiquadFilter(); A.muffle.type = 'lowpass'; A.muffle.frequency.value = 18000; A.muffle.connect(A.master);
-    if (c.state != 'running') c.resume().catch(() => {});
+    wake(); A.woke = true;
     WANT.forEach(fetchOne);
   } catch (e) { A.ctx = null; }
 }
-['pointerdown', 'touchend', 'keydown'].forEach(ev => addEventListener(ev, () => { if (A.ctx && A.ctx.state != 'running') A.ctx.resume().catch(() => {}); }, { capture: true, passive: true }));
-document.addEventListener('visibilitychange', () => { if (!A.ctx) return; if (document.hidden) A.ctx.suspend().catch(() => {}); else A.ctx.resume().catch(() => {}); });
+/* iPhones: sound only from inside a real tap, and through the ringer switch only while a media element plays. A silent
+   looping clip keeps the page in playback; a one-sample buffer unlocks the context; loops are restarted after a resume */
+function silentWav() {
+  const n = 800, b = new ArrayBuffer(44 + n), v = new DataView(b), w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+  return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+}
+function relevel() { for (const id in A.loops) { const l = A.loops[id]; if (!l.src) startLoop(id); } }
+function wake() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  if (!A.tag) { try { A.tag = new Audio(silentWav()); A.tag.loop = true; A.tag.setAttribute('playsinline', ''); } catch (e) {} }
+  try { const p = A.tag && A.tag.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+  const c = A.ctx; if (!c) return;
+  if (c.state != 'running') { try { const r = c.resume(); if (r && r.then) r.then(relevel).catch(() => {}); } catch (e) {} }
+  try { const s = c.createBufferSource(); s.buffer = c.createBuffer(1, 1, 22050); s.connect(c.destination); s.start(0); } catch (e) {}
+}
+['pointerdown', 'touchend', 'click', 'keydown'].forEach(ev => addEventListener(ev, () => { if (A.ctx && (A.ctx.state != 'running' || !A.woke)) { A.woke = true; wake(); } }, { capture: true, passive: true }));
+document.addEventListener('visibilitychange', () => { if (!A.ctx) return;
+  if (document.hidden) { A.ctx.suspend().catch(() => {}); try { if (A.tag) A.tag.pause(); } catch (e) {} }
+  else { A.woke = false; A.ctx.resume().then(relevel).catch(() => {}); try { const p = A.tag && A.tag.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} } });
 /* 1: muffled, as under earth; 0: open air */
 export function muffle(k, sec = 1) { if (!A.ctx) return; A.muffle.frequency.setTargetAtTime(k ? 420 : 18000, A.ctx.currentTime, sec / 3); }
 /* pan: -1 left .. 1 right */

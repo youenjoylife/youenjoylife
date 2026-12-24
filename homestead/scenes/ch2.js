@@ -10,14 +10,15 @@ import { hgt, pathX, streamX } from '../world3d/world/land.js';
 import { MAP } from '../world3d/world/map.js';
 import { water } from '../world3d/world/water.js';
 import { MOODS } from '../world3d/world/sky.js';
-import { Builder, M, box, cyl, ball, shade2, vary, painted, paintMat, made, INK, INKTHIN, LEAFINK, MAT2 } from '../world3d/world/paint.js';
-import { tree, pine, willow, handMark, stoneC } from '../world3d/world/props.js';
+import { Builder, M, cyl, ball, shade2, vary, painted, paintMat, made, INK, INKTHIN, LEAFINK, MAT2 } from '../world3d/world/paint.js';
+import { handMark, stoneC } from '../world3d/world/props.js';
+import { tree, pine, willow, FINE, box, log } from './forms.js';
 import { makeFire } from '../world3d/world/fire.js';
 import { glowSlot } from '../world3d/core/feedback.js';
-import { heron, fishFill, reeds, stone } from '../world3d/regions/bc/forms.js';
+import { reeds, stone } from '../world3d/regions/bc/forms.js';
 import { place, item, area, AREAS, world, api, G, say, choose, jump, INSTANT, teach, journalBusy, aimAt } from './engine.js';
 import { ghost } from './ghosts.js';
-import { fox as foxShape, goat as goatShape, alive } from './animals.js';
+import { fox as foxShape, goat as goatShape, heron, fishFill, alive } from './animals.js';
 import { person, gesture, stepPerson, edges } from './people.js';
 
 const Y = hgt, P = Math.PI, sx = streamX, wy = z => hgt(sx(z), z) + 0.6;
@@ -55,16 +56,16 @@ let tam, orr, foxB, her, herT = null, fireB, latcher, walker;
 const goats = {};
 
 /* ---- builders: one painted mesh and its ink for each area */
-const BX = {};
+const BX = {}, WMAT = paintMat({ moss: true });             /* the land's paint: stones cut in facets, mossed on top (sheen.js) */
 const Bd = name => BX[name] || (BX[name] = { s: new Builder(), l: new Builder(), n: new Builder(), cols: [] });
 const into = name => ({ into: { solid: Bd(name).s, leaf: Bd(name).l, cols: Bd(name).cols } });
 function bake(name, ink = true) {
   const b = BX[name]; if (!b) return; for (let i = 0; i < b.l.o.length; i++) b.l.o[i] *= LEAFINK;
   for (const k of ['p', 'n', 'c', 'o', 's', 'l']) { const a = b.s[k], c = b.l[k]; for (let i = 0; i < c.length; i++) a.push(c[i]); }
   if (b.n.p.length) { const n = painted(b.n.build(), null); n.frustumCulled = false; AREAS[name].add(n); }   /* reeds, stems and grass: too thin for ink */
-  if (!b.s.p.length) return; const m = painted(b.s.build(), ink ? INK : null); m.frustumCulled = false; AREAS[name].add(m); return m;
+  if (!b.s.p.length) return; const m = painted(b.s.build(), ink ? INK : null, WMAT); m.frustumCulled = false; AREAS[name].add(m); return m;
 }
-const thing = (name, fill, at, ink = INKTHIN, glow = 0, mat) => { const m = made(fill, ink, mat || paintMat({ glow })); m.position.set(at[0], at[1], at[2]); m.userData.glow0 = glow; AREAS[name].add(m); return m; };
+const thing = (name, fill, at, ink = INKTHIN, glow = 0, mat) => { const m = made(fill, ink, mat || paintMat({ glow, moss: true })); m.position.set(at[0], at[1], at[2]); m.userData.glow0 = glow; AREAS[name].add(m); return m; };
 
 /* ---- what I can hold */
 const svg = b => `<svg viewBox="0 0 48 48">${b}</svg>`;
@@ -78,6 +79,7 @@ item('the fish in dock leaves', { icon: svg('<path d="M8 26q16-14 32 0q-16 14-32
 
 /* =================================================================== the world of chapter two */
 function build() {
+  FINE.at = [FSL, FPN, FST, FWS, FFD, FWR, FBK, FPL, FNT, FDW].map(F => [F.ox, F.oz]);           /* trees near where I stand are drawn in full (forms.js) */
   ['b_slope', 'b_pen', 'b_val', 'b_ford', 'b_weir', 'b_pool'].forEach(n => area(n));
   mixMood('stream', 'dusk', 0.35, 'b_late'); mixMood('dusk', 'night', 0.25, 'b_dusk');
   buildSlope(); buildPen(); buildValley(); buildFord(); buildWeir(); buildPool();
@@ -191,7 +193,7 @@ function buildFord() {
   { const [x, z] = LINE; stone(S, x, wy(z) - 0.3, z, 0.55, 1.2, vary('#8f8a84', 0.06)); S.add(cyl(0.5, 0.52, 0.06, 10), M(x, wy(z) + 0.12, z), vary('#4a3e36', 0.06)); }
   B.caddisAt = FFD.at(0.7, 1.7); stone(S, B.caddisAt[0], B.caddisAt[1] + 0.06, B.caddisAt[2], 0.22, 0.5);
   /* behind me, up the bank: thorn and a fallen trunk, the way the goats come down to drink */
-  { const [x, y, z] = FFD.at(0.5, -4.5); S.add(cyl(0.22, 0.3, 4.2, 7), M(x, y + 0.24, z, 0, 0.4, P / 2 - 0.05), shade2('#5e4636', '#9a7a56', y, y + 0.5)); }
+  { const [x, y, z] = FFD.at(0.5, -4.5); log(S, M(x, y + 0.24, z, 0, 0.4, P / 2 - 0.05), 4.2, 0.22, 0.3, shade2('#5e4636', '#9a7a56', y, y + 0.5)); }
   for (let i = 0; i < 8; i++) { const [x, z] = FFD.L(rr(-3, 3), rr(-7, -2.5)); S.add(ball(1, 1), M(x, Y(x, z) + 0.01, z, 0, rnd() * 6, 0, 0.05, 0.012, 0.03), vary('#3a2e26', 0.05), { round: true }); }
 }
 
@@ -221,7 +223,7 @@ function buildWeir() {
   B.stickAt = [-74.4, -108.4]; S.add(cyl(0.05, 0.06, 2.0, 6), M(B.stickAt[0], Y(...B.stickAt) + 0.06, B.stickAt[1], 0, 0.9, P / 2), vary('#6a5040', 0.08));
   /* the basket: a woven cone with its mouth upstream; it waits on the bank until I know where to set it */
   B.basket = thing('b_weir', b => { b.add(new THREE.ConeGeometry(0.34, 1.0, 9, 1, true), M(0, 0, -0.35, -P / 2, 0, 0), shade2('#8a7a4a', '#c9b47a', -0.3, 0.3)); for (let i = 0; i < 3; i++) b.add(new THREE.TorusGeometry(0.33 - i * 0.1, 0.014, 4, 10), M(0, 0, 0.14 - i * 0.3), vary('#6a5a3a', 0.08)); }, on(BASKET0[0], BASKET0[1], 0.3), INKTHIN, 0, paintMat({ side: THREE.DoubleSide }));
-  B.fish = thing('b_weir', fishFill(4, true), on(BASKET0[0] + 0.4, BASKET0[1] + 0.7, 0.03)); B.fish.visible = false;
+  B.fish = thing('b_weir', fishFill(4, true), on(BASKET0[0] + 0.4, BASKET0[1] + 0.7, 0.03), INKTHIN, 0, paintMat({ rim: '#a8ecff', rimK: 0.8 })); B.fish.visible = false;
   /* the seam: a line where the fast water runs beside the slow; heron prints in the mud at the edge */
   B.seam = thing('b_weir', b => { for (let i = 0; i < 12; i++) b.add(ball(1, 1), M(rr(-0.12, 0.12), 0, -1.8 + i * 0.32, 0, rr(-0.3, 0.3), 0, 0.03, 0.005, 0.22), vary('#e8f4f4', 0.03)); }, [SEAM[0], wy(SEAM[1]) + 0.02, SEAM[1]], null, 0.2);
   for (let i = 0; i < 6; i++) { const x = HPRINT[0] + 0.35 * i, z = HPRINT[1] - 0.12 * (i % 2), y = Y(x, z) + 0.012; for (const a of [-0.5, 0, 0.5]) S.add(box(0.12, 0.006, 0.012), M(x + Math.cos(a) * 0.06, y, z + Math.sin(a) * 0.06, 0, -a, 0), vary('#3a2e26', 0.05)); }
@@ -235,7 +237,7 @@ function buildPool() {
     const fire = makeFire({ scale: 0.32, halo: 0.3 }); fire.position.set(x, y + 0.04, z); AREAS.b_pool.add(fire); B.fire2 = fire;
     B.sticks = thing('b_pool', b => { for (const s of [-1, 1]) { b.add(cyl(0.008, 0.01, 0.9, 4), M(s * 0.12, 0.3, 0, 0, 0, s * 0.5 + 0.2), vary('#8a9a5a', 0.08)); b.add(ball(1, 1), M(s * 0.12 + 0.24, 0.58, 0, 0, 0, s * 0.5, 0.025, 0.08, 0.02), vary('#b8a888', 0.06), { round: true }); } }, [x, y, z + 0.1]); B.sticks.visible = false; }
   { const [x, z] = FLATST; stone(S, x, Y(x, z) + 0.06, z, 0.3, 0.3, vary('#b3a492', 0.05));
-    B.stoneFish = thing('b_pool', fishFill(1, false), [x, Y(x, z) + 0.1, z]); B.stoneFish.visible = false;
+    B.stoneFish = thing('b_pool', fishFill(1, false), [x, Y(x, z) + 0.1, z], INKTHIN, 0, paintMat({ rim: '#a8ecff', rimK: 0.8 })); B.stoneFish.visible = false;
     B.prints = thing('b_pool', b => { for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283, px = Math.cos(a) * 0.5, pz = Math.sin(a) * 0.45; for (const t of [-0.5, 0, 0.5]) b.add(box(0.1, 0.006, 0.012), M(px + Math.cos(a + t) * 0.05, 0, pz + Math.sin(a + t) * 0.05, 0, -(a + t), 0), vary('#3a2e26', 0.05)); } }, [x, Y(x, z) + 0.015, z], null);
     B.prints.visible = false; world.vis.prints = B.prints; }
   /* his lean-to: poles, a slope of bark and boughs, a bed of rushes */
@@ -246,7 +248,7 @@ function buildPool() {
     S.add(box(2.0, 0.25, 2.6), M(x - 0.1, y + 1.0, z, 0, 0, 0.93), vary('#5a6a3a', 0.1), { round: true });
     S.add(box(1.8, 0.08, 1.0), M(x + 0.2, y + 0.04, z + 0.2), vary('#c9b47a', 0.08), { round: true }); }
   /* a bench of a log by the fire, and a pot */
-  { const [x, z] = [FIRE2[0] - 1.1, FIRE2[1] - 0.9]; S.add(cyl(0.2, 0.22, 1.5, 8), M(x, Y(x, z) + 0.2, z, 0, 0.6, P / 2), shade2('#5a4636', '#9a8266', Y(x, z), Y(x, z) + 0.45)); }
+  { const [x, z] = [FIRE2[0] - 1.1, FIRE2[1] - 0.9]; log(S, M(x, Y(x, z) + 0.2, z, 0, 0.6, P / 2), 1.5, 0.2, 0.22, shade2('#5a4636', '#9a8266', Y(x, z), Y(x, z) + 0.45)); }
 }
 
 /* ---- the living: the two people, the herd, the fox, the heron */

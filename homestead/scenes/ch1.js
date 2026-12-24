@@ -11,8 +11,9 @@ import { U, scene as SCN, camera, Q } from '../world3d/core/gfx.js';
 import { hgt, pathX } from '../world3d/world/land.js';
 import { FX, FZ, MAP } from '../world3d/world/map.js';
 import { MOODS } from '../world3d/world/sky.js';
-import { Builder, M, box, cyl, ball, shade2, vary, painted, paintMat, made, INK, INKTHIN, LEAFINK } from '../world3d/world/paint.js';
-import { tree, pine, cairn, handMark, stoneC } from '../world3d/world/props.js';
+import { Builder, M, cyl, ball, shade2, vary, painted, paintMat, made, INK, INKTHIN, LEAFINK } from '../world3d/world/paint.js';
+import { cairn, handMark, stoneC } from '../world3d/world/props.js';
+import { tree, pine, FINE, box, log } from './forms.js';
 import { makeFire } from '../world3d/world/fire.js';
 import { glowSlot } from '../world3d/core/feedback.js';
 import { place, item, recipe, area, AREAS, world, api, G, say, choose, jump, INSTANT, teach, journalBusy, aimAt } from './engine.js';
@@ -57,17 +58,17 @@ const VIEWS = [[FH, 6, 0.5], [FW, 16, 0.16], [FC, 30, 0.42], [FP, 14, 0.45], [FS
 const clearOf = (x, z, pad = 0.8) => !VIEWS.some(([F, far, w]) => { const dx = x - F.ox, dz = z - F.oz, f = dx * F.fx + dz * F.fz, r = dx * F.rx + dz * F.rz; return f > -1.2 && f < far && Math.abs(r) < Math.max(0, f) * w + pad + 0.6; });
 
 /* ---- builders: one painted mesh and its ink for each area of the land, and one far mesh with no ink */
-const BX = {};
+const BX = {}, WMAT = paintMat({ moss: true });             /* the land's paint: stones cut in facets, mossed on top (sheen.js) */
 const B = name => BX[name] || (BX[name] = { s: new Builder(), l: new Builder(), cols: [] });
 const into = name => ({ into: { solid: B(name).s, leaf: B(name).l, cols: B(name).cols } });
 const A = {};
 function bake(name, ink = true) {
   const b = BX[name]; if (!b) return; for (let i = 0; i < b.l.o.length; i++) b.l.o[i] *= LEAFINK;
   for (const k of ['p', 'n', 'c', 'o', 's', 'l']) { const a = b.s[k], c = b.l[k]; for (let i = 0; i < c.length; i++) a.push(c[i]); }
-  if (!b.s.p.length) return; const m = painted(b.s.build(), ink ? INK : null); m.frustumCulled = false; (AREAS[name] || SCN).add(m); return m;
+  if (!b.s.p.length) return; const m = painted(b.s.build(), ink ? INK : null, WMAT); m.frustumCulled = false; (AREAS[name] || SCN).add(m); return m;
 }
 /* a thing that can glow under the finger: its own paint */
-const thing = (name, fill, at, ink = INKTHIN, glow = 0) => { const mat = paintMat({ glow }); const m = made(fill, ink, mat); m.position.set(at[0], at[1], at[2]); m.userData.glow0 = glow; AREAS[name].add(m); return m; };
+const thing = (name, fill, at, ink = INKTHIN, glow = 0) => { const mat = paintMat({ glow, moss: true }); const m = made(fill, ink, mat); m.position.set(at[0], at[1], at[2]); m.userData.glow0 = glow; AREAS[name].add(m); return m; };
 const scatter = (n, gap, pickP, ok) => { const pts = []; for (let i = 0; pts.length < n && i < n * 40; i++) { const [x, z] = pickP(); if (!ok(x, z) || pts.some(p => Math.hypot(p[0] - x, p[1] - z) < gap)) continue; pts.push([x, z]); } return pts; };
 
 /* ---- what I can hold, drawn small for the strip */
@@ -103,6 +104,7 @@ const goats = [];
 const WD = {};
 
 function build() {
+  FINE.at = [FH, FW, FC, FP, FS, FR, FG, FRG, FK, FN, FD, FD2].map(F => [F.ox, F.oz]);           /* trees near where I stand are drawn in full (forms.js) */
   ['far', 'woods', 'east', 'hollow', 'wood', 'ridge', 'hedge', 'ring', 'pen'].forEach(n => area(n));
   AREAS.far.userData.always = true;
   const away = (x, z, o, r) => Math.hypot(x - o.x, z - o.z) > r;
@@ -295,7 +297,7 @@ function buildRing() {
   const S = B('ring').s, L = B('ring').l, y = Y(FX, FZ), dark = vary('#6f665e', 0.12);
   for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283, r = 0.78 + rr(-0.04, 0.04), s = rr(0.17, 0.25); S.add(ball(1, 1), M(FX + Math.cos(a) * r, y + 0.08, FZ + Math.sin(a) * r, 0, rnd() * 6, 0, s, s * 0.68, s * rr(0.8, 1.1)), i % 3 ? dark : stoneC, { round: true }); }
   S.add(cyl(0.66, 0.7, 0.04, 12), M(FX, y + 0.02, FZ), vary('#4a4446', 0.08));
-  LOGS.forEach(([x, z, a], i) => { if (i == 2) return; const l = i ? rr(1.3, 1.8) : 1.6; S.add(cyl(0.21, 0.23, l, 8), M(x, Y(x, z) + 0.2, z, 0, -a + P / 2 + P / 2 + (i ? rr(-0.15, 0.15) : 0), P / 2), shade2('#5a4636', '#9a8266', y, y + 0.45)); });
+  LOGS.forEach(([x, z, a], i) => { if (i == 2) return; const l = i ? rr(1.3, 1.8) : 1.6; log(S, M(x, Y(x, z) + 0.2, z, 0, -a + P / 2 + P / 2 + (i ? rr(-0.15, 0.15) : 0), P / 2), l, 0.21, 0.23, shade2('#5a4636', '#9a8266', y, y + 0.45)); });
   /* the dead tree that still stands, and the wood that lies on the wet ground */
   { const [x, yy, z] = SNAG; S.add(cyl(0.07, 0.2, 4.6, 6), M(x, yy + 2.2, z, 0.05, 0, -0.04), shade2('#8f8a84', '#c9c2b6', yy, yy + 4.4));
     for (let i = 0; i < 6; i++) { const a = i * 1.9 + 0.4, h = 0.9 + i * 0.55, l = rr(0.5, 1.0); S.add(cyl(0.012, 0.035, l, 4), M(x + Math.cos(a) * l * 0.42, yy + h + l * 0.18, z + Math.sin(a) * l * 0.42, Math.sin(a) * 1.1, 0, -Math.cos(a) * 1.1), vary('#b3aca0', 0.06)); } }
@@ -382,8 +384,11 @@ function buildBirds() {
     vertexShader: `attribute float aS;uniform float uTime,uK,uPx;uniform vec3 uC;uniform vec2 uDir;varying float vF;void main(){vec2 side=vec2(-uDir.y,uDir.x);
       vec3 p=uC+vec3(uDir.x,0.,uDir.y)*(uK*80.-40.+aS*5.)+vec3(side.x,0.,side.y)*(aS-.5)*7.+vec3(0.,sin(aS*40.)*1.5+sin(uTime*.7+aS*9.)*.3,0.);
       vF=sin(uTime*(9.+aS*4.)+aS*30.);vec4 mv=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=uPx*900./max(-mv.z,1.);}`,
-    fragmentShader: `varying float vF;uniform float uA;void main(){vec2 q=gl_PointCoord-.5;q.y=-q.y;float w=.12+.16*vF;float y=abs(q.x)*(.5+w*1.2)-w*.25;
-      float d=abs(q.y-y);float a=smoothstep(.05,.02,d)*step(abs(q.x),.42)*uA;if(a<.02)discard;gl_FragColor=vec4(.16,.12,.16,a*.85);}` }));
+    fragmentShader: `varying float vF;uniform float uA;void main(){vec2 q=gl_PointCoord-.5;q.y=-q.y;float w=.12+.16*vF,ax=abs(q.x);
+      float y=ax*(.5+w*1.2)-w*.25-ax*ax*vF*.25,th=mix(.06,.014,smoothstep(.02,.44,ax));                /* wings thick at the root, fine at the tips */
+      float wing=smoothstep(th,th-.018,abs(q.y-y))*step(ax,.45),body=smoothstep(.06,.04,length(vec2(q.x*1.5,q.y+.02)));
+      float tail=step(-.15,q.y)*step(q.y,-.03)*step(ax,(-.01-q.y)*.55);float a=max(max(wing,body),tail)*uA;if(a<.02)discard;
+      float edge=smoothstep(th*.2,th,abs(q.y-y))*wing;gl_FragColor=vec4(mix(vec3(.16,.12,.16),vec3(.98,.78,.5),edge*.45),a*.88);}` }));
   birds.frustumCulled = false; birds.renderOrder = -5; SCN.add(birds); birds.userData = { t: 99, next: 6 };
 }
 

@@ -6,6 +6,8 @@ import { U, COMMON, NOISE } from '../core/gfx.js';
 import { hgt, streamX } from './land.js';
 import { outdoors } from './sky.js';
 
+/* opt-in light on the water (the scenes set it; 0 draws as before): its strength and its clock */
+export const WATERFX = { k: { value: 0 }, t: { value: 0 } };
 let mesh = null, low = 0, lowWant = 0;
 const REV = { x: 0, z: 0, r: 0, t: 99, off: 0 };
 const W = {
@@ -26,9 +28,9 @@ export function buildWater() {
   const pos = [], uv = [], idx = []; let k = 0;
   for (let z = 130; z >= -230; z -= 3) { const x = streamX(z), w = 4.6, y = hgt(x, z) + 0.6; pos.push(x - w, y, z, x + w, y, z); uv.push(-1, z, 1, z); if (k) idx.push(k * 2 - 2, k * 2 - 1, k * 2, k * 2, k * 2 - 1, k * 2 + 1); k++; }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
-  mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: { ...U, uClear: { value: 0 }, uLow: { value: 0 }, uRev: { value: new THREE.Vector3(0, 0, 1) }, uRevOff: { value: 0 } }, side: THREE.DoubleSide, transparent: true, depthWrite: false,
+  mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: { ...U, uWSheen: WATERFX.k, uWSheenT: WATERFX.t, uClear: { value: 0 }, uLow: { value: 0 }, uRev: { value: new THREE.Vector3(0, 0, 1) }, uRevOff: { value: 0 } }, side: THREE.DoubleSide, transparent: true, depthWrite: false,
     vertexShader: `varying vec3 vW;varying vec2 vU;uniform float uLow;void main(){vU=uv;vec3 p=position;p.y-=uLow*.35;vW=p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
-    fragmentShader: `varying vec3 vW;varying vec2 vU;uniform float uClear,uRevOff;uniform vec3 uRev;${COMMON}${NOISE}
+    fragmentShader: `varying vec3 vW;varying vec2 vU;uniform float uClear,uRevOff,uWSheen,uWSheenT;uniform vec3 uRev;${COMMON}${NOISE}
 void main(){
   float d=length(vW-cameraPosition);
   /* far off: a thread of light */
@@ -49,6 +51,12 @@ void main(){
     fish=max(fish,smoothstep(1.,.5,length(vec2((cx-fx)*2.6,lz*.9))));}
   bed=mix(bed,bed*.45,fish*(1.-riff));
   near=mix(near,bed+vec3(1.,.97,.88)*glint*uLight*.22,uClear*.78);
+  /* opt-in (the scenes; 0 everywhere else): light that moves on the water in soft bands, and sparks in faint colours */
+  if(uWSheen>0.){float tt=uWSheenT;float ca=sin(vW.x*2.3+sin(vW.z*1.3+tt*.7)*1.6+tt*.9)*sin(vW.z*1.9-tt*.6+sin(vW.x*1.1+tt*.3)*1.3);
+    vec3 iri=.62+.38*cos(6.2832*(vec3(0.,.33,.67)+vW.z*.05+vW.x*.08+tt*.03));
+    near+=(uLight*.5+iri*.4)*smoothstep(.62,.98,ca)*.22*uWSheen;
+    vec2 gp=floor(vW.xz*3.);float sp=hash(gp);float tw=pow(max(sin(tt*2.+sp*60.),0.),14.)*step(.82,sp)*smoothstep(.2,.05,length(fract(vW.xz*3.)-.5));
+    near+=iri*uLight*tw*.8*uWSheen;farc+=iri*.08*uWSheen;}
   vec3 c=mix(near,farc,smoothstep(26.,70.,d));
   float edge=smoothstep(1.,.72,abs(vU.x));
   float a=mix(.9-.25*uClear,1.,smoothstep(26.,70.,d))*edge;

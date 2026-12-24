@@ -8,6 +8,7 @@ import { outdoors } from './sky.js';
 const GRASS_V = `
 attribute vec3 aOff;attribute vec4 aData;
 uniform float uTile,uWide;uniform vec2 uCenter;uniform vec4 uCull;
+uniform float uGVary,uDew,uGSheenT;
 varying vec3 vC;
 ${COMMON}${LAND}
 void main(){
@@ -23,8 +24,11 @@ void main(){
   #ifdef PLAIN
   hs*=smoothstep(6.,11.,tl);          /* the far blades are wide: close by they give way to the near ones */
   #endif
+  /* opt-in (the scenes; 0 everywhere else): blades of many kinds, broad and fine, short and tall */
+  float vk=fract(aData.w*7.31+aData.x*.37);
+  if(uGVary>0.)hs*=mix(1.,.72+vk*.62,uGVary);
   float ca=cos(aData.x),sa=sin(aData.x);
-  float lx=position.x*aData.z*uWide*(1.-y*.8);
+  float lx=position.x*aData.z*uWide*(1.-y*.8)*(uGVary>0.?mix(1.,.55+fract(vk*5.3)*1.05,uGVary):1.);
   vec3 wp=vec3(p.x+lx*ca,hgt(p),p.y+lx*sa);
   vec2 wd=vec2(.8,.6);
   float gust=smoothstep(.2,1.,sin(dot(p,wd)*.11-uTime*.9+sin(p.x*.045+p.y*.03)*2.5));
@@ -43,9 +47,11 @@ void main(){
   tip=mix(tip,vec3(.8,.66,.32),step(.9,aData.w)*.7);
   tip=mix(tip,vec3(.33,.5,.34),step(aData.w,.12)*.6);
   vec3 root=vec3(.17,.28,.19);
+  if(uGVary>0.){tip=mix(tip,mix(vec3(.5,.66,.36),vec3(.72,.7,.36),fract(vk*3.7)),step(.72,vk)*.55*uGVary);tip=mix(tip,vec3(.38,.6,.42),step(vk,.14)*.5*uGVary);}
   #ifdef FLOWER
   float head=step(.99,y);
   vec3 fc=aData.w<.3?vec3(.957,.827,.369):aData.w<.52?vec3(.984,.957,.886):aData.w<.72?vec3(.914,.635,.306):aData.w<.86?vec3(.89,.706,.29):vec3(.76,.4,.26);
+  if(uGVary>0.){float ctr=head*step(abs(position.x)+abs(position.z),.01);fc=mix(fc,vec3(.98,.78,.3)*(aData.w<.3?.62:1.),ctr*uGVary);}
   tip=mix(tip,fc,head);
   if(head>.5){wp.x+=position.x*aData.z*ca-position.z*aData.z*sa-lx*ca;wp.z+=position.x*aData.z*sa+position.z*aData.z*ca-lx*sa;wp.y+=position.z*aData.z*.5;}
   #endif
@@ -57,9 +63,14 @@ void main(){
   #ifdef FLOWER
   col=mix(col,fc*mix(uShadow,uLight,.8)+fc*uFireCol*f,head);
   #endif
+  /* opt-in: dew on the tips at first light, each drop catching the light in turn, in faint colours */
+  if(uDew>0.){float tw=pow(max(sin(uGSheenT*1.3+aData.w*97.+aOff.x*3.1+aOff.z*1.7),0.),6.);
+    vec3 iri=.7+.3*cos(6.2832*(vec3(0.,.33,.67)+aData.w*3.+aOff.z*.2));col+=iri*uLight*tw*y*y*y*uDew*2.;}
   vC=applyFog(col,wp);
   gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);
 }`;
+/* opt-in looks (the scenes set them; 0 draws as before): vary, the kinds of blade and flower; dew, at first light; t, its clock */
+export const GRASSFX = { vary: { value: 0 }, dew: { value: 0 }, t: { value: 0 } };
 const CULL = { value: new THREE.Vector4(0, -1, -2, 3) };          /* the eye's level forward (x, z), the cosine of half the wedge, and a ring always kept */
 function grassLayer(count, tile, wide, hMin, hMax, flower, plain) {
   const g = new THREE.InstancedBufferGeometry();
@@ -80,7 +91,7 @@ function grassLayer(count, tile, wide, hMin, hMax, flower, plain) {
   g.setAttribute('aOff', new THREE.InstancedBufferAttribute(off, 3)); g.setAttribute('aData', new THREE.InstancedBufferAttribute(dat, 4));
   g.instanceCount = count;
   const m = new THREE.Mesh(g, new THREE.ShaderMaterial({
-    uniforms: { ...U, uTile: { value: tile }, uWide: { value: wide }, uCenter: { value: new THREE.Vector2() }, uCull: CULL }, side: THREE.DoubleSide,
+    uniforms: { ...U, uTile: { value: tile }, uWide: { value: wide }, uCenter: { value: new THREE.Vector2() }, uCull: CULL, uGVary: GRASSFX.vary, uDew: GRASSFX.dew, uGSheenT: GRASSFX.t }, side: THREE.DoubleSide,
     defines: flower ? { FLOWER: 1, WOODK: '0.12' } : plain ? { WOODK: '0.5', PLAIN: 1 } : { WOODK: '0.5' }, vertexShader: GRASS_V, fragmentShader: `varying vec3 vC;void main(){gl_FragColor=vec4(vC,1.);}`
   }));
   m.frustumCulled = false; outdoors.add(m); return m;

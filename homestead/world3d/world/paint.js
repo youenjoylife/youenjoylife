@@ -89,6 +89,7 @@ const PAINT_F = `
 varying vec3 vC;varying vec3 vN;varying vec3 vW;
 ${COMMON}
 uniform vec3 uInk;uniform float uGlowAdd,uSolid,uAlive;
+uniform float uSheen,uSheenT,uRimK;uniform vec3 uSheenCol,uRimCol;
 void main(){
   #ifdef OUTLINE
   gl_FragColor=vec4(applyFog(mix(uInk,uInk*uShadow*1.8,.5),vW),1.);
@@ -97,13 +98,37 @@ void main(){
   #ifdef INSIDE
   n=-n;
   #endif
-  float nl=dot(n,uSunDir)*.5+.5+n.y*.12;
+  vec3 base=vC,ns=n;
+  #ifdef MOSS
+  /* opt-in (the scenes): stone greys are cut in facets, with moss on the faces that look up */
+  if(uSheen>0.){float mx=max(vC.r,max(vC.g,vC.b)),mn=min(vC.r,min(vC.g,vC.b)),lum=dot(vC,vec3(.3,.55,.15));
+    float grey=(1.-smoothstep(.13,.22,mx-mn))*smoothstep(.3,.42,lum)*(1.-smoothstep(.86,.96,lum));
+    if(grey>.01){vec3 fn=normalize(cross(dFdx(vW),dFdy(vW)));if(dot(fn,n)<0.)fn=-fn;ns=normalize(mix(n,fn,grey*.85));
+      float mn2=sin(vW.x*6.1+sin(vW.z*5.3)*1.7)*cos(vW.z*5.7-vW.x*1.9)+.5*sin(vW.x*13.+vW.z*11.+vW.y*7.);
+      float mp=smoothstep(.55,.85,fn.y)*smoothstep(.1,.45,mn2);
+      base=mix(vC,mix(vec3(.33,.42,.22),vec3(.46,.54,.28),step(.7,mn2))*(.85+.25*lum),grey*mp*.8);}}
+  #endif
+  float nl=dot(ns,uSunDir)*.5+.5+ns.y*.12;
   float band=smoothstep(.36,.41,nl)*.5+smoothstep(.62,.67,nl)*.5;
-  vec3 c=vC*mix(uShadow,uLight,band);
+  vec3 c=base*mix(uShadow,uLight,band);
   vec3 L=uFirePos-vW;float fl=fireAt(vW);
   float fb=smoothstep(-.15,.1,dot(n,normalize(L)))*.6+smoothstep(.45,.55,dot(n,normalize(L)))*.5;
-  c+=vC*uFireCol*fl*(.3+fb*1.3);
-  c+=vC*(uGlowAdd+uAlive*uDeep*.3);
+  c+=base*uFireCol*fl*(.3+fb*1.3);
+  c+=base*(uGlowAdd+uAlive*uDeep*.3);
+  #ifndef HANDS
+  /* opt-in (the scenes; 0 everywhere else): a soft iridescent rim in toon bands, a shimmer that drifts over things, and
+     the fire's light breathing */
+  if(uSheen>0.){vec3 V=normalize(cameraPosition-vW);float fr=1.-clamp(dot(n,V),0.,1.);
+    float rim=smoothstep(.52,.74,fr)*.7+smoothstep(.8,.94,fr)*.55;
+    float ph=fr*1.4+dot(vW,vec3(.045,.07,.035))+uSheenT*.04;
+    vec3 iri=.58+.42*cos(6.2832*(vec3(0.,.33,.67)+ph));
+    vec3 rc=mix(mix(iri,uSheenCol,.5),uRimCol*1.5,uRimK);
+    c+=rc*rim*uSheen*(.42+.3*band)*(.6+.4*min(length(base),1.2))+uGlowCol*smoothstep(.3,.9,fr)*uSheen*.07;
+    c=mix(vec3(dot(c,vec3(.3,.55,.15))),c,1.+.12*uSheen);
+    float sh=sin(dot(vW,vec3(.61,.43,.52))*1.7+uSheenT*.5)*sin(dot(vW,vec3(-.37,.81,.29))*1.1-uSheenT*.37);
+    c+=base*iri*smoothstep(.5,.97,sh)*uSheen*.3;
+    c+=base*uFireCol*fl*uSheen*(.22+.2*sin(uSheenT*1.3)+.08*sin(uSheenT*3.7))*(.3+fb);}
+  #endif
   #ifdef GHOST
   /* someone who is here and not here: whole in the middle, thin at the edges, thinner when not looked at */
   float nv=abs(dot(n,normalize(cameraPosition-vW)));float ga=mix(.22,1.,smoothstep(.08,.62,nv))*uSolid;
@@ -114,11 +139,15 @@ void main(){
   gl_FragColor=vec4(applyFog(c,vW),1.);
   #endif
 }`;
+/* the sheen: opt-in, shared by every paint. 0 (as homestead/world3d leaves it) draws exactly as before; the scenes set it
+   (scenes/sheen.js): its strength, its tint, and its own clock (still under reduced motion) */
+export const SHEEN = { k: { value: 0 }, col: { value: C('#ffe6b0') }, t: { value: 0 } };
 export function paintMat(opt = {}) {
   return new THREE.ShaderMaterial({
-    uniforms: { ...U, uOutW: { value: opt.w || 0.0042 }, uOutMin: { value: opt.min || 0.012 }, uInk: { value: C('#3a2430') }, uGlowAdd: { value: opt.glow || 0 }, uSolid: { value: 1 }, uAlive: { value: opt.alive || 0 }, uLean: { value: RM ? 0 : 1 } },
+    uniforms: { ...U, uOutW: { value: opt.w || 0.0042 }, uOutMin: { value: opt.min || 0.012 }, uInk: { value: C('#3a2430') }, uGlowAdd: { value: opt.glow || 0 }, uSolid: { value: 1 }, uAlive: { value: opt.alive || 0 }, uLean: { value: RM ? 0 : 1 },
+      uSheen: SHEEN.k, uSheenCol: SHEEN.col, uSheenT: SHEEN.t, uRimCol: { value: C(opt.rim || '#000') }, uRimK: { value: opt.rim ? (opt.rimK || 0.8) : 0 } },
     vertexShader: PAINT_V, fragmentShader: PAINT_F,
-    defines: Object.assign(opt.outline ? { OUTLINE: 1 } : {}, opt.hands ? { HANDS: 1 } : {}, opt.inside ? { INSIDE: 1 } : {}, opt.ghost ? { GHOST: 1, GHOSTRATE: RM ? '0.' : '18.' } : {}), side: opt.outline ? THREE.BackSide : (opt.side || THREE.FrontSide)
+    defines: Object.assign(opt.outline ? { OUTLINE: 1 } : {}, opt.hands ? { HANDS: 1 } : {}, opt.inside ? { INSIDE: 1 } : {}, opt.moss ? { MOSS: 1 } : {}, opt.ghost ? { GHOST: 1, GHOSTRATE: RM ? '0.' : '18.' } : {}), side: opt.outline ? THREE.BackSide : (opt.side || THREE.FrontSide)
   });
 }
 export const MAT = paintMat(), MAT2 = paintMat({ side: THREE.DoubleSide }), INK = paintMat({ outline: true }), INKTHIN = paintMat({ outline: true, w: 0.0028 }), INKLEAF = paintMat({ outline: true, w: 0.0052 });

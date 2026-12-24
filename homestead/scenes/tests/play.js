@@ -137,6 +137,9 @@ async function wayA(d) {
   await d.choose('By the fire'); await d.until('__sc.scene == "dawn" && !__sc.busy', 40000, 'first light');
   await d.choose('Leave the boots'); await d.expect('__sc.flags.barefoot');
   await d.thing('north'); await d.until('__sc.ended', 30000, 'the closing card');
+  /* the slow wood, stillness, the bread, the open sky: t 2 to 6, wary; one thing shared; bare feet */
+  await d.expect('__sc.meters.t == 6 && __sc.meters.band == "wary" && __sc.meters.sh == 1 && __sc.meters.feet == "bare"', 'the meters of a trusting first night');
+  await d.expect('__sc.mood == "dawn" && __sc.deep > -0.05', 'a trusting dawn in its own colours');
 }
 async function wayB(d) {
   let h = await d.hint(); h = await d.hint(); h = await d.hint();
@@ -166,10 +169,15 @@ async function wayB(d) {
   await d.thing('ring'); await d.until('__sc.flags.woodsShown', 20000);
   await d.thing('apple'); await d.thing('dusk');
   await d.exit('sit', 'night');
-  await d.choose('All the pine'); await d.until('__sc.flags.foxSeen', 40000, 'the fox');
-  await d.choose('Stay still'); await d.choose('Back under the pines');
+  await d.choose('The punky wood'); await d.until('__sc.flags.foxSeen', 40000, 'the fox');
+  await d.expect('!__sc.choice || !__sc.choice.includes("Stay still")', 'past the smoke the fox gives no choice');
+  await d.choose('Back under the pines');
   await d.until('__sc.scene == "dawn" && !__sc.busy', 40000, 'first light');
   await d.choose('Put the boots'); await d.thing('north'); await d.until('__sc.ended', 30000, 'the closing card');
+  /* a wall of smoke, and no answer to the fox: t 2 to 2, fear; nothing shared; boots */
+  await d.expect('__sc.meters.t == 2 && __sc.meters.band == "fear" && __sc.meters.sh == 0 && __sc.meters.feet == "boots"', 'the meters of a fearful first night');
+  await d.expect('__sc.mood == "dawn@fear" && __sc.deep < -0.1', 'a fearful dawn, drained and blue');
+  await d.expect('__sc.log.some(l => /as if they could see me/.test(l))', 'the fearful line at the bells');
 }
 
 (async () => {

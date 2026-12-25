@@ -207,7 +207,7 @@ void main(){vec2 c=uCenter;vec2 p=mod(aP.xy-c+${(PTILE / 2).toFixed(1)},${PTILE.
 const TUFT = 5200, FLOW = 900;
 let tseed = 31337; const trnd = () => { tseed = (tseed * 16807) % 2147483647; return (tseed - 1) / 2147483646; };
 const tufts = grassLayer(TUFT, 9, 1.35, 0.28, 0.62, false, false, trnd);
-const flowers = grassLayer(FLOW, 12, 1.1, 0.32, 0.62, true, false, trnd);
+const flowers = grassLayer(FLOW, 12, 0.8, 0.32, 0.62, true, false, trnd);
 
 /* ---- quality: the tufts, the pebbles and the bloom go first */
 onQuality(q => {

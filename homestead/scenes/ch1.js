@@ -7,7 +7,7 @@
    How I see (meters.js) moves with the night's choices: the slow wood, keeping still for the fox, answering her, the
    open sky; a wall of smoke moves it the other way. By first light a fearful night and a trusting one look different. */
 import { THREE, RM, clamp, sm, rr, rnd } from '../world3d/core/base.js';
-import { U, scene as SCN, camera, Q } from '../world3d/core/gfx.js';
+import { U, scene as SCN, camera, Q, renderer } from '../world3d/core/gfx.js';
 import { hgt, pathX } from '../world3d/world/land.js';
 import { FX, FZ, MAP } from '../world3d/world/map.js';
 import { MOODS } from '../world3d/world/sky.js';
@@ -151,7 +151,9 @@ function buildHollow() {
     for (let i = 0; i < 26; i++) { const k = i / 25; b.add(ball(1, 0), M(-0.85 + k * 1.7 + rr(-0.12, 0.12), 0.1 + k * 0.8 + rr(-0.16, 0.22), rr(-0.2, 0.2), rr(-0.6, 0.6), rnd() * 6, rr(-0.6, 0.6), rr(0.07, 0.12), 0.025, rr(0.05, 0.08)), vary(['#9c6a3a', '#b8843e', '#7a5434', '#c99a4a'][i % 4], 0.12)); } },
     [BOUGH[0], Y(BOUGH[0], BOUGH[2]), BOUGH[2]]);
   A.bough.rotation.y = 0.15; A.bough.userData.home = A.bough.position.clone();
-  A.drift = thing('hollow', b => { [[0, 0.22, 0, 0.5, 0.36, 0.5], [0.25, 0.16, 0.3, 0.38, 0.27, 0.36], [-0.2, 0.14, -0.25, 0.4, 0.25, 0.4]].forEach(([x, yy, z, a, h, c]) => b.add(ball(1, 1), M(x, yy, z, 0, rnd() * 6, 0, a, h, c), vary('#7e5c38', 0.12), { round: true })); },
+  A.drift = thing('hollow', b => { [[0, 0.22, 0, 0.5, 0.36, 0.5], [0.25, 0.16, 0.3, 0.38, 0.27, 0.36], [-0.2, 0.14, -0.25, 0.4, 0.25, 0.4]].forEach(([x, yy, z, a, h, c]) => { b.add(ball(1, 1), M(x, yy, z, 0, rnd() * 6, 0, a, h, c), vary('#7e5c38', 0.12), { round: true });
+      /* loose dry leaves over the bank, so it reads as a drift and not a stone */
+      for (let i = 0; i < 16; i++) { const u = rnd() * 6.283, w = rr(0.15, 1.25), k = Math.min(1, w); b.add(ball(1, 0), M(x + Math.cos(u) * a * k * 0.92, yy + h * Math.sqrt(Math.max(0, 1 - k * k)) * 0.96 + 0.01, z + Math.sin(u) * c * k * 0.92, rr(-0.5, 0.5), rnd() * 6, rr(-0.5, 0.5), rr(0.06, 0.1), 0.014, rr(0.04, 0.07)), vary(['#9c6a3a', '#b8843e', '#7a5434', '#c99a4a', '#8a6a3a'][i % 5], 0.12)); } }); },
     [DRIFT[0], Y(DRIFT[0], DRIFT[2]), DRIFT[2]]);
   /* the dark round my eyes, open where the light leaks in and, a little, where the bird is */
   darkShell = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), new THREE.ShaderMaterial({ uniforms: { uA: { value: 1 }, uH1: { value: new THREE.Vector3(0, 0, -1) }, uH2: { value: new THREE.Vector3(-1, 0, 0) }, uH3: { value: new THREE.Vector3(0, 0, 1) }, uT: U.uTime },
@@ -162,15 +164,86 @@ function buildHollow() {
   /* behind me the root plate, a snail shell held in it and a chink of light above; at my side a spider's web */
   S.add(ball(1, 1), M(RP.x + 0.25, y + 0.95, RP.z - 0.42, 0.3, 0.4, 0, 0.06, 0.05, 0.06), vary('#efe6d6', 0.04), { round: true });
   S.add(ball(1, 1), M(RP.x + 0.31, y + 0.97, RP.z - 0.45, 0.3, 0.4, 0, 0.025, 0.035, 0.025), vary('#c9b89a', 0.04), { round: true });
-  { const c = [WAKE.x + 0.66, y + 0.62, WAKE.z - 0.05], silk = vary('#f2eee6', 0.02);
-    for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283; seg(S, c, [c[0], c[1] + Math.sin(a) * 0.26, c[2] + Math.cos(a) * 0.26], 0.004, 0.004, silk); }
-    for (const r of [0.08, 0.15, 0.22]) S.add(new THREE.TorusGeometry(r, 0.003, 3, 8), M(c[0], c[1], c[2], 0, P / 2, 0), silk); }
+  buildWeb(S, root);
   for (let i = 0; i < 9; i++) { const z = WAKE.z + rr(-0.9, 0.9), x = WAKE.x + rr(0.68, 0.8), q = [x + 0.25, y + rr(0.9, 1.3), z + rr(-0.2, 0.2)];
     seg(S, [x, y - 0.05, z], q, 0.03, 0.02, root); if (i % 2) S.add(ball(1, 1), M(q[0] - 0.1, q[1] - rr(0.2, 0.6), q[2], rr(-0.4, 0.4), rnd() * 6, 1.2, rr(0.14, 0.2), 0.05, rr(0.14, 0.2)), leafD, { round: true }); }
   darkShell.renderOrder = 998; darkShell.frustumCulled = false; darkShell.scale.setScalar(0.5); AREAS.hollow.add(darkShell);
   GL.leak = glowSlot(1, 0.92, 0.7);
 }
 
+/* ---- the spider's web at my side, between two roots: fine silk that catches what light there is, dew strung along
+   the spiral, and the spider herself mending a gap. In the dark it is a faint grey ghost; once the light comes in it
+   shines, and a tap sends a shiver through it. Its own two draws (the silk, the dew) and the spider's */
+const WEBC = [WAKE.x + 0.6, 0.74, WAKE.z - 0.1], WEBR = 0.25;
+const WEB = { silk: null, dew: null, spider: null, lit: 0, shiver: 0, sp: 0.62, rest: 2 };
+const webAt = (u, v) => [WEBC[0], Y(WAKE.x, WAKE.z) + WEBC[1] + v, WEBC[2] + u];           /* (u, v) in the web's plane, metres */
+const spiralAt = a => { const r = WEBR * (0.16 + 0.84 * a / (6.283 * 5.2)), q = a; return [Math.cos(q) * r * (1 + 0.06 * Math.sin(q * 2.7)), Math.sin(q) * r * 0.94]; };
+function buildWeb(S, root) {
+  const y0 = Y(WAKE.x, WAKE.z);
+  /* the two roots the web hangs between, and a third it is tied to above */
+  seg(S, [WEBC[0] + 0.05, y0 - 0.05, WEBC[2] - 0.36], [WEBC[0] + 0.12, y0 + 1.45, WEBC[2] - 0.3], 0.03, 0.022, root);
+  seg(S, [WEBC[0] + 0.06, y0 - 0.05, WEBC[2] + 0.34], [WEBC[0] + 0.16, y0 + 1.4, WEBC[2] + 0.26], 0.03, 0.02, root);
+  const pos = [], nrm = [], side = [], along = [], kind = [], idx = [];
+  const line = (a, b, k, sag = 0) => { const n = sag ? 6 : 1; let prev = a;
+    for (let i = 1; i <= n; i++) { const t = i / n, q = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - Math.sin(t * P) * sag];
+      const dx = q[0] - prev[0], dy = q[1] - prev[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l, o = pos.length / 3;
+      for (const [p, s] of [[prev, -1], [prev, 1], [q, -1], [q, 1]]) { pos.push(0, p[1], p[0]); nrm.push(0, ny, nx); side.push(s); along.push(Math.hypot(p[0], p[1])); kind.push(k); }
+      idx.push(o, o + 1, o + 2, o + 1, o + 3, o + 2); prev = q; } };
+  /* the frame: threads out to the roots and up to the roof */
+  const anchors = [[-0.33, 0.12], [-0.31, -0.3], [0.3, 0.2], [0.29, -0.28], [-0.05, 0.42], [0.06, -0.38]];
+  const ring = []; for (let i = 0; i < 14; i++) { const a = i / 14 * 6.283 + 0.1, r = WEBR * (1 + 0.08 * Math.sin(i * 2.3)); ring.push([Math.cos(a) * r, Math.sin(a) * r * 0.94]); }
+  for (let i = 0; i < 14; i++) line(ring[i], ring[(i + 1) % 14], 0, 0.006);
+  anchors.forEach(([u, v]) => { let b = ring[0], d = 9; ring.forEach(p => { const e = Math.hypot(p[0] - u, p[1] - v); if (e < d) { d = e; b = p; } }); line(b, [u, v], 0, 0.004); });
+  /* the spokes, from the hub out to the frame */
+  ring.forEach(p => line([0, 0], p, 0));
+  /* the sticky spiral, but for a gap low on one side that she is mending */
+  const step = 0.09; let prev = spiralAt(0.9);
+  for (let a = 0.9 + step; a < 6.283 * 5.2; a += step) { const q = spiralAt(a), gap = ((a % 6.283) > 4.1 && (a % 6.283) < 4.9 && a > 6.283 * 2.4 && a < 6.283 * 4.6);
+    if (!gap) line(prev, q, 1); prev = q; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aN', new THREE.Float32BufferAttribute(nrm, 3));
+  g.setAttribute('aS', new THREE.Float32BufferAttribute(side, 1)); g.setAttribute('aU', new THREE.Float32BufferAttribute(along, 1)); g.setAttribute('aK', new THREE.Float32BufferAttribute(kind, 1)); g.setIndex(idx);
+  const un = { uTime: U.uTime, uLight: U.uLight, uGlow: U.uGlowCol, uLit: { value: 0.3 }, uShiver: { value: 0 }, uPxK: { value: 0.002 }, uHot: { value: 0 }, uDp: { value: 1 } };
+  WEB.silk = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: un, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    vertexShader: `attribute vec3 aN;attribute float aS,aU,aK;uniform float uPxK,uTime,uShiver;varying float vS,vU,vK;void main(){vec4 c=modelViewMatrix*vec4(position,1.);
+      float w=max(.0011,1.25*uPxK*-c.z);vec3 p=position+aN*aS*w;p.x+=sin(aU*40.-uTime*7.)*uShiver*.012*smoothstep(0.,.1,aU);vS=aS;vU=aU;vK=aK;
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+    fragmentShader: `uniform vec3 uLight,uGlow;uniform float uLit,uTime,uShiver,uHot;varying float vS,vU,vK;void main(){float a=smoothstep(1.,.1,abs(vS));
+      float gl=pow(max(0.,sin(vU*26.-uTime*.55+vK*1.7)),14.)*uLit,rim=pow(max(0.,sin(vU*61.+uTime*.3)),30.)*.5*uLit;
+      vec3 c=mix(vec3(.72,.74,.8),mix(uLight,vec3(1.,.97,.9),.6),uLit)+uGlow*(gl*.9+rim+uShiver*.6+uHot*.25);
+      gl_FragColor=vec4(c,a*(.32+.5*uLit+gl*.4+uShiver*.3+uHot*.15));}` }));
+  WEB.silk.position.set(WEBC[0], y0 + WEBC[1], WEBC[2]); WEB.silk.renderOrder = 7; WEB.silk.frustumCulled = false; AREAS.hollow.add(WEB.silk);
+  /* the dew, strung along the spiral and on the frame */
+  const dp = [], ds = []; for (let i = 0; i < 46; i++) { const a = 1.2 + rnd() * 6.283 * 4.9, m = a % 6.283; if (m > 4.1 && m < 4.9 && a > 6.283 * 2.4 && a < 6.283 * 4.6) continue; const q = spiralAt(a); dp.push(0, q[1] - 0.003, q[0]); ds.push(rnd()); }
+  const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.Float32BufferAttribute(dp, 3)); dg.setAttribute('aS', new THREE.Float32BufferAttribute(ds, 1));
+  WEB.dew = new THREE.Points(dg, new THREE.ShaderMaterial({ uniforms: un, transparent: true, depthWrite: false,
+    vertexShader: `attribute float aS;uniform float uTime,uLit,uShiver,uDp;varying float vT;void main(){vec4 c=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*c;
+      vT=.55+.45*sin(uTime*(.5+aS*.6)+aS*40.);gl_PointSize=(3.2+3.6*aS+uShiver*2.)*(.6+.4*uLit)/max(-c.z,.3)*uDp;}`,
+    fragmentShader: `uniform vec3 uLight,uGlow;uniform float uLit,uShiver;varying float vT;void main(){vec2 q=gl_PointCoord-.5;float d=length(q);if(d>.5)discard;
+      float core=smoothstep(.5,.15,d),spec=smoothstep(.16,.0,length(q-vec2(-.12,-.13)));vec3 c=mix(vec3(.66,.72,.82),mix(uLight,vec3(.9,.95,1.),.5),uLit)*(.75+.35*uLit)+vec3(1.,.97,.88)*spec*(.6+1.1*uLit*vT)+uGlow*smoothstep(.5,.3,d)*.25*uLit;
+      gl_FragColor=vec4(c+uGlow*uShiver*.4,core*(.4+.6*uLit)*(.75+.25*vT));}` }));
+  WEB.dew.position.copy(WEB.silk.position); WEB.dew.renderOrder = 8; WEB.dew.frustumCulled = false; AREAS.hollow.add(WEB.dew);
+  /* the spider: small and dark, eight thin legs */
+  WEB.spider = thing('hollow', b => { const c = vary('#2a2026', 0.05), leg = vary('#3a2c30', 0.05);
+    b.add(ball(1, 1), M(0, -0.012, 0, 0, 0, 0, 0.011, 0.016, 0.012), vary('#8a6238', 0.05), { round: true }); b.add(ball(1, 1), M(0, 0.008, 0, 0, 0, 0, 0.007, 0.008, 0.007), c, { round: true });
+    b.add(ball(1, 0), M(-0.009, -0.014, 0, 0, 0, 0, 0.004, 0.007, 0.006), vary('#f0dcae', 0.05));
+    for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { const a = (i - 1.5) * 0.5; b.add(cyl(0.0012, 0.0016, 0.03, 3), M(-0.002, 0.006 + Math.sin(a) * 0.014, s * 0.016, s * (1.2 - Math.abs(a) * 0.3), 0, a * 1.2), leg); } },
+    webAt(...spiralAt(6.283 * 3.4 + 4.3)), INKTHIN);
+  WEB.spider.rotation.y = P / 2; WEB.spider.scale.setScalar(1.5); WEB.spider.userData.s0 = 1.5;
+}
+function stepWeb(dt, t, f, sc) {
+  if (!WEB.silk) return; const on = sc == 'hollow' || G.prev == 'hollow'; WEB.silk.visible = WEB.dew.visible = on; if (!on) return;
+  const u = WEB.silk.material.uniforms, lit = f.a_out ? 1 : 0.34;
+  WEB.lit += (lit - WEB.lit) * Math.min(1, dt * 0.5); u.uLit.value = WEB.lit;
+  u.uPxK.value = 2 * Math.tan(camera.fov * P / 360) / Math.max(200, innerHeight); u.uDp.value = renderer.getPixelRatio();
+  if (WEB.shiver > 0) WEB.shiver = Math.max(0, WEB.shiver - dt * 0.6); u.uShiver.value = RM ? 0 : WEB.shiver * WEB.shiver;
+  u.uHot.value = G.hover && G.hover.id == 'web' ? 1 : 0;
+  /* she works round the gap, a few steps at a time, then rests */
+  if (!RM) { WEB.rest -= dt; if (WEB.rest < 0) { WEB.sp += dt * 0.05; if (WEB.rest < -1.4) WEB.rest = 2 + Math.random() * 4; } }
+  const a = 6.283 * 3.4 + 4.1 + 0.8 * (0.5 + 0.5 * Math.sin(WEB.sp * 6)), q = webAt(...spiralAt(a)); WEB.spider.position.set(q[0] - 0.006, q[1], q[2]);
+  WEB.spider.rotation.x = Math.atan2(Math.cos(a), -Math.sin(a)) * 0.6;
+}
+/* the dead branch, pushed: it rolls away to the side, out of the way out, and lies down in the leaves */
+function boughAt(k) { const h = A.bough.userData.home, x = h.x + 1.05 * k, z = h.z - 0.9 * k; A.bough.position.set(x, h.y + (Y(x, z) - h.y) * k - 0.36 * k + Math.sin(k * P) * 0.08, z); A.bough.rotation.set(0, 0.15 + 1.1 * k, -0.46 * k); }
 const lerp3 = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
 const UPV = new THREE.Vector3(0, 1, 0), QQ = new THREE.Quaternion(), EE = new THREE.Euler();
 function seg(S, a, c, r0, r1, col) { const d = new THREE.Vector3(c[0] - a[0], c[1] - a[1], c[2] - a[2]), l = d.length(); QQ.setFromUnitVectors(UPV, d.normalize()); EE.setFromQuaternion(QQ);
@@ -210,7 +283,7 @@ const KID = FC.at(0.05, 2.9), STONE = FC.at(-0.32, 1.6), PEB = FC.at(0.4, 2.55),
 const PINE3 = FP.L(0.25, 4.6), DRYG = FP.at(0.95, 4.65), BUSH = FP.at(-0.75, 2.6), TUFT1 = FP.at(0.15, 1.7), FLAG = FC.L(2.6, 16);
 const SEEP = FS.at(0.35, 3.8), CATT = FS.at(-0.45, 3.4), PRINTS = FS.at(0.25, 1.9), RINGWET = FS.at(0.95, 3.5);
 const ROCK = FR.at(0, 3.3), TWIG = FR.at(0.62, 5.3, 0.55), BENT = FR.at(-0.5, 5.8), DEER = FR.at(0.4, 15.5);
-const KIDTOP = { y: 0 };
+const KIDTOP = { y: 0 }, NESTP = (() => { const q = FP.at(-0.64, 2.28); q[1] = BUSH[1] + 0.86; return q; })();
 function buildRidge() {
   const S = B('ridge').s, L = B('ridge').l;
   const tops = cairn(KID[0], KID[2], 0.62, 4, S); KIDTOP.y = tops[4];
@@ -222,13 +295,14 @@ function buildRidge() {
   for (let i = 0; i < 10; i++) { const [x, z] = FC.L(rr(-1.4, 1.4), rr(1.0, 4.5)); S.add(ball(1, 1), M(x, Y(x, z) + 0.01, z, 0, rnd() * 6, 0, rr(0.05, 0.12), rr(0.03, 0.06), rr(0.05, 0.1)), stoneC, { round: true }); }
   /* the lone pine, dry in its lee; a bush with last year's nest in its fork; long wet grass by the trail */
   pine(PINE3[0], PINE3[1], 1.05, into('ridge'));
-  for (let i = 0; i < 16; i++) { const x = DRYG[0] + rr(-0.4, 0.4), z = DRYG[2] + rr(-0.35, 0.35), h = rr(0.3, 0.5);
-    L.add(new THREE.ConeGeometry(0.025, h, 3), M(x, Y(x, z) + h * 0.48, z, rr(-0.3, 0.3), rnd() * 6, rr(-0.3, 0.3)), vary(i % 3 ? '#dccb92' : '#cdb488', 0.1), { sway: 0.2 }); }
+  /* the dry grass in the pine's lee: pale gold against the green, a thing of its own so it is cut when I take it */
+  A.dryg = thing('ridge', b => { for (let i = 0; i < 22; i++) { const x = rr(-0.42, 0.42), z = rr(-0.36, 0.36), h = rr(0.32, 0.55);
+    b.add(new THREE.ConeGeometry(0.028, h, 3), M(x, h * 0.48, z, rr(-0.35, 0.35), rnd() * 6, rr(-0.35, 0.35)), vary(i % 3 ? '#e8d69a' : '#d6bd86', 0.1)); } }, [DRYG[0], Y(DRYG[0], DRYG[2]), DRYG[2]], null, 0.08);
   S.add(ball(1, 1), M(DRYG[0], DRYG[1] - 0.02, DRYG[2], 0, 0, 0, 1.0, 0.05, 0.9), vary('#8a6a46', 0.1), { round: true });
   { const [x, y, z] = BUSH;
     for (let i = 0; i < 6; i++) { const a = i * 1.05 + 0.3, l = rr(0.9, 1.3); S.add(cyl(0.01, 0.02, l, 4), M(x + Math.cos(a) * 0.12, y + l * 0.46, z + Math.sin(a) * 0.12, Math.sin(a) * 0.3, 0, -Math.cos(a) * 0.3), vary('#5a4434', 0.1));
       L.add(ball(rr(0.22, 0.32), 1), M(x + Math.cos(a) * 0.42, y + l * 0.92, z + Math.sin(a) * 0.42, 0, 0, 0, 1, 0.75, 1), vary('#6f8a46', 0.14), { round: true, sway: 0.4 }); }
-    A.bnest = thing('ridge', b => { b.add(cyl(0.11, 0.07, 0.07, 9, true), M(0, 0, 0), vary('#9a8458', 0.1), { round: true }); b.add(cyl(0.085, 0.085, 0.01, 9), M(0, 0.02, 0), vary('#ece2cc', 0.05)); }, [x + 0.05, y + 0.95, z - 0.05]); }
+    A.bnest = thing('ridge', b => { b.add(cyl(0.11, 0.07, 0.07, 9, true), M(0, 0, 0), vary('#9a8458', 0.1), { round: true }); b.add(cyl(0.085, 0.085, 0.01, 9), M(0, 0.02, 0), vary('#ece2cc', 0.05)); }, NESTP); seg(S, [x, y + 0.5, z], [NESTP[0], NESTP[1] - 0.03, NESTP[2]], 0.018, 0.012, vary('#5a4434', 0.1)); A.bnest.scale.setScalar(1.25); }
   for (let i = 0; i < 20; i++) { const x = TUFT1[0] + rr(-0.5, 0.5), z = TUFT1[2] + rr(-0.45, 0.45), h = rr(0.5, 0.85);
     L.add(new THREE.ConeGeometry(0.03, h, 3), M(x + WIND[0] * h * 0.14, Y(x, z) + h * 0.48, z + WIND[1] * h * 0.14, WIND[1] * 0.3, rnd() * 6, -WIND[0] * 0.3), vary(i % 3 ? '#8f9f5c' : '#a7ab6e', 0.1), { sway: v => clamp((v.y - Y(x, z)) * 1.6, 0, 1.4) });
     if (i % 4 == 0) S.add(ball(0.012, 0), M(x, Y(x, z) + h * 0.7, z), vary('#e8f0f4', 0.04)); }
@@ -242,10 +316,10 @@ function buildRidge() {
       L.add(cyl(0.036, 0.036, 0.2, 6), M(cx, cy + h - 0.16, cz), vary('#6a4326', 0.08), { sway: sw });
       if (i % 2 == 0) L.add(ball(1, 1), M(cx + 0.03, cy + h - 0.06, cz, 0, 0, 0, 0.07, 0.09, 0.07), vary('#fff1cc', 0.04), { round: true, sway: sw });
       L.add(new THREE.ConeGeometry(0.03, h * 0.8, 3), M(cx + 0.08, cy + h * 0.4, cz + 0.05, 0.1, rnd() * 6, 0.16), vary('#7f9a5a', 0.1), { sway: sw }); }
-    const ink = vary('#3d2e22', 0.05);
+    const ink = vary('#2a1e16', 0.04);
     for (let i = 0; i < 6; i++) { const [px, pz] = FS.L(0.25 + (i % 2 ? 0.1 : -0.1), 1.3 + i * 0.32), py = Y(px, pz) + 0.02, r = Math.atan2(FS.fx, FS.fz);
-      for (const s of [-1, 1]) S.add(ball(1, 1), M(px + Math.cos(r) * s * 0.022, py, pz - Math.sin(r) * s * 0.022, 0, r, 0, 0.016, 0.006, 0.042), ink, { round: true }); }
-    S.add(ball(1, 1), M(PRINTS[0], PRINTS[1] - 0.01, PRINTS[2] - 0.1, 0, 0.3, 0, 0.55, 0.02, 0.9), vary('#5a4630', 0.08), { round: true });
+      for (const s of [-1, 1]) S.add(ball(1, 1), M(px + Math.cos(r) * s * 0.026, py, pz - Math.sin(r) * s * 0.026, 0, r + s * 0.12, 0, 0.022, 0.008, 0.055), ink, { round: true }); }
+    S.add(ball(1, 1), M(PRINTS[0], PRINTS[1] - 0.01, PRINTS[2] - 0.1, 0, 0.3, 0, 0.55, 0.02, 0.9), vary('#866a48', 0.06), { round: true });
     S.add(ball(1, 1), M(RINGWET[0], RINGWET[1] + 0.02, RINGWET[2], 0, 0.3, 0, 0.32, 0.05, 0.26), stoneC, { round: true });
     A.wet = thing('ridge', b => b.add(new THREE.TorusGeometry(0.09, 0.012, 4, 16), M(0, 0, 0, P / 2, 0, 0), vary('#4a5a60', 0.04)), [RINGWET[0], RINGWET[1] + 0.075, RINGWET[2]], null); A.wet.visible = false; }
   /* bare rock across the trail; past it a bush with one twig snapped, and grass pressed down */
@@ -253,7 +327,7 @@ function buildRidge() {
   { const [x, , z] = FR.at(0.62, 5.3), y = Y(x, z);
     for (let i = 0; i < 7; i++) { const a = rnd() * 6.28, l = rr(0.7, 1.15); S.add(cyl(0.008, 0.016, l, 4), M(x + Math.cos(a) * 0.12, y + l * 0.46, z + Math.sin(a) * 0.12, Math.sin(a) * 0.32, 0, -Math.cos(a) * 0.32), vary('#6a4a36', 0.1));
       L.add(ball(rr(0.16, 0.24), 1), M(x + Math.cos(a) * 0.4, y + l * 0.95, z + Math.sin(a) * 0.4, 0, 0, 0, 1, 0.7, 1), vary('#7a8f4a', 0.14), { round: true, sway: 0.5 }); }
-    A.twig = thing('ridge', b => { b.add(cyl(0.007, 0.009, 0.34, 4), M(0, -0.15, 0, 0, 0, 0.5), vary('#6a4a36', 0.1)); b.add(ball(0.014, 1), M(-0.01, 0.01, 0), vary('#f3e6c4', 0.03), { round: true }); }, [x - 0.3, y + 0.58, z + 0.1], INKTHIN, 0.14); }
+    A.twig = thing('ridge', b => { b.add(cyl(0.007, 0.009, 0.34, 4), M(0, -0.15, 0, 0, 0, 0.5), vary('#6a4a36', 0.1)); b.add(ball(0.02, 1), M(-0.01, 0.01, 0), vary('#fbf0d0', 0.03), { round: true }); b.add(cyl(0.006, 0.008, 0.09, 4), M(0.03, 0.04, 0, 0, 0, -0.9), vary('#efe0b8', 0.04)); }, [x - 0.3, y + 0.58, z + 0.1], INKTHIN, 0.14); A.twig.scale.setScalar(1.7); }
   for (let i = 0; i < 14; i++) { const [x, z] = FR.L(-0.5 + rr(-0.12, 0.12), 5.0 + i * 0.13); L.add(new THREE.ConeGeometry(0.025, 0.4, 3), M(x, Y(x, z) + 0.05, z, -1.2, Math.atan2(FR.fx, FR.fz), 0), vary('#9aa65a', 0.12), { sway: 0.1 }); }
   deer = doe();
   deer.visible = false; AREAS.ridge.add(deer);
@@ -282,8 +356,8 @@ function buildHedge() {
   A.mg = thing('hedge', b => { b.add(box(0.07, 0.95, 0.06), M(0.05, 0.55, 0), w, { round: true }); b.add(box(0.07, 0.95, 0.06), M(MGW - 0.1, 0.55, 0), w, { round: true });
     [0.3, 0.6, 0.9].forEach(h => b.add(box(MGW - 0.08, 0.07, 0.04), M(MGW / 2 - 0.02, h, 0.01), w, { round: true })); b.add(box(MGW + 0.2, 0.06, 0.035), M(MGW / 2 - 0.02, 0.6, -0.02, 0, 0, 0.6), w, { round: true }); }, [MG[0], MG[1], MG[2]]);
   A.mg.rotation.y = ry + P; A.mg.userData.r0 = A.mg.rotation.y;
-  A.latch = thing('hedge', b => b.add(box(0.22, 0.05, 0.06), M(0, 0, 0), vary('#5a4434', 0.06), { round: true }), LATCH, INKTHIN); A.latch.rotation.y = ry;
-  A.twine = thing('hedge', b => { b.add(new THREE.TorusGeometry(0.085, 0.01, 4, 12), M(0, 0, 0, P / 2, 0, 0), vary('#d8c9a2', 0.05)); for (let i = 0; i < 3; i++) b.add(box(0.004, 0.05, 0.004), M(0.06 + i * 0.012, -0.03, 0.04, 0.4, 0, 0.3), vary('#efe6d4', 0.03)); }, TWINE, INKTHIN, 0.06);
+  A.latch = thing('hedge', b => { b.add(box(0.24, 0.055, 0.06), M(0.06, 0, 0), vary('#9a7a52', 0.06), { round: true }); b.add(cyl(0.014, 0.014, 0.08, 6), M(-0.05, 0, 0.03, P / 2, 0, 0), vary('#4a3a2e', 0.05)); }, LATCH, INKTHIN, 0.04); A.latch.rotation.y = ry; A.latch.userData.ry = ry; A.latch.scale.setScalar(1.3);
+  A.twine = thing('hedge', b => { b.add(new THREE.TorusGeometry(0.085, 0.01, 4, 12), M(0, 0, 0, P / 2, 0, 0), vary('#d8c9a2', 0.05)); for (let i = 0; i < 3; i++) b.add(box(0.004, 0.05, 0.004), M(0.06 + i * 0.012, -0.03, 0.04, 0.4, 0, 0.3), vary('#efe6d4', 0.03)); }, TWINE, INKTHIN, 0.06); A.twine.scale.setScalar(1.4);
 }
 
 /* ---- the old fire pit: blackened stones, six logs to sit on, a dead tree standing, wood on the wet ground, pines with dead
@@ -483,16 +557,18 @@ function update(dt, t) {
   for (const k in WD) { const u = WD[k].userData; WD[k].visible = !!f.lit && !f.night && !u.gone && (!f['a_' + k] || !!u.fly); }
   A.stone.visible = !!f.a_flatTop || !f.stoneUp; if (f.a_flatTop) { A.stone.position.set(KID[0], KIDTOP.y + 0.02, KID[2]); A.stone.scale.setScalar(0.72); }
   A.peb.visible = !!f.a_pebTop || !f.a_pebUp; if (f.a_pebTop) A.peb.position.set(KID[0], KIDTOP.y + 0.04, KID[2]);
-  A.bnest.visible = !f.a_oldNest; A.twine.visible = !f.a_twineOff && !f.a_gateOpen; A.wet.visible = !!f.s_wet;
+  A.latch.rotation.set(0, A.latch.userData.ry, f.a_latchUp || f.a_gateOpen ? 0.85 : 0);
+  A.bnest.visible = !f.a_oldNest; A.dryg.scale.y = f.a_dryGrass ? 0.3 : 1; A.twine.visible = !f.a_twineOff && !f.a_gateOpen; A.wet.visible = !!f.s_wet;
   A.twig.visible = true;
+  stepWeb(dt, t, f, sc);
   /* the hollow: dark round my eyes but where the light leaks in, until I am out */
   const hollow = sc == 'hollow' && !f.a_out;
   anim.dark = anim.dark == null ? (hollow ? 1 : 0) : anim.dark + ((hollow ? 1 : 0) - anim.dark) * Math.min(1, dt * (hollow ? 3 : RM ? 2 : 0.6));
   darkShell.visible = anim.dark > 0.01; darkShell.material.uniforms.uA.value = anim.dark; darkShell.position.copy(camera.position);
   if (darkShell.visible) { const cp = camera.position, du = darkShell.material.uniforms; du.uH1.value.set(BOUGH[0] - cp.x, BOUGH[1] + 0.55 - cp.y, BOUGH[2] - 0.45 - cp.z).normalize(); du.uH2.value.set(DRIFT[0] - cp.x, DRIFT[1] + 0.3 - cp.y, DRIFT[2] - cp.z).normalize(); du.uH3.value.set(WAKE.x + 0.2 - cp.x, Y(WAKE.x, WAKE.z) + 2.1 - cp.y, WAKE.z + 1.2 - cp.z).normalize(); }
   GL.leak(BOUGH[0] + 0.1, BOUGH[1] + 0.6, BOUGH[2] - 0.55, hollow && G.started ? (0.5 + 0.2 * Math.sin(t * 1.3)) * anim.dark : 0, 160);
-  if (anim.bough) { anim.bough = Math.min(1, anim.bough + dt / (RM ? 0.3 : 1.1)); const k = 1 - Math.pow(1 - anim.bough, 2), h = A.bough.userData.home; A.bough.position.set(h.x + 0.6 * k, h.y - 0.25 * k, h.z - 1.4 * k); A.bough.rotation.set(0, 0.15 + 0.9 * k, -0.9 * k); if (anim.bough >= 1) anim.bough = 0; }
-  else if (f.a_bough) { const h = A.bough.userData.home; A.bough.position.set(h.x + 0.6, h.y - 0.25, h.z - 1.4); A.bough.rotation.set(0, 1.05, -0.9); }
+  if (anim.bough) { anim.bough = Math.min(1, anim.bough + dt / (RM ? 0.3 : 1.1)); const k = 1 - Math.pow(1 - anim.bough, 2), h = A.bough.userData.home; boughAt(k); if (anim.bough >= 1) anim.bough = 0; }
+  else if (f.a_bough) boughAt(1);
   if (anim.drift) { anim.drift = Math.min(1, anim.drift + dt / (RM ? 0.3 : 1.0)); A.drift.scale.set(1 + 0.3 * anim.drift, 1 - 0.65 * anim.drift, 1 + 0.3 * anim.drift); if (anim.drift >= 1) anim.drift = 0; }
   else if (f.a_dug) A.drift.scale.set(1.3, 0.35, 1.3);
   if (anim.mg) { anim.mg = Math.min(1, anim.mg + dt / 1.6); A.mg.rotation.y = A.mg.userData.r0 - 1.45 * (1 - Math.pow(1 - anim.mg, 3)); if (anim.mg >= 1) anim.mg = 0; }
@@ -587,8 +663,8 @@ place({ id: 'hollow', areas: ['hollow', 'woods'], cam: FH.cam(0.5, 1.4, 0.48, 0.
       use: { set: 'a_dug', sfx: [['crumble_1', 0.2, 1.1], ['crumble_1', 0.16, 0.9, 0.35]], do: () => { anim.drift = 0.001; }, say: "I dig toward the bird with both hands. The leaves are loose and dry. Then air on my fingers." } },
     plate: { p: [WAKE.x + 0.15, Y(WAKE.x, WAKE.z) + 1.0, WAKE.z + 1.1], r: 0.5, label: 'The wall of roots behind me.', puff: 'dust',
       use: { set: 'l_plate', sfx: [['crumble_1', 0.08, 1.3]], say: ["Behind me the roots stand up like a wall, earth still packed between them. A white snail shell is held in it, empty.", "{note:the whole tree went over, and took its floor with it}"] } },
-    web: { p: [WAKE.x + 0.66, Y(WAKE.x, WAKE.z) + 0.62, WAKE.z - 0.05], r: 0.3, label: 'Roots at my side.', puff: 'pale',
-      use: { set: 'l_web', say: "Roots come down at my side like the bars of a cot. Between two of them a spider is mending her web after the rain." } },
+    web: { p: webAt(0, 0), r: 0.3, label: 'Roots at my side.', puff: 'pale', obj: () => WEB.spider,
+      use: { set: 'l_web', do: () => { WEB.shiver = 1; WEB.rest = 3; }, say: "Roots come down at my side like the bars of a cot. Between two of them a spider is mending her web after the rain." } },
     roof: { p: FH.at(-0.5, 1.5, 1.3), r: 0.4, label: 'The roof of roots.', puff: 'dust', show: f => !f.a_out,
       use: { sfx: [['crumble_1', 0.14, 0.7]], say: ["I push up. Cold earth sifts into my collar. Roots hold it.", "{note:not that way}"] } }
   },
@@ -648,9 +724,9 @@ place({ id: 'pine', areas: ['ridge', 'east'], cam: FP.cam(1.55, 4.0, 0.45), mood
   things: {
     gtuft: { p: [TUFT1[0], TUFT1[1] + 0.45, TUFT1[2]], r: 0.45, label: 'The long grass.', puff: 'petal', show: f => !f.nestA,
       use: { sfx: [['cloth_1', 0.2, 1.1]], say: ["Long grass by the trail, beaded with rain. It bends instead of snapping.", "{note:wet. it would only smoke}"] } },
-    under: { p: [DRYG[0], DRYG[1] + 0.2, DRYG[2]], r: 0.42, label: "Under the pine's low boughs.", puff: 'petal', show: f => !f.a_dryGrass && !f.a_oldNest,
+    under: { p: [DRYG[0], DRYG[1] + 0.2, DRYG[2]], r: 0.42, label: "Under the pine's low boughs.", puff: 'petal', obj: () => A.dryg, show: f => !f.a_dryGrass && !f.a_oldNest,
       use: { give: 'the dry grass', set: 'a_dryGrass', sfx: [['cloth_1', 0.3]], say: "In the lee of the pine the ground is dry, and so is last year's grass. It snaps instead of bending." } },
-    bnest: { p: [BUSH[0] + 0.05, BUSH[1] + 0.95, BUSH[2] - 0.05], r: 0.25, label: 'The fork of the bush.', obj: () => A.bnest, puff: 'petal', show: f => !f.a_dryGrass && !f.a_oldNest,
+    bnest: { p: [NESTP[0], NESTP[1] + 0.04, NESTP[2]], r: 0.28, label: 'The fork of the bush.', obj: () => A.bnest, puff: 'petal', show: f => !f.a_dryGrass && !f.a_oldNest,
       use: { give: 'the old nest', set: 'a_oldNest', sfx: [['cloth_1', 0.24, 1.2]], say: ["In the fork of the bush, last year's nest. Grass and moss and down, woven tight, dry as paper.", "{note:somebody already did the hardest part}"] } },
     ants: { p: [ANTS[0], ANTS[1] + 0.35, ANTS[2]], r: 0.45, label: 'An ant hill.', puff: 'dust',
       use: { set: 'l_ants', say: "A heap of pine needles as high as my knee, busy all over. Now the rain is done the ants are carrying their eggs up into the sun." } },

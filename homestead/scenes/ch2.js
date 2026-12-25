@@ -48,9 +48,9 @@ const STONES = [2.3, 0.75, -0.8, -2.35].map(d => [sx(ZF) + d, ZF + (d > 0 ? 0.25
 const NARROW = [sx(-81.4), -81.4], SMOOTH = [sx(-88.6) + 1.2, -88.6], LINE = [sx(-86.3) + 2.7, -86.3];
 const A0 = [sx(ZW) + 3.7, ZW + 0.9], A1 = [sx(ZW) - 3.7, ZW + 0.9], POINT = [sx(ZW) + 0.1, ZW - 1.9];
 const GAPC = [A1[0] + (POINT[0] - A1[0]) * 0.53, A1[1] + (POINT[1] - A1[1]) * 0.53], OLDPOST = [A1[0] - 1.0, A1[1] - 1.1];
-const ORR = { weir: [GAPC[0] - 0.35, GAPC[1] - 0.75], bank: [-73.4, -113.0], fire: [-76.2, -116.3], lean: [-78.3, -113.4], up: [sx(ZW) - 1.8, ZW - 0.6] };
+const ORR = { weir: [GAPC[0] - 0.35, GAPC[1] - 0.75], bank: [-72.55, -115.7], fire: [-76.5, -115.5], lean: [-78.3, -113.4], up: [sx(ZW) - 1.8, ZW - 0.6] };
 const SEAM = [sx(-114) - 1.3, -114], FAST = [sx(-113.2) + 0.6, -113.2], HPRINT = [sx(-112.6) - 3.6, -112.6], BASKET0 = [-74.2, -112.0];
-const FIRE2 = [-75.2, -115.6], FLATST = [-74.2, -115.1], HERON = [sx(-118.3) - 2.6, -118.3], WIL2 = [-77.9, -118.2];
+const FIRE2 = [-75.2, -115.6], FLATST = [-74.2, -115.1], HERON = [sx(-118.3) - 2.6, -118.3], WIL2 = [-79.6, -119.8];
 const B = {}, GL = {}, an = { gate: 0, herd: 0, scat: 0, kick: 0, limb: 0, basket: 0 };
 let tam, orr, foxB, her, herT = null, fireB, latcher, walker;
 const goats = {};
@@ -157,18 +157,22 @@ function buildPen() {
 /* ---- the valley: willows on both banks, reeds and stones along the water, a great cottonwood at the narrows with a
    dead grey limb at its foot, the round house far down the valley, a round wall and half a roof */
 const COT = [-72.6, -69.0], LIMBP = [-73.8, -67.6], SLACK = FWS.at(-1.9, 2.4);
+/* trees by the water, but never on top of where I stand */
+const roomy = f => (x, z, ...a) => { if ([FWS, FFD, FWR, FBK, FPL, FNT, FDW].some(F => Math.hypot(F.ox - x, F.oz - z) < 2.6)) return; return f(x, z, ...a); };
+const treeG = roomy(tree), pineG = roomy(pine), willowG = roomy(willow);
 function buildValley() {
   const S = Bd('b_val').s, L = Bd('b_val').l, N = Bd('b_val').n;
-  [[COT[0], COT[1], 1.85]].forEach(([x, z, s]) => tree(x, z, s, { tr: 0.55, ...into('b_val') }));
-  [[sx(-58) + 6.6, -57.5], [sx(-78) - 6.5, -77], [sx(-90) + 6.4, -90.5], [sx(-96) - 6.6, -97], [sx(-104) + 6.6, -104], [WIL2[0], WIL2[1]], [sx(-112) - 7.2, -110.2], [sx(-123) + 6.4, -123], [sx(-70) - 6.4, -70]].forEach(([x, z], i) => willow(x, z, rr(0.95, 1.2), into('b_val')));
-  for (let z = -60; z > -126; z -= 2.6) { const e = rnd() < 0.5 ? 1 : -1, x = sx(z) + e * rr(3.6, 4.4); if (Math.abs(z - ZF) < 3 || Math.abs(z - ZW) < 3) continue; reeds(N, Y, x, z, 6, 0.7); }
+  [[COT[0], COT[1], 1.85]].forEach(([x, z, s]) => treeG(x, z, s, { tr: 0.55, ...into('b_val') }));
+  [[sx(-58) + 8.2, -55.2], [sx(-78) - 6.5, -77], [sx(-90) + 6.4, -90.5], [sx(-96) - 6.6, -97], [sx(-104) + 6.6, -104], [WIL2[0], WIL2[1]], [sx(-112) - 8.6, -112.6], [sx(-123) + 6.4, -123], [sx(-70) - 6.4, -70]].forEach(([x, z], i) => willowG(x, z, rr(0.95, 1.2), into('b_val')));
+  for (let z = -60; z > -126; z -= 2.6) { const e = rnd() < 0.5 ? 1 : -1, x = sx(z) + e * rr(3.6, 4.4); if (Math.abs(z - ZF) < 3 || Math.abs(z - ZW) < 3) continue; if ([FWS, FFD, FWR, FBK, FPL, FNT, FDW].some(F => Math.hypot(F.ox - x, F.oz - z) < 2)) continue;      /* never in my face where I stand */
+    reeds(N, Y, x, z, 6, 0.7); }
   for (let i = 0; i < 70; i++) { const z = rr(-126, -60), x = sx(z) + rr(-4.8, 4.8), r = rr(0.1, 0.4); if (Math.abs(z - ZF) < 2.4 && Math.abs(x - sx(z)) < 3.4) continue; stone(S, x, Math.min(Y(x, z), wy(z) - 0.02) + r * 0.2, z, r, 0.5); }
   /* behind each place by the water, a tree or two and a stone, so the way I came is not only grass */
   [FWS, FFD, FWR, FBK, FPL, FDW].forEach((F, i) => { const [x1, z1] = F.L(-2.2, -7.5 - i % 2), [x2, z2] = F.L(2.6, -10.5), [x3, z3] = F.L(0.9, -3.4);
-    (i % 2 ? willow : tree)(x1, z1, rr(0.9, 1.1), into('b_val')); (i % 2 ? tree : pine)(x2, z2, rr(0.9, 1.15), into('b_val')); for (const r of [-4.5, 4]) { const [x4, z4] = F.L(r, -15 - i % 3); (i % 2 ? pine : tree)(x4, z4, rr(1.1, 1.3), into('b_val')); } stone(S, x3, Y(x3, z3) + 0.1, z3, rr(0.3, 0.45), 0.55);
+    (i % 2 ? willowG : treeG)(x1, z1, rr(0.9, 1.1), into('b_val')); (i % 2 ? treeG : pineG)(x2, z2, rr(0.9, 1.15), into('b_val')); for (const r of [-4.5, 4]) { const [x4, z4] = F.L(r, -15 - i % 3); (i % 2 ? pineG : treeG)(x4, z4, rr(1.1, 1.3), into('b_val')); } stone(S, x3, Y(x3, z3) + 0.1, z3, rr(0.3, 0.45), 0.55);
     for (let k = 0; k < 4; k++) { const [x, z] = F.L(rr(-2, 2), rr(-5, -2.5)); L.add(ball(rr(0.25, 0.4), 1), M(x, Y(x, z) + 0.25, z, 0, rnd() * 6, 0, 1, 0.7, 1), vary(k % 2 ? '#6f7a44' : '#86964a', 0.12), { round: true, sway: 0.2 }); } });
   /* a few trees up the valley sides, so every view has a far side */
-  for (let i = 0; i < 26; i++) { const z = rr(-128, -58), side = i % 2 ? 1 : -1, x = sx(z) + side * rr(11, 26); (i % 3 ? tree : pine)(x, z, rr(1, 1.4), into('b_val')); }
+  for (let i = 0; i < 26; i++) { const z = rr(-128, -58), side = i % 2 ? 1 : -1, x = sx(z) + side * rr(11, 26); (i % 3 ? treeG : pineG)(x, z, rr(1, 1.4), into('b_val')); }
   /* the dead limb at the cottonwood's foot, and fluff in the grass */
   for (let i = 0; i < 16; i++) { const x = COT[0] + rr(-4, 3), z = COT[1] + rr(-3, 4); S.add(ball(1, 1), M(x, Y(x, z) + 0.04, z, 0, 0, 0, rr(0.06, 0.13), 0.035, rr(0.06, 0.13)), vary('#f4f0e4', 0.03), { round: true }); }
   B.limb = thing('b_val', b => { b.add(cyl(0.07, 0.1, 3.8, 7), M(0, 0, 0, 0, 0, P / 2), shade2('#b9ac94', '#d6ccb4', -0.1, 0.1)); b.add(cyl(0.025, 0.04, 0.6, 5), M(0.8, 0.16, 0.1, 0.4, 0, 0.5), vary('#b9ac94', 0.06)); }, on(LIMBP[0], LIMBP[1], 0.1));
@@ -218,7 +222,7 @@ function buildWeir() {
   { const x = OLDPOST[0] - 0.35, z = OLDPOST[1] + 0.3, y = Y(x, z); S.add(cyl(0.025, 0.03, 1.3, 5), M(x, y + 0.6, z, 0.2, 0, -0.3), vary('#8a735a', 0.06)); for (let i = 0; i < 9; i++) S.add(box(0.06, 0.01, 0.01), M(x + 0.1 + i * 0.03, y + 0.2 + i * 0.11, z + 0.02, 0, 0, -0.3), vary('#2a2020', 0.05)); }
   /* withies ready on a willow; stones on the gravel; a thick stick */
   B.withyAt = [-76.6, -109.2]; for (let i = 0; i < 9; i++) S.add(cyl(0.008, 0.014, rr(1.5, 2.1), 4), M(B.withyAt[0] + rr(-0.15, 0.15), Y(...B.withyAt) + 0.9, B.withyAt[1] + rr(-0.12, 0.12), rr(-0.12, 0.12), 0, 0.22 + rr(-0.08, 0.08)), vary('#9aa65a', 0.14));
-  willow(B.withyAt[0] - 0.8, B.withyAt[1] - 0.5, 1.0, into('b_weir'));
+  willow(B.withyAt[0] + 0.45, B.withyAt[1] - 1.25, 1.0, into('b_weir'));
   B.rocksAt = [-74.6, -105.9]; for (let i = 0; i < 7; i++) stone(S, B.rocksAt[0] + rr(-0.7, 0.7), Y(...B.rocksAt) + 0.1, B.rocksAt[1] + rr(-0.6, 0.6), rr(0.14, 0.3), 0.6);
   B.stickAt = [-74.4, -108.4]; S.add(cyl(0.05, 0.06, 2.0, 6), M(B.stickAt[0], Y(...B.stickAt) + 0.06, B.stickAt[1], 0, 0.9, P / 2), vary('#6a5040', 0.08));
   /* the basket: a woven cone with its mouth upstream; it waits on the bank until I know where to set it */
@@ -302,7 +306,7 @@ function update(dt, t) {
   B.fire2.userData.set(fireK, RM ? 1 : 0.86 + 0.09 * Math.sin(t * 11.3) + 0.05 * Math.sin(t * 23.7), t, camera);
   if (night || sc == 'b_dawn') { U.uFirePos.value.set(FIRE2[0], Y(...FIRE2) + 0.4, FIRE2[1]); U.uFire.value = fireK * 0.75; }
   else if (sc == 'b_stand' || sc == 'b_pen') { U.uFirePos.value.set(KETTLE[0], Y(...KETTLE) + 0.3, KETTLE[1]); U.uFire.value = 0.25; }
-  U.uWarm.value += ((night ? 0.6 : 0) - U.uWarm.value) * Math.min(1, dt * 0.3);
+  U.uWarm.value += ((night ? 0.45 : 0) - U.uWarm.value) * Math.min(1, dt * 0.3);
   B.sticks.visible = !!f.b_pool && !f.b_poolDone;
   /* the weir and the basket */
   B.woven.visible = !!f.b_woven; B.stoned.visible = !!f.b_stoned && !f.b_woven; B.stick.visible = !!f.b_stickTried && !f.b_gap;
@@ -334,10 +338,10 @@ function stepTamsin(dt, t, f, sc) {
 function stepOrrin(dt, t, f, sc) {
   const p = orr, where = sc == 'b_weir' ? (f.b_walkerDone || f.e_walker ? 'weir' : null) : sc == 'b_basket' ? 'bank' : sc == 'b_pool' || sc == 'b_night' ? 'fire' : sc == 'b_dawn' ? 'up' : null;
   p.g.visible = !!where; if (!where) return;
-  const [x, z] = ORR[where], inWater = where == 'weir' || where == 'up', y = inWater ? Math.max(Y(x, z), wy(z) - 0.55) : Y(x, z);
+  const [x, z] = ORR[where], inWater = where == 'weir' || where == 'up', y = inWater ? Math.max(Y(x, z), wy(z) - 0.55) : where == 'bank' ? Math.max(Y(x, z), wy(z) - 0.2) : Y(x, z);
   p.g.position.set(x, y, z);
   if (where == 'weir') { p.g.rotation.y = f.b_orrQ && !f.b_orrDone ? Math.atan2(camera.position.x - x, camera.position.z - z) : Math.atan2(GAPC[0] - x, GAPC[1] - z); p.pose = 'stoop'; if (!p.gest && !f.b_orrQ) gesture(p, 'weave', 6); if (f.b_orrQ && !f.b_orrDone) p.look = camera.position.toArray(); else p.look = [GAPC[0], wy(GAPC[1]), GAPC[1]]; }
-  else if (where == 'bank') { p.g.rotation.y = Math.atan2(SEAM[0] - x, SEAM[1] - z) - 0.8; p.pose = 'crouch'; p.look = [x + 0.6, y + 0.2, z + 0.3]; if (!p.gest && (f.b_lifted && !f.b_fishDone || f.b_watch)) gesture(p, 'clean', 5); }
+  else if (where == 'bank') { p.g.rotation.y = Math.atan2(SEAM[0] - x, SEAM[1] - z) - 0.35; p.pose = 'crouch'; p.look = [x + 0.6, y + 0.2, z + 0.3]; if (!p.gest && (f.b_lifted && !f.b_fishDone || f.b_watch)) gesture(p, 'clean', 5); }
   else if (where == 'fire') { p.g.rotation.y = Math.atan2(FIRE2[0] - x, FIRE2[1] - z); p.pose = 'sit'; p.look = [FIRE2[0], Y(...FIRE2) + 0.3, FIRE2[1]]; if (sc == 'b_pool' && f.b_eating && !p.gest) gesture(p, 'eat', 3); }
   else { p.g.rotation.y = Math.atan2(camera.position.x - x, camera.position.z - z) + (f.shed_grievance || api.band() == 'open' ? 0 : 1.6); p.pose = 'stoop'; p.look = camera.position.toArray();
     if (!p.gest) gesture(p, f.shed_grievance || api.band() == 'open' ? 'lift' : 'chop', 5); }
@@ -359,6 +363,8 @@ function stepGoats(dt, t, f, sc, band) {
       else { const path = [[sx0, sz0], gate, gin, q.pen], seg = k * 3, si = Math.min(2, Math.floor(seg)), u = seg - si, a = path[si], b = path[si + 1];
         x = a[0] + (b[0] - a[0]) * u; z = a[1] + (b[1] - a[1]) * u; h = Math.atan2(b[0] - a[0], b[1] - a[1]); walk = k < 1 ? 1 : 0; }
       if (an.scat > 0) walk = 1; }
+    /* never so close that a goat fills the view or cuts through the near edge of it */
+    if (sc == 'b_stand') { const cx = G.frame ? G.frame.pos.x : camera.position.x, cz = G.frame ? G.frame.pos.z : camera.position.z, dx = x - cx, dz = z - cz, dl = Math.hypot(dx, dz); if (dl < 1.6) { x = cx + dx / (dl || 1) * 1.6; z = cz + dz / (dl || 1) * 1.6; } }
     g.position.set(x, Y(x, z) + (walk && !RM ? Math.abs(Math.sin(t * 9 + i)) * 0.03 : 0), z); g.rotation.y = h;
     const u = g.userData; if (u.head) { const graze = !walk && Math.sin(t * 0.31 + i * 2.2) > 0.2 && sc == 'b_pen' && !f.b_herded; u.head.rotation.x += ((graze ? 0.95 : 0.05) - u.head.rotation.x) * Math.min(1, dt * 1.6); } }
   if (an.kick > 0) an.kick = Math.max(0, an.kick - dt);
@@ -367,7 +373,7 @@ function goatsAlive(dt, t) { for (const id in goats) alive(goats[id].g, dt, t); 
 /* ---- the fox: a bread-fed fox follows at her own distance (farther when I am afraid) */
 function stepFox(dt, t, f, sc, ak) {
   let at = null, sit = 1, curl = false;
-  if (f.foxFed) { if (sc == 'b_slope') at = FSL.at(0.6, -4.5 * ak); else if (sc == 'b_pen' && !f.b_herded) at = FPN.at(-2.5 - ak, -1.5 * ak); else if (sc == 'b_pool') at = FPL.at(-2.2 * ak, 1.6); else if (sc == 'b_night') at = FNT.at(-2.6 * ak, 1.2); else if (sc == 'b_dawn') { at = FDW.at(-3.2, -2.2); curl = true; } else if (sc == 'b_ford') at = FFD.at(1.5, -3 * ak); }
+  if (f.foxFed) { if (sc == 'b_slope') at = FSL.at(2.1, -4.3 * ak); else if (sc == 'b_pen' && !f.b_herded) at = FPN.at(-2.5 - ak, -1.5 * ak); else if (sc == 'b_pool') at = FPL.at(-2.2 * ak, 1.6); else if (sc == 'b_night') at = FNT.at(-2.6 * ak, 1.2); else if (sc == 'b_dawn') { at = FDW.at(-3.2, -2.2); curl = true; } else if (sc == 'b_ford') at = FFD.at(1.5, -3 * ak); }
   else if (f.foxHand && sc == 'b_pen' && f.b_tamDone && !f.b_herded) at = FPN.at(-1.4, 2.6);
   else if (f.foxStay && sc == 'b_pool') at = [HERON[0] - 9, Y(HERON[0] - 9, HERON[1] - 5) , HERON[1] - 5];
   foxB.visible = !!at; if (!at) { GL.eyes.forEach(g => g(0, -99, 0, 0, 1)); return; }

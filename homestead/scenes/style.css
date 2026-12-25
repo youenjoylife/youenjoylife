@@ -11,6 +11,14 @@ button{font:inherit;-webkit-tap-highlight-color:transparent}
 /* a soft painted frame round the view */
 #edge{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(115% 92% at 50% 46%,rgba(0,0,0,0) 58%,rgba(30,16,30,.5) 100%)}
 /* the dark under the roots, and the veil between places and through the night */
+/* the grade: a soft dreamy light over the painted world, by how I see and the time of day (engine.js sets the band and the sky) */
+#grade{position:fixed;inset:0;pointer-events:none;z-index:1;mix-blend-mode:soft-light;opacity:.5;transition:opacity 5s ease;
+  background:radial-gradient(130% 75% at 50% -8%,rgba(255,240,214,.7),rgba(255,240,214,0) 62%),linear-gradient(to top,rgba(58,38,84,.55),rgba(58,38,84,0) 42%)}
+body[data-band=open] #grade{opacity:.62;background:radial-gradient(130% 78% at 50% -8%,rgba(255,226,170,.8),rgba(255,226,170,0) 64%),linear-gradient(to top,rgba(90,48,60,.5),rgba(90,48,60,0) 42%)}
+body[data-band=fear] #grade{opacity:.6;background:radial-gradient(130% 70% at 50% -8%,rgba(196,210,240,.6),rgba(196,210,240,0) 58%),linear-gradient(to top,rgba(22,30,72,.7),rgba(22,30,72,0) 50%)}
+body[data-sky=night] #grade{opacity:.32}body[data-sky=dusk] #grade{opacity:.45}
+/* the haze I pass through between places */
+#haze{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;background:#c9c2d6}
 #dark{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;background:#07050a}
 #veil{position:fixed;inset:0;pointer-events:none;z-index:6;opacity:0;background:#0b0810;transition:opacity .9s ease;display:flex;align-items:center;justify-content:center;padding:0 28px}
 #veil.on{opacity:1}

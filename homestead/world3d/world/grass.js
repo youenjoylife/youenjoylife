@@ -8,7 +8,7 @@ import { outdoors } from './sky.js';
 const GRASS_V = `
 attribute vec3 aOff;attribute vec4 aData;
 uniform float uTile,uWide;uniform vec2 uCenter;uniform vec4 uCull;
-uniform float uGVary,uDew,uGSheenT,uGGust,uGSun;
+uniform float uGVary,uDew,uGSheenT,uGGust,uGSun;uniform vec4 uGClr[6];uniform float uGStream;
 varying vec3 vC;
 ${COMMON}${LAND}
 void main(){
@@ -27,6 +27,10 @@ void main(){
   /* opt-in (the scenes; 0 everywhere else): blades of many kinds, broad and fine, short and tall */
   float vk=fract(aData.w*7.31+aData.x*.37);
   if(uGVary>0.)hs*=mix(1.,.72+vk*.62,uGVary);
+  /* opt-in (the scenes; radius 0 everywhere else): the grass lies low round a few small things, so they are not hidden */
+  /* opt-in (the scenes; 0 everywhere else): no blades or flowers stand up out of the stream */
+  if(uGStream>0.){float wsx=pathX(p.y)-78.+7.*sin(p.y*.045);if(abs(p.x-wsx)<5.5)hs*=smoothstep(-.06,.1,hgt(p)-hgt(vec2(wsx,p.y))-.6);}
+  for(int i=0;i<6;i++){vec4 q=uGClr[i];if(q.z>0.)hs*=mix(1.,.22,q.w*(1.-smoothstep(q.z*.45,q.z,length(p-q.xy))));}
   float ca=cos(aData.x),sa=sin(aData.x);
   float lx=position.x*aData.z*uWide*(1.-y*.8)*(uGVary>0.?mix(1.,.55+fract(vk*5.3)*1.05,uGVary):1.);
   vec3 wp=vec3(p.x+lx*ca,hgt(p),p.y+lx*sa);
@@ -77,7 +81,7 @@ void main(){
 }`;
 /* opt-in looks (the scenes set them; 0 draws as before): vary, the kinds of blade and flower; dew, at first light; t, its clock;
    gust, the waves of wind rolling over the land; sun, the warm light through the blades when they stand against the sun */
-export const GRASSFX = { vary: { value: 0 }, dew: { value: 0 }, t: { value: 0 }, gust: { value: 0 }, sun: { value: 0 } };
+export const GRASSFX = { vary: { value: 0 }, dew: { value: 0 }, t: { value: 0 }, gust: { value: 0 }, sun: { value: 0 }, clear: { value: [0, 1, 2, 3, 4, 5].map(() => new THREE.Vector4()) }, stream: { value: 0 } };
 const CULL = { value: new THREE.Vector4(0, -1, -2, 3) };          /* the eye's level forward (x, z), the cosine of half the wedge, and a ring always kept */
 /* a layer of blades (or flowers): exported so a game can lay an extra one of its own (the scenes' tufts near the eye), with
    its own random numbers (R) so the shared stream, and so the land's layout, is not disturbed */
@@ -101,7 +105,7 @@ export function grassLayer(count, tile, wide, hMin, hMax, flower, plain, R = rnd
   g.setAttribute('aOff', new THREE.InstancedBufferAttribute(off, 3)); g.setAttribute('aData', new THREE.InstancedBufferAttribute(dat, 4));
   g.instanceCount = count;
   const m = new THREE.Mesh(g, new THREE.ShaderMaterial({
-    uniforms: { ...U, uTile: { value: tile }, uWide: { value: wide }, uCenter: { value: new THREE.Vector2() }, uCull: CULL, uGVary: GRASSFX.vary, uDew: GRASSFX.dew, uGSheenT: GRASSFX.t, uGGust: GRASSFX.gust, uGSun: GRASSFX.sun }, side: THREE.DoubleSide,
+    uniforms: { ...U, uTile: { value: tile }, uWide: { value: wide }, uCenter: { value: new THREE.Vector2() }, uCull: CULL, uGVary: GRASSFX.vary, uDew: GRASSFX.dew, uGSheenT: GRASSFX.t, uGGust: GRASSFX.gust, uGClr: GRASSFX.clear, uGStream: GRASSFX.stream, uGSun: GRASSFX.sun }, side: THREE.DoubleSide,
     defines: flower ? { FLOWER: 1, WOODK: '0.12' } : plain ? { WOODK: '0.5', PLAIN: 1 } : { WOODK: '0.5' }, vertexShader: GRASS_V, fragmentShader: `varying vec3 vC;void main(){gl_FragColor=vec4(vC,1.);}`
   }));
   m.frustumCulled = false; outdoors.add(m); return m;

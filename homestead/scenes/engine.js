@@ -12,9 +12,9 @@
 import { THREE, RM, QS, $, clamp, sm, wrap } from '../world3d/core/base.js';
 import { U, renderer, scene, camera, Q, applyQuality, watchFrames, resize } from '../world3d/core/gfx.js';
 import '../world3d/world/map.js';
-import { buildGround, landNear, groundFollow } from '../world3d/world/land.js';
+import { buildGround, landNear, groundFollow, hgt } from '../world3d/world/land.js';
 import { updateSky, buildMist, setMood, sky, MOODS } from '../world3d/world/sky.js';
-import { buildGrass, updateGrass } from '../world3d/world/grass.js';
+import { buildGrass, updateGrass, GRASSFX } from '../world3d/world/grass.js';
 import { buildWater, updateWater } from '../world3d/world/water.js';
 import { motes } from '../world3d/world/motes.js';
 import { glowSlot, flushGlows, stepFeedback, puff, buzz } from '../world3d/core/feedback.js';
@@ -89,8 +89,10 @@ function placeEye(dt, t) {
   if (g) { g.t += dt / g.secs; const k = sm(0, 1, g.t), a = g.a, b = g.b;
     pos = a.pos.clone().lerp(b.pos, k); pos.y += Math.sin(k * Math.PI) * (g.lift || 0);
     yaw = a.yaw + wrap(b.yaw - a.yaw) * k; pitch = a.pitch + (b.pitch - a.pitch) * k; zoom = a.zoom + (b.zoom - a.zoom) * k;
-    $('veil').style.opacity = RM ? (k < 0.5 ? k * 2 : (1 - k) * 2).toFixed(2) : (Math.sin(k * Math.PI) * (g.dim || 0.22)).toFixed(3);
-    if (g.t >= 1) { G.glide = null; $('veil').style.opacity = ''; g.done(); } }
+    /* between places the view goes soft through the haze of the place, as in a dream (a dark veil when asked for, or with reduced motion) */
+    if (RM || g.dim) $('veil').style.opacity = RM ? (k < 0.5 ? k * 2 : (1 - k) * 2).toFixed(2) : (Math.sin(k * Math.PI) * g.dim).toFixed(3);
+    else { const hz = $('haze'); if (hz) { if (!g.col) { g.col = '#' + U.uFogCol.value.clone().lerp(U.uLight.value, 0.35).getHexString(); hz.style.background = g.col; } hz.style.opacity = (Math.pow(Math.sin(k * Math.PI), 1.6) * 0.34).toFixed(3); } }
+    if (g.t >= 1) { G.glide = null; $('veil').style.opacity = ''; if ($('haze')) $('haze').style.opacity = '0'; g.done(); } }
   else { const fr = G.frame; pos = fr.pos.clone(); yaw = fr.yaw; pitch = fr.pitch; zoom += (fr.zoom - zoom) * Math.min(1, dt * 1.5); }
   /* look round: all the way round, and up and down (a drag, the keys, the mouse at the edges, the tilt of the phone);
      the eye eases after where I want to look, and a flick keeps turning a little (not with reduced motion) */
@@ -375,7 +377,7 @@ let built = false;
 export function buildWorld(build) {
   if (built) return; built = true;
   scene.add(buildGround()); buildGrass(); buildMist(); buildWater();
-  U.uPlayer.value.set(1e4, 0, 1e4); U.uHead.value.set(0, -1); U.uFP.value = 1; U.uPool.value = 1;
+  U.uPlayer.value.set(1e4, 0, 1e4); U.uHead.value.set(0, -1); U.uFP.value = 1; U.uPool.value = 1; GRASSFX.stream.value = 1;
   build(api);
   applyQuality();
 }
@@ -405,9 +407,14 @@ function frame(now) {
   if (p && p.update) p.update(dt, t, api);
   /* the glow under the finger, and the things a hint has nudged */
   const hv = G.hover && things().includes(G.hover) ? G.hover : null; G.hoverK = (G.hoverK || 0) + ((hv ? 1 : 0) - (G.hoverK || 0)) * Math.min(1, dt * 8);
-  for (const th of things()) { const o = th.obj && th.obj(); if (!o) continue; const nud = G.nudge.t > 0 && G.nudge.ids.includes(th.id), want = th === hv ? 0.22 : nud ? 0.16 + 0.1 * Math.sin(t * 4) : 0;
+  /* what matters now breathes a faint light, once I have stood a moment; the grass lies low round small things */
+  const cz = current(), mats = cz ? arr(val(cz.nudge, S.f)) : [], br = (RM ? 0.05 : 0.045 + 0.03 * Math.sin(t * 1.3)) * sm(2.5, 9, G.idle) * (G.glide || G.choice ? 0 : 1);
+  const low = [];
+  for (const th of things()) { const o = th.obj && th.obj(); if (!o || o.visible !== false) { const gy = hgt(th.at[0], th.at[2]); if (th.at[1] - gy < 0.75) low.push([cp.distanceToSquared(v3.set(...th.at)), th]); }
+    if (!o) continue; const nud = G.nudge.t > 0 && G.nudge.ids.includes(th.id), want = th === hv ? 0.22 : nud ? 0.16 + 0.1 * Math.sin(t * 4) : mats.includes(th.id) ? br : 0;
     o.traverse(m => { if (m.material && m.material.uniforms && m.material.uniforms.uGlowAdd && !m.material.defines.OUTLINE) { const u = m.material.uniforms.uGlowAdd; u.value += (want + (m.userData.glow0 || 0) - u.value) * Math.min(1, dt * 8); } });
     if (o.userData.press > 0) { o.userData.press = Math.max(0, o.userData.press - dt * 3); const k = o.userData.press; o.scale.setScalar((o.userData.s0 || (o.userData.s0 = o.scale.x)) * (1 - 0.06 * Math.sin(k * Math.PI))); } }
+  low.sort((a, b) => a[0] - b[0]); GRASSFX.clear.value.forEach((q, i) => { const e = low[i]; if (e && e[0] < 200) q.set(e[1].at[0], e[1].at[2], Math.max(0.45, (e[1].r || 0.4) * 1.3), 1); else q.set(0, 0, 0, 0); });
   if (hv) { const d = cp.distanceTo(v3.set(...hv.at)); hoverGlow(hv.at[0], hv.at[1], hv.at[2], 0.28 * G.hoverK, Math.max(60, (hv.r || 0.4) * 520)); } else hoverGlow(0, -99, 0, 0, 1);
   if (G.nudge.t > 0) G.nudge.t -= dt;
   const nl = G.nudge.t > 0 ? things().filter(th => G.nudge.ids.includes(th.id)) : [];
@@ -417,6 +424,8 @@ function frame(now) {
   /* the band: when it changes, the light of the place eases over to it; fear drains the colour, open deepens it; open
      keeps a held tone under the wind */
   const bnow = MT.band(); if (G.bandNow && bnow != G.bandNow && G.moodName) api.mood(G.moodName, 5); G.bandNow = bnow;
+  /* the grade over everything: a soft light from above and a deeper floor, warmer when open, cooler when afraid, low at night */
+  const bd = document.body.dataset; if (bd.band != bnow) bd.band = bnow; const skyK = /night/.test(sky.name || '') ? 'night' : /dusk|late/.test(sky.name || '') ? 'dusk' : /dawn/.test(sky.name || '') ? 'dawn' : 'day'; if (bd.sky != skyK) bd.sky = skyK;
   U.uDeep.value += (({ fear: -0.32, wary: 0, open: 0.16 })[bnow] - U.uDeep.value) * Math.min(1, dt * 0.5);
   SND.drone(G.started && bnow == 'open' && !G.card ? 0.012 : 0); stepMind(dt);
   stepSheen(dt, bnow, G.scene, sky.name); stepVista(dt, bnow, sky.name);

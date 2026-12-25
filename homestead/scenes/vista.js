@@ -19,7 +19,7 @@ import { colliders } from '../world3d/world/props.js';
 const T = GRASSFX.t;                          /* the scenes' own clock (still under reduced motion) */
 const V = { sunK: { value: 0 }, rays: { value: 0 }, moonK: { value: 0 }, cloudA: { value: 1 }, cover: { value: 0.62 }, smoke: { value: 1 }, smokeE: { value: new THREE.Vector2() }, octs: { value: 3 },
   far: { value: C('#000') }, near: { value: C('#000') }, cloud: { value: C('#000') }, skyMid: { value: C('#000') }, skyTop: { value: C('#000') }, sunCol: { value: C('#000') }, haze: { value: 1 } };
-const GUST = `float gustAt(vec2 p,float t){float gw=dot(p,vec2(.8,.6))*.16-t*1.25+sin(p.x*.03+p.y*.021)*2.2+sin(dot(p,vec2(-.6,.8))*.045+t*.2)*1.6;
+const GUST = `float gustAt(vec2 p,float t){float gw=dot(p,vec2(.8,.6))*.16-t*.55+sin(p.x*.03+p.y*.021)*2.2+sin(dot(p,vec2(-.6,.8))*.045+t*.2)*1.6;
   return pow(.5+.5*sin(gw),4.)*(.55+.45*sin(dot(p,vec2(-.6,.8))*.07+t*.15));}`;
 
 /* ---- the far range and the landmarks: one mesh round me, like the 3D game's ridges (sky.js) */
@@ -138,15 +138,15 @@ const petals = (() => {
     vertexShader: `attribute vec4 aS;uniform float uT,uPx,uK;uniform vec3 uC;varying vec3 vC;varying float vA;varying float vR;
 ${COMMON}${LAND}${GUST}
 void main(){
-  float sp=4.+aS.w*3.;vec2 drift=vec2(.8,.6)*uT*sp;
+  float sp=1.4+aS.w*1.2;vec2 drift=vec2(.8,.6)*uT*sp;
   vec2 q=mod(position.xz+drift+vec2(sin(uT*.7+aS.x*30.),cos(uT*.6+aS.y*30.))*.8-uC.xz+${BOXP / 2}.,${BOXP}.)-${BOXP / 2}.+uC.xz;
   float gst=gustAt(q,uT);
-  float y=hgt(q)+.25+position.y*2.2+gst*1.6+sin(uT*1.3+aS.z*20.)*.25;
+  float y=hgt(q)+.25+position.y*2.2+gst*.7+sin(uT*.6+aS.z*20.)*.25;
   vec3 w=vec3(q.x,y,q.y);
   vC=aS.z<.3?vec3(1.,.86,.9):aS.z<.5?vec3(1.,.97,.9):aS.z<.7?vec3(.98,.84,.42):aS.z<.85?vec3(.66,.78,.38):vec3(.9,.6,.32);
   vC*=mix(uShadow,uLight,.75);vC=applyFog(vC,w);
   vec4 mv=viewMatrix*vec4(w,1.);float d=-mv.z;
-  vA=smoothstep(.15,.5,gst)*uK*smoothstep(.5,1.5,d)*(1.-smoothstep(9.,11.,d));vR=uT*(2.+aS.x*3.)+aS.y*6.28;
+  vA=smoothstep(.35,.8,gst)*.7*uK*smoothstep(.5,1.5,d)*(1.-smoothstep(9.,11.,d));vR=uT*(2.+aS.x*3.)+aS.y*6.28;
   gl_Position=projectionMatrix*mv;gl_PointSize=uPx*(9.+aS.w*6.)/max(d,.8);}`,
     fragmentShader: `varying vec3 vC;varying float vA;varying float vR;void main(){vec2 q=gl_PointCoord-.5;float c=cos(vR),s=sin(vR);q=vec2(c*q.x-s*q.y,s*q.x+c*q.y);
       q.y*=1.+.8*abs(sin(vR*1.7));float d=length(q*vec2(1.,2.1));float a=smoothstep(.5,.4,d)*vA;if(a<.02)discard;gl_FragColor=vec4(vC*(1.+.25*smoothstep(.2,.0,q.y)),a);}`
@@ -221,9 +221,9 @@ onQuality(q => {
 onResize(q => { petals.material.uniforms.uPx.value = q.px * 3.2; });
 
 /* ---- each frame: how I see (fear, wary, open), the sky's mood, and where I look */
-const S = { haze: 1, fogK: 1, gust: 0.9, sun: 0, gold: 0, warm: 0, cool: 0 };
+const S = { haze: 1, fogK: 1, gust: 0.45, sun: 0, gold: 0, warm: 0, cool: 0 };
 const COOLF = C('#8d9cc0'), COOLC = C('#b4bcd4'), WARMF = C('#ffd9a0'), tc = new THREE.Color(), fw = new THREE.Vector3();
-const BAND = { fear: { fog: 1.45, haze: 1.35, gust: 1.15, cool: 0.3, warm: 0 }, wary: { fog: 1, haze: 1, gust: 0.9, cool: 0, warm: 0 }, open: { fog: 0.7, haze: 0.7, gust: 0.8, cool: 0, warm: 0.12 } };
+const BAND = { fear: { fog: 1.45, haze: 1.35, gust: 0.55, cool: 0.3, warm: 0 }, wary: { fog: 1, haze: 1, gust: 0.45, cool: 0, warm: 0 }, open: { fog: 0.7, haze: 0.7, gust: 0.4, cool: 0, warm: 0.12 } };
 export function stepVista(dt, band, mood) {
   const B = BAND[band] || BAND.wary, e = Math.min(1, dt * 0.5), c = sky.cur;
   const night = sm(1.0, 1.4, sky.star), dark = /cave|house/.test(mood || '') ? 1 : 0;

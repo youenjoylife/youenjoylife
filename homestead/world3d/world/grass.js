@@ -36,8 +36,8 @@ void main(){
   vec2 bend=wd*(.1+gust*.6+fl)*uWind+vec2(sa,-ca)*(aData.w-.5)*.45;
   /* opt-in (the scenes; 0 everywhere else): long gusts that roll across the land in waves, on their own clock */
   float GW=0.;
-  if(uGGust>0.){float gw=dot(p,wd)*.16-uGSheenT*1.25+sin(p.x*.03+p.y*.021)*2.2+sin(dot(p,vec2(-.6,.8))*.045+uGSheenT*.2)*1.6;
-    GW=pow(.5+.5*sin(gw),4.)*(.55+.45*sin(dot(p,vec2(-.6,.8))*.07+uGSheenT*.15))*uGGust;bend+=wd*GW*.9;}
+  if(uGGust>0.){float gw=dot(p,wd)*.16-uGSheenT*.55+sin(p.x*.03+p.y*.021)*2.2+sin(dot(p,vec2(-.6,.8))*.045+uGSheenT*.2)*1.6;
+    GW=pow(.5+.5*sin(gw),4.)*(.55+.45*sin(dot(p,vec2(-.6,.8))*.07+uGSheenT*.15))*uGGust;bend+=wd*GW*.45;}
   /* the grass ripples in toward whoever walks it, and parts round their feet */
   vec2 dp=p-uPlayer.xz;float dl=length(dp)+.001;
   float rip=sin(dl*1.4+uTime*2.1)*.5+.5;float ra=smoothstep(12.,4.,dl)*smoothstep(.8,2.4,dl);

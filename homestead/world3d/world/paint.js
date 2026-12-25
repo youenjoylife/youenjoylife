@@ -71,8 +71,8 @@ void main(){
   wp.x+=(sin(uTime*1.1+wp.x*.3+wp.z*.2)*.1+g*.16)*aSway*uWind;
   wp.z+=(cos(uTime*.9+wp.x*.2)*.07+g*.1)*aSway*uWind;
   /* opt-in (the scenes): the long gusts that roll over the grass bow the leaves as they pass (grass.js GRASSFX.gust) */
-  if(uGustK>0.&&aSway>0.){float gw=dot(wp.xz,vec2(.8,.6))*.16-uSheenT*1.25+sin(wp.x*.03+wp.z*.021)*2.2+sin(dot(wp.xz,vec2(-.6,.8))*.045+uSheenT*.2)*1.6;
-    float G=pow(.5+.5*sin(gw),4.)*(.55+.45*sin(dot(wp.xz,vec2(-.6,.8))*.07+uSheenT*.15))*uGustK;wp.xz+=vec2(.8,.6)*G*.32*aSway;}
+  if(uGustK>0.&&aSway>0.){float gw=dot(wp.xz,vec2(.8,.6))*.16-uSheenT*.55+sin(wp.x*.03+wp.z*.021)*2.2+sin(dot(wp.xz,vec2(-.6,.8))*.045+uSheenT*.2)*1.6;
+    float G=pow(.5+.5*sin(gw),4.)*(.55+.45*sin(dot(wp.xz,vec2(-.6,.8))*.07+uSheenT*.15))*uGustK;wp.xz+=vec2(.8,.6)*G*.12*aSway;}
   #ifndef HANDS
   if(uVision>0.){float hh=max(wp.y-uVisPt.y-.4,0.);vec2 to=uVisPt.xz-wp.xz;float tl=length(to)+.001;wp.xz+=to/tl*min(hh*hh*.035,tl*.6)*uVision*uLean;}
   #endif
